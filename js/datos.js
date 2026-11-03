@@ -35,7 +35,7 @@ const WORLDS = {
         {t:'fish',a:[410,545,1],after:'historia'},
         {t:'house',a:[690,350,1,true],after:'esteros'},{t:'flower',a:[470,520,1],after:'esteros'},{t:'flower',a:[640,545,1],after:'esteros'}
       ]},
-  2:{ id:'aguara', ready:true, name:'El Río de Tataendy', place:'Costa del Paraná', layout:'rio', avatar:'guacamayo', rizos:[[150,585],[380,620],[560,560],[300,545]],
+  2:{ id:'aguara', ready:true, name:'El RÍo de Tatarendy', place:'Costa del Paraná', layout:'rio', avatar:'guacamayo', rizos:[[150,585],[380,620],[560,560],[300,545]],
       mission:'Tataendy necesita llevar una carta hasta la feria. Hay dos caminos para llegar: ¡podés elegir por dónde ir!',
       palette:{sky:'#fbf3df',sun:'#f0b36b',hill1:'#c9d8a8',hill2:'#a9c187',monte:'#84ad63',water:'#8fc4c4',waterLuz:'#cbe6e2',sand:'#e6d3ae'},
       nodes:[
