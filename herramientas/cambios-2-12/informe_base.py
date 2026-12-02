@@ -32,7 +32,7 @@ D['cambios']=[
  dict(n=9,que='Se mantiene: entre 7 y 10 pichones',estado='hecho',
   como='Antes salía entre 6 y 10; ahora 7 a 10 (un avance guardado con 6 se vuelve a sortear).',capturas=[]),
  dict(n=10,que='Actividad 3: tarjetas de la referencia y «Elegí las tarjetas iguales»',estado='hecho',
-  como='Mazos de la referencia: 6 (puntos, 5 frutos en otra disposición, «6», 6 frutos) y 7 (7 en espejo, puntos, frutos, «7»), con las disposiciones de la referencia. Consigna, ayuda y devoluciones de la referencia («Mmm… no todas son iguales…», «Todavía hay otra tarjeta igual…»). La tira «1 2 3 4 5 6» ya no aparece como tarjeta incorrecta (en nuestro mazo era la «trampa»).',
+  como='Mazos de la referencia: 6 (puntos, 5 frutos en otra disposición, «6», 6 frutos) y 7 (7 en espejo, puntos, frutos, «7»), con las disposiciones de la referencia. Consigna, ayuda y devoluciones de la referencia («Mmm… no todas son iguales…», «Todavía hay otra tarjeta igual…»). Por el documento de los docentes, el mazo del 6 suma una quinta tarjeta, también igual: seis frutos con su número del 1 al 6 al lado (la estrategia de relacionar cada número con un objeto); ninguna captura la muestra, así que va en la disposición de la tarjeta de 6 frutos (2 × 3). Antes, la tira «1 2 3 / 4 5 6» era nuestra tarjeta «trampa».',
   capturas=['p3-02']),
  dict(n=11,que='Final: botones con nombre',estado='hecho',
   como='REINICIAR (jugar de nuevo, con «Para jugar otra vez, tocá REINICIAR.» como la referencia) y, dentro del sitio, VOLVER AL MAPA. Vuelven el título «¡Módulo completado!» y «Contaste, comparaste y ayudaste a todos los pichones.»; «Para casa» queda en la barra.',
@@ -67,7 +67,6 @@ D['recorrido']=[
 ]
 D['diferencias']=[
  'La referencia publicada en claude.ai no se pudo abrir (es de otra cuenta). Si es más nueva que el juego de <code>plataforma</code> (27/11), puede haber diferencias que no se ven en las capturas: conviene que los docentes recorran el sitio.',
- 'La tarjeta «1 2 3 4 5 6»: el juego de referencia local no la tiene; quedó fuera del mazo (antes la usábamos como incorrecta). Si en la referencia publicada está como tarjeta correcta, se suma en un minuto (MAZOS_A3).',
  'Dentro del sitio no hay portada con COMENZAR: el toque en «Entrar» del mapa ya es el comienzo (lo necesita el audio en iPhone). Abierto suelto, la portada es la de la referencia.',
  'Diferencias sólo de estética, según la regla del documento: los 7 pichones de P1 en su nido (no en un globo de pensamiento), los escondites, los botones semilla con el nombre debajo en lugar de la barra de texto, y el ceibo y el pindó en nuestro trazo.',
  'Siete frases del narrador son clones de su voz (no grabaciones de los docentes): las tres de hoy y «Juntando frutos», «Camino al nido», «¡La gran misión de Tatarendy!» y «Para jugar otra vez, tocá REINICIAR.» (no venían en el juego de referencia local). Su tono cae dentro del narrador, pero conviene escucharlas o regrabarlas con locutor.',
