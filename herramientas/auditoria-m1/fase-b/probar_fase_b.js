@@ -77,6 +77,7 @@ function medirTapados() {
 
     // ---- Actividad 1 ----
     await pant('P1-01'); await ms(1500); await mide(); await foto('P1-01');
+    await boton('CONTINUAR'); await pant('P1-02'); await ms(1500); await mide(); await foto('P1-02'); await boton('CONTINUAR');   // cambios 2/12: P1-01 y P1-02 como la referencia
     await pant('P1-03'); await page.waitForFunction(() => Inact.lista != null, { timeout: 60000, polling: 100 }); nota('P1-03 jugable');
     await mide('al empezar'); await foto('P1-03');
     for (const z of ['tr', 'tr', 'h1']) { await toca(`.zona[data-id="${z}"]`); await ms(400); }
@@ -103,8 +104,8 @@ function medirTapados() {
     await pant('P2-02'); await page.waitForFunction(() => document.querySelector('.consigna'), { timeout: 60000 }); await quieto(); await ms(800);
     for (let i = 0; i < n2 - 1; i++) { await toca('.fruto.g', i); await ms(250); }   // uno de menos
     await mide(); await foto('P2-02');
-    await boton('LISTO'); await pant('P2-03'); nota('P2: faltó un fruto, va a contar de nuevo');
-    for (let i = 0; i < n2; i++) { await toca('.pichon.toca', i); await ms(400); }
+    await boton('LISTO'); await pant('P2-03'); nota('P2: faltó un fruto, va a contar de nuevo');   // «Contemos juntos»: cuenta Kapi
+    await page.waitForFunction(n => document.querySelectorAll('.cuenta-b').length >= n, { timeout: 60000, polling: 100 }, n2); await mide('contado'); await foto('P2-03');
     await boton('VOLVER'); await pant('P2-02'); await ms(1500);
     await page.waitForFunction(() => document.querySelectorAll('.fruto.g').length, { timeout: 30000 }); await quieto(); await ms(600);
     for (let i = 0; i < n2; i++) { await toca('.fruto.g', i); await ms(250); }

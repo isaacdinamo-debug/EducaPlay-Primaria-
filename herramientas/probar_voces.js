@@ -86,7 +86,8 @@ async function jugar(page, f, nota) {
   const ms = x => dormir(x / VEL);
 
   // ---- Actividad 1 ----
-  await pant('P1-01'); await pant('P1-03'); await f.waitForFunction(() => Inact.lista != null, { timeout: T, polling: 100 }); nota('P1-03 jugable');
+  // cambios 2/12: P1-01 (cuento con el narrador) y P1-02 terminan con CONTINUAR, como la referencia
+  await pant('P1-01'); await boton('CONTINUAR'); await pant('P1-02'); await boton('CONTINUAR'); await pant('P1-03'); await f.waitForFunction(() => Inact.lista != null, { timeout: T, polling: 100 }); nota('P1-03 jugable');
   for (const z of ['tr', 'tr', 'h1']) { await toca(`.zona[data-id="${z}"]`); await ms(400); }   // toca mientras hablan: las voces esperan su turno
   await boton('LISTO'); await ms(1800);
   await boton('LISTO', false);
@@ -101,8 +102,7 @@ async function jugar(page, f, nota) {
   await quieto(); await boton('CONTINUAR');
   await pant('P2-02'); await f.waitForFunction(() => document.querySelector('.consigna'), { timeout: T }); await quieto(); await ms(800);
   for (let i = 0; i < n2 - 1; i++) { await toca('.fruto.g', i); await ms(250); }
-  await boton('LISTO'); await pant('P2-03');
-  for (let i = 0; i < n2; i++) { await toca('.pichon.toca', i); await ms(400); }
+  await boton('LISTO'); await pant('P2-03');   // «Contemos juntos»: Kapi cuenta solo, cada número con su pichón
   await boton('VOLVER'); await pant('P2-02'); await ms(1500);
   await f.waitForFunction(() => document.querySelectorAll('.fruto.g').length, { timeout: T }); await quieto(); await ms(600);
   for (let i = 0; i < n2; i++) { await toca('.fruto.g', i); await ms(250); }
@@ -203,7 +203,7 @@ async function jugar(page, f, nota) {
     if (!usa) throw new Error('el juego no usa el reproductor del sitio');
     nota('el marco usa el reproductor del sitio');
     // el cuento de P1-01 tiene que sonar entero sin ningún toque dentro del marco
-    await fr.waitForFunction(() => S.id === 'P1-03' && Inact.lista != null, { timeout: 120000, polling: 100 });
+    await fr.waitForFunction(() => S.id === 'P1-01' && document.querySelector('#acciones [data-boton="CONTINUAR"]') && !Voz.hablando && !(Voz.n > 0), { timeout: 120000, polling: 100 });
     nota('cuento de P1-01 completo');
     return {};
   });

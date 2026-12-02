@@ -139,6 +139,7 @@ function necesita(...claves){
 }
 function diferidosDeRuta(parts, q){
   const [a,b,c,d]=parts;
+  if(a==='descubrir' && c==='mddi' && !moduloAbierto(d)) return [];
   if(a==='descubrir' && c==='mddi'){ if(d==='1g-01') return q.version==='educaplay' ? ['juego1g01'] : []; if(d==='1g-02') return ['ninos02']; if(d==='1g-03') return ['ninos03']; }
   if(a==='acompanar' && b==='habitar') return ['habitar'];
   return [];
@@ -167,6 +168,10 @@ function route(){
     zone='descubrir';
     if(!b) html=vExplorar();
     else if(!state.me && !state.volverA){ html=vElegir(); }
+    /* cambios 2/12: lo que no es el módulo 1 de 1.º se ve «En proceso» y no se abre */
+    else if(!gradoAbierto(+b) && WORLDS[+b]){ html=vSoonWorld(+b); }
+    else if(c==='mddi' && !moduloAbierto(d)){ html=vEnProceso('descubrir', (mddiModule(d)||{}).title||'Esta aventura', '#/descubrir/'+(+b||1), 'Volver al mapa'); }
+    else if(c==='modulo' && MODS[d] && !(MODS[d].html && mddiDe(d) && moduloAbierto(mddiDe(d)))){ html=vEnProceso('descubrir', MODS[d].title, '#/descubrir/'+(+b||1), 'Volver al mapa'); }
     else if(!c){ const g=+b; if(!WORLDS[g]){ location.hash='#/descubrir'; return; } /* 1.º: el mapa de los docentes; 2.º: el catálogo de aventuras de MDDI. */
       if(g===1){ html=vWorld(g); after=()=>mountMap(g); } else html=WORLDS[g].ready?vMddiCatalogo(g):vSoonWorld(g); }
     /* 1G-M01: el juego de los docentes. La versión anterior de EducaPlay queda para comparar (?version=educaplay). */
@@ -189,6 +194,7 @@ function route(){
     if(b==='actividad' && MODS[c] && mddiDe(c)){ ir('#/proyectar/actividad/'+mddiDe(c)+(d?'/'+d:'')); return; }
     if(b==='sin-pantallas' && c){ ir(mddiModule(c)?'#/proyectar/guias/'+c+'?sec=g-desconectada':'#/proyectar/sin-pantallas'); return; }
     if(!b) html=vProyectarHub();
+    else if((b==='guias'||b==='actividad') && c && mddiModule(c) && !moduloAbierto(c)){ html=vEnProceso('proyectar', 'La guía de «'+mddiModule(c).title+'»', '#/proyectar/guias', 'Volver a Guías docentes'); }
     else if(b==='guias' && c){ html=vGuiaMddi(c,q); if(!html){ ir('#/proyectar/guias'+qs({g:q.g,a:q.a})); return; } }
     else if(b==='guias') html=vGuias(q);
     else if(b==='actividad' && c){ html=vVisor(c,d,q); if(!html){ ir('#/proyectar/guias'); return; } }
@@ -204,6 +210,7 @@ function route(){
   else if(a==='acompanar'){
     zone='acompanar';
     if(!b) html=vAcomp();
+    else if(b==='mddi' && c && mddiModule(c) && !moduloAbierto(c)){ html=vEnProceso('acompanar', 'La propuesta de «'+mddiModule(c).title+'»', '#/acompanar/estar-cerca', 'Volver a Estar cerca'); }
     else if(b==='mddi' && c){ html=vMddiFamily(c); if(!html){ location.replace('#/acompanar/estar-cerca'); return; } }
     else if(b==='tarjeta'){ location.replace(MODS[c] && mddiDe(c) ? '#/acompanar/mddi/'+mddiDe(c) : '#/acompanar/estar-cerca'); return; }
     else if(b==='conocer') html=vConocer();

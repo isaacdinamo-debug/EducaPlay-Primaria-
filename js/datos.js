@@ -21,8 +21,8 @@ const WORLDS = {
       palette:{sky:'#fbf3df',sun:'#efbb3f',hill1:'#c9d8a8',hill2:'#a9c187',monte:'#84ad63',water:'#8fc4c4',waterLuz:'#cbe6e2',sand:'#e6d3ae'},
       nodes:[
         {id:'n1',guia:'guacamayo',mod:'tesoros',mddi:'1g-01',x:207,y:511,zone:'Tesoros en el Iberá',icon:'guacamayo',requires:[]},
-        {id:'n2',mddi:'1g-02',x:167,y:169,zone:'El estero',icon:'hoja',title:'Módulo 2',requires:['tesoros']},
-        {id:'n3',mddi:'1g-03',x:503,y:307,zone:'La laguna',icon:'yacare',title:'Módulo 3',requires:[]},
+        {id:'n2',soon:true,x:167,y:169,zone:'El estero',icon:'hoja',title:'Módulo 2',blurb:'Esta aventura está en proceso.',requires:['tesoros']},   // cambios 2/12 (1): sólo el módulo 1 se abre
+        {id:'n3',soon:true,x:503,y:307,zone:'La laguna',icon:'yacare',title:'Módulo 3',blurb:'Esta aventura está en proceso.',requires:[]},
         {id:'n4',soon:true,x:741,y:210,zone:'La comunidad',icon:'casa',title:'Módulo 4',blurb:'Esta aventura está en proceso.',requires:[]},
         {id:'n5',soon:true,x:798,y:528,zone:'Los senderos',icon:'brote',title:'Módulo 5',blurb:'Esta aventura está en proceso.',requires:[]}
       ],

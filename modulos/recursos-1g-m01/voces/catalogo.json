@@ -445,5 +445,53 @@
     "duration": 6.459,
     "status": "unida",
     "qa": "Unida de los dos pedazos del subtítulo; conviene regrabarla entera"
+  },
+  {
+    "id": "439953c3b87c90a3",
+    "personaje": "narrador",
+    "texto": "La vuelta a casa",
+    "frase": "La vuelta a casa",
+    "origen": "cambios 2/12 · tituloAct P4-01",
+    "voz": "narrador-juego",
+    "job_id": "02deb6a8-6b2a-432b-8a77-cc932faaab0e",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/narrador.wav",
+    "src": "recursos-1g-m01/voces/439953c3b87c90a3.mp3",
+    "duration": 1.068,
+    "status": "generated",
+    "generado_en": "2026-12-02",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "4e798bb2e7b9db0c",
+    "personaje": "narrador",
+    "texto": "Cuando termines, tocá LISTO.",
+    "frase": "Cuando termines, tocá LISTO.",
+    "origen": "cambios 2/12 · presentar LISTO",
+    "voz": "narrador-juego",
+    "job_id": "dc6e09fc-4c9b-4a4c-8b51-13c600f4cc4a",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/narrador.wav",
+    "src": "recursos-1g-m01/voces/4e798bb2e7b9db0c.mp3",
+    "duration": 1.762,
+    "status": "generated",
+    "generado_en": "2026-12-02",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "5ece663d01c09156",
+    "personaje": "narrador",
+    "texto": "Para volver a elegir los frutos, tocá VOLVER.",
+    "frase": "Para volver a elegir los frutos, tocá VOLVER.",
+    "origen": "cambios 2/12 · presentar VOLVER",
+    "voz": "narrador-juego",
+    "job_id": "48bdb20f-0d0e-4594-b4e3-cb06c6eb502b",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/narrador.wav",
+    "src": "recursos-1g-m01/voces/5ece663d01c09156.mp3",
+    "duration": 3.218,
+    "status": "generated",
+    "generado_en": "2026-12-02",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   }
 ]

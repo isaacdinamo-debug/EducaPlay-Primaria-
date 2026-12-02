@@ -106,11 +106,14 @@ if(!/Mediación docente que habilita/.test(vGuiaMddi('1g-02',{}))) falla('la gu�
   if(w1.nodes.length!==5 || (mapa.match(/class="paso /g)||[]).length!==5) falla('el mapa de 1.º no tiene los cinco lugares de los docentes');
   if(w1.mission!=='Kapi perdió su mapa. Ayudalo a encontrar el camino a casa: en cada aventura un amigo del estero le da un pedacito.' || !mapa.includes(w1.mission)) falla('el mapa de 1.º no trae la misión de los docentes');
   const est=w1.nodes.map(n=>nodeStatus(w1,n));
-  if(est[0]!=='actual' || est[1]==='pronto' || est[2]==='pronto' || est[3]!=='pronto' || est[4]!=='pronto') falla('estados del mapa de 1.º: '+est.join(','));
-  if(['#/descubrir/1/mddi/1g-01','#/descubrir/1/mddi/1g-02','#/descubrir/1/mddi/1g-03'].join()!==w1.nodes.slice(0,3).map(n=>nodoInfo(n).href).join()) falla('los lugares 1 a 3 no abren 1G-M01, 1G-M02 y 1G-M03');
+  // cambios 2/12 (1): sólo Tesoros en el Iberá se abre; los otros cuatro lugares dicen «En proceso»
+  if(est.join()!=='actual,pronto,pronto,pronto,pronto') falla('estados del mapa de 1.º: '+est.join(','));
+  if(nodoInfo(w1.nodes[0]).href!=='#/descubrir/1/mddi/1g-01' || w1.nodes.slice(1).some(n=>nodoInfo(n).href)) falla('el mapa abre algo más que el módulo 1');
+  if((mapa.match(/En proceso/g)||[]).length<4) falla('los lugares 2 a 5 no dicen «En proceso»');
+  if(!openPop.toString().includes('frase del desafío') || openPop.toString().includes("location.hash=m.href")) falla('tocar el módulo 1 no muestra la frase del desafío');
   if(!['Tesoros en el Iberá','El estero','La laguna','La comunidad','Los senderos'].every(z=>mapa.includes('>'+z+'<'))) falla('el mapa no usa los lugares de los docentes');
-  state.done={'mddi-1g-01':true,'mddi-1g-02':true};
-  if(nodeStatus(w1,w1.nodes[0])!=='hecho' || nodeStatus(w1,w1.nodes[1])!=='hecho' || nodeStatus(w1,w1.nodes[2])!=='actual') falla('el mapa no refleja el avance de las aventuras');
+  state.done={'mddi-1g-01':true};
+  if(nodeStatus(w1,w1.nodes[0])!=='hecho' || nodeStatus(w1,w1.nodes[1])!=='pronto') falla('el mapa no refleja el avance de las aventuras');
   state.done={};
   if(!route.toString().includes('if(g===1){ html=vWorld(g)')) falla('#/descubrir/1 no muestra el mapa');
 }
@@ -118,19 +121,26 @@ const verbosMddi=new Set(MDDI_MODULES.flatMap(m=>m.verbs.map(v=>v.verb)).filter(
 for(const m of vVerbos('proyectar').matchAll(/aprendizajes\\/([^"]+)"/g)) if(![...verbosMddi].some(v=>norm(v)===decodeURIComponent(m[1]))) falla('verbo ajeno a MDDI: '+m[1]);
 if(verbosMddi.size<10) falla('el mapa de verbos de MDDI llegó incompleto');
 const cerca=vEstarCerca();
-if(/Ideas de los módulos MDDI|acompanar\\/tarjeta/.test(cerca) || (cerca.match(/acompanar\\/mddi\\//g)||[]).length!==MDDI_MODULES.length) falla('Estar cerca no quedó sólo con MDDI');
+if(/Ideas de los módulos MDDI|acompanar\\/tarjeta/.test(cerca) || (cerca.match(/acompanar\\/mddi\\//g)||[]).length!==1 || !/En proceso/.test(cerca)) falla('Estar cerca no quedó sólo con el módulo 1 y lo demás en proceso');
+// cambios 2/12 (12): Guías docentes y Aprendizajes en acción, sólo el módulo 1
+{ const g=vGuias({}), v=vVerbos('proyectar')+vVerbos('proyectar',null,{ver:'modulo'});
+  if((g.match(/mddi-guia-card/g)||[]).length!==1 || !g.includes('Tesoros en el Iberá') || !/En proceso/.test(g) || !g.includes('Guía docente') || !g.includes('Probar el módulo')) falla('Guías docentes no quedó sólo con el módulo 1');
+  if(/1G-M02|2G-0|Una pista, una aventura/.test(g+v)) falla('Proyectar todavía muestra otros módulos');
+  const appFijo=el(), qs0=document.querySelector; document.querySelector=s=>s==='#app'?appFijo:qs0(s);
+  for(const h of ['#/descubrir/1/mddi/1g-02','#/descubrir/2','#/proyectar/guias/1g-02','#/acompanar/mddi/1g-03','#/proyectar/actividad/1g-04/2']){ appFijo.innerHTML=''; location.hash=h; route(); if(!/En proceso/.test(appFijo.innerHTML||'')) falla('la ruta '+h+' no muestra «En proceso»'); }
+  document.querySelector=qs0; }
 const bus=vSearch({q:'conteo',g:'1',a:'mat'});
 if(!bus.includes('href="#/proyectar/guias?g=1&a=mat"')) falla('la búsqueda no vuelve a Guías docentes con sus filtros');
 if(!searchForm('x',{g:'1',a:'mat'}).includes('name="a" value="mat"')) falla('el buscador pierde los filtros');
 // Rutas viejas: redirigen sin romper enlaces.
-for(const [desde,hacia] of [['#/proyectar/mddi','#/proyectar/guias'],['#/proyectar/mddi?g=2','#/proyectar/guias?g=2'],['#/proyectar/mddi/2g-03','#/proyectar/guias/2g-03'],['#/proyectar/modulo/frutos','#/proyectar/guias'],['#/proyectar/sin-pantallas/frutos','#/proyectar/sin-pantallas'],['#/proyectar/guias/zz','#/proyectar/guias'],['#/proyectar/modulo/tesoros?tab=materiales','#/proyectar/guias/1g-01?tab=materiales'],['#/proyectar/actividad/tesoros/3','#/proyectar/actividad/1g-01/3'],['#/acompanar/tarjeta/tesoros','#/acompanar/mddi/1g-01'],['#/descubrir/1/modulo/tesoros','#/descubrir/1/mddi/1g-01'],['#/proyectar/actividad/1g-04/2','#/proyectar/guias'],['#/acompanar/tarjeta/frutos','#/acompanar/estar-cerca'],['#/acompanar/mddi/zz','#/acompanar/estar-cerca'],['#/acompanar/habitar/autonomia/ha1','#/acompanar/habitar/autonomia'],['#/acompanar/habitar/disfrute/hd2','#/acompanar/habitar/disfrute'],['#/acompanar/habitar/nada','#/acompanar/habitar']]){
+for(const [desde,hacia] of [['#/proyectar/mddi','#/proyectar/guias'],['#/proyectar/mddi?g=2','#/proyectar/guias?g=2'],['#/proyectar/mddi/2g-03','#/proyectar/guias/2g-03'],['#/proyectar/modulo/frutos','#/proyectar/guias'],['#/proyectar/sin-pantallas/frutos','#/proyectar/sin-pantallas'],['#/proyectar/guias/zz','#/proyectar/guias'],['#/proyectar/modulo/tesoros?tab=materiales','#/proyectar/guias/1g-01?tab=materiales'],['#/proyectar/actividad/tesoros/3','#/proyectar/actividad/1g-01/3'],['#/acompanar/tarjeta/tesoros','#/acompanar/mddi/1g-01'],['#/descubrir/1/modulo/tesoros','#/descubrir/1/mddi/1g-01'],['#/acompanar/tarjeta/frutos','#/acompanar/estar-cerca'],['#/acompanar/mddi/zz','#/acompanar/estar-cerca'],['#/acompanar/habitar/autonomia/ha1','#/acompanar/habitar/autonomia'],['#/acompanar/habitar/disfrute/hd2','#/acompanar/habitar/disfrute'],['#/acompanar/habitar/nada','#/acompanar/habitar']]){
   location.redirigido=null; location.hash=desde; route();
   if(location.redirigido!==hacia) falla('la ruta '+desde+' fue a '+location.redirigido+' y no a '+hacia);
 }
 // Una actividad abierta desde la guía vuelve a la guía.
-location.hash='#/descubrir/1/mddi/1g-02?act=3&desde='+encodeURIComponent('#/proyectar/guias/1g-02?g=1'); route();
-if(state.volverA!=='#/proyectar/guias/1g-02?g=1' || MDDI_02.paso!==2 || !vMddiNino('1g-02').includes('href="#/proyectar/guias/1g-02?g=1"')) falla('la actividad abierta desde la guía no vuelve a ella');
-location.hash='#/descubrir/1/mddi/1g-02?desde='+encodeURIComponent('https://otro.sitio'); route();
+location.hash='#/descubrir/1/mddi/1g-01?act=3&desde='+encodeURIComponent('#/proyectar/guias/1g-01?g=1'); route();
+if(state.volverA!=='#/proyectar/guias/1g-01?g=1' || !vModuloHTML(1,MODS.tesoros,3).includes('href="#/proyectar/guias/1g-01?g=1"')) falla('la actividad abierta desde la guía no vuelve a ella');
+location.hash='#/descubrir/1/mddi/1g-01?desde='+encodeURIComponent('https://otro.sitio'); route();
 if(state.volverA) falla('se aceptó una vuelta externa');
 state.volverA=null;
 window.matchMedia=()=>({matches:false});

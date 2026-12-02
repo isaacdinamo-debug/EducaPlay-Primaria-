@@ -115,6 +115,27 @@ Pedido de Isaac: «Las voces siempre tienen que estar activas para poder entende
 **Pruebas**: `node herramientas/probar_voces.js` (5 actividades con las voces reales: red normal 73/73, 4G lenta 72/72, 3G 75/75, sin red 75/75 y dentro del sitio: todas terminan antes de la siguiente, ninguna se corta ni cae a la voz del dispositivo; sobre el código anterior fallaban 10 de 41), `probar_sonido.js`, `probar_vistas.js` y fase B 5×5: pasan.
 **No probado en un aparato real**: iPhone/iPad con Safari (sólo Chrome simulando celular). Es lo primero a mirar al publicar.
 
+### Cambios de los docentes · 2/12/2026
+
+Origen: «Cambios para desarrollo 1G-M01, devolución del 2/12/2026». Regla: la estética es nuestra; la narrativa, el orden
+de los momentos, las consignas y lo que se le pide al chico son los de la referencia de los docentes (el juego de
+`borradores de los profes /plataforma`). Informe cambio por cambio, con capturas antes y después: `herramientas/cambios-2-12/INFORME.html`.
+
+- **Sólo el módulo 1.** `MODULOS_ABIERTOS` en `js/vistas.js`: el mapa de 1.º abre sólo Tesoros en el Iberá (los otros cuatro lugares dicen «En proceso»);
+  2.º grado, los pilotos 1G-M02/03, las demás guías, verbos y propuestas para casa se ven «En proceso» y no se abren (rutas incluidas).
+- **Mapa:** al tocar Tesoros en el Iberá aparece y se escucha (Tatarendy) «Kapi y Tatarendy juntan frutos de pindó para los pichones, sin que sobre ni falte ninguno.»; se entra con «Entrar».
+- **Juego:** P1-01 vuelve a ser el cuento con el narrador y la presentación de PAUSAR, SONIDO, VOZ y AYUDA; vuelve P1-02; consignas
+  «Elegí tantos frutos como pichones.» y «Elegí las tarjetas iguales.» con las tarjetas de la referencia; «Contemos juntos» marca cada pichón cuando
+  empieza a sonar su número (`decir(…, {alSonar})`); los números del conteo van en una capa encima de nidos y hojas; 7 a 10 pichones;
+  títulos, repasos («Contar para saber cuántos hay», «Una misma cantidad, distintas formas», «Son seis.»), cierre de A5 y final como la referencia.
+  Se sacaron las frases que no estaban en la referencia (entre ellas «¡Misión cumplida!…», que sonaba con otra voz de Kapi).
+- **Controles con nombre:** PAUSAR, SONIDO (nuevo), VOZ y AYUDA, y cada botón de acción (CONTINUAR, LISTO, VOLVER, REINICIAR, VOLVER AL MAPA) con su nombre debajo; la pausa también.
+  La barra del sitio («Mapa» y «Para casa») queda siempre visible arriba del juego. Subtítulos prendidos por defecto.
+- **Arte:** ceibo con flores rojas en las puntas de las ramas, lejos de los claros de los nidos (`arbol-ceibo.webp`, variante C; A y B en `herramientas/cambios-2-12/arte/`)
+  y pindó con su racimo (`palmera-pindo.webp`); los frutos de P2-02 están en el suelo, en 3 filas de 4, como la referencia.
+- **Voces:** tres voces fijas (narrador, Kapi y Tatarendy), la marca de cada línea decide la voz. Tres frases del narrador nuevas
+  con el clon del narrador del juego. `GUION_LOCUTORES.md` regenerado.
+
 ## Pendiente
 
 ### Correcciones de contenido frente a MDDI · 24/11/2026

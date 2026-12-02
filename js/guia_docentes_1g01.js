@@ -27,7 +27,7 @@ window.addEventListener('message', e=>{
   const m=e.data; if(!m || m.educaplay!==1) return;
   const marco=document.querySelector('.kmod-html'), fr=marco && marco.querySelector('iframe');
   if(!fr || e.source!==fr.contentWindow) return;
-  if(m.tipo==='listo') marco.classList.add('una-barra');
+  if(m.tipo==='listo') marco.classList.add('cargado');   // cambios 2/12 (4): la barra del sitio (Mapa y Para casa) queda siempre visible
   else if(m.tipo==='aventuras'){ const a=marco.querySelector('.kbar a.kb-btn'); if(a) location.href=a.href; }
   else if(m.tipo==='paraCasa'){ if(typeof ACT!=='undefined' && ACT.share) ACT.share(); }
   else if(m.tipo==='avance' && typeof sincronizarModulosHTML==='function'){
@@ -39,11 +39,11 @@ window.addEventListener('message', e=>{
     }
   }
 });
-/* El juego trae su propia barra (pausa, sonido, voz y ayuda). Acá sólo se
-   suma la vuelta (a las aventuras o a la guía docente) y la propuesta para casa. */
+/* El juego trae sus controles con nombre (PAUSAR, SONIDO, VOZ y AYUDA). Arriba queda siempre la barra del
+   módulo, como en la referencia de los docentes: «Mapa» (o «Volver a la guía») y «Para casa», cada uno con su nombre. */
 function vModuloHTML(g, d, n){
   const vuelta = state.volverA ? 'volver' : 'mapa';
-  return `<div class="kmod kmod-html"><header class="kbar"><a class="kb-btn" href="${volverAventuras()}" aria-label="${volverAventurasTexto()}">${boton(vuelta)}<span>${state.volverA?'Volver':'Aventuras'}</span></a>
+  return `<div class="kmod kmod-html"><header class="kbar"><a class="kb-btn" href="${volverAventuras()}" aria-label="${volverAventurasTexto()}">${boton(vuelta)}<span>${state.volverA?'Volver a la guía':'Mapa'}</span></a>
     <div class="grow kb-title">${glifo(d.icon)}<span>${esc(d.title)}</span></div>
     <button class="kb-btn" data-act="share" aria-label="Llevar esta misión a casa">${boton('casa')}<span>Para casa</span></button></header>
    <main class="modulo-html" id="main" tabindex="-1"><iframe src="${srcModuloHTML(d,n,'descubrir')}" title="${esc(d.title)}: módulo ${d.numero} de ${ordinal(d.grade)} grado" allow="autoplay; fullscreen"></iframe></main></div>`;
@@ -205,7 +205,7 @@ function vVisor(mid, n, q){
    El bloque B de la plantilla («equipo») es para el equipo y no se muestra a las familias. */
 function vTarjetaDocentes(m, d){
   const c=d.card, jugado=!!state.done['mddi-'+m.id];
-  const otros=MDDI_MODULES.filter(x=>x.grade===m.grade && x.id!==m.id);
+  const otros=modulosAbiertos().filter(x=>x.grade===m.grade && x.id!==m.id);
   return `${topnav('acompanar')}<main class="amain" id="main" tabindex="-1">${membrete('Estar cerca · idea para hacer en casa')}${crumbs([['Acompañar','#/acompanar'],['Estar cerca','#/acompanar/estar-cerca'],[d.title,null]])}
    <article class="tarj">
     <div class="rel"><span class="rel-ico" aria-hidden="true">${glifo(d.icon)}</span><span>Idea para estar cerca, a partir de <b>${d.title}</b> (módulo ${d.numero})</span>${chipArea(d.area,d.grade)}${jugado?`<span class="chip jugado">${ico('tilde')}Ya lo jugó</span>`:''}</div>

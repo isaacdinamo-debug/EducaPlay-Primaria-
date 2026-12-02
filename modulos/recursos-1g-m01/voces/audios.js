@@ -26,5 +26,8 @@ const AUDIOS_VOZ_EXTRA = {
   "narrador|Contá los puntos y los frutos de las tarjetas para encontrar los mensajes que": "recursos-1g-m01/voces/0ece563a44273e4f.mp3",
   "narrador|dicen la misma cantidad.": "recursos-1g-m01/voces/d88e0514fcd42054.mp3",
   "kapi|Contá los puntos y los frutos para encontrar los mensajes que dicen la misma cantidad.": "recursos-1g-m01/voces/72aee58e3a24350f.mp3",
-  "narrador|Contá los puntos y los frutos de las tarjetas para encontrar los mensajes que dicen la misma cantidad.": "recursos-1g-m01/voces/453838460d4fdf66.mp3"
+  "narrador|Contá los puntos y los frutos de las tarjetas para encontrar los mensajes que dicen la misma cantidad.": "recursos-1g-m01/voces/453838460d4fdf66.mp3",
+  "narrador|La vuelta a casa": "recursos-1g-m01/voces/439953c3b87c90a3.mp3",
+  "narrador|Cuando termines, tocá LISTO.": "recursos-1g-m01/voces/4e798bb2e7b9db0c.mp3",
+  "narrador|Para volver a elegir los frutos, tocá VOLVER.": "recursos-1g-m01/voces/5ece663d01c09156.mp3"
 };

@@ -134,7 +134,7 @@ function kbar(title, back, backLabel){
 }
 /* Si la aventura se abrió desde una guía docente, la barra vuelve a ella. */
 const volverAventuras = () => state.volverA || '#/descubrir/1';
-const volverAventurasTexto = () => state.volverA ? 'Volver a la guía docente' : 'Volver a las aventuras';
+const volverAventurasTexto = () => state.volverA ? 'Volver a la guía docente' : 'Volver al mapa';
 const botonVoz = () => `<button class="kb-btn kb-voz ${state.voz?'on':''}" data-act="voz" aria-pressed="${state.voz}" aria-label="${state.voz?'Silenciar voz':'Activar voz'}">${boton('voz')}<span>Voz</span></button>`;
 
 const controlesVoz = () => `<div class="voz-controles" role="group" aria-label="Controles de voz">${botonVoz()}<button class="voz-accion" data-act="repetirVoz">Repetir voz</button><button class="voz-accion" data-act="detenerVoz">Detener voz</button></div>`;
@@ -151,22 +151,24 @@ function vElegir(){
 /* ---------- Elegí tu mundo ---------- */
 function vExplorar(){
   if(!state.me) return vElegir();
+  /* cambios 2/12: sólo 1.º se abre; 2.º se ve, dice «En proceso» y no entra (como la referencia de los docentes) */
   const listos = GRADES.filter(g=>WORLDS[g].ready), faltan = GRADES.filter(g=>!WORLDS[g].ready);
   const card = g => {
     const w=WORLDS[g];
     const art = g===1 ? kapiPose('senala') : `<img class="kapi-pose" src="arte/cuerpo/${w.avatar}.webp" alt="" draggable="false">`;
+    if(!gradoAbierto(g)) return `<div class="gcard g${g} en-proceso" aria-label="${ordinal(g)} grado: en proceso" style="--mapa:${mapaURL(w)};--mapa-set:${mapaSet(w)}"><span class="gfoto" aria-hidden="true"></span><span class="gart" aria-hidden="true">${art}</span><span class="gnum">${ordinal(g)}</span><span class="gname">${esc(w.name)}</span><span class="gsub">Aventuras de ${ordinal(g)} grado</span><span class="gir gir-proceso">${ico('niebla')}En proceso</span></div>`;
     return `<a class="gcard g${g}" href="#/descubrir/${g}" style="--mapa:${mapaURL(w)};--mapa-set:${mapaSet(w)}"><span class="gfoto" aria-hidden="true"></span><span class="gart" aria-hidden="true">${art}</span><span class="gnum">${ordinal(g)}</span><span class="gname">${esc(w.name)}</span><span class="gsub">Aventuras de ${ordinal(g)} grado</span><span class="btn btn-accion btn-big gir">Entrar ${ico('flecha')}</span></a>`;
   };
   return `${kbar('Descubrir','#/inicio','Inicio')}<main class="pick" id="main" tabindex="-1">
    <p class="guia-texto" id="voz-texto"></p><div class="titulo-oir"><h1>Elegí tu grado</h1><button class="btn-oir" data-act="say" data-text="Elegí tu grado para conocer las aventuras del Iberá." aria-label="Escuchar">${ico('parlante')}</button></div>
    <p class="sub">Cada grado tiene cinco aventuras en el Iberá.</p>
    <div class="gradegrid">${listos.map(card).join('')}</div>
-   <div class="pronto-fila" aria-label="Mundos que se están preparando"><span class="pronto-t">${ico('niebla')}Se están preparando</span>${faltan.map(g=>`<span class="pronto">${ordinal(g)}</span>`).join('')}</div></main>`;
+   <div class="pronto-fila" aria-label="Mundos que se están preparando"><span class="pronto-t">${ico('niebla')}En proceso</span>${faltan.map(g=>`<span class="pronto">${ordinal(g)}</span>`).join('')}</div></main>`;
 }
 
 function vSoonWorld(g){
   return `${kbar(ordinal(g)+' grado','#/descubrir','Mundos')}<main class="pick" id="main" tabindex="-1">
-   <div class="vacio grande">${ico('niebla')}<h1>Este mundo se está preparando</h1><p>Acá va a haber un mapa, personajes y aventuras nuevas.</p>
+   <div class="vacio grande">${ico('niebla')}<h1>En proceso</h1><p>${WORLDS[g]&&WORLDS[g].ready?esc(WORLDS[g].name)+': este mundo está en proceso. ':''}Pronto va a tener su mapa, sus personajes y sus aventuras.</p>
    <a class="btn btn-accion btn-big" href="#/descubrir">Elegir otro mundo</a></div></main>`;
 }
 
@@ -230,7 +232,7 @@ function openPop(id){
   const st=nodeStatus(w,n), m=nodoInfo(n);
   /* Fase A · G-4: el lugar «actual» abre el juego en un solo toque (ese toque ya cuenta como «empezar»).
      La tarjeta con «Entrar» queda para los lugares ya jugados. */
-  if(st==='actual' && m.href){ detenerVoz(); location.hash=m.href.replace(/^#/,''); return; }
+  /* cambios 2/12 (2): al tocar Tesoros en el Iberá aparece y se escucha la frase del desafío; se entra con «Entrar». */
   let inner;
 
   if(st==='pronto'){
@@ -296,7 +298,7 @@ function vProyectarHub(){
    <header class="zhero con-arte" style="--arte:url(arte/aula.webp)"><h1>Mediaciones y recursos para enseñar</h1>
    <p>Una experiencia lúdica digital adquiere nuevos sentidos cuando se recupera, se contextualiza y se pone en diálogo con las prácticas de enseñanza. Elegí por dónde empezar.</p></header>
    <div class="cards3">${cards.map(c=>`<a class="tcard con-dib" href="${c.href}">${seccion(c.ic)}<h2>${c.t}</h2><p>${c.d}</p><span class="tcard-ir">Entrar ${ico('flecha')}</span></a>`).join('')}</div>
-   <p class="rescount">${MDDI_MODULES.length} módulos de MDDI con guía docente.</p></main>${pie()}`;
+   <p class="rescount">1 módulo con guía docente cargada: <a class="enlace" href="#/proyectar/guias/1g-01">Tesoros en el Iberá</a> (1.º grado). Los demás están en proceso.</p></main>${pie()}`;
 }
 
 /* =========================================================
@@ -307,7 +309,19 @@ function vProyectarHub(){
    ========================================================= */
 const mddiText = value => esc(value || '').replace(/\n/g,'<br>');
 const mddiModule = id => MDDI_MODULES.find(m=>m.id===id);
-const MDDI_PILOTOS = ['1g-01','1g-02','1g-03'];
+const MDDI_PILOTOS = ['1g-01'];
+/* Cambios de los docentes (2/12/2026): sólo el módulo 1 de 1.º está terminado. Los demás módulos, guías,
+   propuestas para casa y 2.º grado se muestran «En proceso» y no se abren. Para abrir uno más, sumarlo acá. */
+const MODULOS_ABIERTOS = ['1g-01'];
+const moduloAbierto = id => MODULOS_ABIERTOS.includes(id);
+const gradoAbierto = g => g===1;
+const modulosAbiertos = () => (typeof MDDI_MODULES!=='undefined'?MDDI_MODULES:[]).filter(m=>moduloAbierto(m.id));
+const avisoEnProceso = (que='Los demás módulos') => `<div class="vacio en-proceso-aviso"><p>${ico('niebla')} <b>En proceso.</b> ${que} todavía se están preparando. Cuando estén listos van a aparecer acá.</p></div>`;
+function vEnProceso(zone, titulo, volver, volverTxt){
+  return `${zone==='descubrir'?kbar(titulo, volver, volverTxt):topnav(zone)}<main class="${zone==='acompanar'?'amain':zone==='proyectar'?'pmain':'pick'}" id="main" tabindex="-1">
+   <div class="vacio grande">${ico('niebla')}<h1>En proceso</h1><p>${esc(titulo)} se está preparando. Por ahora está listo el módulo 1 de 1.º grado, «Tesoros en el Iberá».</p>
+   <a class="btn btn-accion btn-big" href="${volver}">${volverTxt}</a></div></main>${zone==='descubrir'?'':pie()}`;
+}
 /* Módulos que los equipos docentes produjeron completos (juego, guía docente y
    Estar cerca). Para ellos, lo de los docentes manda sobre la ficha de MDDI:
    ver js/guia_docentes_1g01.js. */
@@ -334,18 +348,22 @@ const guiasNav = (cur, q) => `<nav class="subtabs no-print" aria-label="Seccione
 
 function filtrosMddi(q, base){
   const g=+q.g||0, a=q.a||'';
-  const grados=[...new Set(MDDI_MODULES.map(m=>m.grade))];
-  const deGrado=MDDI_MODULES.filter(m=>!g||m.grade===g);
+  const grados=[...new Set(modulosAbiertos().map(m=>m.grade))];
+  const deGrado=modulosAbiertos().filter(m=>!g||m.grade===g);
   const areas=[...new Set(deGrado.map(mddiArea))];
   const lista=deGrado.filter(m=>!a||mddiArea(m)===a);
-  const seg = (items, cur, mk) => `<div class="seg">${items.map(i=>i.off?`<span title="Próximamente">${i.t}</span>`:`<a href="${base}${mk(i)}" ${String(i.v)===String(cur)?'aria-current="true"':''}>${i.t}</a>`).join('')}</div>`;
+  const seg = (items, cur, mk) => `<div class="seg">${items.map(i=>i.off?`<span title="En proceso">${i.t}</span>`:`<a href="${base}${mk(i)}" ${String(i.v)===String(cur)?'aria-current="true"':''}>${i.t}</a>`).join('')}</div>`;
   /* Sólo se ofrecen los grados y las áreas que aborda MDDI. */
-  const html = `<div class="fgroup"><h3><em>1</em> Grado</h3>${seg([{v:0,t:'Todos'},...GRADES.map(x=>({v:x,t:ordinal(x),off:!grados.includes(x)}))],g,i=>qs({g:i.v||'',a:areas.includes(a)?a:''}))}<small class="ayuda">${GRADES.filter(x=>!grados.includes(x)).map(ordinal).join(', ')}: próximamente.</small></div>
-    <div class="fgroup"><h3><em>2</em> Área</h3>${seg([{v:'',t:'Todas'},...areas.map(k=>({v:k,t:mddiAreaNombre(k)}))],a,i=>qs({g,a:i.v}))}<small class="ayuda">Las áreas que abordan hoy los módulos de MDDI.</small></div>`;
+  const html = `<div class="fgroup"><h3><em>1</em> Grado</h3>${seg([{v:0,t:'Todos'},...GRADES.map(x=>({v:x,t:ordinal(x),off:!grados.includes(x)}))],g,i=>qs({g:i.v||'',a:areas.includes(a)?a:''}))}<small class="ayuda">${GRADES.filter(x=>!grados.includes(x)).map(ordinal).join(', ')}: en proceso.</small></div>
+    <div class="fgroup"><h3><em>2</em> Área</h3>${seg([{v:'',t:'Todas'},...areas.map(k=>({v:k,t:mddiAreaNombre(k)}))],a,i=>qs({g,a:i.v}))}<small class="ayuda">Las demás áreas: en proceso.</small></div>`;
   return {g,a,lista,html};
 }
 
 function mddiCard(m, q){
+  const d=docentesDe(m.id);
+  if(d) return `<article class="mc mddi-guia-card"><div class="ic" aria-hidden="true">${glifo(d.icon)}</div><div><span class="mddi-code">Módulo ${d.numero} · ${d.codigo}</span><h3>${esc(d.title)}</h3><p>${esc(d.blurb)}</p>
+    <div class="meta">${chipArea(d.area,d.grade)}${chipDato('huella',d.stations.length+' actividades')}${chipDato('reloj',d.duration)}</div></div>
+    <div class="acts"><a class="btn btn-sm btn-zona" href="${guiaHref(m.id,q)}">${ico('ficha')}Guía docente</a><a class="enlace" href="${visorHref(m.id,0,q)}">Probar el módulo</a></div></article>`;
   return `<article class="mc mddi-guia-card"><div class="ic mddi-code" aria-hidden="true">${mddiText(m.code)}</div><div><h3>${mddiText(m.title)}</h3>
     <div class="meta">${chipMddi(m)}${chipDato('huella',m.activities.length+' actividades')}${docentesDe(m.id)?chipDato('jugar','Módulo de los docentes'):MDDI_PILOTOS.includes(m.id)?chipDato('jugar','Piloto jugable'):''}</div>
     <p class="mddi-summary"><b>Eje:</b> ${mddiText(m.axis)}</p>
@@ -359,11 +377,11 @@ function vGuias(q){
   if(f.g) trail.push([ordinal(f.g)+' grado', f.a?'#/proyectar/guias'+qs({g:f.g}):null]);
   if(f.a) trail.push([mddiAreaNombre(f.a),null]);
   const titulo = [f.g?ordinal(f.g)+' grado':'', f.a?mddiAreaNombre(f.a):''].filter(Boolean).join(' · ');
-  return `${topnav('proyectar','',filtrosGuia(q))}<main class="pmain" id="main" tabindex="-1">${crumbs(trail)}<h1 class="ph1 con-dib">${seccion('guias')}Guías docentes</h1>
+  return `${topnav('proyectar','',filtrosGuia(q))}<main class="pmain" id="main" tabindex="-1">${crumbs(trail)}<h1 class="ph1 con-dib">${seccion('guias')}${f.g===1||f.lista.every(m=>m.grade===1)?'Contenidos y módulos de 1.º grado':'Guías docentes'}</h1>
     <p class="bajada">Los módulos diseñados en MDDI, con sus orientaciones didácticas y sus cinco actividades. Cada docente elige libremente la que le sirva para su clase.</p>${guiasNav('guias',q)}
     <div class="pgrid"><aside class="filters" aria-label="Filtros"><p class="ayuda">Elegí grado y área, o escribí un concepto en el buscador de la barra superior.</p>${f.html}</aside>
     <section aria-live="polite"><h2 class="h2">${titulo?`Módulos de ${titulo}`:'Todos los módulos'}</h2><p class="rescount">${f.lista.length} ${f.lista.length===1?'módulo':'módulos'}</p>
-    <div class="mcards">${f.lista.length?f.lista.map(m=>mddiCard(m,q)).join(''):`<div class="vacio"><p>No hay módulos de MDDI para esta combinación todavía.</p></div>`}</div></section></div></main>${pie()}`;
+    <div class="mcards">${f.lista.length?f.lista.map(m=>mddiCard(m,q)).join(''):''}${avisoEnProceso('Los demás módulos y sus guías')}</div></section></div></main>${pie()}`;
 }
 
 /* Dos campos de MDDI con el mismo texto se muestran una sola vez (G1). */
@@ -415,7 +433,7 @@ function listaMddi(cur, titulo, bajada, grupo, campos, q){
      const g=mddiGrupo(m,grupo), datos=res?res.campos:g?g.fields.filter(x=>campos.includes(x[0])):[];
      return `<article class="mc"><div class="ic mddi-code" aria-hidden="true">${mddiText(m.code)}</div><div><h3>${mddiText(m.title)}</h3><div class="meta">${chipMddi(m)}</div>
        ${datos.length?dlCampos(datos):'<p class="pendiente">Todavía no está cargado en MDDI.</p>'}</div>
-       <div class="acts"><a class="btn btn-sm btn-zona" href="${guiaHref(m.id,q,res?{tab:res.tab}:{sec:'g-'+grupo})}">Ver en la guía</a></div></article>`; }).join('')}</div></section></div></main>${pie()}`;
+       <div class="acts"><a class="btn btn-sm btn-zona" href="${guiaHref(m.id,q,res?{tab:res.tab}:{sec:'g-'+grupo})}">Ver en la guía</a></div></article>`; }).join('')}${avisoEnProceso()}</div></section></div></main>${pie()}`;
 }
 const vSinPantallasList = q => listaMddi('sin-pantallas','Sin pantallas','La actividad desconectada de cada módulo: lo digital no es el final de la experiencia.','desconectada',['Tipo de actividad','Consigna de trabajo'],q||{});
 const vRecursosAula = q => listaMddi('recursos','Recursos para el aula','Materiales y preparación previa de cada módulo, según MDDI.','materiales',['Recursos digitales','Recursos analógicos'],q||{});
@@ -435,7 +453,7 @@ function mddiTextoBusqueda(m){
 }
 function search(qq){
   const toks=norm(qq).split(/\s+/).filter(t=>t.length>=3); if(!toks.length) return [];
-  return MDDI_MODULES.map(m=>{
+  return modulosAbiertos().map(m=>{
     const t=mddiTextoBusqueda(m); let s=0;
     toks.forEach(k=>{ if(t.fuerte.includes(k)) s+=3; else if(t.todo.includes(k)) s+=1; });
     if(t.fuerte.includes(norm(qq).trim())) s+=6;
@@ -477,7 +495,7 @@ function vQuePasaSi(){
 const verboLink = (zone, v) => `<a class="chip verbo" href="#/${zone}/aprendizajes/${encodeURIComponent(norm(v))}">${esc(v)}</a>`;
 const MDDI_VERBOS = (()=>{
   const mapa=new Map();
-  (typeof MDDI_MODULES!=='undefined'?MDDI_MODULES:[]).forEach(m=>verbosDe(m).forEach(v=>{
+  modulosAbiertos().forEach(m=>verbosDe(m).forEach(v=>{
     if(!v.verb) return;
     const k=norm(v.verb); if(!mapa.has(k)) mapa.set(k,{verb:v.verb,items:[]});
     mapa.get(k).items.push({...v,m});
@@ -505,7 +523,7 @@ function vVerbos(zone, verbo, q={}){
   const ver = q.ver==='modulo' ? 'modulo' : 'verbo', filtro = q.q||'';
   const fichaVerbo = a => `<dl class="dl"><dt>¿Qué hace el niño o la niña?</dt><dd>${mddiText(a.does)}</dd><dt>¿Qué puede empezar a comprender, construir o hacer?</dt><dd>${mddiText(a.understands)}</dd>${doc?`<dt>Referencia curricular</dt><dd>${mddiText(a.curricular)}</dd>`:''}</dl>`;
   const irModulo = m => doc ? `<a class="btn btn-sm btn-zona" href="${guiaHref(m.id,{},docentesDe(m.id)?{tab:'ficha'}:{sec:'g-verbos'})}">${ico('ficha')}Ver la guía</a>` : `<a class="btn btn-sm btn-zona" href="#/acompanar/mddi/${m.id}">Idea para estar cerca</a>`;
-  const areas=[...new Set(MDDI_MODULES.map(mddiArea))];
+  const areas=[...new Set(modulosAbiertos().map(mddiArea))];
   const familia = k => { const lista=MDDI_VERBOS.map(v=>({v,n:v.items.filter(a=>mddiArea(a.m)===k).length})).filter(x=>x.n);
     return `<section class="fam area-${k}"><h2>${mddiAreaNombre(k)}</h2><div class="fila">${lista.map(({v,n})=>`<a class="chip verbo" data-texto="${esc(v.items.map(a=>textoVerbo(a,doc)).join(' '))}" href="#/${zone}/aprendizajes/${encodeURIComponent(norm(v.verb))}">${esc(v.verb)}<b>${n}</b></a>`).join('')}</div></section>`; };
   const porVerbo = `<p class="ayuda">Tocá un verbo para ver los módulos que lo ponen en juego. El número indica cuántos módulos de esa área lo usan.</p>
@@ -513,11 +531,11 @@ function vVerbos(zone, verbo, q={}){
    <h2 class="h2">Cada verbo en sus módulos</h2>
    <div class="mcards">${MDDI_VERBOS.map(v=>`<article class="mc verbo-res" data-texto="${esc(v.items.map(a=>textoVerbo(a,doc)).join(' '))}"><div class="ic" aria-hidden="true">${verboLink(zone,v.verb)}</div><div>
      ${v.items.map(a=>`<h3>${mddiText(a.m.title)} <small class="ayuda">· ${mddiText(a.m.code)} · ${ordinal(a.m.grade)} grado · ${mddiText(a.m.area)}</small></h3>${fichaVerbo(a)}`).join('')}</div>
-     <div class="acts">${v.items.map(a=>irModulo(a.m)).join('')}</div></article>`).join('')}</div>`;
-  const porModulo = `<div class="mcards">${MDDI_MODULES.map(m=>{ const vs=verbosDe(m).filter(x=>x.verb); return `<article class="panel modulo-verbos" data-texto="${esc(vs.map(a=>textoVerbo({...a,m},doc)).join(' ')||norm(m.title))}">
+     <div class="acts">${v.items.map(a=>irModulo(a.m)).join('')}</div></article>`).join('')}${avisoEnProceso('Los verbos de los demás módulos')}</div>`;
+  const porModulo = `<div class="mcards">${modulosAbiertos().map(m=>{ const vs=verbosDe(m).filter(x=>x.verb); return `<article class="panel modulo-verbos" data-texto="${esc(vs.map(a=>textoVerbo({...a,m},doc)).join(' ')||norm(m.title))}">
      <div class="sheethead"><div class="grow"><span class="mddi-code">${mddiText(m.code)}</span><h2>${mddiText(m.title)}</h2><div class="meta">${chipMddi(m)}</div></div>${irModulo(m)}</div>
      ${vs[0]&&vs[0].experience?`<p><b>Actividad o experiencia:</b> ${mddiText(vs[0].experience)}</p>`:''}
-     <div class="stlist">${vs.map(a=>`<div class="verbo-ficha"><div class="fila">${verboLink(zone,a.verb)}${a.other?`<span class="chip dato">Otro verbo considerado: ${esc(a.other)}</span>`:''}</div>${fichaVerbo(a)}</div>`).join('')||'<p class="pendiente">Sin verbos cargados en MDDI.</p>'}</div></article>`; }).join('')}</div>`;
+     <div class="stlist">${vs.map(a=>`<div class="verbo-ficha"><div class="fila">${verboLink(zone,a.verb)}${a.other?`<span class="chip dato">Otro verbo considerado: ${esc(a.other)}</span>`:''}</div>${fichaVerbo(a)}</div>`).join('')||'<p class="pendiente">Sin verbos cargados en MDDI.</p>'}</div></article>`; }).join('')}${avisoEnProceso('Los verbos de los demás módulos')}</div>`;
   return `${topnav(zone)}<main class="${main}" id="main" tabindex="-1">${crumbs(base)}
    <header class="zhero">${seccion('aprendizajes','zhero-dib')}<h1>Aprendizajes en acción</h1><p>${doc?'El verbo es una etiqueta breve y reutilizable; la explicación la contextualiza en cada módulo. Son los verbos que cargaron en MDDI los equipos docentes.':'Mientras juegan, exploran, conversan o resuelven, chicos y chicas ponen en acción conocimientos, habilidades y maneras de pensar.'}</p></header>
    ${MDDI_VERBOS.length?`<form class="vbuscar" data-form="verbos" role="search"><label for="vq">Buscar por verbo, contenido o módulo</label><div class="psearch"><span class="psearch-ico">${ico('buscar')}</span><input id="vq" name="q" type="search" value="${esc(filtro)}" placeholder="Por ejemplo: contar, cantidades, Tesoros" autocomplete="off" data-filtro="verbos" data-zona="${zone}" data-ver="${ver}"></div></form>
@@ -563,23 +581,23 @@ function vConocer(){
    <div class="video-hueco" role="img" aria-label="Lugar reservado para el video de presentación">${ico('video')}<b>Video de presentación</b><span>A incorporar</span></div>
    <article class="res-body">${CONOCER.parrafos.map(p=>`<p>${p}</p>`).join('')}</article>
    <h2 class="h2" id="mundos">Conocer los mundos</h2><p class="bajada">${CONOCER.mundosBajada}</p>
-   <div class="cards3">${GRADES.map(g=>{ const w=WORLDS[g]; return w.ready
+   <div class="cards3">${GRADES.map(g=>{ const w=WORLDS[g]; return w.ready && gradoAbierto(g)
       ? `<a class="tcard mundo" href="#/descubrir/${g}"><span class="tcard-foto" aria-hidden="true" style="background-image:url(arte/mapa-${w.id}.webp);background-image:${mapaSet(w)}"></span><h3>${w.name}</h3><p>${w.place} · ${ordinal(g)} grado</p><span class="chip dato">${ico('video')}Video a incorporar</span></a>`
-      : `<div class="tcard soon"><span class="tcard-ico">${ico('niebla')}</span><h3>Universo del ${ordinal(g)} grado</h3><p>Se está preparando.</p></div>`; }).join('')}</div>
+      : `<div class="tcard soon"><span class="tcard-ico">${ico('niebla')}</span><h3>${w.ready?esc(w.name):'Universo del '+ordinal(g)+' grado'}</h3><p>${ordinal(g)} grado · En proceso.</p></div>`; }).join('')}</div>
    <div class="fila"><a class="btn btn-zona" href="#/acompanar/estar-cerca">Ver ideas para estar cerca ${ico('flecha')}</a></div></main>${pie()}`;
 }
 /* Estar cerca: sólo las propuestas de los módulos MDDI (sección 12). */
 function vEstarCerca(){
   return `${topnav('acompanar')}<main class="amain" id="main" tabindex="-1">${crumbs([['Acompañar','#/acompanar'],['Estar cerca',null]])}
    ${ahero('cerca','Estar cerca','Acompañar también es estar cerca de lo que descubren, preguntan y disfrutan. Pequeños momentos compartidos pueden abrir nuevas oportunidades para aprender.')}
-   <p class="bajada">Una idea breve para hacer en casa por cada módulo de 1.º y 2.º grado.</p>
-   <div class="cards3">${MDDI_MODULES.map(m=>{ const d=docentesDe(m.id), idea=d?d.card.idea:mddiText((m.family.idea||'').split('\n')[0]), tiempo=d?d.card.tiempo:mddiText(m.family.time||'');
-     return `<a class="tcard ${state.done['mddi-'+m.id]?'jugado':''}" href="#/acompanar/mddi/${m.id}"><span class="mddi-code">${mddiText(m.code)} · ${ordinal(m.grade)} grado</span><h3>${mddiText(m.family.title||m.title)}</h3><p>${idea}</p><span class="fila">${tiempo?chipDato('reloj',tiempo):''}${state.done['mddi-'+m.id]?`<span class="chip jugado">${ico('tilde')}Ya lo jugó</span>`:''}</span><span class="tcard-ir">Ver la propuesta ${ico('flecha')}</span></a>`; }).join('')}</div></main>${pie()}`;
+   <p class="bajada">Una idea breve para hacer en casa por cada módulo. Por ahora está lista la del módulo 1 de 1.º grado; las demás están en proceso.</p>
+   <div class="cards3">${modulosAbiertos().map(m=>{ const d=docentesDe(m.id), idea=d?d.card.idea:mddiText((m.family.idea||'').split('\n')[0]), tiempo=d?d.card.tiempo:mddiText(m.family.time||'');
+     return `<a class="tcard ${state.done['mddi-'+m.id]?'jugado':''}" href="#/acompanar/mddi/${m.id}"><span class="mddi-code">${mddiText(m.code)} · ${ordinal(m.grade)} grado</span><h3>${mddiText(m.family.title||m.title)}</h3><p>${idea}</p><span class="fila">${tiempo?chipDato('reloj',tiempo):''}${state.done['mddi-'+m.id]?`<span class="chip jugado">${ico('tilde')}Ya lo jugó</span>`:''}</span><span class="tcard-ir">Ver la propuesta ${ico('flecha')}</span></a>`; }).join('')}<div class="tcard soon"><span class="tcard-ico">${ico('niebla')}</span><h3>Los demás módulos</h3><p>En proceso. Cuando estén listas, sus ideas para casa van a aparecer acá.</p></div></div></main>${pie()}`;
 }
 function vMddiFamily(id){
   const m=mddiModule(id); if(!m) return null; const f=m.family;
   const docentes=docentesDe(id); if(docentes) return vTarjetaDocentes(m, docentes);
-  const otros=MDDI_MODULES.filter(x=>x.grade===m.grade && x.id!==m.id);
+  const otros=modulosAbiertos().filter(x=>x.grade===m.grade && x.id!==m.id);
   return `${topnav('acompanar')}<main class="amain" id="main" tabindex="-1">${membrete('Estar cerca · idea para hacer en casa')}${crumbs([['Acompañar','#/acompanar'],['Estar cerca','#/acompanar/estar-cerca'],[mddiText(f.title||m.title),null]])}
    <header class="zhero"><span class="chip dato">${mddiText(m.code)} · ${ordinal(m.grade)} grado</span><h1>${mddiText(f.title||m.title)}</h1><p>${mddiText(f.idea)}</p></header>
    <p class="mddi-aviso"><b>Idea preparada por los docentes del módulo.</b> Puede revisarse antes de su publicación.</p>

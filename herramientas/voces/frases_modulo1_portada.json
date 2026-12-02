@@ -215,6 +215,24 @@
  },
  {
   "ambito": "juego 1G-M01",
+  "personaje": "narrador",
+  "texto": "Cuando termines, tocá CONTINUAR.",
+  "id": "fb07f8a04dc20fc3",
+  "archivo": "modulos/recursos-1g-m01/voces/fb07f8a04dc20fc3.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "kapi",
+  "texto": "¡Claro! Algunos frutos se cayeron. ¡Hay que encontrarlos!",
+  "id": "ef52912a97c3ec9a",
+  "archivo": "modulos/recursos-1g-m01/voces/ef52912a97c3ec9a.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
   "personaje": "kapi",
   "texto": "Mmm… Todavía falta algún fruto. ¡Seguí buscando!",
   "id": "d4edd3a00a22f2ac",
@@ -247,15 +265,6 @@
   "id": "c78550d7e6d075c6",
   "archivo": "modulos/recursos-1g-m01/voces/c78550d7e6d075c6.mp3",
   "nueva": false,
-  "existe": true
- },
- {
-  "ambito": "juego 1G-M01",
-  "personaje": "kapi",
-  "texto": "Tenemos que recordar bien cuántos son. Tocá cada pichón para contarlo.",
-  "id": "3b73da0740479bfc",
-  "archivo": "modulos/recursos-1g-m01/voces/3b73da0740479bfc.mp3",
-  "nueva": true,
   "existe": true
  },
  {
@@ -315,28 +324,19 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "kapi",
-  "texto": "Todavía hay otro mensaje con la misma cantidad. ¡Mirá de nuevo!",
-  "id": "fa6575fc6e340063",
-  "archivo": "modulos/recursos-1g-m01/voces/fa6575fc6e340063.mp3",
-  "nueva": true,
+  "texto": "Todavía hay otra tarjeta igual. ¡Mirá de nuevo!",
+  "id": "0c5f0a78f870004a",
+  "archivo": "modulos/recursos-1g-m01/voces/0c5f0a78f870004a.mp3",
+  "nueva": false,
   "existe": true
  },
  {
   "ambito": "juego 1G-M01",
   "personaje": "kapi",
-  "texto": "Contá los puntos y los frutos para encontrar los mensajes que dicen la",
-  "id": "542cf66abbbe1866",
-  "archivo": "modulos/recursos-1g-m01/voces/542cf66abbbe1866.mp3",
-  "nueva": true,
-  "existe": true
- },
- {
-  "ambito": "juego 1G-M01",
-  "personaje": "kapi",
-  "texto": "misma cantidad.",
-  "id": "c34cc6263dd1a3d3",
-  "archivo": "modulos/recursos-1g-m01/voces/c34cc6263dd1a3d3.mp3",
-  "nueva": true,
+  "texto": "Contá los puntos y los frutos para encontrar las tarjetas iguales.",
+  "id": "deff426bb43ee648",
+  "archivo": "modulos/recursos-1g-m01/voces/deff426bb43ee648.mp3",
+  "nueva": false,
   "existe": true
  },
  {
@@ -345,6 +345,15 @@
   "texto": "¡Lo guardo en mi bolsito para no olvidarlo!",
   "id": "33e8a63ec34c6cbc",
   "archivo": "modulos/recursos-1g-m01/voces/33e8a63ec34c6cbc.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
+  "texto": "Contamos los pichones: son seis. Así sabemos cuántos frutos buscar.",
+  "id": "c38629a6b9bbec92",
+  "archivo": "modulos/recursos-1g-m01/voces/c38629a6b9bbec92.mp3",
   "nueva": false,
   "existe": true
  },
@@ -459,19 +468,10 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "kapi",
-  "texto": "Mmm… no todos dicen la misma cantidad.",
-  "id": "63b743e7e0b1db48",
-  "archivo": "modulos/recursos-1g-m01/voces/63b743e7e0b1db48.mp3",
-  "nueva": true,
-  "existe": true
- },
- {
-  "ambito": "juego 1G-M01",
-  "personaje": "kapi",
-  "texto": "Revisá y sacá el que no corresponde.",
-  "id": "a43282b6b7e6dcdb",
-  "archivo": "modulos/recursos-1g-m01/voces/a43282b6b7e6dcdb.mp3",
-  "nueva": true,
+  "texto": "Mmm… no todas son iguales. Revisá y sacá la que no corresponde.",
+  "id": "6c495897ef5e87c9",
+  "archivo": "modulos/recursos-1g-m01/voces/6c495897ef5e87c9.mp3",
+  "nueva": false,
   "existe": true
  },
  {
@@ -507,6 +507,24 @@
   "texto": "Con AYUDA, te damos una pista.",
   "id": "88092053adf91c8e",
   "archivo": "modulos/recursos-1g-m01/voces/88092053adf91c8e.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
+  "texto": "Es una mañana en los Esteros del Iberá. ¡Ahí está Kapi!",
+  "id": "f20c877f9ddee8d3",
+  "archivo": "modulos/recursos-1g-m01/voces/f20c877f9ddee8d3.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
+  "texto": "¿Qué viene volando? ¡Es Tatarendy!",
+  "id": "d4086b4e39abb81d",
+  "archivo": "modulos/recursos-1g-m01/voces/d4086b4e39abb81d.mp3",
   "nueva": false,
   "existe": true
  },
@@ -548,6 +566,15 @@
  },
  {
   "ambito": "juego 1G-M01",
+  "personaje": "guacamayo",
+  "texto": "Necesito un fruto para cada pichón. ¿Me ayudás a buscarlos?",
+  "id": "6f64754169d7da7c",
+  "archivo": "modulos/recursos-1g-m01/voces/6f64754169d7da7c.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
   "personaje": "kapi",
   "texto": "¡Lo hicimos!",
   "id": "28619a3bd5845345",
@@ -562,15 +589,6 @@
   "id": "01f461ea3aef58ea",
   "archivo": "modulos/recursos-1g-m01/voces/01f461ea3aef58ea.mp3",
   "nueva": false,
-  "existe": true
- },
- {
-  "ambito": "juego 1G-M01",
-  "personaje": "guacamayo",
-  "texto": "¡Y no sobró ninguno!",
-  "id": "4d8aa96df90ffd40",
-  "archivo": "modulos/recursos-1g-m01/voces/4d8aa96df90ffd40.mp3",
-  "nueva": true,
   "existe": true
  },
  {
@@ -611,15 +629,6 @@
  },
  {
   "ambito": "juego 1G-M01",
-  "personaje": "guacamayo",
-  "texto": "¡Esta vez sí! ¡Lo hiciste solito!",
-  "id": "239a3cec0e3c7df9",
-  "archivo": "modulos/recursos-1g-m01/voces/239a3cec0e3c7df9.mp3",
-  "nueva": true,
-  "existe": true
- },
- {
-  "ambito": "juego 1G-M01",
   "personaje": "narrador",
   "texto": "Tatarendy salió a buscar más frutos.",
   "id": "44cb93790472a0e1",
@@ -634,24 +643,6 @@
   "id": "0f010297cca7ff87",
   "archivo": "modulos/recursos-1g-m01/voces/0f010297cca7ff87.mp3",
   "nueva": false,
-  "existe": true
- },
- {
-  "ambito": "juego 1G-M01",
-  "personaje": "narrador",
-  "texto": "Kapi prepara varios mensajes.",
-  "id": "81378f62b9c76fc2",
-  "archivo": "modulos/recursos-1g-m01/voces/81378f62b9c76fc2.mp3",
-  "nueva": true,
-  "existe": true
- },
- {
-  "ambito": "juego 1G-M01",
-  "personaje": "narrador",
-  "texto": "Algunos tienen números, otros tienen dibujos y otros muestran puntos.",
-  "id": "0f219bb9bab355a5",
-  "archivo": "modulos/recursos-1g-m01/voces/0f219bb9bab355a5.mp3",
-  "nueva": true,
   "existe": true
  },
  {
@@ -711,6 +702,15 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
+  "texto": "Son seis.",
+  "id": "7ce32491c718f473",
+  "archivo": "modulos/recursos-1g-m01/voces/7ce32491c718f473.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
   "texto": "Así sabemos cuántos frutos buscar.",
   "id": "4e2f5f0ec04b5fa9",
   "archivo": "modulos/recursos-1g-m01/voces/4e2f5f0ec04b5fa9.mp3",
@@ -756,10 +756,10 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "kapi",
-  "texto": "¡Misión cumplida! Ya estamos listos para nuestra próxima aventura.",
-  "id": "ba5f328dfbd34eab",
-  "archivo": "modulos/recursos-1g-m01/voces/ba5f328dfbd34eab.mp3",
-  "nueva": true,
+  "texto": "¡Muy bien! Ahora Tatarendy puede llevar el mensaje.",
+  "id": "ba1f1f38b143c35f",
+  "archivo": "modulos/recursos-1g-m01/voces/ba1f1f38b143c35f.mp3",
+  "nueva": false,
   "existe": true
  },
  {
@@ -828,6 +828,15 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
+  "texto": "Juntando frutos",
+  "id": "534214d31418b234",
+  "archivo": "modulos/recursos-1g-m01/voces/534214d31418b234.mp3",
+  "nueva": true,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
   "texto": "Camino al nido",
   "id": "96e3d8501138bbf8",
   "archivo": "modulos/recursos-1g-m01/voces/96e3d8501138bbf8.mp3",
@@ -837,9 +846,9 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
-  "texto": "Lo que aprendimos con Kapi y Tatarendy",
-  "id": "cb7bbe2dda8b680d",
-  "archivo": "modulos/recursos-1g-m01/voces/cb7bbe2dda8b680d.mp3",
+  "texto": "La vuelta a casa",
+  "id": "439953c3b87c90a3",
+  "archivo": "modulos/recursos-1g-m01/voces/439953c3b87c90a3.mp3",
   "nueva": true,
   "existe": true
  },
@@ -855,19 +864,28 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
-  "texto": "Después, tocá LISTO.",
-  "id": "cbf20fb7323cae32",
-  "archivo": "modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3",
-  "nueva": false,
+  "texto": "Cuando termines, tocá LISTO.",
+  "id": "4e798bb2e7b9db0c",
+  "archivo": "modulos/recursos-1g-m01/voces/4e798bb2e7b9db0c.mp3",
+  "nueva": true,
   "existe": true
  },
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
-  "texto": "Podés contar los pichones. Después, tocá VOLVER.",
-  "id": "36d88a34f6a515c9",
-  "archivo": "modulos/recursos-1g-m01/voces/36d88a34f6a515c9.mp3",
-  "nueva": false,
+  "texto": "Para volver a elegir los frutos, tocá VOLVER.",
+  "id": "5ece663d01c09156",
+  "archivo": "modulos/recursos-1g-m01/voces/5ece663d01c09156.mp3",
+  "nueva": true,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
+  "texto": "Para jugar otra vez, tocá REINICIAR.",
+  "id": "01e967bd2f5a1188",
+  "archivo": "modulos/recursos-1g-m01/voces/01e967bd2f5a1188.mp3",
+  "nueva": true,
   "existe": true
  },
  {
@@ -891,27 +909,9 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
-  "texto": "Mirá bien los pichones. Cuando estés listo, tocá CONTINUAR.",
-  "id": "f663841edd24a09a",
-  "archivo": "modulos/recursos-1g-m01/voces/f663841edd24a09a.mp3",
-  "nueva": false,
-  "existe": true
- },
- {
-  "ambito": "juego 1G-M01",
-  "personaje": "narrador",
-  "texto": "Elegí un fruto para cada pichón que viste.",
-  "id": "38e913686098d1e4",
-  "archivo": "modulos/recursos-1g-m01/voces/38e913686098d1e4.mp3",
-  "nueva": true,
-  "existe": true
- },
- {
-  "ambito": "juego 1G-M01",
-  "personaje": "narrador",
-  "texto": "¿Te acordás de cuántos pichones eran? Buscá esa misma cantidad de frutos.",
-  "id": "7fe48be491d47cd9",
-  "archivo": "modulos/recursos-1g-m01/voces/7fe48be491d47cd9.mp3",
+  "texto": "Escuchá la historia de Kapi y Tatarendy. Cuando termine, tocá CONTINUAR.",
+  "id": "bdbce149286db9b5",
+  "archivo": "modulos/recursos-1g-m01/voces/bdbce149286db9b5.mp3",
   "nueva": false,
   "existe": true
  },
@@ -927,6 +927,42 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
+  "texto": "Mirá bien los pichones. Cuando estés listo, tocá CONTINUAR.",
+  "id": "f663841edd24a09a",
+  "archivo": "modulos/recursos-1g-m01/voces/f663841edd24a09a.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
+  "texto": "Elegí tantos frutos como pichones.",
+  "id": "d55f3fee710ea3f0",
+  "archivo": "modulos/recursos-1g-m01/voces/d55f3fee710ea3f0.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
+  "texto": "¿Te acordás de cuántos pichones eran? Buscá esa misma cantidad de frutos.",
+  "id": "7fe48be491d47cd9",
+  "archivo": "modulos/recursos-1g-m01/voces/7fe48be491d47cd9.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
+  "texto": "Podés contar los pichones. Después, tocá VOLVER.",
+  "id": "36d88a34f6a515c9",
+  "archivo": "modulos/recursos-1g-m01/voces/36d88a34f6a515c9.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
   "texto": "Escuchá a Kapi. Los mensajes aparecen enseguida.",
   "id": "5cba4a1057e4bc78",
   "archivo": "modulos/recursos-1g-m01/voces/5cba4a1057e4bc78.mp3",
@@ -936,28 +972,28 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
-  "texto": "Elegí los mensajes que dicen la misma cantidad.",
-  "id": "d2392a5f3ca56035",
-  "archivo": "modulos/recursos-1g-m01/voces/d2392a5f3ca56035.mp3",
-  "nueva": true,
+  "texto": "Elegí las tarjetas iguales.",
+  "id": "b55f27e43a752cc4",
+  "archivo": "modulos/recursos-1g-m01/voces/b55f27e43a752cc4.mp3",
+  "nueva": false,
   "existe": true
  },
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
-  "texto": "Contá los puntos y los frutos de las tarjetas para encontrar los mensajes que",
-  "id": "0ece563a44273e4f",
-  "archivo": "modulos/recursos-1g-m01/voces/0ece563a44273e4f.mp3",
-  "nueva": true,
+  "texto": "Contá los puntos y los frutos de las tarjetas para encontrar las que son",
+  "id": "a291f29a44831c16",
+  "archivo": "modulos/recursos-1g-m01/voces/a291f29a44831c16.mp3",
+  "nueva": false,
   "existe": true
  },
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
-  "texto": "dicen la misma cantidad.",
-  "id": "d88e0514fcd42054",
-  "archivo": "modulos/recursos-1g-m01/voces/d88e0514fcd42054.mp3",
-  "nueva": true,
+  "texto": "iguales.",
+  "id": "69aeed5783b46a12",
+  "archivo": "modulos/recursos-1g-m01/voces/69aeed5783b46a12.mp3",
+  "nueva": false,
   "existe": true
  },
  {
@@ -993,6 +1029,15 @@
   "texto": "Elegí el número que dice cuántos pichones hay en el nido.",
   "id": "6a32456ac0e9d132",
   "archivo": "modulos/recursos-1g-m01/voces/6a32456ac0e9d132.mp3",
+  "nueva": false,
+  "existe": true
+ },
+ {
+  "ambito": "juego 1G-M01",
+  "personaje": "narrador",
+  "texto": "Después, tocá LISTO.",
+  "id": "cbf20fb7323cae32",
+  "archivo": "modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3",
   "nueva": false,
   "existe": true
  },

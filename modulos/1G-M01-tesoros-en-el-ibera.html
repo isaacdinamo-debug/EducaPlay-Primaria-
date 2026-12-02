@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.cuenta-b{position:absolute;left:50%;top:-46px;transform:translateX(-50%);min-width:38px;height:38px;border-radius:50%;background:#F6D27A;border:3px solid #C99A1A;color:#2B2B2B;font-weight:700;font-size:24px;display:grid;place-items:center;z-index:3;pointer-events:none}
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.cuenta-b.sobre{transform:translate(-50%,-50%);z-index:30}
+.cuenta-b{position:absolute;left:50%;top:-46px;transform:translateX(-50%);min-width:38px;height:38px;border-radius:50%;background:#F6D27A;border:3px solid #C99A1A;color:#2B2B2B;font-weight:700;font-size:24px;display:grid;place-items:center;z-index:3;pointer-events:none}
 .pichon .come{pointer-events:none}
 html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 .pichon>.in{animation:piar 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
@@ -397,6 +398,22 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 .velo-pausa .hojaP{background:var(--papel);border:3px solid var(--contorno);border-radius:32px;padding:22px 26px;display:grid;gap:18px;justify-items:center;animation:entraB .35s var(--rebote)}
 .velo-pausa .fila{display:flex;gap:18px}
 @media (prefers-reduced-motion:reduce){.b,.b.llama,.b.suelta,.b.entra,#huellas svg{animation:none!important;transition:none!important}}
+/* cambios 2/12 (4, 11): cada control dice su nombre debajo (PAUSAR, SONIDO, VOZ, AYUDA, CONTINUAR, LISTO, REINICIAR…) */
+.b .etq{position:absolute;left:50%;top:calc(100% + 7px);translate:-50% 0;white-space:nowrap;pointer-events:none;z-index:2;
+  font:700 14px/1.15 "Andika Edu",system-ui,sans-serif;letter-spacing:.03em;color:#2B2B2B;background:var(--crema);border:2px solid var(--contorno);border-radius:999px;padding:2px 9px}
+.b.grande .etq{font-size:16px}
+.b.dormido .etq{opacity:.75}
+.c-sonido{left:calc(max(12px,env(safe-area-inset-left)) + var(--boton) + 26px);top:max(12px,env(safe-area-inset-top))}
+.c-kapi{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 26px)}
+.slot-der .etq{top:50%;left:auto;right:calc(100% + 6px);translate:0 -50%}   /* abajo a la derecha: el nombre al costado, el botón no sube */
+.slot-abajo{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 26px)}
+.slot-abajo2{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 26px + (var(--accion) - var(--boton))/2)}
+html.retrato .c-oir{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
+.velo-pausa .fila{gap:44px;padding-bottom:30px}
+.velo-pausa .hojaP{padding-bottom:16px}
+.velo-pausa .hojaP>.b.grande{margin-bottom:28px}
+.velo-pausa .b .etq{white-space:normal;width:max-content;max-width:110px;text-align:center}
+.panel .panel-t{font-size:34px;margin:0 0 6px}
 /* ===== Fase B · G-6: devolución uno a uno ===== */
 .pichon.pide>.in{animation:pidePico .7s ease-in-out infinite}
 /* pedido de Isaac (tanda 1): las crías siempre apoyadas. Pedir y recibir el fruto se estira desde las patas, sin despegarse */
@@ -409,12 +426,12 @@ html:not(.retrato) .rama img{transform:scaleX(-1)}
 .chispa{position:absolute;width:16px;height:16px;border-radius:50% 0;background:#A9BE7B;border:2px solid #513322;z-index:14;pointer-events:none;animation:chispa .8s ease-out forwards}
 @keyframes chispa{to{transform:translate(var(--cx),var(--cy)) rotate(200deg);opacity:0}}
 /* ===== Fase B · G-7: el celular parado (html.retrato) ===== */
-html.retrato .consigna{left:50%!important;transform:translateX(-50%)!important;top:132px;max-width:600px;width:max-content;font-size:30px;padding:8px 20px}
-html.retrato .titulo-act{top:132px;white-space:normal;max-width:600px;font-size:40px}
+html.retrato .consigna{left:50%!important;transform:translateX(-50%)!important;top:162px;max-width:600px;width:max-content;font-size:30px;padding:8px 20px}
+html.retrato .titulo-act{top:162px;white-space:normal;max-width:600px;font-size:40px}
 html.retrato #toast{top:132px}
 html.retrato .portada-t{top:150px}
 html.retrato .portada-t h2{font-size:58px}
-html.retrato .serie{top:210px;flex-wrap:wrap;width:430px;justify-content:center;row-gap:12px}
+html.retrato .serie{top:236px;flex-wrap:wrap;width:430px;justify-content:center;row-gap:12px}
 html:not(.retrato) .serie{top:112px}
 html.retrato .panel{width:600px!important;height:auto!important;max-height:800px;top:140px!important;padding:8px 6px!important}
 html.retrato .panel .imgs{flex-direction:column;gap:14px!important}
@@ -422,11 +439,11 @@ html.retrato .panel .imgs>span{transform:rotate(90deg);line-height:1}
 #escena.sin-trans,#escena.sin-trans *{transition:none!important}
 html.retrato .velo-tarjetas{width:396px;height:470px}
 /* controles en vertical: todo lo que se toca queda abajo, al alcance del pulgar (maqueta) */
-html.retrato .c-oir{top:auto;right:auto;left:calc(50% - var(--boton)/2);bottom:max(20px,env(safe-area-inset-bottom))}
+html.retrato .c-oir{top:auto;right:auto;left:calc(50% - var(--boton)/2);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
 html.retrato .slot-centro{top:calc(46% - var(--accion)/2)}
 html.retrato .slot-centro2{top:calc(46% - var(--boton)/2)}
-html.retrato .slot-abajo{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 18px)}
-html.retrato .slot-abajo2{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 18px + (var(--accion) - var(--boton))/2)}
+html.retrato .slot-abajo{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 70px)}
+html.retrato .slot-abajo2{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 70px + (var(--accion) - var(--boton))/2)}
 
 
 
@@ -520,10 +537,11 @@ html.retrato .slot-abajo2{bottom:calc(max(20px,env(safe-area-inset-bottom)) + va
 <!-- Fase A · G-2: la botonera vive afuera del escenario que se achica, en una capa con medidas reales
      (64 px los de sistema y 92 px los de acción) que la cámara no mueve. Tres botones redondos, sin texto. -->
 <div id="controles">
-  <button class="b c-pausa" id="btnPausa" aria-label="Pausa" aria-pressed="false"><svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-pausa"/></svg></button>
+  <button class="b c-pausa" id="btnPausa" aria-label="Pausar" aria-pressed="false"><svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-pausa"/></svg><span class="etq" aria-hidden="true">PAUSAR</span></button>
+  <button class="b c-sonido" id="btnSonido" aria-label="Sonido: música" aria-pressed="true"><svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-musica"/><path class="tacha" d="M78 104L306 372" stroke="var(--contorno)" stroke-width="30" stroke-linecap="round"/></svg><span class="etq" aria-hidden="true">SONIDO</span></button>
   <div id="huellas" role="img" aria-label="Avance de las actividades"></div>
-  <button class="b c-oir" id="btnVoz" aria-label="Escuchar otra vez"><svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-oir"/></svg></button>
-  <button class="b kapi c-kapi" id="ayuda" aria-label="Pedirle una pista a Kapi"><span class="pregunta" aria-hidden="true">?</span></button>
+  <button class="b c-oir" id="btnVoz" aria-label="Voz: escuchar otra vez"><svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-oir"/></svg><span class="etq" aria-hidden="true">VOZ</span></button>
+  <button class="b kapi c-kapi" id="ayuda" aria-label="Ayuda: pedirle una pista a Kapi"><span class="pregunta" aria-hidden="true">?</span><span class="etq" aria-hidden="true">AYUDA</span></button>
   <div id="acciones"></div>
 </div>
 <!-- Voces producidas de la plataforma (opcional: existe si el módulo está en la carpeta del sitio) -->
@@ -585,7 +603,7 @@ function fronda(x,top,ang,len,col,bor='#3E5A22'){
   return `${fol}<path d="M${x} ${top} Q${cx} ${cy} ${ex} ${ey}" stroke="${bor}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${x} ${top} Q${cx} ${cy} ${ex} ${ey}" stroke="#8FAA5E" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
 }
 /* pindó (Syagrus romanzoffiana): ilustración oficial (25-11). Con racimos o sin ellos (cuando los frutos se tocan aparte). */
-const PALMA_PROP = 600/900, PALMA_TRONCO = .5, PALMA_COPA = .385;   // tanda 1 · R09: la palmera plana nueva (600×900, tronco al medio)
+const PALMA_PROP = 598/900, PALMA_TRONCO = .51, PALMA_COPA = .385;   // tanda 1 · R09: la palmera plana nueva (600×900, tronco al medio)
 function palmera(x, base, alto=360, o={}){
   const w=alto*PALMA_PROP, src=ASSET_URL.palmeraSin;   // etapa 3: ya no hay racimo a la vista (C3)
   return `<image href="${src}" x="${(x-w*PALMA_TRONCO).toFixed(1)}" y="${base-alto}" width="${w.toFixed(1)}" height="${alto}" preserveAspectRatio="none"/>`;
@@ -695,7 +713,8 @@ const Sprites = { pedidos:new Set(),
   todos(){ Object.keys(SPRITES_TATA).forEach(k=>{ if(!SOLO_AL_VOLAR.has(k)) this.pedir(k); }); }   // 12-02: las del vuelo con el mapa se piden al volar (y el service worker las guarda para sin red)
 };
 const ASSET_B64 = {"fruto": "recursos-1g-m01/img/fruto.webp"};   // T-3: archivos en recursos-1g-m01/img
-ASSET_B64.palmeraSin = 'recursos-1g-m01/img/palmera.webp';   // tanda 1 · R09 (antes palmera-sin.webp, etapa 3 · A1-1-c: sin racimo, C3)
+ASSET_B64.palmeraSin = 'recursos-1g-m01/img/palmera-pindo.webp';   // cambios 2/12 (7): pindó con su racimo, como la referencia (herramientas/cambios-2-12)
+// antes: 'recursos-1g-m01/img/palmera.webp';   // tanda 1 · R09 (antes palmera-sin.webp, etapa 3 · A1-1-c: sin racimo, C3)
 const ASSET_URL = ASSET_B64;   // T-3: rutas a archivos (antes, base64 convertido en blob)
 /* ============================================================
    MOTOR — escenario, voz, sonidos, estado y utilidades
@@ -972,10 +991,11 @@ function decirTramo(quien, texto, o={}){
   return new Promise(res=>{
     const fin=()=>{ clearTimeout(Voz.guardia); Voz.hablando=false; Voz.pend=null; if(Voz.audio){ Voz.audio.onended=Voz.audio.onerror=Voz.audio.ontimeupdate=null; } Voz.audio=null; Voz.reanudar=null; Voz.reiniciar=null; if(conSub) subtitulo(null,''); musica.bajar(false); Gesto.fin(); res(); };
     Voz.hablando=true; Gesto.inicio(quien, texto);
-    const lectura=()=>{ const arma=ms=>{ clearTimeout(Voz.guardia); Voz.guardia=setTimeout(fin, ms); }; arma(tiempoLectura(texto)/VEL); Voz.reanudar=()=>arma(1500/VEL); Voz.pend=()=>{clearTimeout(Voz.guardia); fin();}; };
+    const empezo=()=>{ if(o.alSonar){ const f=o.alSonar; o.alSonar=null; try{ f(); }catch(e){} } };   // cambios 2/12 (8)
+    const lectura=()=>{ empezo(); const arma=ms=>{ clearTimeout(Voz.guardia); Voz.guardia=setTimeout(fin, ms); }; arma(tiempoLectura(texto)/VEL); Voz.reanudar=()=>arma(1500/VEL); Voz.pend=()=>{clearTimeout(Voz.guardia); fin();}; };
     if(!Voz.on){ lectura(); Voz.reiniciar=()=>lectura(); return; }
     const sintetizar=()=>{
-      window.__sintetizadas && window.__sintetizadas.push(quien+'|'+texto);
+      window.__sintetizadas && window.__sintetizadas.push(quien+'|'+texto); empezo();
       if(!('speechSynthesis' in window) || speechSynthesis.getVoices().length===0){ lectura(); return; }
       if(!Voz.asignadas[quien]) Voz.elegir();
       const v=Voz.asignadas[quien], natural=v && Voz.esNatural(v);
@@ -1015,6 +1035,7 @@ function decirTramo(quien, texto, o={}){
       Repro.sitio()?.detenerSitio?.();   // dentro del sitio, el sitio deja de hablar: el reproductor es del juego
       Voz.audio=a;
       a.onended=()=>{ if(miGen===Voz.gen) fin(); };
+      a.onplaying=()=>{ a.onplaying=null; if(miGen===Voz.gen) empezo(); };
       a.onerror=aRespaldo;
       a.ontimeupdate=o.partes && conSub ? ()=>{
         if(!a.duration || !isFinite(a.duration)) return;
@@ -1108,7 +1129,7 @@ const musica = {
     }, 700);
   },
   bajar(si){ if(this.g&&AC) this.g.gain.setTargetAtTime(this.on?(si?this.nivel*.35:this.nivel):0, AC.currentTime, .3); },
-  alternar(){ this.on=!this.on; this.bajar(false); const b=$('#btnSonido'); if(b){ b.classList.toggle('off',!this.on); b.setAttribute('aria-pressed',this.on); } if(this.on) SFX.toc(); }
+  alternar(){ this.on=!this.on; this.bajar(false); document.querySelectorAll('#btnSonido,[data-sonido]').forEach(b=>{ b.classList.toggle('off',!this.on); b.setAttribute('aria-pressed',this.on); }); if(this.on) SFX.toc(); }
 };
 function aleteoUno(cuando=0, k=1){ // un golpe de ala: soplido grave y suave que sube y se apaga
   if(!musica.on) return; const a=audio(); if(!a) return; const t=a.currentTime+cuando, dur=.22;
@@ -1407,7 +1428,7 @@ const ICB = {   // tanda 2 · R14: los íconos de Higgsfield (sprite en línea a
   casa:'<svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-casa"/></svg>'
 };
 const BTN_TIPO = { LISTO:['ok','verde grande','der'], CONTINUAR:['flecha','laguna grande llama','der'], VOLVER:['volver','grande','der'],
-  COMENZAR:['play','laguna grande llama','centro'], REINICIAR:['reiniciar','','abajo'], CASA:['casa','','abajo2'] };
+  COMENZAR:['play','laguna grande llama','centro'], REINICIAR:['reiniciar','','abajo'], CASA:['casa','','abajo2'], 'VOLVER AL MAPA':['mapa','','abajo2'] };
 function semilla(b){   // «disabled» pasa a ser «dormido»: el botón sigue recibiendo toques para poder decir que no
   Object.defineProperty(b,'disabled',{configurable:true, get(){ return b.classList.contains('dormido'); },
     set(v){ b.classList.toggle('dormido',!!v); b.setAttribute('aria-disabled', v?'true':'false'); }});
@@ -1417,7 +1438,7 @@ function boton(texto, x, y, fn, o={}){
   const [ic,clase,lugar]=BTN_TIPO[texto]||['flecha','grande','der'];
   const b=semilla(document.createElement('button'));
   b.className=`b entra slot-${o.lugar||lugar} ${o.sec?'':clase}`.replace(/\s+/g,' ');
-  b.dataset.boton=texto; b.innerHTML=ICB[o.icono==='flecha'||o.icono==='volver'||o.icono==='play'||o.icono==='reiniciar'?o.icono:ic]||ICB[ic];
+  b.dataset.boton=texto; b.innerHTML=(ICB[o.icono==='flecha'||o.icono==='volver'||o.icono==='play'||o.icono==='reiniciar'?o.icono:ic]||ICB[ic])+`<span class="etq" aria-hidden="true">${texto}</span>`;   // cambios 2/12 (4, 11): cada botón dice su nombre
   b.setAttribute('aria-label', o.etiqueta||texto);
   b.addEventListener('click', e=>{ e.stopPropagation(); if(Pausa.on) return; audio();
     if(b.disabled){ SFX.bup(); b.classList.remove('niega'); void b.offsetWidth; b.classList.add('niega'); return; }
@@ -1479,7 +1500,7 @@ function pausar(){
   const m=document.createElement('div'); m.className='velo-pausa'; m.id='menuPausa';
   m.innerHTML=`<div class="hojaP" role="dialog" aria-label="Juego en pausa"><div class="fila"></div></div>`;
   const hoja=m.querySelector(".hojaP"), fila=m.querySelector('.fila');
-  const b=(etq,ic,fn,clase='',donde=fila)=>{ const x=document.createElement('button'); x.className='b '+clase; x.id=ic==='musica'?'btnSonido':''; x.setAttribute('aria-label',etq); x.innerHTML=ICB[ic]||ic;
+  const b=(etq,ic,fn,clase='',donde=fila)=>{ const x=document.createElement('button'); x.className='b '+clase; if(ic==='musica') x.dataset.sonido='1'; x.setAttribute('aria-label',etq); x.innerHTML=(ICB[ic]||ic)+`<span class="etq" aria-hidden="true">${etq}</span>`;
     x.onclick=e=>{ e.stopPropagation(); audio(); if(clase.includes('grande')) SFX.plip(); else SFX.toc(); fn(x); }; donde.appendChild(x); return x; };
   hoja.prepend(b('Seguir jugando','play',()=>reanudar(),'laguna grande',hoja));
   b('Empezar de nuevo','reiniciar',x=>{
@@ -1583,7 +1604,7 @@ function ponerPichon(p, estado){ p.estado=estado; p.firstChild.innerHTML=pichonS
 const PANTALLAS = {};
 PANTALLAS.portada = async (turno)=>{
   escena().innerHTML = fondo('alba',{extra: laguna(1000,500,220,50)+irupe(940,505,40)+florIrupe(1080,492)+juncos(160,470)+camalote(1180,470)});
-  crear(`<h2>Tesoros en el Iberá</h2>`,null,null,'portada-t');   // Fase A · G-3: sin el chip ni la bajada (lo dice la voz)
+  crear(`<div class="chip">Primer grado · Matemática · Módulo 1</div><h2>Tesoros en el Iberá</h2><p>Kapi y Tatarendy te esperan en los esteros.</p>`,null,null,'portada-t');   // referencia
 
   // pedido de Isaac (tanda 1): los animales siempre apoyados. Antes Kapi y Tatarendy flotaban en el aire (vaivén)
   personaje('kapi',300,545,{expr:'feliz',brazos:'saluda'});
@@ -1603,29 +1624,60 @@ PANTALLAS.portada = async (turno)=>{
 /* =========================================================
    ACTIVIDAD 1 — Juntando frutos para los pichones de Tatarendy
    ========================================================= */
-const ART={"arbol": "recursos-1g-m01/img/arbol-nidos.webp"};   // tanda 2 · R10: los escondites viejos (helecho, pajonal, arbusto) se reemplazaron por esc-*
+const ART={"arbol": "recursos-1g-m01/img/arbol-ceibo.webp"};   // cambios 2/12 (5): ceibo con flores rojas (variante C de herramientas/cambios-2-12/INFORME.html)   // tanda 2 · R10: los escondites viejos (helecho, pajonal, arbusto) se reemplazaron por esc-*
 /* Fase A · G-4: un solo cuento corto (≈13 s) en lugar de P1-01 + P1-02 (56 s y dos CONTINUAR). Kapi perdió
    el mapa, llega Tatarendy y le pide ayuda; pasa solo al juego. Un toque en la escena adelanta la frase.
    Sólo usa frases ya grabadas y aprobadas. Kapi nunca se ve triste (decisión 6 de Isaac): al perder el mapa
    se agarra la cabeza con la pose «¡uy!» (tanda 1 · R06: sorpresa sin tristeza). */
+/* Cambios de los docentes (2/12/2026): narrativa, orden y textos de la referencia (P1-01 cuento con el narrador
+   y la presentación de los controles; P1-02 Tatarendy pide ayuda). El arte y el movimiento siguen siendo los nuestros. */
+function presentarCabecera(){
+  if((Estado.d.presentados||[]).includes('cabecera')) return [];
+  const marca=(sel)=>()=>{ document.querySelectorAll('#controles .resalta').forEach(x=>x.classList.remove('resalta')); if(sel) $(sel)?.classList.add('resalta'); };
+  return [
+    ()=>{ (Estado.d.presentados||(Estado.d.presentados=[])).push('cabecera'); Estado.guardar(); },
+    ['narrador','Con PAUSAR, detenés el juego.', marca('#btnPausa')],
+    ['narrador','Con SONIDO, apagás o prendés la música.', marca('#btnSonido')],
+    ['narrador','Con VOZ, volvés a escuchar.', marca('#btnVoz')],
+    ['narrador','Con AYUDA, te damos una pista.', marca('#ayuda'), marca(null)]
+  ];
+}
 PANTALLAS['P1-01'] = async (turno)=>{
   Sprites.pedir('kbusca');
   escena().innerHTML = fondo('dia');
   const kapi = personaje('kapi',380,545,{expr:'neutral'});
   const tata = personaje('tata',1420,-60,{pose:'vuelo',w:120});
   S.repetir=()=>decir('kapi','¡Ay, perdí mi mapa! ¿Cómo vuelvo a casa?');
-  S.ayudaTxt=null; S.ayuda=()=>{};   // 02/12: en el cuento, tocar a Kapi o la escena ya no corta la frase (Isaac: las voces se escuchan enteras)
+  S.ayudaTxt='Escuchá la historia de Kapi y Tatarendy. Cuando termine, tocá CONTINUAR.';
   const ok = await dialogo(turno, [
+    ()=>tituloAct('Juntando frutos'),
+    ...presentarCabecera(),
+    ['narrador','Es una mañana en los Esteros del Iberá. ¡Ahí está Kapi!'],
     ['kapi','¡Ay, perdí mi mapa! ¿Cómo vuelvo a casa?', ()=>kapi.poner({brazos:'busca'})],   // tanda 2 · R16: mira el piso, sorprendido (nunca triste)
-    async ()=>{ tataLlega(tata,820,545); SFX.aleteo(); await esperar(2300); },   // habla en el último medio segundo de la llegada (mismo tiempo que antes)
+    ['narrador','¿Qué viene volando? ¡Es Tatarendy!', ()=>{ kapi.poner({brazos:'abajo'}); tataLlega(tata,820,545); SFX.aleteo(); }],
+    ()=>esperar(900),
     ['tata','¡Hola, Kapi! Yo te ayudo a volver, pero antes, ¿me ayudás con frutos para mis pichones?', ()=>tata.anim('saluda',1000)],
-    ['kapi','¡Claro que sí! ¡Vamos!', ()=>{ kapi.poner({expr:'feliz'}); apuntar(kapi,1,1200); }],
-    ()=>esperar(500)
+    ['kapi','¡Claro que sí! ¡Vamos!', ()=>{ kapi.poner({expr:'feliz'}); apuntar(kapi,1,1200); }, ()=>irseJuntos(kapi,tata)],
+    ()=>esperar(1600)
   ]);
-  if(ok && vivo(turno)) ir('P1-03');
+  if(!ok || !vivo(turno)) return;
+  const b1 = boton('CONTINUAR', null, null, ()=>ir('P1-02'), {icono:'flecha'});
+  await presentar('CONTINUAR','Cuando termines, tocá CONTINUAR.', b1);
+  S.repetir=()=>decir('narrador','Cuando termines, tocá CONTINUAR.');
 };
-/* el viejo P1-02 (dirección guardada o enlace) va directo al juego */
-PANTALLAS['P1-02'] = (turno, o)=>PANTALLAS['P1-03'](turno, o);
+PANTALLAS['P1-02'] = async (turno)=>{
+  escena().innerHTML = escenaPalmera();
+  nidoPichones('hambre');
+  const [kapi,tata] = entrar(205, ...TATA_A1.h, {kv:[110,1040], tv:TATA_A1.v});
+  S.repetir=()=>decir('kapi','¡Claro! Algunos frutos se cayeron. ¡Hay que encontrarlos!');
+  S.ayudaTxt='Escuchá a Kapi y a Tatarendy. Después, tocá CONTINUAR.';
+  const ok = await dialogo(turno,[
+    ()=>esperar(2400),
+    ['tata','Necesito un fruto para cada pichón. ¿Me ayudás a buscarlos?', ()=>{ tata.poner({expr:'pensativa'}); S.pichones.forEach(p=>{ p.classList.remove('revolotea'); void p.offsetWidth; p.classList.add('revolotea'); }); }],
+    ['kapi','¡Claro! Algunos frutos se cayeron. ¡Hay que encontrarlos!', ()=>gesto(kapi,'cabeza',1400,{expr:'feliz'})]
+  ]);
+  if(ok && vivo(turno)) boton('CONTINUAR', null, null, ()=>ir('P1-03'), {icono:'flecha'});
+};
 
 /* Fase B · G-6: las 7 crías en su nido real, sobre una rama, en 4 + 3 (C4: filas cortas, paso de 1,4 veces el
    ancho, ninguna pisa a otra). Reemplaza al globo de pensamiento (una idea abstracta y una caja más). El nido
@@ -1707,7 +1759,6 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
     el.setAttribute('role','button'); el.setAttribute('aria-label','Fruto en la canasta. Tocá para sacarlo.');
     colocar(el, x, y, v); escena().appendChild(el);
     const f={zid, el}; cesta.push(f); zonas[zid].quedan--; listo.disabled=false;
-    if(animar && !Voz.hablando && vivo(turno)) presentar('LISTO','Después, tocá LISTO.', listo);   // frase ya grabada; una sola vez
     el.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); quitar(f); });
     if(animar){ setTimeout(()=>{ reacomodar(); }, 420/VEL); } else reacomodar();
     guardar();
@@ -1775,8 +1826,7 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
       listo.style.display='none';
       const ok=await dialogo(turno,[
         ['kapi','¡Lo hicimos!', ()=>{ kapi.poner({expr:'feliz',brazos:'arriba'}); kapi.anim('salta',1500); }],
-        ['tata','¡Gracias, Kapi! Cada pichón tiene su fruto.', ()=>{ tata.poner({expr:'feliz'}); tata.anim('saluda',1000); kapi.poner({brazos:'abajo'}); }],
-        ['tata','¡Y no sobró ninguno!', null, ()=>irseJuntos(kapi,tata)]   // A1-12 (MDDI: «…tiene su fruto y no sobró ninguno»)
+        ['tata','¡Gracias, Kapi! Cada pichón tiene su fruto.', ()=>{ tata.poner({expr:'feliz'}); tata.anim('saluda',1000); kapi.poner({brazos:'abajo'}); }, ()=>irseJuntos(kapi,tata)]
       ]);
       if(ok){ terminar(1); Estado.d.a1=[]; await esperar(1900); if(vivo(turno)) ir('P2-01'); }
       return;
@@ -1800,11 +1850,11 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
   S.ayuda = pistaVerbal;
   const CONS1='Juntá un fruto para cada pichón.';
   S.repetir = ()=>consignaSuena($('.consigna'), CONS1);
-  await consignaVoz(CONS1, {estilo:'left:124px;transform:none'});
+  await consignaVoz(CONS1);   // cambios 2/12: centrada, fuera del alcance de PAUSAR y SONIDO
   if(!vivo(turno)) return;
-  // Fase A · G-4: la barra ya no se presenta hablando (3 íconos que se explican solos) y «Después, tocá LISTO»
-  // se dice recién cuando hay un fruto en la canasta (ver alCesto).
-  Inact.fijar([[20000, pistaVerbal]]);   // A1-7: a los 20 s, la mata se mueve y Kapi la nombra a la vez (como el juego anterior)
+  await presentar('LISTO','Cuando termines, tocá LISTO.', listo);   // referencia
+  if(!vivo(turno)) return;
+  Inact.fijar([[20000, pistaVisual],[30000, pistaVerbal]]);   // referencia: primero la pista visual, después la de Kapi
 };
 
 /* Fase A · G-1 (historia): un solo fondo plano para todo el módulo (auditoría general M1). Cuatro planos de color
@@ -1921,10 +1971,10 @@ function vertArbol(x,y,el){ if(el && el.classList && el.classList.contains('pj')
 /* tanda 1 · R08: el árbol de los nidos en la misma línea que Kapi (900×650, a 0,76). Tiene 4 claros de copa,
    simétricos y bien separados; cada nido va en uno (abajo a la izquierda, abajo a la derecha, arriba a la
    derecha, arriba a la izquierda) y las crías rojas quedan sobre el claro, no sobre las hojas (C4). */
-const ARBOL = {x:620, base:540, w:684, h:494};   // 2/12 (Isaac: «Kapi está encima del nido»): corrido 140 a la derecha (y Tatarendy a x 1000, fuera de la copa); el nido de 3 crías de abajo a la izquierda (226 de ancho) quedaba sobre la cabeza de Kapi (x 160). probar_fase_b.js falla si se vuelven a tocar
+const ARBOL = {x:620, base:540, w:684, h:509};   // cambios 2/12: el ceibo mide 900×670   // 2/12 (Isaac: «Kapi está encima del nido»): corrido 140 a la derecha (y Tatarendy a x 1000, fuera de la copa); el nido de 3 crías de abajo a la izquierda (226 de ancho) quedaba sobre la cabeza de Kapi (x 160). probar_fase_b.js falla si se vuelven a tocar
 const TATA_ARBOL = 1000;   // Tatarendy en el suelo, a la derecha del árbol (no bajo la copa)
-const CLAROS_ARBOL = [[175,329],[720,338],[591,201],[314,179]];   // centro de cada claro en el dibujo (900×650)
-const NIDOS_ARBOL = CLAROS_ARBOL.map(([cx,cy])=>[Math.round(ARBOL.x-ARBOL.w/2+cx*ARBOL.w/900), Math.round(ARBOL.base-ARBOL.h+cy*ARBOL.h/650)]);
+const CLAROS_ARBOL = [[190,346],[714,356],[590,223],[322,203]];   // centro de cada claro en el ceibo (900×670, medido sobre el dibujo)
+const NIDOS_ARBOL = CLAROS_ARBOL.map(([cx,cy])=>[Math.round(ARBOL.x-ARBOL.w/2+cx*ARBOL.w/900), Math.round(ARBOL.base-ARBOL.h+cy*ARBOL.h/670)]);
 /* A2-2 · entre 6 y 10 pichones (MDDI), repartidos en nidos de 1, 2 o 3 para que no se cuenten de a pares */
 const DIST_A2 = {6:[1,2,1,2], 7:[3,1,2,1], 8:[2,3,1,2], 9:[3,2,1,3], 10:[3,2,3,2]};
 const DX_NIDO = {1:[0], 2:[-32,32], 3:[-62,0,62]};   // etapa 3 (C4): las crías no se pisan
@@ -1940,9 +1990,11 @@ function nidosYPichones(estado='hambre', w=64, cant=4, dist=null){
   NIDOS_ARBOL.slice(cant).forEach(([x,y])=>ponerNido(x, y+26, ANCHO_NIDO[2]));
   return lista;
 }
+/* cambios 2/12 (6): el número va en una capa propia, encima de nidos, hojas y crías, para que se vean todos */
 function marcarPichon(p, n){
-  p.classList.add('luz'); let b=p.querySelector('.cuenta-b');
-  if(!b){ b=document.createElement('div'); b.className='cuenta-b'; p.appendChild(b); }
+  p.classList.add('luz'); let b=p._cuenta;
+  if(!b || !b.isConnected){ const h=(p.firstChild && p.firstChild.offsetHeight)||64, [vx,vy]=vDe(p);
+    b=crear('', lx(p), ly(p)-h-22, 'cuenta-b sobre', escena(), [vx, vy-h-22]); p._cuenta=b; }
   b.textContent=n; p.n=n;
 }
 function activarConteo(lista, est){
@@ -1966,7 +2018,7 @@ function llegaTata(x=1010,y=300,v){
 PANTALLAS['P2-01'] = async (turno, o={})=>{
   escena().innerHTML = escenaNidos();
   A2.intentos = 0;
-  if(!o.reingreso || !Estado.d.n2){ Estado.d.n2 = 6+Math.floor(Math.random()*5); Estado.guardar(); }   // A2-2
+  if(!o.reingreso || !Estado.d.n2 || Estado.d.n2<7){ Estado.d.n2 = 7+Math.floor(Math.random()*4); Estado.guardar(); }   // cambios 2/12 (9): entre 7 y 10 pichones
   const pichones = nidosYPichones('hambre', TAM_PICHON_A2, 4, DIST_A2[cantA2()]);
   const [kapi, tata] = entrar(160, TATA_ARBOL);
   const cont = {n:0, bloq:true};
@@ -1981,9 +2033,6 @@ PANTALLAS['P2-01'] = async (turno, o={})=>{
   ]);
   if(!ok) return;
   cont.bloq=false; activarConteo(pichones, cont);
-  // A2-5: Kapi invita a contar tocando (MDDI: «Tenemos que recordar bien cuántos son»)
-  apuntar(kapi,1,1600); await decir('kapi','Tenemos que recordar bien cuántos son. Tocá cada pichón para contarlo.');
-  if(!vivo(turno)) return;
   boton('CONTINUAR', null, null, async ()=>{
     if(yaVa) return; yaVa=true; Inact.limpiar(); await vozLibre(); if(!vivo(turno)) return; irseJuntos(kapi,tata);
     await esperar(1800); if(vivo(turno)) ir('P2-02');
@@ -1999,28 +2048,31 @@ const PALMA_A2 = {x:340, base:545, alto:460};
 /* tanda 1 · R09: la copa nueva es más baja y más angosta (x 192–488, hojas hasta y ≈ 330): el arco baja y se
    cierra para que los 12 frutos cuelguen dentro de la copa (x 206–474), con el mismo paso que antes (≈ 45 px);
    el de arriba queda en y = 148, debajo de la consigna también en vertical. */
-const CAMPO_A2 = Array.from({length:12},(_,i)=>{ const a=(197-i*214/11)*Math.PI/180; return [Math.round(340+140*Math.cos(a)), Math.round(272-124*Math.sin(a))]; });
+/* cambios 2/12 (7): como la referencia, los 12 frutos ya cayeron y están en el suelo, en 3 filas de 4, entre la palmera
+   y la canasta (el pindó muestra su racimo arriba). Parado, en dos columnas a cada lado del tronco. */
+const CAMPO_A2 = []; [335,405,475].forEach(y=>[560,650,740,830].forEach(x=>CAMPO_A2.push([x,y])));
+const CAMPO_A2_V = []; [480,560,640].forEach(y=>[110,200,440,530].forEach(x=>CAMPO_A2_V.push([x,y])));
 
 PANTALLAS['P2-02'] = async (turno, o={})=>{
   escena().innerHTML = fondo('dia');
   // Fase B: la palmera y las ramitas de cada fruto son una pieza que se mueve entera (en vertical baja 120)
   const PV=([x,y])=>[x-20, y+120];
-  const palma=crear(`<svg viewBox="0 0 1280 560" width="1280" height="560" overflow="visible" style="display:block">${palmera(PALMA_A2.x,PALMA_A2.base,PALMA_A2.alto,{racimo:true})}${CAMPO_A2.map(([x,y])=>`<path d="M${x} ${y-16} q${((340-x)*.08).toFixed(1)} -14 ${((340-x)*.18).toFixed(1)} -24" stroke="#8A6142" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')}</svg>`, 0, 0, 'capa', escena(), PV([0,0]));
+  const palma=crear(`<svg viewBox="0 0 1280 560" width="1280" height="560" overflow="visible" style="display:block">${palmera(PALMA_A2.x,PALMA_A2.base,PALMA_A2.alto,{racimo:true})}</svg>`, 0, 0, 'capa', escena(), PV([0,0]));
   palma.style.cssText+=';right:auto;bottom:auto;width:1280px;height:560px;pointer-events:none';
-  const [kapi, tata] = entrar(110, 600, 545, {kv:[110,1040], tv:[520,1010]});
+  const [kapi, tata] = entrar(110, 455, 545, {kv:[110,1040], tv:[520,1010]});
   crear(`<img src="${IMG.cesta}" alt="Canasta" draggable="false" style="width:230px;display:block">`, CESTA2.x, CESTA2.y+66, 'obj', escena(), [CESTA2_V.x, CESTA2_V.y+66]);
   const cesta=[]; let bloqueo=true;
-  const frutas = CAMPO_A2.map(([x,y])=>{
+  const frutas = CAMPO_A2.map(([x,y],i)=>{
     const el=document.createElement('div'); el.className='fruto g'; el.innerHTML=pindoSVG(42);
-    colocar(el, x, y, PV([x,y])); el.setAttribute('role','button'); el.setAttribute('aria-label','Fruto: tocá para elegirlo');
-    escena().appendChild(el); const f={el,x,y,en:false}; el.addEventListener('pointerdown', e=>{ e.preventDefault(); alternar(f); }); return f;
+    colocar(el, x, y, CAMPO_A2_V[i]); el.setAttribute('role','button'); el.setAttribute('aria-label','Fruto: tocá para elegirlo');
+    escena().appendChild(el); const f={el,x,y,v:CAMPO_A2_V[i],en:false}; el.addEventListener('pointerdown', e=>{ e.preventDefault(); alternar(f); }); return f;
   });
   const listo = boton('LISTO', CESTA2.x, 520, ()=>evaluar(), {icono:'ok', deshabilitado:true});
   function reacomodar(){ cesta.forEach((f,i)=>{ const r=ranura2(i); mover(f.el,r.x,r.y,r.v); }); listo.disabled = cesta.length===0; }
   function alternar(f){
     if(bloqueo || Pausa.on) return; Inact.tocar(); audio();
     if(!f.en){ f.en=true; cesta.push(f); SFX.fruto(); }
-    else { f.en=false; cesta.splice(cesta.indexOf(f),1); mover(f.el,f.x,f.y,PV([f.x,f.y])); SFX.vuelve(); }
+    else { f.en=false; cesta.splice(cesta.indexOf(f),1); mover(f.el,f.x,f.y,f.v); SFX.vuelve(); }
     reacomodar();
   }
   async function evaluar(){
@@ -2032,7 +2084,7 @@ PANTALLAS['P2-02'] = async (turno, o={})=>{
     await decir('kapi', n<cantA2() ? 'Mmm… faltan frutos. ¡Volvamos a contar los pichones!' : 'Mmm… son demasiados. ¡Volvamos a contar los pichones!');
     if(!vivo(turno)) return; ir('P2-03');
   }
-  const CONS = 'Elegí un fruto para cada pichón que viste.';   // A2-4: en palabras simples (antes «tantos… como»)
+  const CONS = 'Elegí tantos frutos como pichones.';   // cambios 2/12 (7): la consigna de la referencia (recordar la cantidad)
   S.ayudaTxt = '¿Te acordás de cuántos pichones eran? Buscá esa misma cantidad de frutos.';
   S.repetir = ()=>consignaSuena($('.consigna'), CONS);
   await esperar(1800);
@@ -2041,7 +2093,7 @@ PANTALLAS['P2-02'] = async (turno, o={})=>{
   else await consignaVoz(CONS);
   if(!vivo(turno)) return;
   bloqueo=false;
-  await presentar('LISTO','Después, tocá LISTO.', listo);   // T-6: frase ya grabada (antes sonaba con la voz del dispositivo)
+  await presentar('LISTO','Cuando termines, tocá LISTO.', listo);
   if(!vivo(turno)) return;
   Inact.fijar([[20000, ()=>decir('kapi','¿Te acordás de cuántos pichones eran? Buscá esa misma cantidad de frutos.')]]);
 };
@@ -2053,28 +2105,22 @@ PANTALLAS['P2-03'] = async (turno)=>{
   const pichones = nidosYPichones('hambre', TAM_PICHON_A2, 4, DIST_A2[cantA2()]); const cont={n:0,bloq:true};
   S.ayudaTxt = 'Podés contar los pichones. Después, tocá VOLVER.';
   S.repetir = ()=>decir('kapi','Contemos juntos.');
-  const ok = await dialogo(turno,[['kapi','Contemos juntos.']]);
+  /* cambios 2/12 (8): Kapi cuenta y cada pichón se marca en el instante en que empieza a sonar su número */
+  const ok = await dialogo(turno,[
+    ['kapi','Contemos juntos.'],
+    async ()=>{
+      for(let i=0;i<pichones.length;i++){
+        if(!vivo(turno)) return;
+        const p=pichones[i];
+        await decir('kapi', CONTEO[i+1], {subtitulo:false, sinGuardar:true, alSonar:()=>{ marcarPichon(p, i+1); p.classList.add('festeja'); SFX.conteo(); }});
+        p.classList.remove('festeja'); await esperar(80);
+      }
+    }
+  ]);
   if(!ok) return;
-  // A2-6: cuenta el chico tocando cada pichón; si pasan 5 s sin tocar, Kapi cuenta el siguiente
-  cont.bloq=false; activarConteo(pichones, cont);
-  await new Promise(fin=>{
-    let visto=0, quieto=0;
-    const t=setInterval(async ()=>{
-      if(!vivo(turno)){ clearInterval(t); fin(); return; }
-      if(cont.n>=pichones.length){ clearInterval(t); fin(); return; }
-      if(Pausa.on || Voz.hablando || cont.bloq) return;
-      if(cont.n!==visto){ visto=cont.n; quieto=0; return; }
-      quieto+=250*VEL;
-      if(quieto<5000) return;
-      quieto=0; const p=pichones.find(p=>!p.n); if(!p) return;
-      cont.n++; visto=cont.n; marcarPichon(p, cont.n); p.classList.add('festeja'); SFX.conteo();
-      await decir('kapi', CONTEO[p.n], {subtitulo:false, sinGuardar:true}); p.classList.remove('festeja');
-    }, 250);
-  });
-  if(!vivo(turno)) return;
-  await esperar(500);
+  cont.bloq=false; activarConteo(pichones, cont); cont.n=pichones.length;
   const b = boton('VOLVER', null, null, ()=>ir('P2-02',{vuelve:true}), {icono:'volver'});
-  await presentar('VOLVER','Podés contar los pichones. Después, tocá VOLVER.', b);   // T-6: frase ya grabada
+  await presentar('VOLVER','Para volver a elegir los frutos, tocá VOLVER.', b);
 };
 
 PANTALLAS['P2-04'] = async (turno)=>{
@@ -2090,7 +2136,6 @@ PANTALLAS['P2-04'] = async (turno)=>{
   const ok = await dialogo(turno,[
     ()=>esperar(1500),
     ['tata','¡Lo logramos, Kapi! ¡Cada pichón tiene su fruto!', ()=>{ kapi.poner({expr:'feliz'}); }],
-    ...(A2.intentos>0 ? [['tata','¡Esta vez sí! ¡Lo hiciste solito!', ()=>tata.anim('saluda',1000)]] : []),   // A2-7 (MDDI: reintento exitoso)
     ['kapi','¡Mirá! ¡Hay más pichones esperando!', ()=>apuntar(kapi,1,1600), ()=>{ terminar(2); irseJuntos(kapi,tata); }]
   ]);
   if(!ok) return;
@@ -2113,16 +2158,17 @@ PANTALLAS['P3-01'] = async (turno)=>{
     el.innerHTML=`<svg viewBox="0 0 160 200">${caraTarjeta(c)}</svg>`; escena().appendChild(el); return el; });
   const repartir=(orden,giro)=>sueltas.forEach((el,i)=>{ const [x,y]=LUG[orden[i]]; el.style.opacity='1'; colocar(el, x, y, LUG_V[orden[i]]); el.style.rotate=((i%2?1:-1)*(giro+i*2))+'deg'; });
   const ok = await dialogo(turno,[
-    ['narrador','Tatarendy salió a buscar más frutos. Kapi le deja mensajes para decirle cuántos traer.'],
-    ['narrador','Kapi prepara varios mensajes. Algunos tienen números, otros tienen dibujos y otros muestran puntos.', ()=>{ kapi.poner({brazos:'tarjetas',expr:'feliz'}); setTimeout(()=>{ repartir([0,1,2,3],3); SFX.hojas(); }, 700/VEL); }],   // A3-6 (MDDI)
+    ['narrador','Tatarendy salió a buscar más frutos. Kapi le deja mensajes para decirle cuántos traer.', ()=>{ kapi.poner({brazos:'tarjetas',expr:'feliz'}); setTimeout(()=>{ repartir([0,1,2,3],3); SFX.hojas(); }, 1400/VEL); }],
     ['kapi','¡Uy! ¡Se me mezclaron los mensajes!', ()=>{ repartir([3,2,0,1],14); SFX.hojas(); gesto(kapi,'cabeza',1300,{expr:'dudoso'}); }]
   ]);
   if(ok) ir('P3-02');
 };
 
 /* caras de las tarjetas: frutos, puntos de dado y número escrito */
-const POS_FRUTA = {5:[[44,44],[114,54],[80,102],[44,154],[114,152]], 6:[[44,42],[114,42],[44,100],[114,100],[44,158],[114,158]], 7:[[58,40],[104,40],[36,100],[80,100],[124,100],[58,160],[104,160]]};   // A3-3: frutos 2-3-2 (MDDI)
-const POS_DADO  = {5:[[48,44],[112,44],[80,100],[48,156],[112,156]], 6:[[48,44],[112,44],[48,100],[112,100],[48,156],[112,156]], 7:[[40,46],[80,46],[120,46],[40,102],[80,102],[120,102],[80,158]]};   // A3-3: puntos 3-3-1 (MDDI)
+/* cambios 2/12 (10): las mismas tarjetas que la referencia; la disposición de los frutos es parte del problema
+   (en la de 5 cambia la forma de ordenarlos) */
+const POS_FRUTA = {5:[[44,44],[114,54],[80,102],[44,154],[114,152]], 6:[[44,42],[114,42],[44,100],[114,100],[44,158],[114,158]], 7:[[40,38],[80,34],[122,40],[58,98],[104,102],[42,158],[118,158]]};
+const POS_DADO  = {5:[[48,44],[112,44],[80,100],[48,156],[112,156]], 6:[[48,44],[112,44],[48,100],[112,100],[48,156],[112,156]], 7:[[48,44],[112,44],[48,100],[80,100],[112,100],[48,156],[112,156]]};
 function caraTarjeta(c){
   if(c.t==='fruta') return POS_FRUTA[c.n].map(([x,y])=>`<image href="${ASSET_URL.fruto}" x="${x-17}" y="${y-22}" width="34" height="44.5"/>`).join('');
   if(c.t==='serie') return `<g font-family="Andika Edu" font-size="46" font-weight="700" fill="#2B2A26" text-anchor="middle"><text x="80" y="84">1 2 3</text><text x="80" y="150">4 5 6</text></g>`;   // A3-2
@@ -2130,7 +2176,7 @@ function caraTarjeta(c){
   return `<text x="80" y="140" font-size="124" font-weight="700" text-anchor="middle" fill="#2B2A26" font-family="Andika Edu"${c.espejo?' transform="translate(160 0) scale(-1 1)"':''}>${c.n}</text>`;
 }
 const MAZOS_A3 = [
-  { n:6, ok:[0,2,3], cartas:[{t:'dado',n:6},{t:'serie',n:6},{t:'num',n:6},{t:'fruta',n:6}] },   // A3-2: la tarjeta trampa es la tira 1 2 3 / 4 5 6 (MDDI)
+  { n:6, ok:[0,2,3], cartas:[{t:'dado',n:6},{t:'fruta',n:5},{t:'num',n:6},{t:'fruta',n:6}] },
   { n:7, ok:[1,2,3], cartas:[{t:'num',n:7,espejo:true},{t:'dado',n:7},{t:'fruta',n:7},{t:'num',n:7}] }
 ];
 const GRILLA_A3_V = [[147,290],[343,290],[147,510],[343,510]];   // Fase B: 2×2 al centro del celular parado
@@ -2141,9 +2187,9 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
   colocar(crear('', null, null, 'velo-tarjetas'), 432, 92, [122,266]);   // etapa 3 (C1): el fondo se apaga detrás de los mensajes
   const kapi = personaje('kapi',180,545,{expr:'neutral', v:[110,1040]});
   let tata=null, mazo=Math.min(1,Math.max(0,(o.mazo||1)-1)), bloqueo=true, tarjetas=[];
-  const CONS = 'Elegí los mensajes que dicen la misma cantidad.';   // A3-1 (MDDI: «…los que representan la misma cantidad»)
+  const CONS = 'Elegí las tarjetas iguales.';   // cambios 2/12 (10)
   const listo = boton('LISTO', BTN_DER[0], 480, ()=>evaluar(), {icono:'ok', deshabilitado:true});
-  S.ayudaTxt = 'Contá los puntos y los frutos de las tarjetas para encontrar los mensajes que dicen la misma cantidad.';
+  S.ayudaTxt = 'Contá los puntos y los frutos de las tarjetas para encontrar las que son iguales.';
   S.repetir = ()=>consignaSuena($('.consigna'), CONS);
   function montar(){
     tarjetas.forEach(t=>t.el.remove()); tarjetas=[];
@@ -2167,9 +2213,9 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
       const esp = malas.some(i=>M.cartas[i].espejo);
       malas.forEach(i=>{ const e=tarjetas[i].el; e.classList.add('titila'); setTimeout(()=>e.classList.remove('titila'),3000/VEL); });
       alentar(kapi);
-      await decir('kapi', esp ? 'Mmm… ese número mira para el otro lado. ¡Buscá el 7 bien escrito!' : 'Mmm… no todos dicen la misma cantidad. Revisá y sacá el que no corresponde.');
+      await decir('kapi', esp ? 'Mmm… ese número mira para el otro lado. ¡Buscá el 7 bien escrito!' : 'Mmm… no todas son iguales. Revisá y sacá la que no corresponde.');
     } else if(sel.length<M.ok.length){
-      await decir('kapi','Todavía hay otro mensaje con la misma cantidad. ¡Mirá de nuevo!');
+      await decir('kapi','Todavía hay otra tarjeta igual. ¡Mirá de nuevo!');
     } else {
       SFX.logro();
       if(!tata){ tata=llegaTata(980,545,[530,1010]); await esperar(2750); }   // 12-02: se posa en el suelo (antes quedaba volando quieta en el aire)
@@ -2193,11 +2239,11 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
   await consignaVoz(CONS);
   if(!vivo(turno)) return;
   bloqueo=false;
-  await presentar('LISTO','Después, tocá LISTO.', listo);   // T-6: frase ya grabada (antes sonaba con la voz del dispositivo)
+  await presentar('LISTO','Cuando termines, tocá LISTO.', listo);
   if(!vivo(turno)) return;
   const pistaVisual=()=>{ const M=MAZOS_A3[mazo]; const t=tarjetas.find(t=>M.ok.includes(t.i) && !t.sel); if(t){ t.el.classList.add('brilla'); setTimeout(()=>t.el.classList.remove('brilla'),3500/VEL); } };
-  Inact.fijar([[20000, pistaVisual],[30000, ()=>decir('kapi','Contá los puntos y los frutos para encontrar los mensajes que dicen la misma cantidad.')]]);
-  S.ayuda = ()=>{ pistaVisual(); decir('kapi','Contá los puntos y los frutos para encontrar los mensajes que dicen la misma cantidad.'); };
+  Inact.fijar([[20000, pistaVisual],[30000, ()=>decir('kapi','Contá los puntos y los frutos para encontrar las tarjetas iguales.')]]);
+  S.ayuda = ()=>{ pistaVisual(); decir('kapi','Contá los puntos y los frutos para encontrar las tarjetas iguales.'); };
 };
 
 /* =========================================================
@@ -2217,7 +2263,7 @@ PANTALLAS['P4-01'] = async (turno)=>{
   S.repetir = ()=>decir('kapi','¡Lo guardo en mi bolsito para no olvidarlo!');
   const guardar=h=>{ const d=kapi.classList.contains('izq')?42:-42, [kvx,kvy]=vDe(kapi); mover(h, lx(kapi)+d, 505, [kvx+d, kvy-40]); h.style.transform='translate(-50%,-50%) scale(.15)'; h.style.opacity='0'; };
   const ok = await dialogo(turno,[
-    ()=>tituloAct('Lo que aprendimos con Kapi y Tatarendy'),   // A4-3: título del MDDI
+    ()=>tituloAct('La vuelta a casa'),
     ()=>esperar(1200),
     ['tata','¡Cada pichón tiene su fruto, Kapi! ¿Qué aprendimos?'],
     ['kapi','Aprendimos a contar para saber cuántos hay.', ()=>{ h1=mostrar(1,420); }],
@@ -2246,17 +2292,16 @@ PANTALLAS['P4-02'] = async (turno)=>{
   escena().innerHTML = fondo('dia',{extra: laguna(640,508,320,46)+juncos(90,476,.8)+juncos(1200,476,.8)});
   const kapi = personaje('kapi',360,550,{expr:'neutral',w:130});
   const tata = personaje('tata',920,550,{pose:'posada',w:90});
-  const n = cantA2();
-  const pan = panelA4(`<div class="imgs" style="gap:28px"><div class="rep" id="r1">${pichonesN(n)}</div>${FLECHA}
-    <div class="rep" id="r2">${numeroN(n)}</div>${FLECHA}
-    <div class="rep" id="r3">${frutasN(n)}</div></div>`);
+  const pan = panelA4(`<h2 class="panel-t">Contar para saber cuántos hay</h2><div class="imgs" style="gap:28px"><div class="rep" id="r1">${pichonesN(6)}</div>${FLECHA}
+    <div class="rep" id="r2">${numeroN(6)}</div>${FLECHA}
+    <div class="rep" id="r3">${frutasN(6)}</div></div>`);
   S.ayudaTxt = 'Escuchá y mirá. Después, tocá CONTINUAR.';
-  S.repetir = ()=>dialogo(turno,[['narrador','Primero, contamos los pichones.'],['kapi',CONTEO[n]],['narrador','Así sabemos cuántos frutos buscar.']]);
+  S.repetir = ()=>decir('narrador','Contamos los pichones: son seis. Así sabemos cuántos frutos buscar.');
   const luz=(id)=>{ pan.querySelectorAll('.rep').forEach(r=>r.classList.remove('luz')); pan.querySelector('#'+id)?.classList.add('luz'); SFX.conteo(); };
   const ok = await dialogo(turno,[
     ()=>esperar(900),
     ['narrador','Primero, contamos los pichones.', ()=>luz('r1')],
-    ['kapi', CONTEO[n], ()=>luz('r2')],   // A4-1: el número que contó en la actividad 2 (voz de Kapi, ya grabada)
+    ['narrador','Son seis.', ()=>luz('r2')],
     ['narrador','Así sabemos cuántos frutos buscar.', ()=>luz('r3')],
     ()=>esperar(500)
   ]);
@@ -2268,7 +2313,7 @@ PANTALLAS['P4-03'] = async (turno)=>{
   escena().innerHTML = fondo('dia',{extra: laguna(640,508,320,46)+juncos(90,476,.8)+juncos(1200,476,.8)});
   const kapi = personaje('kapi',360,550,{expr:'neutral',w:130});
   const tata = personaje('tata',920,550,{pose:'posada',w:90});
-  const pan = panelA4(`<div class="imgs" style="gap:46px"><div class="rep" id="r1">${frutasN(6)}</div><div class="rep" id="r2">${numeroN(6)}</div><div class="rep" id="r3">${seisPuntos().replace('width="120" height="120"','width="140" height="140"')}</div></div>`);   // A4-2: las tres formas del mismo tamaño
+  const pan = panelA4(`<h2 class="panel-t">Una misma cantidad, distintas formas</h2><div class="imgs" style="gap:46px"><div class="rep" id="r1">${frutasN(6)}</div><div class="rep" id="r2">${numeroN(6)}</div><div class="rep" id="r3">${seisPuntos().replace('width="120" height="120"','width="140" height="140"')}</div></div>`);   // A4-2: las tres formas del mismo tamaño
   S.ayudaTxt = 'Escuchá y mirá. Después, tocá CONTINUAR.';
   S.repetir = ()=>decir('narrador','Seis dibujos, el número seis y seis puntitos. Todos muestran la misma cantidad.');
   const luz=(id)=>{ pan.querySelectorAll('.rep').forEach(r=>r.classList.remove('luz')); pan.querySelector('#'+id)?.classList.add('luz'); SFX.conteo(); };
@@ -2337,7 +2382,7 @@ PANTALLAS['P5-01'] = async (turno)=>{
     for(let i=0;i<grupo.length;i++){
       if(!vivo(turno)) return;
       const p=grupo[i]; p.classList.remove('revolotea'); void p.offsetWidth; p.classList.add('revolotea');
-      SFX.conteo();   // A5-1: se cuenta con los pichones (salto + voz) sin iluminar la serie: el número lo busca el chico
+      tiles.forEach(t=>t.classList.remove('cuenta')); tiles[i]?.classList.add('cuenta'); SFX.conteo();   // referencia: la serie acompaña el conteo
       await decir('kapi', CONTEO[i+1], {subtitulo:false, sinGuardar:true}); await esperar(120);
     }
   }
@@ -2346,7 +2391,7 @@ PANTALLAS['P5-01'] = async (turno)=>{
     if(sel===grupo.length){
       grupo.forEach(p=>{ ponerPichon(p,'feliz'); p.classList.add('festeja'); }); SFX.logro();
       tiles.forEach((t,i)=>t.classList.toggle('cuenta', i+1===sel));
-      const ok=await dialogo(turno,[['kapi','¡Misión cumplida! Ya estamos listos para nuestra próxima aventura.',   /* A5-3: frase del MDDI */ ()=>{ kapi.poner({expr:'feliz'}); kapi.anim('salta',1500); }, ()=>tataSale(tata)]]);
+      const ok=await dialogo(turno,[['kapi','¡Muy bien! Ahora Tatarendy puede llevar el mensaje.', ()=>{ kapi.poner({expr:'feliz'}); kapi.anim('salta',1500); }, ()=>tataSale(tata)]]);
       if(!ok) return; terminar(5); btn.remove();
       btn = boton('CONTINUAR', BTN_A5[0], BTN_A5[1], ()=>ir('P5-02'), {icono:'flecha'}); return;
     }
@@ -2406,7 +2451,8 @@ PANTALLAS.fin = async (turno)=>{
   escena().innerHTML = fondo('ocaso',{extra: laguna(640,505,300,48)});
   const kfin=personaje('kapi',330,545,{expr:'feliz',brazos:'arriba',v:[190,900]}); const kapi_fin=()=>kfin.anim('salta',1800);
   personaje('tata',950,545,{expr:'feliz',v:[460,900]});
-  // Fase A · G-3/G-11: sin renglones escritos para adultos (lo dice la voz); la medalla y los amigos alcanzan
+  const d=crear(`<h2>¡Módulo completado!</h2><p>Contaste, comparaste y ayudaste a todos los pichones.</p>`,null,null,'fin');   // referencia
+  d.style.background='transparent'; d.style.justifyContent='flex-start'; d.style.paddingTop='60px';
   huellas(6);
   Estado.d.pantalla=null; Estado.guardar();
   S.ayudaTxt='Si querés jugar otra vez, tocá REINICIAR.';
@@ -2415,16 +2461,15 @@ PANTALLAS.fin = async (turno)=>{
   const col=['#E8453C','#F6D27A','#5BA17A','#4E9BD0','#E88A3C'];
   for(let i=0;i<40;i++){ const c=document.createElement('i'); c.style.left=(Math.random()*100)+'%'; c.style.background=col[i%5]; c.style.animationDuration=(3.5+Math.random()*3)+'s'; c.style.animationDelay=(-Math.random()*6)+'s'; conf.appendChild(c); }
   escena().appendChild(conf);
-  const med=crear(conAvif('recursos-1g-m01/img/medalla.avif', `<img src="recursos-1g-m01/img/medalla.webp" alt="Medalla de los pichones felices" draggable="false" style="display:block;width:230px;height:290px">`), 640, 290, 'obj c', escena(), [320,480]);   // tanda 2 · R12: la cría feliz en su nido, adentro de la medalla · Fase A: más arriba, para que el botón «otra vez» no tape la cinta
+  const med=crear(conAvif('recursos-1g-m01/img/medalla.avif', `<img src="recursos-1g-m01/img/medalla.webp" alt="Medalla de los pichones felices" draggable="false" style="display:block;width:150px;height:189px">`), 640, 300, 'obj c', escena(), [320,560]);   // cambios 2/12: debajo del texto del final   // tanda 2 · R12: la cría feliz en su nido, adentro de la medalla · Fase A: más arriba, para que el botón «otra vez» no tape la cinta
   med.style.zIndex='42'; med.style.animation='medalla 1.1s cubic-bezier(.3,1.4,.5,1) both';
   SFX.logro(); setTimeout(()=>SFX.campanitas(),500/VEL);
   await dialogo(turno,[()=>decir('narrador','¡Módulo completado! Ganaste la medalla de los pichones felices.',{subtitulo:false}),['kapi','¡Gracias por ayudarnos!', ()=>{ kapi_fin(); }]]);
   if(!vivo(turno)) return;
-  // Fase A · G-11: «otra vez» es un botón redondo dentro de la pantalla (antes REINICIAR quedaba afuera, en y = 673),
-  // y «Para casa» se ofrece acá, al final, y no en la barra del chico (H10).
-  boton('REINICIAR', null, null, ()=>{ const pres=Estado.d.presentados; Estado.borrar(); if(pres){ Estado.d.presentados=pres; Estado.guardar(); } ir(EN_MARCO?'P1-01':'portada'); }, {icono:'reiniciar', lugar:'abajo', etiqueta:'Jugar otra vez'}).classList.add('laguna','grande');
-  boton('CASA', null, null, ()=>{ Voz.detener(); if(EN_MARCO) avisarSitio('paraCasa'); else paraCasa(); }, {lugar:'abajo2', etiqueta:'Para casa: mostrale a tu familia'});
-
+  // cambios 2/12 (11): botones con su nombre. REINICIAR (jugar de nuevo, como la referencia) y, dentro del sitio, VOLVER AL MAPA
+  const bR=boton('REINICIAR', null, null, ()=>{ const pres=Estado.d.presentados; Estado.borrar(); if(pres){ Estado.d.presentados=pres; Estado.guardar(); } ir(EN_MARCO?'P1-01':'portada'); }, {icono:'reiniciar', lugar:'abajo'});
+  if(EN_MARCO) boton('VOLVER AL MAPA', null, null, ()=>{ Voz.detener(); avisarSitio('aventuras'); }, {lugar:'abajo2'});
+  await presentar('REINICIAR','Para jugar otra vez, tocá REINICIAR.', bR);
 };
 
 /* =========================================================
@@ -2459,7 +2504,7 @@ const Subs = {
   clave:'educaplay_1G-M01_subs',
   on: (()=>{ const q=QS.get('subs'); if(q==='1'||q==='0') return q==='1';
     try{ const g=localStorage.getItem('educaplay_1G-M01_subs'); if(g==='1'||g==='0') return g==='1'; }catch(e){}
-    return !EN_MARCO; })(),
+    return true; })(),   // cambios 2/12: los textos de la referencia se ven también dentro del sitio
   aplicar(){ document.documentElement.classList.toggle('sin-subs', !this.on); },
   alternar(){ this.on=!this.on; try{ localStorage.setItem(this.clave, this.on?'1':'0'); }catch(e){} this.aplicar(); },
   boton(b){ const x=b('Subtítulos','<svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-subtitulos"/><path class="tacha" d="M78 104L306 372" stroke="var(--contorno)" stroke-width="30" stroke-linecap="round"/></svg>',
@@ -2482,6 +2527,8 @@ function iniciar(){
   setTimeout(()=>Sprites.todos(), 4000/VEL);   // Fase C: los sprites se piden cuando hacen falta; a los 4 s se precargan los demás
   document.documentElement.style.setProperty('--img-kapi',`url(${IMG.kapi_reposo})`); document.documentElement.style.setProperty('--img-tata',`url(${IMG.tata_posada})`);
   $('#btnPausa').onclick=()=>{ audio(); SFX.toc(); pausar(); };
+  $('#btnSonido').onclick=()=>{ if(Pausa.on) return; audio(); musica.iniciar&&musica.iniciar(); musica.alternar(); };
+  if(!musica.on){ $('#btnSonido').classList.add('off'); $('#btnSonido').setAttribute('aria-pressed','false'); }
   // OÍR: un solo parlante; vuelve a decir la consigna (cumple la función de VOZ y del parlante del cartel)
   $('#btnVoz').onclick=()=>{ if(Pausa.on) return; audio(); SFX.toc(); Inact.tocar(); if(Voz.hablando && Voz.reiniciar){ Voz.reiniciar(); } else { Voz.detener(); setTimeout(repetir,220); } };
   // KAPI es la ayuda: tocarlo da la pista
