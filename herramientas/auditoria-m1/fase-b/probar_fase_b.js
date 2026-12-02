@@ -51,10 +51,40 @@ function medirTapados() {
       const lados = [r.top < re.top - 3 && 'arriba', r.bottom > re.bottom + 3 && 'abajo', r.left < re.left - 3 && 'izquierda', r.right > re.right + 3 && 'derecha'].filter(Boolean);
       if (lados.length) prob.push(`${e.matches('.pj') ? 'personaje ' + e.dataset.tipo : e.matches('img') ? 'nido' : e.className.split(' ')[0]} recortado (${lados.join(', ')})`); });
   }
+  // pedido de Isaac (2/12): los botones (con su nombre) no se pisan entre sí, y la consigna no se pisa con la mesa de tarjetas
+  const caja = b => { const r = R(b), e = b.querySelector('.etq'); if (!e || !vis(e)) return r; const q = R(e); return { left: Math.min(r.left, q.left), right: Math.max(r.right, q.right), top: Math.min(r.top, q.top), bottom: Math.max(r.bottom, q.bottom) }; };
+  const todos = [...document.querySelectorAll('#controles>.b, #acciones .b')].filter(vis);
+  for (let i = 0; i < todos.length; i++) for (let j = i + 1; j < todos.length; j++) if (corta(caja(todos[i]), caja(todos[j])) > 0) prob.push(`${todos[i].getAttribute('aria-label') || todos[i].dataset.boton} se pisa con ${todos[j].getAttribute('aria-label') || todos[j].dataset.boton}`);
+  const cons = document.querySelector('#escena .consigna');
+  if (cons && vis(cons)) [...document.querySelectorAll('#escena .velo-tarjetas, #escena .tarjeta:not(.suelta), #escena .panel')].filter(vis).forEach(t => { if (corta(R(cons), R(t)) > 0) prob.push(`consigna sobre ${t.className.split(' ')[0]}`); });
   // lo jugable tiene que estar adentro de la pantalla
   const fuera = jugables.filter(j => { const r = R(j); return r.right < 0 || r.left > innerWidth || r.bottom < 0 || r.top > innerHeight; }).length;
   if (fuera) prob.push(`${fuera} piezas jugables fuera de la pantalla`);
   return { pantalla: S.id, retrato: document.documentElement.classList.contains('retrato'), problemas: [...new Set(prob)] };
+}
+
+// capas que quedan encima de un personaje (pedido de Isaac, 2/12: «se pisa ese recuadro», el velo claro de las
+// tarjetas sobre la cabeza de Tatarendy). Se muestrea cada 150 ms, también mientras vuela o camina: cualquier capa
+// de la escena o botón que se dibuje por encima del dibujo de Kapi o de Tatarendy cuenta (salvo las que cubren
+// toda la pantalla a propósito, como la pausa o el cierre, y de los objetos que el personaje pisa o lleva: la rama,
+// el nido, el bolsito y el pedacito de mapa). Al entrar o salir por un borde puede pasar por detrás de un botón
+// de la barra un instante: eso se anota «en movimiento» y no cuenta como falla.
+function capasSobrePersonajes() {
+  const R = el => el.getBoundingClientRect();
+  const corta = (a, b) => { const x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return x > 4 && y > 4 ? x * y : 0; };
+  const vis = el => { const r = R(el), cs = getComputedStyle(el); return r.width > 2 && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > .05; };
+  const esc = document.querySelector('#escena'); if (!esc) return [];
+  const re = R(esc), z = el => parseInt(getComputedStyle(el).zIndex) || 0;
+  const pjs = [...esc.querySelectorAll(':scope > .pj')].filter(vis);
+  const capas = [...esc.children, ...document.querySelectorAll('#controles .b, #acciones .b')].filter(c => !c.matches('.pj, .pichon, .fruto, .chispa, .confeti, .cuenta-b, #velo, .modal, .fin, .velo-pausa, .obj, .bolsito, .mapa-frag') && vis(c))
+    .filter(c => { const r = R(c); return r.width * r.height < re.width * re.height * .6; });
+  const prob = [];
+  pjs.forEach(p => { const zp = z(p), d = R(p.querySelector('.in') || p);
+    const cuerpo = { left: d.left + d.width * .16, right: d.right - d.width * .16, top: d.top + d.height * .05, bottom: d.bottom - d.height * .05 }, area = (cuerpo.right - cuerpo.left) * (cuerpo.bottom - cuerpo.top);
+    if (area <= 0) return;
+    capas.forEach(c => { if (c.parentElement === esc && z(c) <= zp) return;
+      if (corta(R(c), cuerpo) > area * .06) prob.push(`${(c.className.baseVal ?? c.className).split(' ')[0] || c.tagName.toLowerCase()} tapa a ${p.dataset.tipo === 'tata' ? 'Tatarendy' : 'Kapi'}${p.matches('.vuela, .camina') || p.getAnimations().some(x => x.playState === 'running' && /^(left|top)$/.test(x.transitionProperty || '')) ? ' (en movimiento)' : ''}`); }); });
+  return [...new Set(prob)];
 }
 
 (async () => {
@@ -67,6 +97,8 @@ function medirTapados() {
     const t0 = Date.now(); const nota = s => { pasos.push(`[${((Date.now() - t0) / 1000).toFixed(1)} s] ${s}`); };
     await page.goto(BASE + `modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-01&subs=0${LENTO ? '' : '&prueba'}`, { waitUntil: 'networkidle2' });
     const ev = (f, ...a) => page.evaluate(f, ...a);
+    // muestreo continuo de capas sobre los personajes
+    await ev(`window.__capas = {}; ${capasSobrePersonajes.toString()}; setInterval(() => { try { capasSobrePersonajes().forEach(t => { const k = (typeof S !== 'undefined' ? S.id : '?') + ': ' + t; window.__capas[k] = (window.__capas[k] || 0) + 1; }); } catch (e) {} }, 150);`);
     const pant = id => page.waitForFunction(id => typeof S !== 'undefined' && S.id === id, { timeout: 180000, polling: 100 }, id);
     const boton = async (q, clic = true) => { await page.waitForFunction(q => { const b = document.querySelector(`#acciones [data-boton="${q}"]`); return b && !b.disabled && b.style.display !== 'none' && !Voz.hablando; }, { timeout: 180000, polling: 100 }, q); if (clic) await ev(q => document.querySelector(`#acciones [data-boton="${q}"]`).click(), q); };
     const toca = (sel, i = 0) => ev((sel, i) => { const e = document.querySelectorAll(sel)[i]; if (!e) return false; e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); e.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; }, sel, i);
@@ -142,9 +174,11 @@ function medirTapados() {
     await pant('fin'); await ms(2500); await mide(); await foto('fin');
     nota('módulo terminado');
     const hechas = await ev(() => Estado.d.hechas.slice());
-    res.tamaños[eti] = { segundos: (Date.now() - t0) / 1000, hechas, giro, pantallas, pasos, errores: errs };
+    const capas = await ev(() => window.__capas);
+    res.tamaños[eti] = { segundos: (Date.now() - t0) / 1000, hechas, giro, pantallas, capas, pasos, errores: errs };
     errs.forEach(e => res.errores.push(`${eti}: ${e}`));
-    console.log(eti, 'hechas', hechas.join(','), 'giro', giro.ok ? 'ok' : JSON.stringify(giro), 'errores', errs.length, 'tapados', Object.entries(pantallas).filter(([, p]) => p.length).map(([k, p]) => k + ': ' + p.join('; ')).join(' | ') || 'ninguno');
+    console.log(eti, 'hechas', hechas.join(','), 'giro', giro.ok ? 'ok' : JSON.stringify(giro), 'errores', errs.length, 'tapados', Object.entries(pantallas).filter(([, p]) => p.length).map(([k, p]) => k + ': ' + p.join('; ')).join(' | ') || 'ninguno',
+      'capas sobre personajes', Object.keys(capas).filter(k => !/en movimiento\)$/.test(k) || !/^\S+ b tapa/.test(k)).join(' | ') || 'ninguna');
     await page.close();
   }
   fs.writeFileSync(path.join(OUT, LENTO ? 'juego-lento.json' : 'juego.json'), JSON.stringify(res, null, 1));

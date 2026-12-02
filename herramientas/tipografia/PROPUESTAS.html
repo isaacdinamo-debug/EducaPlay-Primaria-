@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tipografía del juego</title>
+<style>
+@font-face{font-family:"Andika Edu";font-weight:400;src:url(../../modulos/recursos-1g-m01/fuentes/andika-edu-400.woff2) format("woff2")}
+@font-face{font-family:"Andika Edu";font-weight:700;src:url(../../modulos/recursos-1g-m01/fuentes/andika-edu-700.woff2) format("woff2")}
+@font-face{font-family:"Baloo Sitio";font-weight:800;src:url(../../fuentes/baloo-2-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sitio";font-weight:700;src:url(../../fuentes/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:600;src:url(fuentes/fredoka-600.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:700;src:url(fuentes/fredoka-700.woff2) format("woff2")}
+@font-face{font-family:"Lexend Edu";font-weight:500;src:url(fuentes/lexend-500.woff2) format("woff2")}
+@font-face{font-family:"Lexend Edu";font-weight:700;src:url(fuentes/lexend-700.woff2) format("woff2")}
+@font-face{font-family:"Playpen";font-weight:500;src:url(fuentes/playpen-500.woff2) format("woff2")}
+@font-face{font-family:"Playpen";font-weight:700;src:url(fuentes/playpen-700.woff2) format("woff2")}
+@font-face{font-family:"Baloo2";font-weight:800;src:url(fuentes/baloo2-800.woff2) format("woff2")}
+@font-face{font-family:"Mali";font-weight:700;src:url(fuentes/mali-700.woff2) format("woff2")}
+@font-face{font-family:"Sniglet";font-weight:800;src:url(fuentes/sniglet-800.woff2) format("woff2")}
+@font-face{font-family:"Atkinson";font-weight:700;src:url(fuentes/atkinson-700.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:700;src:url(fuentes/nunito-700.woff2) format("woff2")}
+@font-face{font-family:"Grandstander";font-weight:700;src:url(fuentes/grandstander-700.woff2) format("woff2")}
+@font-face{font-family:"Quicksand";font-weight:700;src:url(fuentes/quicksand-700.woff2) format("woff2")}
+:root{--papel:#F7F1E3;--hoja:#FFFCF5;--tinta:#2B2A26;--suave:#6A5F50;--linea:#E0D3BA;--marco:#513322;--laguna:#2F5D50;--ceibo:#A3262A;--sol:#F6D27A;--ok:#3E6B2E}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 "Nunito Sitio",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo Sitio",system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,42px)} h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px} h3{font-size:20px}
+p{margin:.4em 0} a{color:var(--laguna)}
+code{font:13px ui-monospace,Menlo,monospace;background:#EFE5CF;padding:1px 5px;border-radius:5px}
+.envase{max-width:1440px;margin:0 auto;padding:0 16px}
+header.cab{padding:28px 0 8px}
+.pedido{font-size:18px;max-width:900px;color:var(--suave)}
+.pedido q{color:var(--tinta);font-style:italic}
+.reco{margin:18px 0 8px;background:var(--hoja);border:2px solid var(--laguna);border-radius:18px;padding:16px 20px;max-width:1000px}
+.reco b{color:var(--laguna)}
+section{padding:26px 0;border-top:2px solid var(--linea)}
+/* comparador */
+.controles{position:sticky;top:0;z-index:5;background:var(--papel);padding:10px 0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-bottom:2px solid var(--linea)}
+.grupo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grupo>span{font-weight:700;color:var(--suave);margin-right:4px;font-size:14px}
+.chip{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--marco);background:var(--hoja);color:var(--tinta);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--laguna);border-color:var(--laguna);color:#fff}
+.chip:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.grilla{display:grid;gap:16px;margin-top:16px}
+.grilla.h{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.grilla.v{grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr))}
+figure{margin:0;background:var(--hoja);border:2px solid var(--linea);border-radius:16px;padding:10px;min-width:0}
+figure.es-hoy{border-style:dashed}
+figcaption{font-weight:800;font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+figcaption small{font-weight:600;color:var(--suave);font-size:12px;text-align:right}
+.marco{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#E8E9D4;border:2px solid #cdbf9f}
+.marco.h{aspect-ratio:844/390} .marco.v{aspect-ratio:390/844}
+.marco img{display:block;width:100%;height:100%;object-fit:cover}
+.marco iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.aviso{font-size:14px;color:var(--suave)}
+.aviso.mal{color:var(--ceibo);font-weight:700}
+/* direcciones */
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,640px),1fr));gap:20px}
+.dir{background:var(--hoja);border:2px solid var(--linea);border-radius:20px;padding:18px 20px;min-width:0}
+.dir h3{font-size:24px}
+.lema{color:var(--suave);font-weight:700;margin:2px 0 10px}
+.peso{display:inline-block;background:#EFE5CF;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}
+.dir dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:12px 0}
+.dir dt{font-weight:800}
+.dir dd{margin:0}
+.contraste{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.contraste td{padding:4px 6px;border-top:1px solid var(--linea)}
+.contraste .m{width:46px;height:24px;border-radius:6px;display:grid;place-items:center;font-weight:800;border:1px solid #0002}
+.ok{color:var(--ok);font-weight:800}
+.muestras{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:14px;background:#E8E9D4}
+.barra{display:flex;gap:10px;align-items:center;padding:8px 10px;background:#F5EEDC;border-bottom:3px solid #D9C4A0;border-radius:10px;width:100%}
+.barra .tt{flex:1;font-weight:800;font-size:18px;text-align:center}
+.madera{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:12px 15px 12px 16px;border:3px solid #513322;color:#F5EEDC;font-size:18px;
+  background:linear-gradient(180deg,#7d9461,#617944);box-shadow:inset 0 3px 0 #ffffff45,0 4px 0 #986139,0 6px 0 #513322}
+.madera svg{width:20px;height:20px}
+.espec{font-size:44px;line-height:1.1;letter-spacing:.02em}
+/* candidatas */
+.tabla{width:100%;border-collapse:collapse;background:var(--hoja);border-radius:14px;overflow:hidden}
+.tabla th,.tabla td{padding:8px 10px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:middle}
+.tabla th{background:#EFE5CF;font-size:14px}
+.tabla .glifos{font-size:34px;line-height:1.1;white-space:nowrap}
+.tabla .frase{font-size:20px;white-space:nowrap}
+.si{color:var(--ok);font-weight:800}.no{color:var(--ceibo);font-weight:800}
+.desplaza{overflow-x:auto;border-radius:14px;border:2px solid var(--linea)}
+.relev td:first-child{font-weight:700}
+ol li,ul li{margin:.25em 0}
+/* modo captura: un solo iframe a pantalla completa */
+html.captura,html.captura body{margin:0;height:100%;overflow:hidden;background:#000}
+html.captura #pagina{display:none}
+html.captura iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+@media (max-width:600px){.espec{font-size:34px}.tabla .glifos{font-size:26px}}
+</style>
+<script src="direcciones.js"></script>
+<script>
+/* Recomendación (aparte, para editarla sin tocar el resto). */
+var RECO = '<b>Recomendación: A · Cartel de madera.</b> Lo «básico» de hoy no es Andika: es el uso. Un solo peso, la misma caja crema para todo, consigna chica en el celular parado y nada que diga qué palabra importa. A cambia eso sin tocar la letra que ya aprobaron los docentes (4 abierto, 7 con barra) y sin sumar peso dentro del sitio: los títulos y nombres pasan a Baloo 2 800, que el sitio ya tiene en caché, así el chico ve la misma letra en la barra Mapa / Para casa y en el juego. El cartel de madera con clavos usa el canto y la sombra de los botones de madera del sitio, y la palabra clave va en rojo ceibo con subrayado sol.<br><br><b>Si se quiere un cambio más visible:</b> B (nube + Fredoka) es la más alegre y la de mayor contraste, pero los números de Fredoka no siguen la grafía escolar. C (Lexend) es la más liviana si reemplaza a Andika en todo, aunque cambia la letra que los chicos ya conocen. D (Playpen) es la más «de cuaderno», pero suma 50 KB. En las cuatro conviene adoptar la base común: consigna más grande (sobre todo parada), palabra clave marcada y nombres de botones un poco más grandes.';
+</script>
+</head>
+<body>
+<script>
+/* ?captura=DIR,PANTALLA → el juego solo, a pantalla completa, con la dirección aplicada (lo usa capturar.js). */
+const QS=new URLSearchParams(location.search);
+const JUEGO='../../modulos/1G-M01-tesoros-en-el-ibera.html?prueba&marco=descubrir&subs=1';
+if(QS.has('captura')){
+  document.documentElement.classList.add('captura');
+  const [dir,pant]=QS.get('captura').split(',');
+  const f=document.createElement('iframe'); f.src=JUEGO; f.title='Juego'; document.body.appendChild(f);
+  f.onload=async()=>{ try{ f.contentWindow.localStorage.clear(); }catch(e){}
+    TIPO.aplicar(f.contentWindow,dir); await TIPO.preparar(f.contentWindow,pant); TIPO.aplicar(f.contentWindow,dir);
+    await f.contentWindow.document.fonts.ready; window.__listo=true; };
+}
+</script>
+<div class="envase" id="pagina">
+
+<header class="cab">
+  <h1>Tipografía del juego: cuatro direcciones</h1>
+  <p class="pedido">Pedido de Isaac sobre el globo de consigna (<q>Elegí las tarjetas iguales.</q>): <q>Me gustaría ver alternativas de tipografía o del uso de la tipografía porque me parece muy básico</q>. Cada dirección está aplicada sobre el juego real (1G-M01, Tesoros en el Iberá), al lado de cómo está hoy. Nada de esto está integrado.</p>
+  <div class="reco" id="reco"></div>
+</header>
+
+<section id="comparar">
+  <h2>Comparar sobre pantallas del juego</h2>
+  <div class="controles" role="group" aria-label="Qué mostrar">
+    <div class="grupo" id="g-pant"><span>Pantalla</span></div>
+    <div class="grupo" id="g-ori"><span>Celular</span></div>
+    <div class="grupo" id="g-modo"><span>Ver</span></div>
+  </div>
+  <p class="aviso" id="aviso-modo"></p>
+  <div class="grilla h" id="grilla"></div>
+</section>
+
+<section id="direcciones">
+  <h2>Las cuatro direcciones, una por una</h2>
+  <p>Las cuatro comparten una base: consigna más grande (34 px en el escenario acostado, 46 px parado; hoy 30 en los dos, que en un celular parado queda en unos 13 px reales), la palabra clave marcada, un parlante pegado al globo que hace lo mismo que VOZ, y los nombres de los botones de 14 a 17 px (21 parado). Lo que cambia es la forma del globo, las fuentes y cómo se marca la clave.</p>
+  <div class="dirs" id="dirs"></div>
+</section>
+
+<section id="relevamiento">
+  <h2>Qué se usa hoy</h2>
+  <div class="desplaza"><table class="tabla relev">
+    <thead><tr><th>Dónde</th><th>Fuente y peso</th><th>Tamaño (escenario 1280 × 560)</th><th>Carga</th></tr></thead>
+    <tbody>
+      <tr><td>Juego: consigna</td><td>Andika Edu 400, globo crema #FFFBF2 con borde arena</td><td>30 px (también parado)</td><td rowspan="6"><code>modulos/recursos-1g-m01/fuentes/andika-edu-400.woff2</code> 17,0 KB y <code>-700</code> 17,2 KB. Andika (SIL OFL) recortada a ASCII + Latin-1 + comillas y rayas (208 caracteres), con los dígitos cambiados a la grafía escolar: 4 abierto, 7 con barra, 9 de asta recta. Con hinting.</td></tr>
+      <tr><td>Juego: título de actividad, final, cartel</td><td>Andika Edu 700</td><td>44 px (final 56)</td></tr>
+      <tr><td>Juego: nombres de botones (PAUSAR, SONIDO, VOZ, AYUDA, CONTINUAR, LISTO, REINICIAR)</td><td>Andika Edu 700, mayúsculas, píldora crema</td><td>14 px (16 en los grandes)</td></tr>
+      <tr><td>Juego: números (serie de la actividad 5, tarjetas)</td><td>Andika Edu 700 (en las tarjetas, texto SVG)</td><td>48 px en la serie</td></tr>
+      <tr><td>Juego: subtítulos</td><td>Andika Edu 400, negrita para lo dicho</td><td>24 px</td></tr>
+      <tr><td>Juego: portada, pausa, modales</td><td>Andika Edu 400 y 700 (el <code>font-weight:800</code> de algunos títulos cae en 700)</td><td>19 a 64 px</td></tr>
+      <tr><td>Sitio: barra Mapa / Para casa, títulos, botones</td><td>Baloo 2 800 (y 700)</td><td>barra 1,1 a 1,45 rem</td><td rowspan="2"><code>fuentes/</code>: Baloo 2 700 (17,6 KB) y 800 (16,8 KB); Nunito 400, 600, 700, 800 (13,2 a 13,3 KB cada una). Subconjunto <q>latin</q> de Fontsource, sin rasgos alternativos (Nunito queda con «a» de dos pisos).</td></tr>
+      <tr><td>Sitio: textos y subtítulos</td><td>Nunito 600 y 700</td><td>17 px base</td></tr>
+    </tbody></table></div>
+  <p class="aviso">Juego y sitio ya no comparten fuente: el chico ve Baloo 2 en la barra de arriba y Andika en el juego.</p>
+</section>
+
+<section id="candidatas">
+  <h2>Candidatas evaluadas</h2>
+  <p>Condición para el chico de 1.º: «a» y «g» de un piso, 1 distinto de 7 y de l/I, 6 y 9 que no se confundan, imprenta clara. Pesos medidos con el mismo recorte que Andika Edu (ASCII + Latin-1), en woff2 y sin hinting.</p>
+  <div class="desplaza"><table class="tabla" id="tabla-cand"></table></div>
+</section>
+
+<section id="notas">
+  <h2>Cómo se armó y cómo seguir</h2>
+  <ul>
+    <li>Las capturas son del juego real con <code>?prueba&amp;marco=descubrir</code> en un celular de 844 × 390 (acostado) y 390 × 844 (parado). Se regeneran con <code>node herramientas/tipografia/capturar.js</code> (con un servidor local y puppeteer-core; ver el encabezado del script).</li>
+    <li>«En vivo» carga cinco veces el juego en esta página y le inyecta cada dirección (<code>direcciones.js</code>). Necesita abrir la página por http (por ejemplo <code>python3 -m http.server</code> en la raíz del sitio); con <code>file://</code> sólo se ven las capturas.</li>
+    <li>Las fuentes candidatas están en <code>herramientas/tipografia/fuentes/</code> y se rearman con <code>armar_fuentes.py</code>. El juego no las carga.</li>
+    <li>Problemas de hoy que aparecieron al capturar (no son de tipografía, pero conviene arreglarlos junto): en P5-01 la fila de números queda debajo de la consigna; en el final parado, el título queda tapado por PAUSAR y SONIDO, y los nombres REINICIAR y VOLVER AL MAPA se pisan. Las direcciones corrigen los dos primeros (bajan la serie y el bloque del final); el tercero sigue igual en todas. Parado, el globo más grande roza la primera fila de tarjetas de P3-02: al integrar, bajar la mesa unos 20 px.</li>
+    <li>El parlante pegado al globo repite lo que hace VOZ. En la Fase A (G-2) se decidió un solo parlante; si se adopta, conviene que el de la semilla VOZ siga siendo el principal y el del globo sea el mismo botón movido, no uno más.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+if(!QS.has('captura')){
+const D=TIPO.DIRECCIONES, ORDEN=['hoy','A','B','C','D'];
+const PANT=[['P1-01','P1-01 · título y subtítulo'],['P2-02','P2-02 · «Elegí tantos frutos…»'],['P3-02','P3-02 · tarjetas'],['P5-01n','P5-01 · números'],['fin','Final · botones']];
+const estado={pant:'P3-02',ori:'h',modo:'capturas'};
+try{ Object.assign(estado, JSON.parse(localStorage.getItem('tipo-propuestas')||'{}')); }catch(e){}
+const enHttp=location.protocol.startsWith('http');
+if(!enHttp) estado.modo='capturas';
+
+function chips(id, opciones, clave){
+  const g=document.getElementById(id);
+  opciones.forEach(([v,t])=>{ const b=document.createElement('button'); b.className='chip'; b.textContent=t; b.dataset.v=v;
+    b.onclick=()=>{ estado[clave]=v; try{ localStorage.setItem('tipo-propuestas',JSON.stringify(estado)); }catch(e){} pintar(); }; g.appendChild(b); });
+}
+chips('g-pant',PANT,'pant');
+chips('g-ori',[['h','Acostado'],['v','Parado']],'ori');
+chips('g-modo',[['capturas','Capturas'],['vivo','En vivo']],'modo');
+
+function encajar(f, marco){ const W=estado.ori==='h'?844:390, H=estado.ori==='h'?390:844; f.width=W; f.height=H; f.style.width=W+'px'; f.style.height=H+'px';
+  const s=marco.clientWidth/W; f.style.transform=`scale(${s})`; }
+function pintar(){
+  document.querySelectorAll('.controles .chip').forEach(b=>{ const k=b.parentNode.id.slice(2); const m={pant:'pant',ori:'ori',modo:'modo'}[k]; b.setAttribute('aria-pressed', estado[m]===b.dataset.v); });
+  const av=document.getElementById('aviso-modo');
+  av.className='aviso'+(estado.modo==='vivo'&&!enHttp?' mal':'');
+  av.textContent = estado.modo==='vivo' ? (enHttp?'En vivo: el juego real, llevado a la pantalla elegida, con cada dirección inyectada. Tarda unos segundos en acomodarse.':'Para verlo en vivo abrí la página por http (python3 -m http.server en la raíz del sitio).')
+                                        : 'Capturas del juego real con cada dirección aplicada. «En vivo» carga el juego en cada cuadro.';
+  const g=document.getElementById('grilla'); g.className='grilla '+estado.ori; g.innerHTML='';
+  for(const k of ORDEN){
+    const fig=document.createElement('figure'); if(k==='hoy') fig.className='es-hoy';
+    fig.innerHTML=`<figcaption>${D[k].nombre}<small>${k==='hoy'?'Andika Edu':(D[k].kb?('+'+String(D[k].kb).replace('.',',')+' KB'):'')}</small></figcaption><div class="marco ${estado.ori}"></div>`;
+    const m=fig.querySelector('.marco'); g.appendChild(fig);
+    if(estado.modo==='vivo' && enHttp){
+      const f=document.createElement('iframe'); f.title=`${D[k].nombre}, ${estado.pant}`; f.src=JUEGO+'&_='+k; f.loading='lazy'; m.appendChild(f); encajar(f,m);
+      const pant=estado.pant;
+      f.onload=async()=>{ TIPO.aplicar(f.contentWindow,k); await TIPO.preparar(f.contentWindow,pant); TIPO.aplicar(f.contentWindow,k); };
+    } else {
+      m.innerHTML=`<img alt="${D[k].nombre}: ${estado.pant}, ${estado.ori==='h'?'acostado':'parado'}" loading="lazy" src="capturas/${k}-${estado.pant}-${estado.ori}.webp">`;
+    }
+  }
+}
+addEventListener('resize',()=>document.querySelectorAll('#grilla iframe').forEach(f=>encajar(f,f.parentNode)));
+pintar();
+
+/* contraste WCAG calculado de los colores de cada dirección */
+function lum(h){ const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; }
+function contraste(a,b){ const x=lum(a),y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); }
+const ICO={mapa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+ casa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>'};
+const FAM={hoy:['"Andika Edu"',700,'"Andika Edu"',400,'"Andika Edu"'],A:['"Baloo Sitio"',800,'"Andika Edu"',700,'"Andika Edu"'],B:['Fredoka',700,'"Andika Edu"',400,'Fredoka'],C:['"Lexend Edu"',700,'"Lexend Edu"',500,'"Lexend Edu"'],D:['Playpen',700,'Playpen',500,'"Andika Edu"']};
+const TRAT={
+ A:{consigna:'Tablón de madera clara con vetas, borde marrón y dos clavos, el mismo canto y sombra que los botones de madera del sitio. Andika Edu 700 en marrón oscuro. Parlante en una perilla dorada a la izquierda.',
+    clave:'La palabra clave en rojo ceibo oscuro con un subrayado grueso amarillo sol.',
+    titulos:'Baloo 2 800 (la de la barra del sitio), crema con trazo marrón y sombra: letras de cartel pintado, sin caja.',
+    botones:'Nombres en Baloo 2 800, mayúsculas espaciadas, en una tablita de madera clara.',
+    numeros:'Andika Edu 700 (grafía escolar acordada) en fichas de madera; la elegida en verde laguna.'},
+ B:{consigna:'Nube blanca con lóbulos y borde celeste agua, con dos burbujitas que bajan hacia la escena. Frase en Andika Edu 400 sobre blanco (el mayor contraste de las cuatro). Parlante en un círculo verde laguna.',
+    clave:'La palabra clave cambia a Fredoka 700, un 12 % más grande y en verde laguna: la palabra «pesa» más sin cambiar de color de fondo.',
+    titulos:'Fredoka 700 verde laguna en una nube-píldora blanca.',
+    botones:'Fredoka 600 verde laguna sobre blanco.',
+    numeros:'Fredoka 700 en fichas redondas. Ojo: el 7 sin barra y el 4 cerrado no siguen la grafía escolar de Andika Edu.'},
+ C:{consigna:'Hoja de camalote verde clara con tallo, en forma de hoja (dos puntas redondeadas y dos rectas). Lexend 500 con «a» y «g» de un piso (ss01), pensada para lectura fluida.',
+    clave:'Resaltador amarillo sol debajo de la palabra clave, en Lexend 700.',
+    titulos:'Lexend 700 verde oscuro en la misma hoja.',
+    botones:'Lexend 700 crema sobre verde camalote.',
+    numeros:'Lexend 700 en fichas con forma de hoja. El 7 sin barra y el 4 cerrado; el 1 tiene bandera.'},
+ D:{consigna:'Hoja de cuaderno con margen rojo y una cinta de papel arriba, levemente torcida, como los papelitos de las tarjetas de la actividad 3. Playpen Sans 500: imprenta escrita a mano, hecha para quien aprende a leer y escribir.',
+    clave:'Un círculo rojo hecho a mano alrededor de la palabra clave, como lo haría la maestra.',
+    titulos:'Playpen 700 rojo ceibo con subrayado ondulado ámbar.',
+    botones:'Playpen 700 en etiquetas de papel apenas torcidas.',
+    numeros:'Andika Edu 700 (grafía escolar) en papelitos, cada uno un poco torcido.'}};
+const dirs=document.getElementById('dirs');
+for(const k of ['A','B','C','D']){
+  const d=D[k], f=FAM[k], t=TRAT[k];
+  const filas=d.pares.map(([n,a,b])=>{ const c=contraste(a,b); return `<tr><td><span class="m" style="color:${a};background:${b}">Aa</span></td><td>${n}</td><td><b>${c.toFixed(1)}:1</b></td><td class="${c>=4.5?'ok':''}">${c>=7?'AAA':c>=4.5?'AA':'AA grande'}</td></tr>`; }).join('');
+  dirs.insertAdjacentHTML('beforeend',`<article class="dir" id="dir-${k}">
+   <h3>${d.nombre}</h3><p class="lema">${d.lema}</p><span class="peso">${d.kbNota}</span>
+   <dl><dt>Consigna</dt><dd>${t.consigna}</dd><dt>Palabra clave</dt><dd>${t.clave}</dd><dt>Títulos</dt><dd>${t.titulos}</dd><dt>Botones</dt><dd>${t.botones}</dd><dt>Números</dt><dd>${t.numeros}</dd></dl>
+   <table class="contraste" aria-label="Contraste">${filas}</table>
+   <div class="muestras">
+     <div class="barra" style="font-family:${f[0]};font-weight:${f[1]}"><span class="madera">${ICO.mapa}Mapa</span><span class="tt">Tesoros en el Iberá</span><span class="madera">${ICO.casa}Para casa</span></div>
+     <span class="espec" style="font-family:${f[4]};font-weight:700">1 7 4 6 9 0</span>
+     <span class="espec" style="font-family:${f[2]};font-weight:${f[3]};${k==='C'?'font-feature-settings:\'ss01\'':''}">ag Il</span>
+   </div>
+   <p class="aviso">Barra del sitio (réplica) con la fuente de títulos de esta dirección; números y letras de muestra.</p>
+  </article>`);
+}
+
+/* tabla de candidatas */
+const CAND=[
+ ['Andika Edu (hoy)','"Andika Edu"',700,'',33.9,true,true,'Sí: 7 con barra, 4 abierto','Hecha para alfabetización; ya validada con los docentes. Neutra: «básica» es el uso, no la letra.','Se queda para leer (A, B, D)'],
+ ['Fredoka','Fredoka',700,'',14.7,true,true,'1 con bandera; 7 y 4 comunes','Redonda y alegre, muy legible en grande; en texto largo se empasta.','Títulos, números y clave (B)'],
+ ['Lexend (ss01)','"Lexend Edu"',700,"font-feature-settings:'ss01'",12.1,true,true,'1 con bandera, I con serifas','Diseñada para lectura fluida; con ss01 tiene «a» y «g» de un piso. Liviana.','Todo (C)'],
+ ['Playpen Sans','Playpen',700,'',25.2,true,true,'1 con bandera; 4 cerrado','Imprenta de mano hecha para aprender a escribir (TypeTogether para Google).','Todo menos números (D)'],
+ ['Baloo 2 800','Baloo2',800,'',15.7,true,true,'1 con bandera; 7 común','Ya está en el sitio. Pesada para frases; buena para nombres.','Títulos y botones (A)'],
+ ['Mali','Mali',700,'',15.1,true,true,'Sí: 7 con barra','Manuscrita infantil, simpática; el trazo irregular cansa en consignas largas.','Alternativa a D'],
+ ['Grandstander (ss01)','Grandstander',700,"font-feature-settings:'ss01'",20.4,true,true,'Sí','Muy de juguete; letras desparejas para quien recién arranca.','Descartada'],
+ ['Quicksand (ss01)','Quicksand',700,"font-feature-settings:'ss01'",12.5,true,true,'1 y l muy parecidos','Fina y geométrica; poco cuerpo sobre el fondo del estero.','Descartada'],
+ ['Nunito (ss01)','Nunito',700,"font-feature-settings:'ss01'",12.9,true,true,'Sí','La del sitio, pero la de Fontsource no trae ss01: habría que rearmarla.','Posible para el sitio'],
+ ['Sniglet','Sniglet',800,'',16.4,true,true,'I, l y 1 casi iguales','Demasiado gorda: las letras se tocan.','Descartada'],
+ ['Atkinson Hyperlegible','Atkinson',700,'',9.7,false,true,'Sí, 0 con barra','Excelente para baja visión, pero «a» de dos pisos.','Descartada'],
+];
+document.getElementById('tabla-cand').innerHTML='<thead><tr><th>Fuente</th><th>a g · 1 7 · 6 9 · I l</th><th>Frase</th><th>a/g un piso</th><th>Números</th><th>Peso (1 peso)</th><th>Lectura</th><th>Uso</th></tr></thead><tbody>'+
+ CAND.map(([n,fam,w,ft,kb,a,g,num,nota,uso])=>`<tr><td><b>${n}</b></td><td class="glifos" style="font-family:${fam};font-weight:${w};${ft}">ag 17 69 Il</td><td class="frase" style="font-family:${fam};font-weight:${w};${ft}">Elegí las tarjetas iguales.</td><td class="${a&&g?'si':'no'}">${a&&g?'Sí':'No'}</td><td>${num}</td><td>${String(kb).replace('.',',')} KB${n.includes('hoy')?' (2 pesos)':''}</td><td>${nota}</td><td>${uso}</td></tr>`).join('')+'</tbody>';
+
+document.getElementById('reco').innerHTML=RECO;
+}
+</script>
+</body>
+</html>

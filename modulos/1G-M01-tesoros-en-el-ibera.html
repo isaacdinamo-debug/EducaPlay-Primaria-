@@ -182,7 +182,10 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
 .tarjeta>svg{padding:14px 8px 6px}
 .tarjeta.sel{border:0;box-shadow:none;filter:drop-shadow(0 0 5px #F6D27A) drop-shadow(0 0 4px #E2A92B) drop-shadow(0 5px 0 rgba(107,78,55,.28))}
 .tarjeta.suelta{cursor:default;pointer-events:none;z-index:11}
-.velo-tarjetas{position:absolute;left:432px;top:92px;width:416px;height:398px;border-radius:34px;background:rgba(255,251,242,.62);z-index:9;pointer-events:none}
+.velo-tarjetas{position:absolute;left:432px;top:108px;width:416px;height:382px;border-radius:34px;background:rgba(255,251,242,.62);z-index:5;pointer-events:none}
+/* pedido de Isaac (2/12, «se pisa ese recuadro»): el velo va debajo de los personajes (z 6) y Tatarendy en vuelo
+   pasa por encima de carteles, consignas y tarjetas (antes el velo le tapaba la cabeza al llegar en P3-02) */
+.pj.vuela{z-index:17}
 .hoja-papel{position:relative;background:url(recursos-1g-m01/img/mensaje.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 5px 0 rgba(107,78,55,.25))}
 .hoja-papel svg{position:absolute;inset:12% 8% 6%;width:84%;height:82%}
 .bolsito{position:absolute;z-index:13;pointer-events:none;transform:translate(-50%,-50%) scale(.3);transform-origin:50% 72%;opacity:0;transition:left .45s ease-out,top .45s ease-out,transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s}
@@ -433,19 +436,28 @@ html.retrato .portada-t{top:150px}
 html.retrato .portada-t h2{font-size:58px}
 html.retrato .serie{top:236px;flex-wrap:wrap;width:430px;justify-content:center;row-gap:12px}
 html:not(.retrato) .serie{top:112px}
-html.retrato .panel{width:600px!important;height:auto!important;max-height:800px;top:140px!important;padding:8px 6px!important}
-html.retrato .panel .imgs{flex-direction:column;gap:14px!important}
+html.retrato .panel{width:600px!important;height:auto!important;max-height:800px;top:112px!important;padding:8px 6px!important}
+html.retrato .panel .imgs{flex-direction:column;gap:6px!important}   /* 2/12: la hoja de P4-02 ya no le llega a la cabeza a Kapi */
 html.retrato .panel .imgs>span{transform:rotate(90deg);line-height:1}
 #escena.sin-trans,#escena.sin-trans *{transition:none!important}
-html.retrato .velo-tarjetas{width:396px;height:470px}
+html.retrato .velo-tarjetas{width:396px;height:430px}
 .velo-tarjetas.cinco{width:628px}
-html.retrato .velo-tarjetas.cinco{width:396px;height:596px}
+html.retrato .velo-tarjetas.cinco{width:396px;height:556px}
 /* controles en vertical: todo lo que se toca queda abajo, al alcance del pulgar (maqueta) */
 html.retrato .c-oir{top:auto;right:auto;left:calc(50% - var(--boton)/2);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
 html.retrato .slot-centro{top:calc(46% - var(--accion)/2)}
 html.retrato .slot-centro2{top:calc(46% - var(--boton)/2)}
 html.retrato .slot-abajo{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 70px)}
 html.retrato .slot-abajo2{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 70px + (var(--accion) - var(--boton))/2)}
+/* pedido de Isaac (2/12): en vertical nada se pisa. LISTO / CONTINUAR / VOLVER suben como AYUDA y VOZ y llevan el
+   nombre debajo, alineado a su borde derecho (antes el nombre al costado caía sobre VOZ); al final, REINICIAR y
+   VOLVER AL MAPA se separan (antes se tocaban los nombres); el cartel «¡Módulo completado!» baja de la botonera. */
+html.retrato .slot-der{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
+html.retrato .slot-der .etq{top:calc(100% + 7px);left:auto;right:-6px;translate:0 0}
+html.retrato #acciones:has(.slot-abajo2) .slot-abajo{left:calc(27% - var(--boton)/2)}
+html.retrato #acciones:has(.slot-abajo2) .slot-abajo2{left:calc(71% - var(--boton)/2)}
+html.retrato .fin{padding-top:150px!important}
+html.retrato .fin p{text-align:center;margin:0 16px}
 
 
 
@@ -2183,13 +2195,13 @@ const MAZOS_A3 = [
   { n:6, ok:[0,2,3,4], cartas:[{t:'dado',n:6},{t:'fruta',n:5},{t:'num',n:6},{t:'fruta',n:6},{t:'numerada',n:6}] },
   { n:7, ok:[1,2,3], cartas:[{t:'num',n:7,espejo:true},{t:'dado',n:7},{t:'fruta',n:7},{t:'num',n:7}] }
 ];
-const GRILLA_A3_V = [[147,290],[343,290],[147,510],[343,510]];   // Fase B: 2×2 al centro del celular parado
-const GRILLA_A3_5 = [[356,130],[562,130],[768,130],[459,324],[665,324]], GRILLA_A3_5V = [[147,280],[343,280],[147,470],[343,470],[245,660]];   // mazo de 5 tarjetas
+const GRILLA_A3_V = [[147,330],[343,330],[147,550],[343,550]];   // Fase B: 2×2 al centro del celular parado
+const GRILLA_A3_5 = [[356,130],[562,130],[768,130],[459,324],[665,324]], GRILLA_A3_5V = [[147,320],[343,320],[147,510],[343,510],[245,700]];   // mazo de 5 tarjetas
 const GRILLA_A3 = [[462,130],[668,130],[462,324],[668,324]];   // Fase A: 26 px más abajo, la consigna bajó para dejar lugar a las huellas;   // etapa 3 (C4): terminan antes del subtítulo
 
 PANTALLAS['P3-02'] = async (turno, o={})=>{
   escena().innerHTML = fondo('dia',{extra: laguna(1130,512,150,36)+juncos(1050,478,.8)+juncos(40,480,.7)+pasto(90,560)+pasto(900,560)});
-  const velo=colocar(crear('', null, null, 'velo-tarjetas'), 432, 92, [122,266]);   // etapa 3 (C1): el fondo se apaga detrás de los mensajes
+  const velo=colocar(crear('', null, null, 'velo-tarjetas'), 432, 108, [122,306]);   // etapa 3 (C1): el fondo se apaga detrás de los mensajes
   const kapi = personaje('kapi',180,545,{expr:'neutral', v:[110,1040]});
   let tata=null, mazo=Math.min(1,Math.max(0,(o.mazo||1)-1)), bloqueo=true, tarjetas=[];
   const CONS = 'Elegí las tarjetas iguales.';   // cambios 2/12 (10)
@@ -2199,7 +2211,7 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
   function montar(){
     tarjetas.forEach(t=>t.el.remove()); tarjetas=[];
     const cinco=MAZOS_A3[mazo].cartas.length===5, G=cinco?GRILLA_A3_5:GRILLA_A3, GV=cinco?GRILLA_A3_5V:GRILLA_A3_V;
-    velo.classList.toggle('cinco',cinco); colocar(velo, cinco?326:432, 92, [122,266]);
+    velo.classList.toggle('cinco',cinco); colocar(velo, cinco?326:432, 108, [122,306]);
     MAZOS_A3[mazo].cartas.forEach((c,i)=>{
       const el=document.createElement('div'); el.className='tarjeta'; colocar(el, ...G[i], GV[i]);
       el.innerHTML=`<svg viewBox="0 0 160 200">${caraTarjeta(c)}</svg><div class="tilde">${IC.ok}</div>`;
