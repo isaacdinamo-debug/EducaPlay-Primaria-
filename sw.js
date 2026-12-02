@@ -7,7 +7,7 @@
      se actualiza desde la red para la próxima vez.
    - Cuando la actividad 1 ya se puede jugar, el juego pide «precargar»: se baja en segundo plano el
      resto del módulo (lista en modulos/recursos-1g-m01/precarga.json, ver herramientas/generar_precarga.py). */
-const VERSION = 'educaplay-cambios-2-12-3';   // cambios de los docentes del 2/12: módulo 1 como la referencia, ceibo, pindó y voces
+const VERSION = 'educaplay-cambios-2-12-4';   // cambios de los docentes del 2/12: módulo 1 como la referencia, ceibo, pindó y voces
 const CACHE = VERSION;
 const LISTO = '/__educaplay/precarga-modulo-1-lista';
 

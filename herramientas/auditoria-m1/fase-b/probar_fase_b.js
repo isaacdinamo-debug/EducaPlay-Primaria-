@@ -12,7 +12,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const LENTO = process.argv.includes('lento');
 const dormir = ms => new Promise(r => setTimeout(r, ms));
-const TAM = LENTO ? [[390, 844]] : [[390, 844], [844, 390], [768, 1024], [1024, 768], [1366, 768]];
+const TAM = LENTO ? [[390, 844]] : [[390, 844], [844, 390], [768, 1024], [1024, 768], [1366, 768], [375, 667], [360, 640]];   // 2/12: + celulares chicos (iPhone SE, Android)
 
 // medición dentro de la página: qué se tapa con qué (en px reales)
 function medirTapados() {
@@ -55,6 +55,9 @@ function medirTapados() {
   const caja = b => { const r = R(b), e = b.querySelector('.etq'); if (!e || !vis(e)) return r; const q = R(e); return { left: Math.min(r.left, q.left), right: Math.max(r.right, q.right), top: Math.min(r.top, q.top), bottom: Math.max(r.bottom, q.bottom) }; };
   const todos = [...document.querySelectorAll('#controles>.b, #acciones .b')].filter(vis);
   for (let i = 0; i < todos.length; i++) for (let j = i + 1; j < todos.length; j++) if (corta(caja(todos[i]), caja(todos[j])) > 0) prob.push(`${todos[i].getAttribute('aria-label') || todos[i].dataset.boton} se pisa con ${todos[j].getAttribute('aria-label') || todos[j].dataset.boton}`);
+  // los botones (con su nombre) tampoco tapan textos ni carteles: consigna, título, hojas del repaso, serie de números, cierre
+  const textos = [...document.querySelectorAll('#escena .consigna, #escena .titulo-act, #escena .panel, #escena .serie, #escena .cartel-fin, #escena .fin h2, #escena .fin p, #escena .portada-t')].filter(vis);
+  textos.forEach(t => todos.forEach(b => { if (corta(caja(b), R(t)) > 0) prob.push(`${b.getAttribute('aria-label') || b.dataset.boton} sobre ${t.matches('.fin h2, .fin p') ? 'cierre' : t.className.split(' ')[0]}`); }));
   const cons = document.querySelector('#escena .consigna');
   if (cons && vis(cons)) [...document.querySelectorAll('#escena .velo-tarjetas, #escena .tarjeta:not(.suelta), #escena .panel')].filter(vis).forEach(t => { if (corta(R(cons), R(t)) > 0) prob.push(`consigna sobre ${t.className.split(' ')[0]}`); });
   // lo jugable tiene que estar adentro de la pantalla
@@ -83,7 +86,8 @@ function capasSobrePersonajes() {
     const cuerpo = { left: d.left + d.width * .16, right: d.right - d.width * .16, top: d.top + d.height * .05, bottom: d.bottom - d.height * .05 }, area = (cuerpo.right - cuerpo.left) * (cuerpo.bottom - cuerpo.top);
     if (area <= 0) return;
     capas.forEach(c => { if (c.parentElement === esc && z(c) <= zp) return;
-      if (corta(R(c), cuerpo) > area * .06) prob.push(`${(c.className.baseVal ?? c.className).split(' ')[0] || c.tagName.toLowerCase()} tapa a ${p.dataset.tipo === 'tata' ? 'Tatarendy' : 'Kapi'}${p.matches('.vuela, .camina') || p.getAnimations().some(x => x.playState === 'running' && /^(left|top)$/.test(x.transitionProperty || '')) ? ' (en movimiento)' : ''}`); }); });
+      const cajaC = c.matches('.b') && c.querySelector('.etq') ? [R(c), R(c.querySelector('.etq'))] : [R(c)];   // el botón y su nombre
+      if (cajaC.some(q => corta(q, cuerpo) > area * .06)) prob.push(`${(c.className.baseVal ?? c.className).split(' ')[0] || c.tagName.toLowerCase()} tapa a ${p.dataset.tipo === 'tata' ? 'Tatarendy' : 'Kapi'}${p.matches('.vuela, .camina') || p.getAnimations().some(x => x.playState === 'running' && /^(left|top)$/.test(x.transitionProperty || '')) ? ' (en movimiento)' : ''}`); }); });
   return [...new Set(prob)];
 }
 

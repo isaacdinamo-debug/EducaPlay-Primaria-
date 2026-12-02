@@ -436,7 +436,9 @@ html.retrato .portada-t{top:150px}
 html.retrato .portada-t h2{font-size:58px}
 html.retrato .serie{top:236px;flex-wrap:wrap;width:430px;justify-content:center;row-gap:12px}
 html:not(.retrato) .serie{top:112px}
-html.retrato .panel{width:600px!important;height:auto!important;max-height:800px;top:112px!important;padding:8px 6px!important}
+html.barra-encima:not(.retrato) .serie{top:max(112px, var(--bajo))}
+html.barra-encima:not(.retrato) .panel{width:min(980px, calc(1280px - 2*var(--barra)))}
+html.retrato .panel{width:600px!important;height:auto!important;max-height:800px;top:max(112px, var(--bajo))!important;scale:var(--hoja,1);transform-origin:50% 0;padding:8px 6px!important}
 html.retrato .panel .imgs{flex-direction:column;gap:6px!important}   /* 2/12: la hoja de P4-02 ya no le llega a la cabeza a Kapi */
 html.retrato .panel .imgs>span{transform:rotate(90deg);line-height:1}
 #escena.sin-trans,#escena.sin-trans *{transition:none!important}
@@ -454,6 +456,7 @@ html.retrato .slot-abajo2{bottom:calc(max(20px,env(safe-area-inset-bottom)) + va
    VOLVER AL MAPA se separan (antes se tocaban los nombres); el cartel «¡Módulo completado!» baja de la botonera. */
 html.retrato .slot-der{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
 html.retrato .slot-der .etq{top:calc(100% + 7px);left:auto;right:-6px;translate:0 0}
+
 html.retrato #acciones:has(.slot-abajo2) .slot-abajo{left:calc(27% - var(--boton)/2)}
 html.retrato #acciones:has(.slot-abajo2) .slot-abajo2{left:calc(71% - var(--boton)/2)}
 html.retrato .fin{padding-top:150px!important}
@@ -759,7 +762,10 @@ function vertBase(x,y,el){
   return [Math.round(320 + (x-640)*.47), Math.round(230 + y*1.3)];
 }
 function posV(el){ if(el._v) return el._v; if(typeof S!=='undefined' && S.vert){ const r=S.vert(el._lx, el._ly, el); if(r) return r; } return vertBase(el._lx, el._ly, el); }
-function aplicarPos(el){ let x=el._lx, y=el._ly; if(VISTA.ret){ [x,y]=posV(el); x+=VISTA.RX; } el.style.left=x+'px'; el.style.top=y+'px'; }
+function aplicarPos(el){ let x=el._lx, y=el._ly; if(VISTA.ret){ [x,y]=posV(el); x+=VISTA.RX; }
+  /* 2/12: celular acostado y bajo: Tatarendy posado en el suelo a la derecha queda fuera del nombre de LISTO / CONTINUAR */
+  else if(VISTA.bajo && x<1300 && y>=500 && el.dataset && el.dataset.tipo==='tata') x=Math.min(x, +(el.dataset.xmax||790));   /* P3-02: hasta 890 (a la izquierda están las tarjetas; LISTO es corto) */
+  el.style.left=x+'px'; el.style.top=y+'px'; }
 /** coloca una pieza: (x, y) en el apaisado y v=[x, y] en el vertical (opcional) */
 function colocar(el, x, y, v){ el._lx=x; el._ly=y; el._v=v||null; aplicarPos(el); return el; }
 const lx = el => el._lx!==undefined ? el._lx : (parseFloat(el.style.left)||0);
@@ -772,11 +778,23 @@ function reacomodarVista(){ const e=escena(); e.classList.add('sin-trans');   //
 function ajustar(){
   const w=innerWidth, h=innerHeight, ret = h > w*1.05, antes=VISTA.ret+'|'+VISTA.W;
   VISTA.ret=ret;
-  if(ret){ VISTA.H=VH; VISTA.W=Math.round(Math.min(960, Math.max(VW, VH*w/h))); VISTA.RX=Math.round((VISTA.W-VW)/2); }
+  /* 2/12 (celulares chicos, 375×667 y 360×640): en vertical la botonera (de tamaño fijo en px) tiene su franja arriba y
+     abajo; el escenario nunca se mete debajo de ella (antes PAUSAR y SONIDO tapaban la consigna y AYUDA a Kapi). En los
+     celulares altos ya sobraba ese lugar y nada cambia. */
+  const BA = ret ? 52 : 0, BB = ret ? 84 : 0, hUtil = h - BA - BB;   // abajo, más: el botón de acción (92 px) y su nombre
+  if(ret){ VISTA.H=VH; VISTA.W=Math.round(Math.min(960, Math.max(VW, VH*w/hUtil))); VISTA.RX=Math.round((VISTA.W-VW)/2); }
   else { VISTA.W=1280; VISTA.H=560; VISTA.RX=0; }
-  const s = Math.min(w/VISTA.W, h/VISTA.H);
-  const st=$('#stage'); st.style.transformOrigin='50% 50%'; st.style.width=VISTA.W+'px'; st.style.height=VISTA.H+'px';
-  st.style.transform=`translate(-50%,-50%) scale(${s})`;
+  const s = Math.min(w/VISTA.W, hUtil/VISTA.H);
+  const st=$('#stage');
+  /* acostado y bajo (844×390): si la botonera de arriba entra en el escenario, la hoja del repaso se angosta y la
+     serie de números baja lo justo para no quedar debajo de PAUSAR y SONIDO */
+  const offY=(h-VISTA.H*s)/2+(BA-BB)/2, encima=!ret && offY+44*s < 114;
+  document.documentElement.classList.toggle('barra-encima', encima);
+  VISTA.bajo = !ret && h<=500;
+  st.style.setProperty('--barra', Math.ceil(196/s)+'px'); st.style.setProperty('--bajo', Math.ceil((114-offY)/s)+'px');
+  /* parado y chico: la hoja de P4 baja hasta debajo de la botonera y se achica lo mismo, así su borde de abajo no le llega a Kapi */
+  const bajo=Math.ceil((114-offY)/s); st.style.setProperty('--hoja', ret && bajo>112 ? ((870-bajo)/(870-112)).toFixed(3) : '1'); st.style.transformOrigin='50% 50%'; st.style.width=VISTA.W+'px'; st.style.height=VISTA.H+'px';
+  st.style.transform=`translate(-50%,calc(-50% + ${(BA-BB)/2}px)) scale(${s})`;
   document.documentElement.classList.toggle('retrato', ret);
   if(antes!==VISTA.ret+'|'+VISTA.W && typeof S!=='undefined') reacomodarVista();
 }
@@ -2237,7 +2255,7 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
       await decir('kapi','Todavía hay otra tarjeta igual. ¡Mirá de nuevo!');
     } else {
       SFX.logro();
-      if(!tata){ tata=llegaTata(980,545,[530,1010]); await esperar(2750); }   // 12-02: se posa en el suelo (antes quedaba volando quieta en el aire)
+      if(!tata){ tata=llegaTata(980,545,[530,1010]); tata.dataset.xmax='890'; aplicarPos(tata); await esperar(2750); }   // 12-02: se posa en el suelo (antes quedaba volando quieta en el aire)
       if(mazo===0){
         await dialogo(turno,[
           ['tata','¡Entendido! Con estos mensajes ya sé cuántos frutos buscar.'],
@@ -2468,8 +2486,8 @@ PANTALLAS['P5-02'] = async (turno)=>{
 
 PANTALLAS.fin = async (turno)=>{
   escena().innerHTML = fondo('ocaso',{extra: laguna(640,505,300,48)});
-  const kfin=personaje('kapi',330,545,{expr:'feliz',brazos:'arriba',v:[190,900]}); const kapi_fin=()=>kfin.anim('salta',1800);
-  personaje('tata',950,545,{expr:'feliz',v:[460,900]});
+  const kfin=personaje('kapi',330,545,{expr:'feliz',brazos:'arriba',v:[130,870]}); const kapi_fin=()=>kfin.anim('salta',1800);
+  personaje('tata',950,545,{expr:'feliz',v:[515,870]});   // 2/12: en vertical, lejos de REINICIAR y VOLVER AL MAPA
   const d=crear(`<h2>¡Módulo completado!</h2><p>Contaste, comparaste y ayudaste a todos los pichones.</p>`,null,null,'fin');   // referencia
   d.style.background='transparent'; d.style.justifyContent='flex-start'; d.style.paddingTop='60px';
   huellas(6);

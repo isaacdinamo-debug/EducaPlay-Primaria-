@@ -1,9 +1,9 @@
 {
  "red normal · 1366×768": {
   "ok": true,
-  "segundos": 105.664,
-  "voces": 82,
-  "terminaron": 82,
+  "segundos": 106.84,
+  "voces": 85,
+  "terminaron": 85,
   "hechas": [
    1,
    2,
@@ -15,15 +15,15 @@
   "pasos": [
    "[18.6 s] P1-03 jugable",
    "[28.9 s] actividad 1 terminada",
-   "[49.4 s] actividad 2 terminada",
-   "[65.1 s] actividad 3 terminada",
-   "[81.1 s] actividad 4 terminada",
-   "[105.7 s] módulo terminado"
+   "[50.5 s] actividad 2 terminada",
+   "[66.3 s] actividad 3 terminada",
+   "[82.3 s] actividad 4 terminada",
+   "[106.8 s] módulo terminado"
   ],
   "detalle": [
    {
     "voz": "narrador|Juntando frutos",
-    "seg": 0.47,
+    "seg": 0.43,
     "terminó": true
    },
    {
@@ -33,7 +33,7 @@
    },
    {
     "voz": "narrador|Con SONIDO, apagás o prendés la música.",
-    "seg": 0.99,
+    "seg": 0.98,
     "terminó": true
    },
    {
@@ -83,12 +83,12 @@
    },
    {
     "voz": "kapi|¡Claro! Algunos frutos se cayeron. ¡Hay que encontrarlos!",
-    "seg": 1.46,
+    "seg": 1.45,
     "terminó": true
    },
    {
     "voz": "narrador|Juntá un fruto para cada pichón.",
-    "seg": 0.69,
+    "seg": 0.68,
     "terminó": true
    },
    {
@@ -103,7 +103,7 @@
    },
    {
     "voz": "kapi|¡Uy, sobran frutos! Cada pichón come uno solo. Tocá un fruto de la canasta para sacarlo.",
-    "seg": 2.42,
+    "seg": 2.41,
     "terminó": true
    },
    {
@@ -118,7 +118,7 @@
    },
    {
     "voz": "narrador|Camino al nido",
-    "seg": 0.39,
+    "seg": 0.41,
     "terminó": true
    },
    {
@@ -148,7 +148,7 @@
    },
    {
     "voz": "kapi|Tres.",
-    "seg": 0.2,
+    "seg": 0.19,
     "terminó": true
    },
    {
@@ -167,6 +167,11 @@
     "terminó": true
    },
    {
+    "voz": "kapi|Nueve.",
+    "seg": 0.26,
+    "terminó": true
+   },
+   {
     "voz": "narrador|Elegí tantos frutos como pichones.",
     "seg": 0.79,
     "terminó": true
@@ -178,7 +183,7 @@
    },
    {
     "voz": "kapi|Contemos juntos.",
-    "seg": 0.58,
+    "seg": 0.6,
     "terminó": true
    },
    {
@@ -193,7 +198,7 @@
    },
    {
     "voz": "kapi|Tres.",
-    "seg": 0.2,
+    "seg": 0.19,
     "terminó": true
    },
    {
@@ -222,8 +227,18 @@
     "terminó": true
    },
    {
+    "voz": "kapi|Nueve.",
+    "seg": 0.26,
+    "terminó": true
+   },
+   {
+    "voz": "kapi|Diez.",
+    "seg": 0.24,
+    "terminó": true
+   },
+   {
     "voz": "narrador|Para volver a elegir los frutos, tocá VOLVER.",
-    "seg": 1.31,
+    "seg": 1.3,
     "terminó": true
    },
    {
@@ -263,7 +278,7 @@
    },
    {
     "voz": "guacamayo|¡Entendido! Con estos mensajes ya sé cuántos frutos buscar.",
-    "seg": 1.62,
+    "seg": 1.63,
     "terminó": true
    },
    {
@@ -278,7 +293,7 @@
    },
    {
     "voz": "narrador|La vuelta a casa",
-    "seg": 0.45,
+    "seg": 0.43,
     "terminó": true
    },
    {
@@ -298,7 +313,7 @@
    },
    {
     "voz": "kapi|¡Lo guardo en mi bolsito para no olvidarlo!",
-    "seg": 1.3,
+    "seg": 1.31,
     "terminó": true
    },
    {
@@ -388,7 +403,7 @@
    },
    {
     "voz": "kapi|Tres.",
-    "seg": 0.19,
+    "seg": 0.2,
     "terminó": true
    },
    {
@@ -418,7 +433,7 @@
    },
    {
     "voz": "narrador|¡Módulo completado! Ganaste la medalla de los pichones felices.",
-    "seg": 1.63,
+    "seg": 1.62,
     "terminó": true
    },
    {
@@ -435,7 +450,7 @@
  },
  "4G lenta · CPU ×4 · 390×844": {
   "ok": true,
-  "segundos": 109.988,
+  "segundos": 109.834,
   "voces": 82,
   "terminaron": 82,
   "hechas": [
@@ -447,12 +462,12 @@
   ],
   "problemas": [],
   "pasos": [
-   "[21.5 s] P1-03 jugable",
-   "[32.5 s] actividad 1 terminada",
-   "[53.8 s] actividad 2 terminada",
-   "[69.5 s] actividad 3 terminada",
-   "[85.5 s] actividad 4 terminada",
-   "[110.0 s] módulo terminado"
+   "[21.3 s] P1-03 jugable",
+   "[32.2 s] actividad 1 terminada",
+   "[53.6 s] actividad 2 terminada",
+   "[69.4 s] actividad 3 terminada",
+   "[85.4 s] actividad 4 terminada",
+   "[109.8 s] módulo terminado"
   ],
   "detalle": [
    {
@@ -477,12 +492,12 @@
    },
    {
     "voz": "narrador|Con AYUDA, te damos una pista.",
-    "seg": 0.81,
+    "seg": 0.82,
     "terminó": true
    },
    {
     "voz": "narrador|Es una mañana en los Esteros del Iberá. ¡Ahí está Kapi!",
-    "seg": 1.46,
+    "seg": 1.45,
     "terminó": true
    },
    {
@@ -552,7 +567,7 @@
    },
    {
     "voz": "narrador|Camino al nido",
-    "seg": 0.39,
+    "seg": 0.41,
     "terminó": true
    },
    {
@@ -607,7 +622,7 @@
    },
    {
     "voz": "kapi|Contemos juntos.",
-    "seg": 0.58,
+    "seg": 0.6,
     "terminó": true
    },
    {
@@ -657,7 +672,7 @@
    },
    {
     "voz": "narrador|Para volver a elegir los frutos, tocá VOLVER.",
-    "seg": 1.33,
+    "seg": 1.3,
     "terminó": true
    },
    {
@@ -677,7 +692,7 @@
    },
    {
     "voz": "kapi|¡Uy! ¡Se me mezclaron los mensajes!",
-    "seg": 1.26,
+    "seg": 1.28,
     "terminó": true
    },
    {
@@ -702,12 +717,12 @@
    },
    {
     "voz": "kapi|¡Ahora los mensajes del otro nido!",
-    "seg": 0.86,
+    "seg": 0.88,
     "terminó": true
    },
    {
     "voz": "guacamayo|¡Entendido! Con estos mensajes ya sé cuántos frutos buscar.",
-    "seg": 1.63,
+    "seg": 1.62,
     "terminó": true
    },
    {
@@ -717,7 +732,7 @@
    },
    {
     "voz": "guacamayo|¡Cada pichón tiene su fruto, Kapi! ¿Qué aprendimos?",
-    "seg": 1.49,
+    "seg": 1.5,
     "terminó": true
    },
    {
@@ -727,12 +742,12 @@
    },
    {
     "voz": "kapi|Y que una misma cantidad se puede mostrar de distintas formas.",
-    "seg": 1.58,
+    "seg": 1.6,
     "terminó": true
    },
    {
     "voz": "kapi|¡Lo guardo en mi bolsito para no olvidarlo!",
-    "seg": 1.31,
+    "seg": 1.3,
     "terminó": true
    },
    {
@@ -757,7 +772,7 @@
    },
    {
     "voz": "narrador|El número seis.",
-    "seg": 0.43,
+    "seg": 0.45,
     "terminó": true
    },
    {
@@ -772,7 +787,7 @@
    },
    {
     "voz": "guacamayo|¡Ya sabemos cómo averiguar cuántos frutos traer!",
-    "seg": 1.3,
+    "seg": 1.28,
     "terminó": true
    },
    {
@@ -792,7 +807,7 @@
    },
    {
     "voz": "kapi|¡Sí! Así sabrás cuántos frutos traer.",
-    "seg": 1.13,
+    "seg": 1.15,
     "terminó": true
    },
    {
@@ -837,7 +852,7 @@
    },
    {
     "voz": "narrador|Es hora de que Kapi busque el camino a casa. Esperá… ¿Qué trae Tatarendy? ¡Parece un papel!",
-    "seg": 2.75,
+    "seg": 2.76,
     "terminó": true
    },
    {
@@ -852,7 +867,7 @@
    },
    {
     "voz": "narrador|¡Módulo completado! Ganaste la medalla de los pichones felices.",
-    "seg": 1.62,
+    "seg": 1.63,
     "terminó": true
    },
    {
@@ -869,9 +884,9 @@
  },
  "3G · CPU ×4 · 844×390": {
   "ok": true,
-  "segundos": 115.642,
-  "voces": 82,
-  "terminaron": 82,
+  "segundos": 115.195,
+  "voces": 81,
+  "terminaron": 81,
   "hechas": [
    1,
    2,
@@ -882,11 +897,11 @@
   "problemas": [],
   "pasos": [
    "[25.5 s] P1-03 jugable",
-   "[37.4 s] actividad 1 terminada",
-   "[59.5 s] actividad 2 terminada",
-   "[75.2 s] actividad 3 terminada",
-   "[91.2 s] actividad 4 terminada",
-   "[115.6 s] módulo terminado"
+   "[37.3 s] actividad 1 terminada",
+   "[59.0 s] actividad 2 terminada",
+   "[74.7 s] actividad 3 terminada",
+   "[90.7 s] actividad 4 terminada",
+   "[115.2 s] módulo terminado"
   ],
   "detalle": [
    {
@@ -926,7 +941,7 @@
    },
    {
     "voz": "narrador|¿Qué viene volando? ¡Es Tatarendy!",
-    "seg": 1.03,
+    "seg": 1.05,
     "terminó": true
    },
    {
@@ -941,7 +956,7 @@
    },
    {
     "voz": "narrador|Cuando termines, tocá CONTINUAR.",
-    "seg": 0.71,
+    "seg": 0.7,
     "terminó": true
    },
    {
@@ -1085,13 +1100,8 @@
     "terminó": true
    },
    {
-    "voz": "kapi|Nueve.",
-    "seg": 0.26,
-    "terminó": true
-   },
-   {
     "voz": "narrador|Para volver a elegir los frutos, tocá VOLVER.",
-    "seg": 1.3,
+    "seg": 1.31,
     "terminó": true
    },
    {
@@ -1116,7 +1126,7 @@
    },
    {
     "voz": "narrador|Elegí las tarjetas iguales.",
-    "seg": 0.69,
+    "seg": 0.71,
     "terminó": true
    },
    {
@@ -1131,27 +1141,27 @@
    },
    {
     "voz": "guacamayo|¡Entendido! Con estos mensajes ya sé cuántos frutos buscar.",
-    "seg": 1.65,
+    "seg": 1.63,
     "terminó": true
    },
    {
     "voz": "kapi|¡Ahora los mensajes del otro nido!",
-    "seg": 0.85,
+    "seg": 0.86,
     "terminó": true
    },
    {
     "voz": "guacamayo|¡Entendido! Con estos mensajes ya sé cuántos frutos buscar.",
-    "seg": 1.65,
+    "seg": 1.63,
     "terminó": true
    },
    {
     "voz": "narrador|La vuelta a casa",
-    "seg": 0.43,
+    "seg": 0.45,
     "terminó": true
    },
    {
     "voz": "guacamayo|¡Cada pichón tiene su fruto, Kapi! ¿Qué aprendimos?",
-    "seg": 1.5,
+    "seg": 1.52,
     "terminó": true
    },
    {
@@ -1201,12 +1211,12 @@
    },
    {
     "voz": "narrador|Todos muestran la misma cantidad.",
-    "seg": 0.65,
+    "seg": 0.64,
     "terminó": true
    },
    {
     "voz": "guacamayo|¡Ya sabemos cómo averiguar cuántos frutos traer!",
-    "seg": 1.28,
+    "seg": 1.31,
     "terminó": true
    },
    {
@@ -1216,7 +1226,7 @@
    },
    {
     "voz": "narrador|¡La gran misión de Tatarendy!",
-    "seg": 0.73,
+    "seg": 0.71,
     "terminó": true
    },
    {
@@ -1266,7 +1276,7 @@
    },
    {
     "voz": "kapi|¡Muy bien! Ahora Tatarendy puede llevar el mensaje.",
-    "seg": 1.65,
+    "seg": 1.64,
     "terminó": true
    },
    {
@@ -1281,17 +1291,17 @@
    },
    {
     "voz": "kapi|¡Genial, ya tengo una pista! Gracias, Tatarendy. ¡Voy a juntar todos los pedazos!",
-    "seg": 2.5,
+    "seg": 2.48,
     "terminó": true
    },
    {
     "voz": "narrador|¡Módulo completado! Ganaste la medalla de los pichones felices.",
-    "seg": 1.62,
+    "seg": 1.63,
     "terminó": true
    },
    {
     "voz": "kapi|¡Gracias por ayudarnos!",
-    "seg": 0.65,
+    "seg": 0.64,
     "terminó": true
    },
    {
@@ -1303,9 +1313,9 @@
  },
  "sin red (después de una visita)": {
   "ok": true,
-  "segundos": 105.171,
-  "voces": 81,
-  "terminaron": 81,
+  "segundos": 105.516,
+  "voces": 82,
+  "terminaron": 82,
   "hechas": [
    1,
    2,
@@ -1316,12 +1326,12 @@
   "problemas": [],
   "pasos": [
    "[0.1 s] precarga del service worker lista",
-   "[18.6 s] P1-03 jugable",
+   "[18.5 s] P1-03 jugable",
    "[28.9 s] actividad 1 terminada",
-   "[48.9 s] actividad 2 terminada",
-   "[64.6 s] actividad 3 terminada",
-   "[80.7 s] actividad 4 terminada",
-   "[105.2 s] módulo terminado"
+   "[49.3 s] actividad 2 terminada",
+   "[65.0 s] actividad 3 terminada",
+   "[81.0 s] actividad 4 terminada",
+   "[105.5 s] módulo terminado"
   ],
   "detalle": [
    {
@@ -1406,7 +1416,7 @@
    },
    {
     "voz": "kapi|¡Uy, sobran frutos! Cada pichón come uno solo. Tocá un fruto de la canasta para sacarlo.",
-    "seg": 2.42,
+    "seg": 2.41,
     "terminó": true
    },
    {
@@ -1436,7 +1446,7 @@
    },
    {
     "voz": "kapi|¿Cómo sabremos cuántos frutos traer? ¡Hay que recordarlo!",
-    "seg": 1.48,
+    "seg": 1.47,
     "terminó": true
    },
    {
@@ -1496,7 +1506,7 @@
    },
    {
     "voz": "kapi|Tres.",
-    "seg": 0.2,
+    "seg": 0.19,
     "terminó": true
    },
    {
@@ -1520,8 +1530,13 @@
     "terminó": true
    },
    {
+    "voz": "kapi|Ocho.",
+    "seg": 0.24,
+    "terminó": true
+   },
+   {
     "voz": "narrador|Para volver a elegir los frutos, tocá VOLVER.",
-    "seg": 1.31,
+    "seg": 1.3,
     "terminó": true
    },
    {
@@ -1551,7 +1566,7 @@
    },
    {
     "voz": "kapi|Mmm… no todas son iguales. Revisá y sacá la que no corresponde.",
-    "seg": 2.09,
+    "seg": 2.1,
     "terminó": true
    },
    {
@@ -1576,7 +1591,7 @@
    },
    {
     "voz": "narrador|La vuelta a casa",
-    "seg": 0.43,
+    "seg": 0.45,
     "terminó": true
    },
    {
@@ -1596,7 +1611,7 @@
    },
    {
     "voz": "kapi|¡Lo guardo en mi bolsito para no olvidarlo!",
-    "seg": 1.3,
+    "seg": 1.31,
     "terminó": true
    },
    {
@@ -1646,7 +1661,7 @@
    },
    {
     "voz": "narrador|¡La gran misión de Tatarendy!",
-    "seg": 0.75,
+    "seg": 0.73,
     "terminó": true
    },
    {
@@ -1656,7 +1671,7 @@
    },
    {
     "voz": "kapi|¡Sí! Así sabrás cuántos frutos traer.",
-    "seg": 1.14,
+    "seg": 1.13,
     "terminó": true
    },
    {
@@ -1706,7 +1721,7 @@
    },
    {
     "voz": "guacamayo|Encontré este pedacito de mapa. Dicen que cada amigo del estero guarda el suyo.",
-    "seg": 2.26,
+    "seg": 2.27,
     "terminó": true
    },
    {
@@ -1716,7 +1731,7 @@
    },
    {
     "voz": "narrador|¡Módulo completado! Ganaste la medalla de los pichones felices.",
-    "seg": 1.63,
+    "seg": 1.62,
     "terminó": true
    },
    {
@@ -1733,7 +1748,7 @@
  },
  "dentro del sitio (marco) · 390×844": {
   "ok": true,
-  "segundos": 15.012,
+  "segundos": 15.016,
   "voces": 11,
   "terminaron": 11,
   "problemas": [],
@@ -1754,7 +1769,7 @@
    },
    {
     "voz": "narrador|Con SONIDO, apagás o prendés la música.",
-    "seg": 0.98,
+    "seg": 0.99,
     "terminó": true
    },
    {
