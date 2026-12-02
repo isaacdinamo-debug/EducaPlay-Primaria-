@@ -1,0 +1,1 @@
+export default { multipass: true, floatPrecision: 0, plugins: [{ name: 'preset-default', params: { overrides: { removeHiddenElems: false, cleanupIds: false, removeUselessDefs: false } } }, 'mergePaths'] };

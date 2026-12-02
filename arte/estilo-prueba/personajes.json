@@ -1,0 +1,39 @@
+[
+  {
+    "created_at": "2026-11-19T21:40:39.114476Z",
+    "display_name": "Nano Banana 2",
+    "id": "0c08eec0-780d-4d62-af69-138af30cce7e",
+    "job_type": "nano_banana_flash",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261119_214039_0c08eec0-780d-4d62-af69-138af30cce7e_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "batch_size": 1,
+      "height": 1536,
+      "is_inpaint": false,
+      "medias": [
+        {
+          "data": {
+            "id": "e6393bed-4410-443f-9ab4-fd97ddd03203",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/e6393bed-4410-443f-9ab4-fd97ddd03203.webp"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "8afddd93-4119-4f3b-aaf7-72722b3b706c",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/8afddd93-4119-4f3b-aaf7-72722b3b706c.webp"
+          },
+          "role": "image"
+        }
+      ],
+      "prompt": "Character redesign sheet for a children's math game set in the Esteros del Iberá, Corrientes. Keep the identity of the two reference characters: KAPI, a young friendly capybara with a small green shoulder bag, and TATARENDY, a red-and-green-winged macaw (guacamayo rojo) with white face patch. Redraw them in a picture-book gouache and colored-pencil style on warm raw paper texture: colored outlines one shade darker than each fill (black only for the pupils), variable line weight, soft painterly shading, subtle paper grain. Give each a distinct eye design by personality: Kapi has soft, slightly droopy kind eyes with gentle eyebrows, curious; Tatarendy has bright alert almond eyes with a confident brow. Show for each: front 3/4 view, a happy pose, a worried/thinking pose, and for Tatarendy one flying pose with wings spread. Also show a nest with 3 macaw chicks (fluffy, mostly bare pinkish-grey with tiny red pin feathers, big beaks, clearly baby birds not mammals): one happy, one sad, one confused. Plain light paper background, no text.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "width": 2752
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261119_214039_0c08eec0-780d-4d62-af69-138af30cce7e.png",
+    "status": "completed"
+  }
+]

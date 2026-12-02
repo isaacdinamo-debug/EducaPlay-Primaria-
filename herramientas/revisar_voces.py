@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'arte'/'voces'
-NAMES={'kapi':'Kapi','guacamayo':'Tataendy','ita':'Itá','garza':'Yrupé','yarara':'Mbyja','caraya':'Yvytu','tortuga':'Yvy','yabiru':'Ñasaindy','arandu':'Arandu','yvoty':'Yvoty','jasy':'Jasy'}
+NAMES={'kapi':'Kapi','guacamayo':'Tataendy','ita':'Itá','garza':'Yrupé','yarara':'Mbyja','caraya':'Yvytu','tortuga':'Yvy','yabiru':'Ñasaindy','arandu':'Arandu','yvoty':'Yvoty','jasy':'Jasy','narrador':'Narrador'}
 
 
 def check(item):
@@ -28,6 +28,7 @@ def main():
     cast=json.loads((DATA/'reparto.json').read_text())
     cards=[]
     for actor in cast:
+        if actor not in NAMES: continue  # voces clonadas del juego (kapi-juego…): sus frases están bajo su personaje
         lines=[x for x in catalog if x['personaje']==actor]
         rows=[]
         for line in lines:

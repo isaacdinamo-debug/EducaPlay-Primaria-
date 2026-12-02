@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auditoría de imágenes M1</title>
+<style>
+:root{--fondo:#F7F2E7;--papel:#FFFDF8;--tinta:#2B2A26;--suave:#6B6457;--linea:#E2D7C1;--acento:#2F5D50;--crema:#F5EEDC;
+ --alto:#A2332B;--altoF:#F8E1DE;--med:#8A5A00;--medF:#FBEFD3;--bajo:#2F6B3F;--bajoF:#E3F1E4;--lila:#6A3F8F;--lilaF:#EFE6F7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fondo:#1C1B18;--papel:#26241F;--tinta:#EFEAE0;--suave:#B5AC9C;--linea:#3D3A33;--acento:#8CC7B4;--crema:#2E2B25;
+ --alto:#F2A097;--altoF:#3D2220;--med:#F0C66E;--medF:#3A2F17;--bajo:#9AD3A6;--bajoF:#1F3324;--lila:#C9A6E8;--lilaF:#2E2438}}
+:root[data-theme="dark"]{--fondo:#1C1B18;--papel:#26241F;--tinta:#EFEAE0;--suave:#B5AC9C;--linea:#3D3A33;--acento:#8CC7B4;--crema:#2E2B25;
+ --alto:#F2A097;--altoF:#3D2220;--med:#F0C66E;--medF:#3A2F17;--bajo:#9AD3A6;--bajoF:#1F3324;--lila:#C9A6E8;--lilaF:#2E2438}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acento)}
+nav{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea);display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{flex:none;text-decoration:none;color:var(--tinta);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--linea);background:var(--fondo)}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:24px;margin:48px 0 8px;padding-top:8px;border-top:3px solid var(--linea)}
+h3{font-size:19px;margin:0 0 6px}
+.bajada{color:var(--suave);max-width:82ch;margin:0 0 8px}
+.nota{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:12px 16px;max-width:90ch}
+.nota li{margin:4px 0}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.e-chico{background:var(--bajoF);color:var(--bajo)} .e-medio{background:var(--medF);color:var(--med)} .e-grande{background:var(--altoF);color:var(--alto)}
+.i-alto{background:var(--altoF);color:var(--alto)} .i-medio{background:var(--medF);color:var(--med)} .i-bajo{background:var(--bajoF);color:var(--bajo)}
+.top{counter-reset:t;list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.top li{counter-increment:t;background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:10px 14px 10px 54px;position:relative}
+.top li::before{content:counter(t);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--acento);color:var(--papel);display:grid;place-items:center;font-weight:800}
+.top li b{display:block}
+.top li span.q{color:var(--suave);font-size:14px}
+.hall{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:14px;margin:14px 0}
+@media (max-width:820px){.hall{grid-template-columns:1fr}}
+.hall figure{margin:0;display:grid;gap:8px;align-content:start}
+.hall figure img{display:block;width:100%;border-radius:8px;border:1px solid var(--linea)}
+.hall figcaption{font-size:13px;color:var(--suave)}
+.hall dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:15px}
+.hall dt{font-weight:700;color:var(--suave);font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding-top:3px}
+.hall dd{margin:0}
+.hall .id{font-size:12px;font-weight:800;color:var(--lila);background:var(--lilaF);padding:2px 8px;border-radius:999px;margin-right:6px}
+.sint{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;font-size:14px}
+.sint div{background:var(--crema);border-radius:8px;padding:6px 8px}
+.sint b{display:block;font-size:12px;text-transform:uppercase;color:var(--suave)}
+@media (max-width:560px){.sint{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--papel)}
+th,td{border:1px solid var(--linea);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--crema)}
+.tabla{overflow-x:auto;border-radius:10px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:820px){.par{grid-template-columns:1fr}}
+.par figure{margin:0;background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:10px}
+.par figure img,.par figure svg{display:block;width:100%;height:auto;border-radius:8px}
+.par figcaption{font-size:13px;color:var(--suave);margin-top:6px}
+.par h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.vert{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:820px){.vert{grid-template-columns:1fr}}
+.guia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.guia > div{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:12px 14px}
+.guia h3{font-size:16px}
+.guia ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sw span{display:inline-flex;align-items:center;gap:6px;font-size:12px;background:var(--crema);border-radius:999px;padding:2px 8px 2px 2px}
+.sw i{width:20px;height:20px;border-radius:50%;border:1px solid #0002;display:inline-block}
+code{font-size:13px;background:var(--crema);padding:1px 5px;border-radius:5px}
+</style></head><body>
+<nav>
+ <a href="#top10">Top 10</a><a href="#medidas">Medidas</a><a href="#generales">Generales</a><a href="#cuadros">Cuadro por cuadro</a><a href="#maquetas">Maquetas</a><a href="#guia">Guía «simple por defecto»</a><a href="#metodo">Cómo se hizo</a>
+</nav>
+<main>
+<p class="bajada">Auditoría del módulo 1 · tema imágenes y simplicidad visual · 30/11/2026 · rama <code>auditoria-m1-imagenes</code> (desde main, con las etapas 1, 2 y 3)</p>
+<h1>Módulo 1 · volver a lo simple</h1>
+<p class="bajada">Pedido de Isaac: «Están los cuadros muy cargados, veo mucha invasión y lo que más me gustaba era la simplicidad. Expresar lo mismo de forma mucho más sintética, simple, amigable en el universo de los animalitos. Los fondos muy cargados, las botoneras más juguetonas, que se pueda jugar horizontal y vertical, liviano.»</p>
+<div class="nota">
+ <b>La conclusión, en tres líneas.</b>
+ <ul>
+  <li><b>Lo que sobra casi nunca es lo jugable: es lo que lo rodea.</b> Lo que el chico cuenta o toca ya está bastante depurado desde la etapa 3. Lo que carga cada cuadro es un fondo ilustrado de unos 110 objetos (palmeras, irupés, flores, totoras, piedras, pasto) que se repite en los 18 cuadros, una barra de 9 controles con palabras y hasta 4 cajas de texto a la vez.</li>
+  <li><b>Conviven tres maneras de dibujar.</b> El fondo es plano y suave, la palmera parece un boceto de trazo oscuro, el árbol de los nidos está pintado con textura y el Kapi triste es otro modelo. Eso es lo que hace que se pierda «el universo de los animalitos» que sí se ve, limpio, en las tarjetas del sitio (personaje + tierrita + fondo liso).</li>
+  <li><b>Simplificar el fondo también resuelve lo de «versátil y liviano».</b> Un fondo de 3–4 planos de color hecho en SVG pesa menos de 2 KB (hoy 79 KB, más 67 y 59 de los otros dos), se estira a cualquier proporción y es lo que hace posible jugar con el celular parado. Hoy, en vertical, el juego no se puede jugar: pide «Girá el celular».</li>
+ </ul>
+</div>
+
+<h2 id="top10">Top 10 priorizado</h2>
+<p class="bajada">Orden: lo que más le cambia al chico primero; a igual impacto, lo más barato primero. Ninguno necesita IA: los fondos y el árbol se dibujan en SVG o CSS; el resto es código, salvo el Kapi triste (H-P1-01).</p>
+<ol class="top">
+ <li><b>Un fondo plano para todo el módulo: cielo, monte lejano, agua y tierra, sin texturas ni flores</b><span class="q">G1 · todos los cuadros · deja de competir con lo jugable, pesa menos de 2 KB y se acomoda en apaisado y en vertical.</span> <span class="chip e-medio">esfuerzo medio</span> <span class="chip i-alto">impacto alto</span></li>
+ <li><b>Subtítulos fuera del camino: apagados en el modo chico; el personaje que habla rebota</b><span class="q">G4 · hoy el globo tapa a Tatarendy en P2-01, P4-01 y P5-02, y a Kapi en P1-01. Con la consigna y el título escrito, quedan menos cajas de texto.</span> <span class="chip e-chico">esfuerzo chico</span> <span class="chip i-alto">impacto alto</span></li>
+ <li><b>Botonera juguetona: 4 botones redondos solo con ícono, en vez de 9 controles con palabras</b><span class="q">G3 · hoy la barra ocupa el 12 % del alto en un celular apaisado y el chico no lee PAUSAR, SONIDO ni AYUDA.</span> <span class="chip e-medio">esfuerzo medio</span> <span class="chip i-alto">impacto alto</span></li>
+ <li><b>Una sola línea de dibujo: árbol de los nidos y palmera planos, Kapi triste del mismo modelo</b><span class="q">G2 · el timbó texturado ocupa la mitad de P2-01 a P3-01; la palmera de boceto está en P1-02, P1-03 y P2-02.</span> <span class="chip e-medio">esfuerzo medio</span> <span class="chip i-alto">impacto alto</span></li>
+ <li><b>P1-03 sintético: el nido real con las 7 crías en lugar del globo de pensamiento, los escondites como únicos objetos del piso y sin palmera decorativa</b><span class="q">Es el cuadro más cargado del módulo (21 figuras, 3 cajas, 9 controles y unos 110 objetos de fondo). Ver la maqueta.</span> <span class="chip e-medio">esfuerzo medio</span> <span class="chip i-alto">impacto alto</span></li>
+ <li><b>Crías que no se pisan: en filas de 5 como mucho, con aire entre una y otra</b><span class="q">P1-02/P1-03 (en el globo se tapan un 25 %), P2-01 (en el nido de 3 se tapan un 14 %) y P5-01 (en 3 filas desparejas sobre el agua). Hay que contar justo eso.</span> <span class="chip e-chico">esfuerzo chico</span> <span class="chip i-alto">impacto alto</span></li>
+ <li><b>Que se pueda jugar en vertical: un segundo acomodo por cuadro (consigna arriba, juego al medio, Kapi y botón abajo)</b><span class="q">G6 · depende de 1 y 3. Ver la maqueta vertical de P1-03.</span> <span class="chip e-grande">esfuerzo grande</span> <span class="chip i-alto">impacto alto</span></li>
+ <li><b>Sacar el texto que el chico no lee de adentro del cuadro</b><span class="q">G8 · el chip y la bajada de la portada, los títulos de los paneles P4-02 y P4-03, los dos renglones del fin. Lo dice la voz; el docente lo ve en la guía.</span> <span class="chip e-chico">esfuerzo chico</span> <span class="chip i-medio">impacto medio</span></li>
+ <li><b>Arreglos de un cuadro: REINICIAR fuera del escenario en el fin, el bolso gigante de P4-04 y el papel sobre la cabeza de Tatarendy en P5-02</b><span class="q">Son tres pendientes de la etapa 3 que siguen en main (medido: en el fin, REINICIAR está en y = 673 y el escenario termina en 683).</span> <span class="chip e-chico">esfuerzo chico</span> <span class="chip i-medio">impacto medio</span></li>
+ <li><b>Más liviano: cargar por actividad, una sola palmera, sprites al tamaño en que se ven y sacar el SVG que ya no se usa</b><span class="q">G7 · la portada baja 617 KB, que incluyen 122 KB de Tatarendy caminando, que en la portada no se ve. palmera.webp y palmera-sin.webp suman 329 KB.</span> <span class="chip e-medio">esfuerzo medio</span> <span class="chip i-medio">impacto medio</span></li>
+</ol>
+
+<h2 id="medidas">Cuánto hay en pantalla y cuánto pide la consigna</h2>
+<p class="bajada">Medido en el juego (escenario 1280×640 visto a 1366×768) contando los hijos visibles de <code>#escena</code>. «Figuras» = personajes, crías, frutos, escondites, objetos. «Cajas» = consigna, globo, subtítulo, paneles. La barra suma 9 controles en todos los cuadros (11 dentro de Descubrir). El fondo ilustrado suma unos 110 objetos en todos los cuadros: ≈25 palmeras y árboles, ≈40 hojas de irupé, 12 flores, 4 matas de totora, 6 piedras, ≈20 matas de pasto y 4 bancos de nubes.</p>
+<div class="tabla"><table>
+<tr><th>Cuadro</th><th>Lo que pide la consigna</th><th>Figuras hoy</th><th>Cajas hoy</th><th>Propuesta (figuras · cajas)</th></tr>
+<tr><td>Portada</td><td>Tocar COMENZAR</td><td>2 + 3 textos</td><td>1</td><td>2 + título · 0</td></tr>
+<tr><td>P1-01</td><td>Escuchar: Kapi perdió su mapa</td><td>1–2</td><td>1 (tapa a Kapi)</td><td>2 · 0</td></tr>
+<tr><td>P1-02</td><td>Mirar: 7 pichones, escondites</td><td>19</td><td>2</td><td>16 (7 crías en 1 nido) · 0</td></tr>
+<tr><td>P1-03</td><td>Juntar 1 fruto por pichón (6 escondites, canasta, LISTO)</td><td><b>21</b></td><td>3</td><td>17 · 1</td></tr>
+<tr><td>P2-01 / P2-03</td><td>Tocar y contar 7 crías</td><td>16 + árbol texturado</td><td>2</td><td>13 + árbol plano · 1</td></tr>
+<tr><td>P2-02</td><td>Elegir tantos frutos como crías</td><td>16</td><td>1</td><td>15 (sin Tatarendy) · 1</td></tr>
+<tr><td>P2-04</td><td>Ver que cada cría tiene su fruto</td><td>15</td><td>1</td><td>8 (7 crías comiendo + Kapi) · 0</td></tr>
+<tr><td>P3-01</td><td>Escuchar: se mezclaron los mensajes</td><td>15 (árbol + 4 tarjetas a la vez)</td><td>1</td><td>2 tiempos de ≤ 7 · 0</td></tr>
+<tr><td>P3-02</td><td>Elegir tarjetas con la misma cantidad</td><td>6</td><td>2</td><td>6 · 1</td></tr>
+<tr><td>P4-01 a P4-03</td><td>Mirar y escuchar lo aprendido</td><td>3 + panel</td><td>2 (panel con título escrito)</td><td>3 + papel sin título · 0</td></tr>
+<tr><td>P4-04</td><td>Kapi guarda las hojas en su bolsito</td><td>4 (bolso gigante aparte)</td><td>1</td><td>3 · 0</td></tr>
+<tr><td>P5-01</td><td>Formar un grupo; elegir el número</td><td>14 sobre agua y totoras</td><td>1–2</td><td>13 sobre arena lisa · 1</td></tr>
+<tr><td>P5-02</td><td>Tatarendy le da el mapa a Kapi</td><td>3</td><td>1 (tapa a Tatarendy)</td><td>3 · 0</td></tr>
+<tr><td>Fin</td><td>Festejar; jugar otra vez</td><td>4 + confeti</td><td>2 textos</td><td>4 · 0 (título solo)</td></tr>
+</table></div>
+
+<h2 id="generales">Hallazgos generales (valen para todos los cuadros)</h2>
+
+<div class="hall" id="G1">
+ <figure><img src="../archivo/fondo-dia.webp" alt="Fondo de día actual" loading="lazy"><figcaption>fondo-dia.webp (1600×893, 79 KB): es el fondo de 15 de los 18 cuadros. En el ocaso (P5-02 y fin) se suman camalotes con flor lila.</figcaption></figure>
+ <dl><dt>Hallazgo</dt><dd><span class="id">G1</span><b>El fondo es el cuadro más cargado del juego.</b></dd>
+ <dt>Problema</dt><dd>Unos 110 objetos dibujados, con detalle parejo de punta a punta. Las flores rojas y naranjas de las esquinas tienen el color de los frutos y de las cabezas de las crías. Los irupés quedan a la altura de las tarjetas (P3-02) y de las crías (P5-01), y las totoras se mezclan con los escondites. El horizonte, a la mitad del cuadro, deja poca tierra lisa para apoyar lo jugable.</dd>
+ <dt>Al chico</dt><dd>Busca dónde mirar. Todo tiene el mismo peso, así que lo que se toca no «salta». Y lo decorativo con color de fruto invita a tocarlo (C1, C3).</dd>
+ <dt>Propuesta</dt><dd>Un fondo plano de 4 planos, hecho en SVG o CSS: <b>cielo</b> de un solo color (una nube como mucho); <b>monte lejano</b> como silueta de un tono, de 6–8 % del alto, con 2 palmeras como mucho; <b>agua</b> en una franja de un tono con 2 reflejos; <b>tierra/arena</b> de un tono, con una curva de pasto en cada costado. Sin flores, piedras, grano ni textura. El horizonte va al 40 % del alto en los cuadros de juego y a la mitad en los de cuento. Tres variantes de color (día, calma, ocaso) cambiando 5 tokens. Ver la <a href="#m-fondo">maqueta del fondo</a>.</dd>
+ <dt>Esfuerzo / impacto</dt><dd><span class="chip e-medio">medio</span> <span class="chip i-alto">alto</span> · ya existió un <code>fondo()</code> en SVG; queda en el código, sin usar, y se puede rehacer más simple.</dd></dl>
+</div>
+
+<div class="hall" id="G2">
+ <figure><img src="capturas/d-21-p2-01-12s.webp" alt="P2-01 con el timbó texturado" loading="lazy"><figcaption>P2-01: el árbol de los nidos está pintado con textura y la palmera de los otros cuadros es de trazo oscuro, al lado de un fondo plano.</figcaption></figure>
+ <dl><dt>Hallazgo</dt><dd><span class="id">G2</span><b>Tres maneras de dibujar en el mismo cuadro.</b></dd>
+ <dt>Problema</dt><dd>Hay tres estilos: fondo plano de contorno suave; palmera (<code>palmera-sin.webp</code>) de líneas oscuras finas tipo boceto; árbol de los nidos (<code>timbo</code>, 110 KB) pintado, con manchas verde oliva y sombras. En P1-01, además, el Kapi triste (<code>kapi-triste.webp</code>) es otro modelo: más marrón, otra cara, otro bolso. No es el Kapi naranja del resto.</dd>
+ <dt>Al chico</dt><dd>El árbol texturado es ruido justo detrás de las crías que tiene que contar. Y un Kapi distinto en el primer cuadro del cuento es «otro carpincho» (C7, C8).</dd>
+ <dt>Propuesta</dt><dd>Una regla de línea. <b>Lo que se toca y los personajes</b>: contorno castaño (#6B4E37) de 3 px, 2 tonos y sombra en el piso. <b>El decorado</b>: sin contorno, de un tono y más claro que lo jugable. El árbol de los nidos se redibuja en SVG plano: copa de 2 verdes lisos y tronco castaño (ver la <a href="#m-p201">maqueta</a>). La palmera, plana y de un tono, se usa solo donde tiene frutos (P2-02). Kapi triste: el modelo de <code>kapi_reposo</code> con cara y orejas caídas (es la única pieza que necesita arte).</dd>
+ <dt>Esfuerzo / impacto</dt><dd><span class="chip e-medio">medio</span> <span class="chip i-alto">alto</span></dd></dl>
+</div>
+
+<div class="hall" id="G3">
+ <figure><img src="capturas/sc2-juego-1g-01.webp" alt="Barra del juego en celular apaisado, dentro de Descubrir" loading="lazy"><figcaption>Celular apaisado (844×390) dentro de Descubrir: 11 controles arriba y el escenario con franjas a los costados.</figcaption></figure>
+ <dl><dt>Hallazgo</dt><dd><span class="id">G3</span><b>La barra es la invasión fija de todos los cuadros.</b></dd>
+ <dt>Problema</dt><dd>Son 9 controles (11 dentro de Descubrir): PAUSAR, SONIDO, la carita de Kapi, el título escrito, 5 huellas, VOZ y AYUDA, en botones rectangulares de madera con palabras en mayúscula. En el celular apaisado ocupa unos 45 de 390 px (12 % del alto). El sitio, a su vez, tiene otra botonera (Voz · Repetir voz · Detener voz).</dd>
+ <dt>Al chico</dt><dd>No lee las palabras: ve 9 cosas iguales de importantes arriba de su juego. «Juguetón» no aparece por ningún lado: son placas.</dd>
+ <dt>Propuesta</dt><dd><b>4 botones redondos, solo con ícono</b>, de 56 px, que rebotan al tocarlos y tienen cada uno su color del universo: pausa (verde), voz (crema con parlante que «suena»), ayuda (Kapi con signo de mano, sin «?»), y mapa o casa solo dentro de Descubrir. SONIDO pasa adentro de la pausa. El título se va (ya lo dice la portada). Las 5 huellas bajan a una tira chica en el borde de arriba, sin caja. Ver la <a href="#m-barra">maqueta de la barra</a>. Coordinar con el auditor de botoneras si lo hay.</dd>
+ <dt>Esfuerzo / impacto</dt><dd><span class="chip e-medio">medio</span> <span class="chip i-alto">alto</span></dd></dl>
+</div>
+
+<div class="hall" id="G4">
+ <figure><img src="capturas/d-40-p4-01-10s.webp" alt="P4-01 con el subtítulo sobre Tatarendy" loading="lazy"><figcaption>P4-01: el globo del subtítulo tapa la mitad de Tatarendy. Lo mismo pasa en P2-01 (solo se le ve la cabeza), P5-02 y P1-01 (Kapi).</figcaption></figure>
+ <dl><dt>Hallazgo</dt><dd><span class="id">G4</span><b>El subtítulo cae en el lugar de los personajes.</b></dd>
+ <dt>Problema</dt><dd>Una caja blanca de unos 500×90 px, abajo al centro, justo donde se paran Kapi y Tatarendy. <code>acomodarSub()</code> solo la corre por los botones, no por los personajes. Además se suma a la consigna, que también está escrita.</dd>
+ <dt>Al chico</dt><dd>No la lee: para él es un cartel que le tapa al pájaro que está hablando.</dd>
+ <dt>Propuesta</dt><dd>En el modo chico, <b>sin subtítulos por defecto</b>; se prenden en el modo docente o familia, o desde la pausa. Quien habla se reconoce porque rebota un poco y le sale una ondita de sonido (ya existen gestos). Si el subtítulo queda prendido, que sea un globito chico pegado al que habla, del lado libre, y que nunca pise jugables ni personajes.</dd>
+ <dt>Esfuerzo / impacto</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-alto">alto</span></dd></dl>
+</div>
+
+<div class="hall" id="G5">
+ <figure><img src="capturas/d-41-p4-02-10s.webp" alt="P4-02 con crías más chicas que frutos" loading="lazy"><figcaption>P4-02: las crías (≈45 px) son del tamaño de los frutos, o más chicas.</figcaption></figure>
+ <dl><dt>Hallazgo</dt><dd><span class="id">G5</span><b>Las cosas cambian de tamaño de un cuadro a otro.</b></dd>
+ <dt>Problema</dt><dd>Medido a 1366 px: cría de 60 px en el globo, 79 en el árbol, 73 en la misión y ≈45 en el panel de P4-02. Tatarendy mide entre 213 y 260 px y el fruto 36 px en la palmera. En P4-02 la escala está al revés: el fruto es igual o más grande que la cría.</dd>
+ <dt>Al chico</dt><dd>«Lo mismo» se ve distinto: le cuesta reconocer que el pichón del panel es el que contó (C7).</dd>
+ <dt>Propuesta</dt><dd>Una tabla de tamaños fija, en px del escenario: <b>Kapi 200 · Tatarendy 170 · cría 72 · fruto 36 · escondite 110 · tarjeta 200</b>, igual en todos los cuadros. Los paneles reducen todo junto, nunca solo una cosa.</dd>
+ <dt>Esfuerzo / impacto</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-medio">medio</span></dd></dl>
+</div>
+
+<div class="hall" id="G6">
+ <figure><img src="capturas/v-p1-03.webp" alt="Celular en vertical: pide girar" loading="lazy" style="max-width:220px;justify-self:center"><figcaption>Celular parado (390×844): no se juega; pide «Girá el celular».</figcaption></figure>
+ <dl><dt>Hallazgo</dt><dd><span class="id">G6</span><b>Hoy no se puede jugar en vertical.</b></dd>
+ <dt>Problema</dt><dd>El escenario mide 1280×640 fijos y se escala entero. En vertical, el juego se pausa y pide girar (T-2). En apaisado, en un celular quedan franjas a los costados. El fondo es una imagen con proporción fija (<code>slice</code>), así que no se puede reacomodar.</dd>
+ <dt>Al chico</dt><dd>En la casa, muchos chicos agarran el celular parado; el juego «no anda» hasta que un adulto lo gira.</dd>
+ <dt>Propuesta</dt><dd>Con el fondo plano (G1), la barra chica (G3) y 7 «cosas» como mucho por cuadro, cada cuadro puede tener <b>dos acomodos</b> sobre las mismas piezas: apaisado (como hoy) y parado, con la consigna arriba, la zona de juego al medio y Kapi y el botón abajo. Los planos del fondo se estiran sin deformar nada. Conviene empezar por P1-03, P3-02 y P5-01 (ver la <a href="#m-vertical">maqueta vertical</a>). Esto también saca las franjas del apaisado.</dd>
+ <dt>Esfuerzo / impacto</dt><dd><span class="chip e-grande">grande</span> <span class="chip i-alto">alto</span></dd></dl>
+</div>
+
+<div class="hall" id="G7">
+ <figure><img src="capturas/d-00-portada-3s.webp" alt="Portada" loading="lazy"><figcaption>Portada: 617 KB en frío (HTML 238 KB, Tatarendy caminando 122 KB, Tatarendy volando 95 KB, fondo 79 KB, Kapi 38 + 33 KB).</figcaption></figure>
+ <dl><dt>Hallazgo</dt><dd><span class="id">G7</span><b>Liviano: se puede bajar mucho sin tocar lo jugable.</b></dd>
+ <dt>Problema</dt><dd>Imágenes del módulo: 2,1 MB; voces: 3,3 MB. Lo más pesado es decorado o está repetido: <code>palmera.webp</code> y <code>palmera-sin.webp</code> (165 + 164 KB, casi la misma), <code>tata-khabla</code> 224 KB, <code>tata-tparada</code> 134, <code>tata-kcamina</code> 125 (se baja en la portada aunque no se vea), timbó 110 y los 3 fondos 205 KB. El HTML lleva 50 KB de fuentes en base64 y unos 16 KB de arte SVG viejo que ya no se usa (hay dos <code>fondo()</code>, <code>laguna()</code>, <code>ceibo()</code>…).</dd>
+ <dt>Al chico</dt><dd>Con datos móviles o un celular de escuela, una carga larga es un chico mirando una pantalla quieta.</dd>
+ <dt>Propuesta</dt><dd>Fondos en SVG (−200 KB). Una sola palmera, la que se usa (−165 KB). Sprites de Tatarendy al doble del tamaño en que se ven, como mucho, y bajados recién en la actividad que los usa. Precargar solo la actividad siguiente. Sacar el SVG muerto. Meta: <b>portada ≤ 250 KB</b> y cada actividad ≤ 400 KB sin voces.</dd>
+ <dt>Esfuerzo / impacto</dt><dd><span class="chip e-medio">medio</span> <span class="chip i-medio">medio</span></dd></dl>
+</div>
+
+<div class="hall" id="G8">
+ <figure><img src="capturas/d-42-p4-03-10s.webp" alt="P4-03 con título escrito" loading="lazy"><figcaption>P4-03: «Una misma cantidad, distintas formas» escrito en el panel.</figcaption></figure>
+ <dl><dt>Hallazgo</dt><dd><span class="id">G8</span><b>Texto que el chico no lee, adentro del cuadro.</b></dd>
+ <dt>Problema</dt><dd>En la portada, el chip «Primer grado · Matemática · Módulo 1» más una bajada. En P4-02 y P4-03, títulos de 40 px. En el fin, título más un renglón largo, con el confeti pasando por encima.</dd>
+ <dt>Al chico</dt><dd>Son letras grandes que ocupan el lugar más visible del cuadro y que no le dicen nada.</dd>
+ <dt>Propuesta</dt><dd>Fuera del cuadro del chico. Los dice la voz; el docente los encuentra en la guía. En la portada queda solo el título del juego, chico; en el fin, «¡Muy bien!» o nada.</dd>
+ <dt>Esfuerzo / impacto</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-medio">medio</span></dd></dl>
+</div>
+
+<h2 id="cuadros">Cuadro por cuadro</h2>
+<p class="bajada">Cada cuadro, con la versión sintética: qué queda, qué se va y qué se simplifica. Salvo que se diga otra cosa, todos llevan el fondo plano de G1, sin subtítulo (G4) y con la barra de G3. Tocá una captura para verla grande.</p>
+
+<div class="hall"><figure><a href="capturas/d-00-portada-3s.webp" target="_blank"><img src="capturas/d-00-portada-3s.webp" alt="Portada" loading="lazy"></a><figcaption>Portada · 1366×768</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-PORT</span><b>Portada</b> · 2 personajes, 3 textos, COMENZAR</dd>
+<dt>Problema</dt><dd>Es el cuadro más claro, pero se apoya en el fondo más cargado (el horizonte a la mitad, 40 irupés detrás del título) y suma dos textos para adultos. Kapi y Tatarendy están en las puntas, lejos uno del otro.</dd>
+<dt>Al chico</dt><dd>Entiende «tocar el botón», pero no ve a «los amigos juntos».</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>Título, Kapi saludando, Tatarendy, COMENZAR</div><div><b>Se va</b>Chip de grado y área, bajada, irupés y flores del fondo</div><div><b>Se simplifica</b>Kapi y Tatarendy juntos a un lado; COMENZAR redondo, con ▶ que late; fondo de alba plano</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-medio">medio</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-10-p1-01-9s.webp" target="_blank"><img src="capturas/d-10-p1-01-9s.webp" alt="P1-01" loading="lazy"></a><figcaption>P1-01 · el Kapi triste es otro modelo y el subtítulo le tapa los pies</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P1-01</span><b>Kapi perdió su mapa</b></dd>
+<dt>Problema</dt><dd>Kapi chico, en el centro de un fondo enorme. El Kapi triste es otro dibujo (G2). El subtítulo le corta las piernas.</dd>
+<dt>Al chico</dt><dd>Lo importante (Kapi está triste porque perdió algo) ocupa el 5 % de la pantalla.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>Kapi (más grande, 1,3×), después Tatarendy</div><div><b>Se va</b>Subtítulo y decorado</div><div><b>Se simplifica</b>Kapi triste del mismo modelo, mirando el piso; a su lado, unas huellitas que se cortan (el mapa perdido) en lugar de texto</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-medio">medio (arte de 1 pose)</span> <span class="chip i-medio">medio</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-11-p1-02-16s.webp" target="_blank"><img src="capturas/d-11-p1-02-16s.webp" alt="P1-02" loading="lazy"></a><figcaption>P1-02 · el globo ocupa un 20 % de la escena y las 7 crías se pisan</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P1-02</span><b>La palmera y los pichones</b> · 19 figuras</dd>
+<dt>Problema</dt><dd>El globo de pensamiento (459×312 px) tiene 7 crías de 60 px con un paso de 45: se tapan un 25 % y están paradas sobre el borde del nido. La palmera ya no tiene función (los frutos están en los escondites). El tronco se pega a la palmera. El globo es una idea abstracta para un chico de 6.</dd>
+<dt>Al chico</dt><dd>La cantidad que tiene que recordar (7) es justo la más difícil de contar del cuadro (C4).</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>Tatarendy, Kapi, 7 crías, los 6 escondites (todavía sin poder tocarse)</div><div><b>Se va</b>El globo de pensamiento y la palmera</div><div><b>Se simplifica</b>Las crías, de verdad, en <b>su nido</b>, sobre una rama plana arriba a la derecha, en 2 filas (4 + 3) y separadas. Tatarendy al lado del nido; la misma imagen sigue en P1-03.</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-alto">alto</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-13-p1-03-22s.webp" target="_blank"><img src="capturas/d-13-p1-03-22s.webp" alt="P1-03" loading="lazy"></a><figcaption>P1-03 · 21 figuras, 3 cajas, 9 controles y un fondo de unos 110 objetos</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P1-03</span><b>Juntá un fruto para cada pichón</b> · el más cargado del módulo</dd>
+<dt>Problema</dt><dd>Hay 6 escondites, pero 2 están «sobre el agua» (el pajonal en y = 319 y el arbusto en el irupé) y se confunden con las totoras del fondo. El tronco cruza la palmera. A la vez hay consigna, globo y subtítulo. Kapi y Tatarendy están en las puntas y la canasta queda en el medio, sin relación.</dd>
+<dt>Al chico</dt><dd>Tiene que adivinar qué cosas del piso «se tocan»: lo jugable no se distingue del decorado (C2, C3).</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>6 escondites, canasta, 7 crías en su nido, Kapi, LISTO</div><div><b>Se va</b>Palmera, globo, subtítulo, totoras, flores; Tatarendy pasa junto al nido</div><div><b>Se simplifica</b>Los escondites son <b>lo único que hay en la arena</b>, en un arco alrededor de la canasta, todos con la misma sombra y el mismo vaivén; horizonte bajo</div></div> Ver la <a href="#m-p103">maqueta</a> (apaisada y vertical).</dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-medio">medio</span> <span class="chip i-alto">alto</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-21-p2-01-12s.webp" target="_blank"><img src="capturas/d-21-p2-01-12s.webp" alt="P2-01" loading="lazy"></a><figcaption>P2-01 · árbol texturado en la mitad del cuadro; a Tatarendy solo se le ve la cabeza</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P2-01</span><b>Contá los pichones</b> (vale para P2-03)</dd>
+<dt>Problema</dt><dd>El timbó pintado (G2) ocupa ≈ 700×500 px detrás de las crías. En el nido de 3, crías de 79 px con un paso de 68 se tapan. Tatarendy queda detrás del subtítulo y Kapi se mete en la copa.</dd>
+<dt>Al chico</dt><dd>Cuenta sobre un fondo con manchas; las cabezas rojas se recortan, pero los cuerpos grises se pierden en la sombra de la copa.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>4 nidos iguales, 7 crías, Kapi señalando</div><div><b>Se va</b>Textura, subtítulo; Tatarendy en la rama (no en el piso)</div><div><b>Se simplifica</b>Árbol plano: copa de 2 verdes lisos y tronco castaño. Crías con un paso ≥ 1,15 ancho. La ficha del número, debajo de la cría.</div></div> Ver la <a href="#m-p201">maqueta</a>.</dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-medio">medio</span> <span class="chip i-alto">alto</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-22-p2-02-12s.webp" target="_blank"><img src="capturas/d-22-p2-02-12s.webp" alt="P2-02" loading="lazy"></a><figcaption>P2-02 · 12 frutos colgando de hilitos, por fuera de la copa; la canasta queda a 600 px</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P2-02</span><b>Elegí un fruto para cada pichón que viste</b></dd>
+<dt>Problema</dt><dd>Los 12 frutos cuelgan en un arco que se sale de la palmera (parecen guirnaldas). Están en un arco: no se pueden contar de un vistazo. La canasta está en la otra punta y Tatarendy, en el medio, no hace nada.</dd>
+<dt>Al chico</dt><dd>Para llevar 7 frutos cruza la pantalla 7 veces y pierde la cuenta de cuántos sacó.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>Palmera, 12 frutos, canasta, Kapi, LISTO</div><div><b>Se va</b>Tatarendy (vuelve en el logro), los hilitos</div><div><b>Se simplifica</b>Frutos en la copa, en 3 filas de 4 (C4: filas de 5 como mucho); canasta abajo, al pie de la palmera; palmera plana</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-medio">medio</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-24-p2-04-8s.webp" target="_blank"><img src="capturas/d-24-p2-04-8s.webp" alt="P2-04" loading="lazy"></a><figcaption>P2-04 · Kapi tapa el nido de 1; el fruto que comen no se ve</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P2-04</span><b>¡Lo logramos!</b></dd>
+<dt>Problema</dt><dd>Se repite el árbol entero. Kapi se para delante del nido de abajo a la derecha. «Cada pichón tiene su fruto» no se ve, aunque el dibujo <code>cria-come</code> (con el fruto en el pico) ya está en el proyecto.</dd>
+<dt>Al chico</dt><dd>El premio (las crías comiendo) no se ve.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>7 crías, Kapi, Tatarendy volando</div><div><b>Se va</b>El árbol</div><div><b>Se simplifica</b>Las 7 crías en una rama, en fila, con <code>cria-come</code> y el fruto en el pico; un solo destello</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-medio">medio</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-30-p3-01-9s.webp" target="_blank"><img src="capturas/d-30-p3-01-9s.webp" alt="P3-01" loading="lazy"></a><figcaption>P3-01 · el árbol con crías y las 4 tarjetas sobre el agua, a la vez</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P3-01</span><b>Se mezclaron los mensajes</b></dd>
+<dt>Problema</dt><dd>Dos escenas en una: el árbol con 6 crías y, a la derecha, las 4 tarjetas flotando sobre los irupés. El papel que tiene Kapi en la mano muestra un signo chiquito que parece un 6 espejado.</dd>
+<dt>Al chico</dt><dd>No sabe adónde mirar: las crías o los papeles.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>Kapi con los 4 papeles; antes, las crías llorando</div><div><b>Se va</b>El árbol entero, el papel chiquito con signo</div><div><b>Se simplifica</b>Dos tiempos: (1) una rama con las crías llorando (<code>cria-llora</code>); (2) Kapi con los 4 papeles en la mano, que se le vuelan y caen en 2×2: es la transición a P3-02</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-medio">medio</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-30-p3-01-15s.webp" target="_blank"><img src="capturas/d-30-p3-01-15s.webp" alt="P3-02 mientras suena la consigna" loading="lazy"></a><figcaption>P3-02 mientras suena la consigna: las tarjetas se aclaran y se ven los irupés a través</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P3-02</span><b>Elegí los mensajes que dicen la misma cantidad</b></dd>
+<dt>Problema</dt><dd>Cantidad justa (4 tarjetas, Kapi y LISTO). Pero el velo es translúcido y, mientras suena la consigna, la «atenuación» aclara las tarjetas: los irupés se ven a través de los puntos y los frutos. Las tarjetas miden ≈ 150 px y quedan en el medio de un cuadro vacío; Kapi está lejos.</dd>
+<dt>Al chico</dt><dd>Justo cuando escucha qué hacer, lo que tiene que comparar se ve lavado y con manchas verdes encima.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>4 papeles, Kapi, LISTO</div><div><b>Se va</b>Irupés y agua detrás</div><div><b>Se simplifica</b>Fondo «calma» plano (solo cielo y arena) o una manta lisa debajo. Papeles de 200 px. Durante la consigna se atenúa lo que <i>no</i> es tarjeta, sin aclarar las tarjetas. Kapi al lado de la manta.</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-alto">alto</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-41-p4-02-10s.webp" target="_blank"><img src="capturas/d-41-p4-02-10s.webp" alt="P4-02" loading="lazy"></a><figcaption>P4-02 · panel con título escrito; crías más chicas que los frutos; CONTINUAR encima de Tatarendy</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P4</span><b>P4-01 a P4-03 · lo que aprendimos</b></dd>
+<dt>Problema</dt><dd>P4-01 (hoja de papel con 3 crías y 3 frutos) es lo más sintético del módulo: es el modelo. P4-02 y P4-03 vuelven a un panel blanco ancho con título escrito, crías chiquitas, un dado con marco (en la actividad 3 eran puntos sueltos) y CONTINUAR pisando a Tatarendy.</dd>
+<dt>Al chico</dt><dd>P4-01 lo entiende de un vistazo; en P4-02 y P4-03 hay una placa de texto y dibujos distintos de los que ya vio.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>El papel de P4-01 como formato de los tres</div><div><b>Se va</b>Panel blanco, títulos, marco del dado</div><div><b>Se simplifica</b>P4-02: crías (72) → 7 → frutos (36) en un papel. P4-03: los mismos 3 papeles de la actividad 3 (frutos 2×3, 6, puntos sueltos), lado a lado.</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-medio">medio</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-43-p4-04-3s.webp" target="_blank"><img src="capturas/d-43-p4-04-3s.webp" alt="P4-04" loading="lazy"></a><figcaption>P4-04 · un bolso más grande que Kapi aparece a su lado, mientras él sigue con el suyo</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P4-04</span><b>Guardamos lo aprendido</b></dd>
+<dt>Problema</dt><dd>Sigue habiendo dos bolsos (C8): el de Kapi y uno abierto, gigante, separado. El papel con el 6 flota enorme en el cielo.</dd>
+<dt>Al chico</dt><dd>Ve una «valija nueva», no el bolsito de Kapi.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>Kapi, el papel</div><div><b>Se va</b>El segundo bolso</div><div><b>Se simplifica</b>El bolso que Kapi tiene puesto cambia a abierto, en su lugar y de su tamaño; el papel se achica mientras vuela y entra</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-medio">medio</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-50-p5-01-22s.webp" target="_blank"><img src="capturas/d-50-p5-01-22s.webp" alt="P5-01" loading="lazy"></a><figcaption>P5-01 · 10 crías sobre el agua y las totoras; el nido cortado por el borde de abajo</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P5-01</span><b>Formá un grupo de pichones / elegí el número</b></dd>
+<dt>Problema</dt><dd>Las crías están en 3 filas desparejas (4, 4, 2) y en zigzag, encima de irupés y totoras. La de la punta llega al borde (x = 1364 de 1366). El nido tiene la mitad de abajo fuera del cuadro. LISTO está pegado a las crías. Tatarendy y Kapi, a la izquierda, no hacen nada.</dd>
+<dt>Al chico</dt><dd>Contar 10 desparejas sobre un fondo con manchas, y ver «cuántas hay en el nido» si el nido está cortado, es lo más difícil del módulo.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>10 crías, nido, Kapi, LISTO</div><div><b>Se va</b>Agua y totoras detrás de las crías; Tatarendy (vuelve en P5-02)</div><div><b>Se simplifica</b>Crías en 2 filas de 5 sobre arena lisa; el nido entero, con 10 lugares marcados (2×5); LISTO separado, abajo a la derecha</div></div> Ver la <a href="#m-p501">maqueta</a>.</dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-alto">alto</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-51-p5-02-8s.webp" target="_blank"><img src="capturas/d-51-p5-02-8s.webp" alt="P5-02" loading="lazy"></a><figcaption>P5-02 · el mapa sobre la cabeza de Tatarendy y el subtítulo sobre su cuerpo; el ocaso suma camalotes con flor</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-P5-02</span><b>El primer pedacito de mapa</b></dd>
+<dt>Problema</dt><dd>El papel queda apoyado en la cabeza de Tatarendy, no en el pico. El subtítulo tapa el cuerpo. El fondo de ocaso tiene todavía más cosas que el de día: camalotes con flor lila, un sol con reflejo y la luz rosa sobre todo.</dd>
+<dt>Al chico</dt><dd>El momento más emotivo (el regalo) es una mancha rosa con un cartel encima.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>Kapi, Tatarendy, el mapa</div><div><b>Se va</b>Subtítulo, camalotes</div><div><b>Se simplifica</b>Ocaso plano de 3 bandas cálidas y un sol. Tatarendy frente a Kapi, con el mapa en el pico (A5-4-b, ya elegida)</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-medio">medio</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/d-60-fin-3s.webp" target="_blank"><img src="capturas/d-60-fin-3s.webp" alt="Fin" loading="lazy"></a><figcaption>Fin · no se ve REINICIAR; el confeti pasa por encima del título</figcaption></figure>
+<dl><dt>Cuadro</dt><dd><span class="id">H-FIN</span><b>¡Módulo completado!</b></dd>
+<dt>Problema</dt><dd>REINICIAR está en y = 673–746 y el escenario termina en 683: queda fuera de la vista (pendiente de la etapa 3). Hay dos cajas de texto y el confeti cae sobre las letras.</dd>
+<dt>Al chico</dt><dd>No encuentra cómo jugar otra vez.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>Medalla con la cría, Kapi, Tatarendy</div><div><b>Se va</b>El renglón largo; el confeti detrás de la medalla</div><div><b>Se simplifica</b>Botón redondo «otra vez» (flecha circular), dentro del cuadro, abajo al centro</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-medio">medio</span></dd></dl></div>
+
+<div class="hall"><figure><a href="capturas/s2-descubrir-1.webp" target="_blank"><img src="capturas/s2-descubrir-1.webp" alt="Descubrir 1" loading="lazy"></a><figcaption>#/descubrir/1 · la misión escrita dos veces (arriba y abajo)</figcaption></figure>
+<dl><dt>Pantalla</dt><dd><span class="id">H-SITIO</span><b>Sitio: el mapa de 1.er grado y la entrada al juego</b></dd>
+<dt>Problema</dt><dd>El mapa es plano y amable: es el tono que el juego tendría que tener. Pero la misión está escrita dos veces (en la franja de arriba y en la de abajo) y hay tres botones de voz (Voz, Repetir voz, Detener voz). Las tarjetas de «¿Quién sos hoy?» (personaje + tierrita + fondo liso) son <b>la referencia de simplicidad</b> del proyecto.</dd>
+<dt>Al chico</dt><dd>Dos franjas de texto y tres botones de voz, antes de tocar el lugar.</dd>
+<dt>Propuesta</dt><dd><div class="sint"><div><b>Queda</b>El mapa y los lugares</div><div><b>Se va</b>La franja de arriba con la misión (queda la de abajo, con parlante)</div><div><b>Se simplifica</b>Un solo botón de voz, como en el juego</div></div></dd>
+<dt>Esf. / imp.</dt><dd><span class="chip e-chico">chico</span> <span class="chip i-bajo">bajo</span></dd></dl></div>
+
+<h2 id="maquetas">Maquetas rápidas: antes y después</h2>
+<p class="bajada">Antes: captura del juego. Después: maqueta en SVG hecha a mano, con los dibujos de los personajes y de los objetos que ya están en <code>modulos/recursos-1g-m01/img/</code> (no se generó arte). El fondo, el árbol y la rama son planos de color. Sirven para mirar la proporción y el aire, no son el arte final.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- fondo plano · día (1280×560): cielo, monte lejano, agua, arena -->
+  <symbol id="fondoPlano" viewBox="0 0 1280 560">
+   <rect width="1280" height="560" fill="#D7EBF1"/>
+   <ellipse cx="300" cy="70" rx="90" ry="20" fill="#F2F8FA"/>
+   <path d="M0 214 Q160 196 330 208 T690 204 T1040 200 T1280 206 V236 H0Z" fill="#B9D3B0"/>
+   <path d="M120 206 q2 -34 0 -52 M120 154 q-16 -4 -26 6 M120 154 q16 -6 26 4 M1150 202 q2 -30 0 -46 M1150 156 q-14 -4 -24 5 M1150 156 q14 -5 24 4" stroke="#9DBE95" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <rect y="230" width="1280" height="58" fill="#A9D1DC"/>
+   <path d="M250 252 h120 M840 266 h160" stroke="#F2F8FA" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+   <path d="M0 290 Q320 274 640 284 T1280 282 V560 H0Z" fill="#F2E4C8"/>
+   <path d="M0 300 Q90 288 170 304 L0 330Z M1280 296 Q1180 290 1120 306 L1280 336Z" fill="#CFE1B0"/>
+  </symbol>
+  <!-- fondo plano vertical (720×1280) -->
+  <symbol id="fondoPlanoV" viewBox="0 0 720 1280">
+   <rect width="720" height="1280" fill="#D7EBF1"/>
+   <path d="M0 400 Q180 384 360 396 T720 392 V424 H0Z" fill="#B9D3B0"/>
+   <rect y="420" width="720" height="56" fill="#A9D1DC"/>
+   <path d="M0 476 Q360 460 720 472 V1280 H0Z" fill="#F2E4C8"/>
+   <path d="M0 486 Q70 476 130 492 L0 516Z M720 482 Q640 478 590 494 L720 520Z" fill="#CFE1B0"/>
+  </symbol>
+  <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#6B4E37" flood-opacity=".25"/></filter>
+ </defs>
+</svg>
+
+<h3 id="m-fondo">El fondo: de unos 110 objetos a 4 planos</h3>
+<div class="par">
+ <figure><h4>Antes · 79 KB (bitmap, proporción fija)</h4><img src="../archivo/fondo-dia.webp" alt="Fondo actual" loading="lazy"><figcaption>≈25 palmeras y árboles, ≈40 irupés, 12 flores, totoras, piedras, pasto.</figcaption></figure>
+ <figure><h4>Después · menos de 2 KB (SVG, se estira)</h4><svg viewBox="0 0 1280 560" role="img" aria-label="Fondo plano propuesto"><use href="#fondoPlano"/></svg><figcaption>Cielo, monte lejano con 2 palmeras, agua con 2 reflejos y arena. El horizonte queda al 40 %, así hay mucha arena lisa para lo jugable.</figcaption></figure>
+</div>
+
+<h3 id="m-barra">La barra: de 9 placas con palabras a 4 botones redondos</h3>
+<div class="par">
+ <figure><h4>Antes</h4><img src="capturas/s2-juego-1g-01.webp" alt="Barra actual" loading="lazy" style="aspect-ratio:1366/130;object-fit:cover;object-position:top"><figcaption>PAUSAR · SONIDO · carita · título · 5 huellas · VOZ · AYUDA (+ mapa y casa dentro de Descubrir).</figcaption></figure>
+ <figure><h4>Después</h4>
+ <svg viewBox="0 0 1280 110" role="img" aria-label="Barra propuesta con cuatro botones redondos">
+  <rect width="1280" height="110" fill="#D7EBF1"/>
+  <g filter="url(#sombra)">
+   <circle cx="62" cy="55" r="38" fill="#C9A27E" stroke="#6B4E37" stroke-width="4"/><image href="../../../modulos/recursos-1g-m01/img/24f98e98f2b552d9.webp" x="36" y="29" width="52" height="52"/>
+   <circle cx="160" cy="55" r="38" fill="#7FAE6E" stroke="#3E5A22" stroke-width="4"/><rect x="146" y="38" width="9" height="34" rx="3" fill="#FFFDF8"/><rect x="165" y="38" width="9" height="34" rx="3" fill="#FFFDF8"/>
+   <circle cx="1120" cy="55" r="38" fill="#F6D27A" stroke="#C99A1A" stroke-width="4"/><path d="M1100 46h10l14-12v42l-14-12h-10z" fill="#6B4E37"/><path d="M1130 44q8 11 0 22M1137 38q14 17 0 34" stroke="#6B4E37" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <circle cx="1218" cy="55" r="38" fill="#F2B8A8" stroke="#A6532E" stroke-width="4"/><image href="../../../modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp" x="1192" y="22" width="52" height="66"/>
+  </g>
+  <g fill="#6B4E37" opacity=".85"><circle cx="560" cy="55" r="9"/><circle cx="600" cy="55" r="9"/><circle cx="640" cy="55" r="9" opacity=".35"/><circle cx="680" cy="55" r="9" opacity=".35"/><circle cx="720" cy="55" r="9" opacity=".35"/></g>
+ </svg>
+ <figcaption>Mapa (solo en Descubrir) · pausa (el sonido va adentro) · 5 puntitos de avance sin caja · voz · ayuda (es Kapi: «pedile a Kapi»). Sin palabras, 76 px, cada uno con su color; al tocarlo, rebota (escala 0,9 → 1,05 → 1).</figcaption></figure>
+</div>
+
+<h3 id="m-p103">P1-03 · Juntá un fruto para cada pichón</h3>
+<div class="par">
+ <figure><h4>Antes</h4><a href="capturas/d-13-p1-03-22s.webp" target="_blank"><img src="capturas/d-13-p1-03-22s.webp" alt="P1-03 actual" loading="lazy"></a><figcaption>21 figuras, 3 cajas (consigna, globo, subtítulo), 9 controles y unos 110 objetos de fondo.</figcaption></figure>
+ <figure><h4>Después · apaisado</h4>
+ <svg viewBox="0 0 1280 560" role="img" aria-label="Maqueta de P1-03 simplificada">
+  <use href="#fondoPlano"/>
+  <!-- consigna -->
+  <g><rect x="20" y="16" width="520" height="64" rx="32" fill="#FFFDF8" stroke="#E2D7C1" stroke-width="3"/><circle cx="52" cy="48" r="22" fill="#F6D27A"/><path d="M42 42h7l9-8v28l-9-8h-7z" fill="#6B4E37"/><text x="84" y="58" font-size="28" font-family="system-ui,sans-serif" fill="#2B2A26">Juntá un fruto para cada pichón.</text></g>
+  <!-- rama + nido + 7 crías -->
+  <path d="M1280 238 Q1100 226 930 246" stroke="#8A6446" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <image href="../../../modulos/recursos-1g-m01/img/nido.webp" x="960" y="196" width="290" height="96" preserveAspectRatio="xMidYMax meet"/>
+  <g><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="990" y="92" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="1052" y="92" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="1114" y="92" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="1176" y="92" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="1021" y="164" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="1083" y="164" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="1145" y="164" width="50" height="70"/></g>
+  <g transform="translate(1670 0) scale(-1 1)"><svg x="720" y="110" width="230" height="161" viewBox="0 0 315 220"><image href="../../../modulos/recursos-1g-m01/img/tata-tparada.webp" width="4410" height="220"/></svg></g>
+  <!-- 6 escondites en arco sobre la arena, misma sombra -->
+  <g fill="#6B4E37" opacity=".18"><ellipse cx="250" cy="420" rx="60" ry="10"/><ellipse cx="400" cy="352" rx="60" ry="10"/><ellipse cx="560" cy="330" rx="60" ry="10"/><ellipse cx="720" cy="330" rx="60" ry="10"/><ellipse cx="880" cy="352" rx="60" ry="10"/><ellipse cx="1030" cy="420" rx="60" ry="10"/></g>
+  <image href="../../../modulos/recursos-1g-m01/img/445a18a002b16c01.webp" x="195" y="310" width="110" height="112" preserveAspectRatio="xMidYMax meet"/>
+  <image href="../../../modulos/recursos-1g-m01/img/dc17488f02afd894.webp" x="345" y="244" width="110" height="110" preserveAspectRatio="xMidYMax meet"/>
+  <g transform="translate(505 296)"><rect x="0" y="0" width="110" height="36" rx="18" fill="#B98A5E" stroke="#6B4E37" stroke-width="4"/><ellipse cx="102" cy="18" rx="10" ry="16" fill="#E2C49A" stroke="#6B4E37" stroke-width="4"/></g>
+  <image href="../../../modulos/recursos-1g-m01/img/8a37641112c2754b.webp" x="665" y="222" width="110" height="110" preserveAspectRatio="xMidYMax meet"/>
+  <image href="../../../modulos/recursos-1g-m01/img/dc17488f02afd894.webp" x="825" y="244" width="110" height="110" preserveAspectRatio="xMidYMax meet"/>
+  <image href="../../../modulos/recursos-1g-m01/img/445a18a002b16c01.webp" x="975" y="310" width="110" height="112" preserveAspectRatio="xMidYMax meet"/>
+  <!-- canasta al centro -->
+  <image href="../../../modulos/recursos-1g-m01/img/b266735948a73030.webp" x="530" y="400" width="220" height="130" preserveAspectRatio="xMidYMax meet"/>
+  <!-- Kapi -->
+  <image href="../../../modulos/recursos-1g-m01/img/87fdf0c24dafa5cf.webp" x="10" y="350" width="170" height="205" preserveAspectRatio="xMidYMax meet"/>
+  <!-- LISTO redondo -->
+  <g filter="url(#sombra)"><circle cx="1196" cy="478" r="56" fill="#7FAE6E" stroke="#3E5A22" stroke-width="5"/><path d="M1170 478l18 18 34 -36" stroke="#FFFDF8" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </svg>
+ <figcaption>Queda lo que pide la consigna: 7 crías (en su nido, en 4 + 3), 6 escondites, canasta, Kapi y LISTO. Los escondites son lo único que hay en la arena. Sin globo, palmera ni subtítulo.</figcaption></figure>
+</div>
+<div class="vert" id="m-vertical">
+ <div class="nota"><b>El mismo cuadro con el celular parado.</b> Son las mismas piezas: el fondo plano se estira, el nido sube, los escondites pasan a 2 filas de 3 y Kapi y LISTO quedan abajo, al alcance del pulgar. No se deforma ni se recorta nada. Este es el acomodo que hoy no existe (G6).
+ <ul><li>Franja de arriba (0–10 %): consigna.</li><li>10–30 %: lo que hay que recordar (nido con las crías).</li><li>35–70 %: lo que se toca (escondites).</li><li>70–100 %: canasta, Kapi y botón.</li></ul></div>
+ <figure style="margin:0;background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:10px;max-width:300px;justify-self:center">
+ <svg viewBox="0 0 720 1280" role="img" aria-label="Maqueta vertical de P1-03" style="display:block;width:100%;height:auto;border-radius:8px">
+  <use href="#fondoPlanoV"/>
+  <g><rect x="20" y="24" width="680" height="70" rx="35" fill="#FFFDF8" stroke="#E2D7C1" stroke-width="3"/><circle cx="56" cy="59" r="24" fill="#F6D27A"/><path d="M45 52h8l10-9v32l-10-9h-8z" fill="#6B4E37"/><text x="92" y="70" font-size="30" font-family="system-ui,sans-serif" fill="#2B2A26">Juntá un fruto para cada pichón.</text></g>
+  <path d="M720 350 Q520 336 300 356" stroke="#8A6446" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <image href="../../../modulos/recursos-1g-m01/img/nido.webp" x="300" y="300" width="320" height="100" preserveAspectRatio="xMidYMax meet"/>
+  <image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="340" y="196" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="402" y="196" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="464" y="196" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="526" y="196" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="371" y="268" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="433" y="268" width="50" height="70"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="495" y="268" width="50" height="70"/>
+  <g transform="translate(350 0) scale(-1 1)"><svg x="60" y="226" width="230" height="161" viewBox="0 0 315 220"><image href="../../../modulos/recursos-1g-m01/img/tata-tparada.webp" width="4410" height="220"/></svg></g>
+  <g fill="#6B4E37" opacity=".18"><ellipse cx="150" cy="640" rx="60" ry="10"/><ellipse cx="360" cy="640" rx="60" ry="10"/><ellipse cx="570" cy="640" rx="60" ry="10"/><ellipse cx="150" cy="830" rx="60" ry="10"/><ellipse cx="360" cy="830" rx="60" ry="10"/><ellipse cx="570" cy="830" rx="60" ry="10"/></g>
+  <image href="../../../modulos/recursos-1g-m01/img/445a18a002b16c01.webp" x="90" y="525" width="120" height="118" preserveAspectRatio="xMidYMax meet"/>
+  <image href="../../../modulos/recursos-1g-m01/img/dc17488f02afd894.webp" x="300" y="525" width="120" height="118" preserveAspectRatio="xMidYMax meet"/>
+  <image href="../../../modulos/recursos-1g-m01/img/8a37641112c2754b.webp" x="510" y="525" width="120" height="118" preserveAspectRatio="xMidYMax meet"/>
+  <g transform="translate(95 790)"><rect x="0" y="0" width="110" height="38" rx="19" fill="#B98A5E" stroke="#6B4E37" stroke-width="4"/><ellipse cx="102" cy="19" rx="10" ry="17" fill="#E2C49A" stroke="#6B4E37" stroke-width="4"/></g>
+  <image href="../../../modulos/recursos-1g-m01/img/dc17488f02afd894.webp" x="300" y="715" width="120" height="118" preserveAspectRatio="xMidYMax meet"/>
+  <image href="../../../modulos/recursos-1g-m01/img/445a18a002b16c01.webp" x="510" y="715" width="120" height="118" preserveAspectRatio="xMidYMax meet"/>
+  <image href="../../../modulos/recursos-1g-m01/img/b266735948a73030.webp" x="250" y="880" width="240" height="140" preserveAspectRatio="xMidYMax meet"/>
+  <image href="../../../modulos/recursos-1g-m01/img/87fdf0c24dafa5cf.webp" x="20" y="1030" width="190" height="230" preserveAspectRatio="xMidYMax meet"/>
+  <g filter="url(#sombra)"><circle cx="610" cy="1160" r="66" fill="#7FAE6E" stroke="#3E5A22" stroke-width="5"/><path d="M580 1160l20 20 40 -42" stroke="#FFFDF8" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </svg></figure>
+</div>
+
+<h3 id="m-p201">P2-01 · Contá los pichones</h3>
+<div class="par">
+ <figure><h4>Antes</h4><a href="capturas/d-21-p2-01-12s.webp" target="_blank"><img src="capturas/d-21-p2-01-12s.webp" alt="P2-01 actual" loading="lazy"></a><figcaption>El árbol pintado ocupa la mitad; en el nido de 3, las crías se tapan; a Tatarendy lo tapa el subtítulo.</figcaption></figure>
+ <figure><h4>Después</h4>
+ <svg viewBox="0 0 1280 560" role="img" aria-label="Maqueta de P2-01 simplificada">
+  <use href="#fondoPlano"/>
+  <!-- árbol plano: tronco + copa de 2 verdes -->
+    <path d="M590 560 L600 340 H630 L644 560Z" fill="#8A6446"/>
+  <path d="M250 300 C230 170 360 60 520 70 C600 20 760 30 840 100 C960 110 1010 230 950 320 C900 380 320 390 250 300Z" fill="#B7D69A"/>
+  <path d="M260 300 C300 350 880 360 950 320 C930 360 860 372 600 372 C380 372 290 352 260 300Z" fill="#9CC283"/>
+  <!-- 4 nidos iguales: 1, 2, 3, 1 crías; paso ≥ 1,15 ancho -->
+  <g>
+   <image href="../../../modulos/recursos-1g-m01/img/nido.webp" x="330" y="140" width="130" height="60" preserveAspectRatio="xMidYMax meet"/>
+   <image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="369" y="96" width="54" height="76"/>
+   <image href="../../../modulos/recursos-1g-m01/img/nido.webp" x="640" y="120" width="190" height="62" preserveAspectRatio="xMidYMax meet"/>
+   <image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="672" y="76" width="54" height="76"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="744" y="76" width="54" height="76"/>
+   <image href="../../../modulos/recursos-1g-m01/img/nido.webp" x="300" y="272" width="260" height="64" preserveAspectRatio="xMidYMax meet"/>
+   <image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="322" y="226" width="54" height="76"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="403" y="226" width="54" height="76"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="484" y="226" width="54" height="76"/>
+   <image href="../../../modulos/recursos-1g-m01/img/nido.webp" x="700" y="262" width="130" height="60" preserveAspectRatio="xMidYMax meet"/>
+   <image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="738" y="216" width="54" height="76"/>
+  </g>
+  <!-- ficha del número debajo de una cría contada -->
+  <g><circle cx="396" cy="214" r="18" fill="#F6D27A" stroke="#C99A1A" stroke-width="3"/><text x="396" y="222" text-anchor="middle" font-size="22" font-weight="700" font-family="system-ui,sans-serif" fill="#2B2A26">1</text></g>
+  <g><svg x="900" y="330" width="240" height="168" viewBox="0 0 315 220"><image href="../../../modulos/recursos-1g-m01/img/tata-tparada.webp" width="4410" height="220"/></svg></g>
+  <image href="../../../modulos/recursos-1g-m01/img/57456d51b3831423.webp" x="40" y="340" width="190" height="215" preserveAspectRatio="xMidYMax meet"/>
+  <g filter="url(#sombra)"><circle cx="1196" cy="478" r="56" fill="#C8312D" stroke="#7E1F1B" stroke-width="5"/><path d="M1176 478h36m-14 -16l16 16 -16 16" stroke="#FFFDF8" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </svg>
+ <figcaption>El árbol es dos verdes lisos: las cabezas rojas y los cuerpos grises se recortan solos. 4 nidos iguales, crías con aire entre ellas. La ficha del número va debajo de la cría. Tatarendy, al pie del árbol, mira a sus hijos (y no queda detrás de ningún cartel).</figcaption></figure>
+</div>
+
+<h3 id="m-p501">P5-01 · Formá un grupo de pichones</h3>
+<div class="par">
+ <figure><h4>Antes</h4><a href="capturas/d-50-p5-01-22s.webp" target="_blank"><img src="capturas/d-50-p5-01-22s.webp" alt="P5-01 actual" loading="lazy"></a><figcaption>10 crías en zigzag sobre el agua y las totoras; el nido cortado; LISTO pegado.</figcaption></figure>
+ <figure><h4>Después</h4>
+ <svg viewBox="0 0 1280 560" role="img" aria-label="Maqueta de P5-01 simplificada">
+  <use href="#fondoPlano"/>
+  <g><rect x="380" y="16" width="520" height="64" rx="32" fill="#FFFDF8" stroke="#E2D7C1" stroke-width="3"/><circle cx="412" cy="48" r="22" fill="#F6D27A"/><path d="M402 42h7l9-8v28l-9-8h-7z" fill="#6B4E37"/><text x="444" y="58" font-size="28" font-family="system-ui,sans-serif" fill="#2B2A26">Formá un grupo de pichones.</text></g>
+  <!-- 10 crías en 2 filas de 5 sobre la arena -->
+  <g>
+   <image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="720" y="290" width="62" height="86"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="822" y="290" width="62" height="86"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="924" y="290" width="62" height="86"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="1026" y="290" width="62" height="86"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="1128" y="290" width="62" height="86"/>
+   <image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="720" y="396" width="62" height="86"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="822" y="396" width="62" height="86"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="924" y="396" width="62" height="86"/>
+  </g>
+  <!-- nido entero con 10 lugares (2 × 5); ya hay 2 adentro -->
+  <ellipse cx="430" cy="470" rx="250" ry="70" fill="#C9A27E" stroke="#6B4E37" stroke-width="5"/>
+  <ellipse cx="430" cy="458" rx="222" ry="50" fill="#E2C49A"/>
+  <g fill="none" stroke="#9C7A57" stroke-width="3" stroke-dasharray="6 6"><circle cx="270" cy="440" r="22"/><circle cx="350" cy="440" r="22"/><circle cx="430" cy="440" r="22"/><circle cx="510" cy="440" r="22"/><circle cx="590" cy="440" r="22"/><circle cx="270" cy="484" r="22"/><circle cx="350" cy="484" r="22"/><circle cx="430" cy="484" r="22"/><circle cx="510" cy="484" r="22"/><circle cx="590" cy="484" r="22"/></g>
+  <image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="239" y="374" width="62" height="86"/><image href="../../../modulos/recursos-1g-m01/img/cria.webp" x="319" y="374" width="62" height="86"/>
+  <image href="../../../modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp" x="10" y="330" width="170" height="225" preserveAspectRatio="xMidYMax meet"/>
+  <g filter="url(#sombra)"><circle cx="1196" cy="490" r="56" fill="#7FAE6E" stroke="#3E5A22" stroke-width="5"/><path d="M1170 490l18 18 34 -36" stroke="#FFFDF8" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </svg>
+ <figcaption>Las crías que quedan afuera, en filas de 5 (como la banda numérica que viene después). El nido, entero y con lugares marcados: se ve cuántas entraron. LISTO, aparte. Tatarendy vuelve en P5-02.</figcaption></figure>
+</div>
+
+<h2 id="guia">Guía corta · «simple por defecto»</h2>
+<p class="bajada">Para el resto del módulo 1 y para los que vienen. Va junto con los criterios C1–C10 de la etapa 3, no los reemplaza: es la regla de «cuánto» y «cómo es el fondo».</p>
+<div class="guia">
+ <div><h3>1 · Cuántas cosas</h3><ul>
+  <li><b>Lo que no se toca, no se cuenta ni habla, no está.</b></li>
+  <li>Como mucho <b>7 «cosas»</b> por cuadro, contando un grupo como una (las 7 crías = 1): lo que se toca, lo que se cuenta, hasta 2 personajes y 1 botón.</li>
+  <li>Un grupo contable tiene <b>10 como mucho</b>, en filas de 5 y con aire (paso ≥ 1,15 veces el ancho).</li>
+  <li><b>Una caja de texto a la vez</b> (la consigna). Sin subtítulos en el modo chico.</li>
+  <li>Decorado: 3 piezas como mucho, siempre en la franja del horizonte y chicas.</li></ul></div>
+ <div><h3>2 · Cómo es un fondo</h3><ul>
+  <li><b>4 planos de color liso</b>: cielo, monte lejano (silueta de un tono), agua y tierra. Sin textura, grano, flores, piedras ni nubes recortadas.</li>
+  <li>Horizonte al <b>40 % del alto</b> en los cuadros de juego (mucha tierra lisa) y a la mitad en los de cuento.</li>
+  <li>Poca diferencia entre planos (contraste ≤ 1,5:1); lo jugable, contra el fondo, ≥ 3:1.</li>
+  <li>Nada en el fondo con color de fruto (naranja), de cría (rojo y gris) ni de tarjeta (crema).</li>
+  <li>Hecho en SVG o CSS: ≤ 2 KB y se estira en apaisado y en vertical.</li>
+  <div class="sw"><span><i style="background:#D7EBF1"></i>cielo #D7EBF1</span><span><i style="background:#B9D3B0"></i>monte #B9D3B0</span><span><i style="background:#A9D1DC"></i>agua #A9D1DC</span><span><i style="background:#F2E4C8"></i>arena #F2E4C8</span><span><i style="background:#CFE1B0"></i>pasto #CFE1B0</span></div></ul></div>
+ <div><h3>3 · Jerarquía</h3><ul>
+  <li><b>1. Lo que se toca</b>: contorno castaño #6B4E37 de 3 px, color pleno, sombra en el piso y un vaivén chico.</li>
+  <li><b>2. Personajes</b>: siempre el mismo modelo y el mismo tamaño (Kapi 200, Tatarendy 170, cría 72, fruto 36 px del escenario).</li>
+  <li><b>3. Interfaz</b>: consigna arriba; un solo botón, redondo y con ícono, abajo a la derecha; Kapi abajo a la izquierda.</li>
+  <li><b>4. Fondo</b>: plano, más claro y sin contorno.</li></ul></div>
+ <div><h3>4 · Versátil y liviano</h3><ul>
+  <li>Cada cuadro se piensa en <b>apaisado y parado</b>, con las mismas piezas en franjas: consigna, recordar, tocar, Kapi y botón.</li>
+  <li>Barra: 4 botones redondos, solo con ícono, de 56–76 px, que rebotan al tocarlos.</li>
+  <li>Sprites al doble del tamaño en que se ven, como mucho (≤ 40 KB por personaje); se cargan en la actividad que los usa.</li>
+  <li>Meta: portada ≤ 250 KB y cada actividad ≤ 400 KB sin voces.</li></ul></div>
+</div>
+
+<h2 id="metodo">Cómo se hizo</h2>
+<div class="nota"><ul>
+ <li>Juego de main (etapas 1, 2 y 3 integradas) servido en local y abierto con <code>?p=…</code> en Chrome sin ventana, en escritorio (1366×768), en celular apaisado (844×390) y en celular parado (390×844). Hay fotos a varios tiempos de cada cuadro. Script: <code>capturar.mjs</code>; el sitio, con un compañero elegido: <code>sitio.mjs</code>.</li>
+ <li>Medidas (posición y tamaño de cada figura en <code>#escena</code> y bytes de la portada en frío): <code>medir.mjs</code> → <code>medidas.json</code>. Los objetos del fondo se contaron a ojo sobre <code>fondo-dia.webp</code>.</li>
+ <li>Las cantidades al azar (pichones por partida) cambian entre corridas; las capturas son de una corrida.</li>
+ <li>No se tocó el juego ni el sitio, no se generó arte y no se gastaron créditos. Las maquetas usan los dibujos que ya están en el proyecto, más formas planas en SVG.</li>
+</ul></div>
+</main>
+</body></html>

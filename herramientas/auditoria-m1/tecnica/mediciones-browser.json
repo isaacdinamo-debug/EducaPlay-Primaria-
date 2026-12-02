@@ -1,0 +1,5329 @@
+[
+  {
+    "id": "portada",
+    "width": 390,
+    "height": 844,
+    "loadMs": 23,
+    "vertical": true,
+    "stage": {
+      "x": 0,
+      "y": 324.5,
+      "w": 390,
+      "h": 195
+    },
+    "scene": {
+      "x": 0,
+      "y": 348.9,
+      "w": 390,
+      "h": 170.6
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "overlayVisible": true,
+    "nodes": 135,
+    "images": 4,
+    "visibleActions": [
+      {
+        "text": "COMENZAR",
+        "box": {
+          "x": 181.3,
+          "y": 473,
+          "w": 27.4,
+          "h": 7.7
+        }
+      },
+      {
+        "text": "REINICIAR",
+        "box": {
+          "x": 117.5,
+          "y": 441.5,
+          "w": 75.8,
+          "h": 20.7
+        }
+      },
+      {
+        "text": "SALIR",
+        "box": {
+          "x": 202.4,
+          "y": 441.5,
+          "w": 70.1,
+          "h": 20.7
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 246,
+      "LayoutCount": 8,
+      "RecalcStyleCount": 12,
+      "LayoutDuration": 0.003599,
+      "ScriptDuration": 0.002683,
+      "TaskDuration": 0.022251,
+      "JSHeapUsedSize": 1726592,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=portada",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/e9eb273aa294ad73.webp",
+        "status": 200,
+        "bytes": 3310,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/32a655261c8e7b4d.webp",
+        "status": 200,
+        "bytes": 33300,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/portada-390x844.jpg"
+  },
+  {
+    "id": "portada",
+    "width": 844,
+    "height": 390,
+    "loadMs": 19,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 32,
+      "y": 48.8,
+      "w": 780,
+      "h": 341.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 120,
+    "images": 4,
+    "visibleActions": [
+      {
+        "text": "COMENZAR",
+        "box": {
+          "x": 330.6,
+          "y": 279.1,
+          "w": 182.8,
+          "h": 51.2
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 220,
+      "LayoutCount": 8,
+      "RecalcStyleCount": 90,
+      "LayoutDuration": 0.005344,
+      "ScriptDuration": 0.002382,
+      "TaskDuration": 0.038593,
+      "JSHeapUsedSize": 1713404,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=portada",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/32a655261c8e7b4d.webp",
+        "status": 200,
+        "bytes": 33300,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/e9eb273aa294ad73.webp",
+        "status": 200,
+        "bytes": 3310,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/portada-844x390.jpg"
+  },
+  {
+    "id": "portada",
+    "width": 768,
+    "height": 1024,
+    "loadMs": 19,
+    "vertical": true,
+    "stage": {
+      "x": 0,
+      "y": 320,
+      "w": 768,
+      "h": 384
+    },
+    "scene": {
+      "x": 0,
+      "y": 368,
+      "w": 768,
+      "h": 336
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 1024
+    },
+    "overlayVisible": true,
+    "nodes": 135,
+    "images": 4,
+    "visibleActions": [
+      {
+        "text": "COMENZAR",
+        "box": {
+          "x": 357,
+          "y": 612.4,
+          "w": 54,
+          "h": 15.1
+        }
+      },
+      {
+        "text": "REINICIAR",
+        "box": {
+          "x": 231.4,
+          "y": 550.4,
+          "w": 149.3,
+          "h": 40.8
+        }
+      },
+      {
+        "text": "SALIR",
+        "box": {
+          "x": 398.6,
+          "y": 550.4,
+          "w": 138,
+          "h": 40.8
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 246,
+      "LayoutCount": 8,
+      "RecalcStyleCount": 12,
+      "LayoutDuration": 0.005184,
+      "ScriptDuration": 0.002361,
+      "TaskDuration": 0.021246,
+      "JSHeapUsedSize": 1729516,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=portada",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/32a655261c8e7b4d.webp",
+        "status": 200,
+        "bytes": 33300,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/e9eb273aa294ad73.webp",
+        "status": 200,
+        "bytes": 3310,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/portada-768x1024.jpg"
+  },
+  {
+    "id": "portada",
+    "width": 1024,
+    "height": 768,
+    "loadMs": 17,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 128,
+      "w": 1024,
+      "h": 512
+    },
+    "scene": {
+      "x": 0,
+      "y": 192,
+      "w": 1024,
+      "h": 448
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 120,
+    "images": 4,
+    "visibleActions": [
+      {
+        "text": "COMENZAR",
+        "box": {
+          "x": 392,
+          "y": 494.4,
+          "w": 240,
+          "h": 67.2
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 220,
+      "LayoutCount": 6,
+      "RecalcStyleCount": 90,
+      "LayoutDuration": 0.002818,
+      "ScriptDuration": 0.002504,
+      "TaskDuration": 0.037436,
+      "JSHeapUsedSize": 1679244,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=portada",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/32a655261c8e7b4d.webp",
+        "status": 200,
+        "bytes": 33300,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/e9eb273aa294ad73.webp",
+        "status": 200,
+        "bytes": 3310,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/portada-1024x768.jpg"
+  },
+  {
+    "id": "portada",
+    "width": 1366,
+    "height": 768,
+    "loadMs": 19,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 42.5,
+      "w": 1366,
+      "h": 683
+    },
+    "scene": {
+      "x": 0,
+      "y": 127.9,
+      "w": 1366,
+      "h": 597.6
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 120,
+    "images": 4,
+    "visibleActions": [
+      {
+        "text": "COMENZAR",
+        "box": {
+          "x": 522.9,
+          "y": 531.3,
+          "w": 320.2,
+          "h": 89.6
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 220,
+      "LayoutCount": 5,
+      "RecalcStyleCount": 90,
+      "LayoutDuration": 0.003027,
+      "ScriptDuration": 0.002509,
+      "TaskDuration": 0.042283,
+      "JSHeapUsedSize": 1680060,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=portada",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/32a655261c8e7b4d.webp",
+        "status": 200,
+        "bytes": 33300,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/e9eb273aa294ad73.webp",
+        "status": 200,
+        "bytes": 3310,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/portada-1366x768.jpg"
+  },
+  {
+    "id": "portada",
+    "width": 1920,
+    "height": 1080,
+    "loadMs": 18,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 60,
+      "w": 1920,
+      "h": 960
+    },
+    "scene": {
+      "x": 0,
+      "y": 180,
+      "w": 1920,
+      "h": 840
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 120,
+    "images": 4,
+    "visibleActions": [
+      {
+        "text": "COMENZAR",
+        "box": {
+          "x": 735,
+          "y": 747,
+          "w": 450,
+          "h": 126
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 220,
+      "LayoutCount": 6,
+      "RecalcStyleCount": 90,
+      "LayoutDuration": 0.004745,
+      "ScriptDuration": 0.002658,
+      "TaskDuration": 0.035892,
+      "JSHeapUsedSize": 1678536,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=portada",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/32a655261c8e7b4d.webp",
+        "status": 200,
+        "bytes": 33300,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/e9eb273aa294ad73.webp",
+        "status": 200,
+        "bytes": 3310,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/portada-1920x1080.jpg"
+  },
+  {
+    "id": "P1-01",
+    "width": 844,
+    "height": 390,
+    "loadMs": 18,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 19.9,
+      "y": 46.7,
+      "w": 800.6,
+      "h": 350.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 133,
+    "images": 3,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 251,
+      "LayoutCount": 62,
+      "RecalcStyleCount": 92,
+      "LayoutDuration": 0.009853,
+      "ScriptDuration": 0.002922,
+      "TaskDuration": 0.076504,
+      "JSHeapUsedSize": 1780496,
+      "JSHeapTotalSize": 4980736
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-01",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/534214d31418b234.mp3",
+        "status": 200,
+        "bytes": 17598,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/f20c877f9ddee8d3.mp3",
+        "status": 200,
+        "bytes": 18597,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/kapi-triste.webp",
+        "status": 200,
+        "bytes": 20762,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/7f05668e700b5ab0.mp3",
+        "status": 200,
+        "bytes": 18177,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/d4086b4e39abb81d.mp3",
+        "status": 200,
+        "bytes": 13197,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P1-01-844x390.jpg"
+  },
+  {
+    "id": "P1-02",
+    "width": 844,
+    "height": 390,
+    "loadMs": 16,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 32,
+      "y": 48.8,
+      "w": 780,
+      "h": 341.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 159,
+    "images": 7,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 267,
+      "LayoutCount": 90,
+      "RecalcStyleCount": 90,
+      "LayoutDuration": 0.008229,
+      "ScriptDuration": 0.005213,
+      "TaskDuration": 0.05362,
+      "JSHeapUsedSize": 1639932,
+      "JSHeapTotalSize": 5242880
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/palmera-sin.webp",
+        "status": 200,
+        "bytes": 163974,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/445a18a002b16c01.webp",
+        "status": 200,
+        "bytes": 41410,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/dc17488f02afd894.webp",
+        "status": 200,
+        "bytes": 21164,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/8a37641112c2754b.webp",
+        "status": 200,
+        "bytes": 48146,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P1-02-844x390.jpg"
+  },
+  {
+    "id": "P1-03",
+    "width": 390,
+    "height": 844,
+    "loadMs": 21,
+    "vertical": true,
+    "stage": {
+      "x": 0,
+      "y": 324.5,
+      "w": 390,
+      "h": 195
+    },
+    "scene": {
+      "x": 0,
+      "y": 348.9,
+      "w": 390,
+      "h": 170.6
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "overlayVisible": true,
+    "nodes": 231,
+    "images": 10,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 342.8,
+          "y": 501.8,
+          "w": 20.1,
+          "h": 6.2
+        }
+      },
+      {
+        "text": "REINICIAR",
+        "box": {
+          "x": 117.5,
+          "y": 441.5,
+          "w": 75.8,
+          "h": 20.7
+        }
+      },
+      {
+        "text": "SALIR",
+        "box": {
+          "x": 202.4,
+          "y": 441.5,
+          "w": 70.1,
+          "h": 20.7
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 414,
+      "LayoutCount": 6,
+      "RecalcStyleCount": 21,
+      "LayoutDuration": 0.005784,
+      "ScriptDuration": 0.003317,
+      "TaskDuration": 0.030256,
+      "JSHeapUsedSize": 1854984,
+      "JSHeapTotalSize": 3407872
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-03",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/palmera-sin.webp",
+        "status": 200,
+        "bytes": 163974,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/b266735948a73030.webp",
+        "status": 200,
+        "bytes": 19200,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/445a18a002b16c01.webp",
+        "status": 200,
+        "bytes": 41410,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/dc17488f02afd894.webp",
+        "status": 200,
+        "bytes": 21164,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/8a37641112c2754b.webp",
+        "status": 200,
+        "bytes": 48146,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/02193227d92f574d.mp3",
+        "status": 200,
+        "bytes": 9117,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P1-03-390x844.jpg"
+  },
+  {
+    "id": "P1-03",
+    "width": 844,
+    "height": 390,
+    "loadMs": 18,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 32,
+      "y": 48.8,
+      "w": 780,
+      "h": 341.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 216,
+    "images": 10,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 670.6,
+          "y": 340,
+          "w": 134.1,
+          "h": 41.4
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 408,
+      "LayoutCount": 5,
+      "RecalcStyleCount": 87,
+      "LayoutDuration": 0.003054,
+      "ScriptDuration": 0.003261,
+      "TaskDuration": 0.058242,
+      "JSHeapUsedSize": 1910860,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-03",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/palmera-sin.webp",
+        "status": 200,
+        "bytes": 163974,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/b266735948a73030.webp",
+        "status": 200,
+        "bytes": 19200,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/445a18a002b16c01.webp",
+        "status": 200,
+        "bytes": 41410,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/dc17488f02afd894.webp",
+        "status": 200,
+        "bytes": 21164,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/8a37641112c2754b.webp",
+        "status": 200,
+        "bytes": 48146,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/02193227d92f574d.mp3",
+        "status": 200,
+        "bytes": 9117,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3",
+        "status": 200,
+        "bytes": 8037,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/58645b0f4bd3ff3b.mp3",
+        "status": 200,
+        "bytes": 9597,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/3bba6551ba7425dc.mp3",
+        "status": 200,
+        "bytes": 12837,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/227821e7ed54adad.mp3",
+        "status": 200,
+        "bytes": 8997,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/88092053adf91c8e.mp3",
+        "status": 200,
+        "bytes": 10557,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P1-03-844x390.jpg"
+  },
+  {
+    "id": "P1-03",
+    "width": 768,
+    "height": 1024,
+    "loadMs": 23,
+    "vertical": true,
+    "stage": {
+      "x": 0,
+      "y": 320,
+      "w": 768,
+      "h": 384
+    },
+    "scene": {
+      "x": 0,
+      "y": 368,
+      "w": 768,
+      "h": 336
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 1024
+    },
+    "overlayVisible": true,
+    "nodes": 231,
+    "images": 10,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 675,
+          "y": 669.1,
+          "w": 39.6,
+          "h": 12.2
+        }
+      },
+      {
+        "text": "REINICIAR",
+        "box": {
+          "x": 231.4,
+          "y": 550.4,
+          "w": 149.3,
+          "h": 40.8
+        }
+      },
+      {
+        "text": "SALIR",
+        "box": {
+          "x": 398.6,
+          "y": 550.4,
+          "w": 138,
+          "h": 40.8
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 414,
+      "LayoutCount": 6,
+      "RecalcStyleCount": 11,
+      "LayoutDuration": 0.005312,
+      "ScriptDuration": 0.003175,
+      "TaskDuration": 0.026538,
+      "JSHeapUsedSize": 1875028,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-03",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/palmera-sin.webp",
+        "status": 200,
+        "bytes": 163974,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/b266735948a73030.webp",
+        "status": 200,
+        "bytes": 19200,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/445a18a002b16c01.webp",
+        "status": 200,
+        "bytes": 41410,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/dc17488f02afd894.webp",
+        "status": 200,
+        "bytes": 21164,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/8a37641112c2754b.webp",
+        "status": 200,
+        "bytes": 48146,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/02193227d92f574d.mp3",
+        "status": 200,
+        "bytes": 9117,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P1-03-768x1024.jpg"
+  },
+  {
+    "id": "P1-03",
+    "width": 1024,
+    "height": 768,
+    "loadMs": 19,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 128,
+      "w": 1024,
+      "h": 512
+    },
+    "scene": {
+      "x": 0,
+      "y": 192,
+      "w": 1024,
+      "h": 448
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 216,
+    "images": 10,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 838.4,
+          "y": 574.4,
+          "w": 176,
+          "h": 54.4
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 408,
+      "LayoutCount": 4,
+      "RecalcStyleCount": 87,
+      "LayoutDuration": 0.005393,
+      "ScriptDuration": 0.003212,
+      "TaskDuration": 0.067289,
+      "JSHeapUsedSize": 1877144,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-03",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/palmera-sin.webp",
+        "status": 200,
+        "bytes": 163974,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/b266735948a73030.webp",
+        "status": 200,
+        "bytes": 19200,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/445a18a002b16c01.webp",
+        "status": 200,
+        "bytes": 41410,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/dc17488f02afd894.webp",
+        "status": 200,
+        "bytes": 21164,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/8a37641112c2754b.webp",
+        "status": 200,
+        "bytes": 48146,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/02193227d92f574d.mp3",
+        "status": 200,
+        "bytes": 9117,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3",
+        "status": 200,
+        "bytes": 8037,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/58645b0f4bd3ff3b.mp3",
+        "status": 200,
+        "bytes": 9597,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/3bba6551ba7425dc.mp3",
+        "status": 200,
+        "bytes": 12837,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/227821e7ed54adad.mp3",
+        "status": 200,
+        "bytes": 8997,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/88092053adf91c8e.mp3",
+        "status": 200,
+        "bytes": 10557,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P1-03-1024x768.jpg"
+  },
+  {
+    "id": "P1-03",
+    "width": 1366,
+    "height": 768,
+    "loadMs": 19,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 42.5,
+      "w": 1366,
+      "h": 683
+    },
+    "scene": {
+      "x": 0,
+      "y": 127.9,
+      "w": 1366,
+      "h": 597.6
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 216,
+    "images": 10,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 1118.4,
+          "y": 638,
+          "w": 234.8,
+          "h": 72.6
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 408,
+      "LayoutCount": 3,
+      "RecalcStyleCount": 87,
+      "LayoutDuration": 0.004801,
+      "ScriptDuration": 0.003339,
+      "TaskDuration": 0.053748,
+      "JSHeapUsedSize": 1877592,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-03",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/palmera-sin.webp",
+        "status": 200,
+        "bytes": 163974,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/b266735948a73030.webp",
+        "status": 200,
+        "bytes": 19200,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/445a18a002b16c01.webp",
+        "status": 200,
+        "bytes": 41410,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/dc17488f02afd894.webp",
+        "status": 200,
+        "bytes": 21164,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/8a37641112c2754b.webp",
+        "status": 200,
+        "bytes": 48146,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/02193227d92f574d.mp3",
+        "status": 200,
+        "bytes": 9117,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3",
+        "status": 200,
+        "bytes": 8037,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/58645b0f4bd3ff3b.mp3",
+        "status": 200,
+        "bytes": 9597,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/3bba6551ba7425dc.mp3",
+        "status": 200,
+        "bytes": 12837,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/227821e7ed54adad.mp3",
+        "status": 200,
+        "bytes": 8997,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/88092053adf91c8e.mp3",
+        "status": 200,
+        "bytes": 10557,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P1-03-1366x768.jpg"
+  },
+  {
+    "id": "P1-03",
+    "width": 1920,
+    "height": 1080,
+    "loadMs": 21,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 60,
+      "w": 1920,
+      "h": 960
+    },
+    "scene": {
+      "x": 0,
+      "y": 180,
+      "w": 1920,
+      "h": 840
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 216,
+    "images": 10,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 1572,
+          "y": 897,
+          "w": 330,
+          "h": 102
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 408,
+      "LayoutCount": 3,
+      "RecalcStyleCount": 86,
+      "LayoutDuration": 0.004984,
+      "ScriptDuration": 0.003254,
+      "TaskDuration": 0.057366,
+      "JSHeapUsedSize": 1876004,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-03",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/palmera-sin.webp",
+        "status": 200,
+        "bytes": 163974,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/b266735948a73030.webp",
+        "status": 200,
+        "bytes": 19200,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/445a18a002b16c01.webp",
+        "status": 200,
+        "bytes": 41410,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/dc17488f02afd894.webp",
+        "status": 200,
+        "bytes": 21164,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/8a37641112c2754b.webp",
+        "status": 200,
+        "bytes": 48146,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/02193227d92f574d.mp3",
+        "status": 200,
+        "bytes": 9117,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/58645b0f4bd3ff3b.mp3",
+        "status": 200,
+        "bytes": 9597,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3",
+        "status": 200,
+        "bytes": 8037,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/3bba6551ba7425dc.mp3",
+        "status": 200,
+        "bytes": 12837,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/227821e7ed54adad.mp3",
+        "status": 200,
+        "bytes": 8997,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/88092053adf91c8e.mp3",
+        "status": 200,
+        "bytes": 10557,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P1-03-1920x1080.jpg"
+  },
+  {
+    "id": "P2-01",
+    "width": 844,
+    "height": 390,
+    "loadMs": 20,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 25.5,
+      "y": 45.9,
+      "w": 802.9,
+      "h": 351.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 216,
+    "images": 12,
+    "visibleActions": [
+      {
+        "text": "CONTINUAR",
+        "box": {
+          "x": 645.6,
+          "y": 341.3,
+          "w": 146.1,
+          "h": 42.7
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 446,
+      "LayoutCount": 81,
+      "RecalcStyleCount": 81,
+      "LayoutDuration": 0.00969,
+      "ScriptDuration": 0.006916,
+      "TaskDuration": 0.08128,
+      "JSHeapUsedSize": 1895848,
+      "JSHeapTotalSize": 5242880
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P2-01",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/1b126e7867e431e8.webp",
+        "status": 200,
+        "bytes": 109840,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/96e3d8501138bbf8.mp3",
+        "status": 200,
+        "bytes": 16344,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/b2be441f8acefbd2.mp3",
+        "status": 200,
+        "bytes": 11697,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/15ed7d7d06c001bf.mp3",
+        "status": 200,
+        "bytes": 12297,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/4d8c9aa14a94f9a4.mp3",
+        "status": 200,
+        "bytes": 10857,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/57456d51b3831423.webp",
+        "status": 200,
+        "bytes": 31616,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/87fdf0c24dafa5cf.webp",
+        "status": 200,
+        "bytes": 29242,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/58e6eed50d65bf37.webp",
+        "status": 200,
+        "bytes": 2848,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/c78550d7e6d075c6.mp3",
+        "status": 200,
+        "bytes": 18897,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/3b73da0740479bfc.mp3",
+        "status": 200,
+        "bytes": 96592,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P2-01-844x390.jpg"
+  },
+  {
+    "id": "P2-02",
+    "width": 844,
+    "height": 390,
+    "loadMs": 16,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 32,
+      "y": 48.8,
+      "w": 780,
+      "h": 341.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 191,
+    "images": 3,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 580.4,
+          "y": 344.9,
+          "w": 134.1,
+          "h": 41.4
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 322,
+      "LayoutCount": 90,
+      "RecalcStyleCount": 90,
+      "LayoutDuration": 0.010157,
+      "ScriptDuration": 0.005244,
+      "TaskDuration": 0.076934,
+      "JSHeapUsedSize": 1707212,
+      "JSHeapTotalSize": 5242880
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P2-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/palmera-sin.webp",
+        "status": 200,
+        "bytes": 163974,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/b266735948a73030.webp",
+        "status": 200,
+        "bytes": 19200,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P2-02-844x390.jpg"
+  },
+  {
+    "id": "P2-03",
+    "width": 844,
+    "height": 390,
+    "loadMs": 16,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 28.1,
+      "y": 47,
+      "w": 797.2,
+      "h": 348.8
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 210,
+    "images": 10,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 375,
+      "LayoutCount": 5,
+      "RecalcStyleCount": 87,
+      "LayoutDuration": 0.00241,
+      "ScriptDuration": 0.0029,
+      "TaskDuration": 0.063349,
+      "JSHeapUsedSize": 1868988,
+      "JSHeapTotalSize": 3407872
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P2-03",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/1b126e7867e431e8.webp",
+        "status": 200,
+        "bytes": 109840,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/8cb81cb2a8d6095b.mp3",
+        "status": 200,
+        "bytes": 7617,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P2-03-844x390.jpg"
+  },
+  {
+    "id": "P2-04",
+    "width": 844,
+    "height": 390,
+    "loadMs": 19,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 32,
+      "y": 48.8,
+      "w": 780,
+      "h": 341.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 209,
+    "images": 10,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 488,
+      "LayoutCount": 88,
+      "RecalcStyleCount": 88,
+      "LayoutDuration": 0.010606,
+      "ScriptDuration": 0.006193,
+      "TaskDuration": 0.093639,
+      "JSHeapUsedSize": 1695424,
+      "JSHeapTotalSize": 5242880
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P2-04",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/1b126e7867e431e8.webp",
+        "status": 200,
+        "bytes": 109840,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria-come.webp",
+        "status": 200,
+        "bytes": 10456,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria-feliz.webp",
+        "status": 200,
+        "bytes": 11166,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P2-04-844x390.jpg"
+  },
+  {
+    "id": "P3-01",
+    "width": 844,
+    "height": 390,
+    "loadMs": 19,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 32,
+      "y": 48.8,
+      "w": 780,
+      "h": 341.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 187,
+    "images": 2,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 638.3,
+          "y": 320.5,
+          "w": 134.1,
+          "h": 41.4
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 586,
+      "LayoutCount": 42,
+      "RecalcStyleCount": 92,
+      "LayoutDuration": 0.006614,
+      "ScriptDuration": 0.00335,
+      "TaskDuration": 0.055925,
+      "JSHeapUsedSize": 2207272,
+      "JSHeapTotalSize": 4718592
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P3-01",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/1b126e7867e431e8.webp",
+        "status": 200,
+        "bytes": 109840,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/87fdf0c24dafa5cf.webp",
+        "status": 200,
+        "bytes": 29242,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria-llora.webp",
+        "status": 200,
+        "bytes": 10330,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/mensaje.webp",
+        "status": 200,
+        "bytes": 13042,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/44cb93790472a0e1.mp3",
+        "status": 200,
+        "bytes": 10317,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/0f010297cca7ff87.mp3",
+        "status": 200,
+        "bytes": 13197,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/81378f62b9c76fc2.mp3",
+        "status": 200,
+        "bytes": 28047,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/0f219bb9bab355a5.mp3",
+        "status": 200,
+        "bytes": 76112,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/8cc7f676832aff9f.mp3",
+        "status": 200,
+        "bytes": 16377,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3",
+        "status": 200,
+        "bytes": 8037,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/d2392a5f3ca56035.mp3",
+        "status": 200,
+        "bytes": 55632,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P3-01-844x390.jpg"
+  },
+  {
+    "id": "P3-02",
+    "width": 390,
+    "height": 844,
+    "loadMs": 22,
+    "vertical": true,
+    "stage": {
+      "x": 0,
+      "y": 324.5,
+      "w": 390,
+      "h": 195
+    },
+    "scene": {
+      "x": 0,
+      "y": 348.9,
+      "w": 390,
+      "h": 170.6
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "overlayVisible": true,
+    "nodes": 202,
+    "images": 2,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 326.6,
+          "y": 492,
+          "w": 20.1,
+          "h": 6.2
+        }
+      },
+      {
+        "text": "REINICIAR",
+        "box": {
+          "x": 117.5,
+          "y": 441.5,
+          "w": 75.8,
+          "h": 20.7
+        }
+      },
+      {
+        "text": "SALIR",
+        "box": {
+          "x": 202.4,
+          "y": 441.5,
+          "w": 70.1,
+          "h": 20.7
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 320,
+      "LayoutCount": 6,
+      "RecalcStyleCount": 10,
+      "LayoutDuration": 0.006304,
+      "ScriptDuration": 0.002834,
+      "TaskDuration": 0.026563,
+      "JSHeapUsedSize": 1884136,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P3-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/mensaje.webp",
+        "status": 200,
+        "bytes": 13042,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/d2392a5f3ca56035.mp3",
+        "status": 200,
+        "bytes": 55632,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P3-02-390x844.jpg"
+  },
+  {
+    "id": "P3-02",
+    "width": 844,
+    "height": 390,
+    "loadMs": 18,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 32,
+      "y": 48.8,
+      "w": 780,
+      "h": 341.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 187,
+    "images": 2,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 638.3,
+          "y": 320.5,
+          "w": 134.1,
+          "h": 41.4
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 298,
+      "LayoutCount": 5,
+      "RecalcStyleCount": 89,
+      "LayoutDuration": 0.004664,
+      "ScriptDuration": 0.002727,
+      "TaskDuration": 0.051326,
+      "JSHeapUsedSize": 1876968,
+      "JSHeapTotalSize": 3407872
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P3-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/mensaje.webp",
+        "status": 200,
+        "bytes": 13042,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/d2392a5f3ca56035.mp3",
+        "status": 200,
+        "bytes": 55632,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3",
+        "status": 200,
+        "bytes": 8037,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P3-02-844x390.jpg"
+  },
+  {
+    "id": "P3-02",
+    "width": 768,
+    "height": 1024,
+    "loadMs": 20,
+    "vertical": true,
+    "stage": {
+      "x": 0,
+      "y": 320,
+      "w": 768,
+      "h": 384
+    },
+    "scene": {
+      "x": 0,
+      "y": 368,
+      "w": 768,
+      "h": 336
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 1024
+    },
+    "overlayVisible": true,
+    "nodes": 202,
+    "images": 2,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 643.2,
+          "y": 649.9,
+          "w": 39.6,
+          "h": 12.2
+        }
+      },
+      {
+        "text": "REINICIAR",
+        "box": {
+          "x": 231.4,
+          "y": 550.4,
+          "w": 149.3,
+          "h": 40.8
+        }
+      },
+      {
+        "text": "SALIR",
+        "box": {
+          "x": 398.6,
+          "y": 550.4,
+          "w": 138,
+          "h": 40.8
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 320,
+      "LayoutCount": 6,
+      "RecalcStyleCount": 10,
+      "LayoutDuration": 0.004971,
+      "ScriptDuration": 0.003016,
+      "TaskDuration": 0.02574,
+      "JSHeapUsedSize": 1883960,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P3-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/mensaje.webp",
+        "status": 200,
+        "bytes": 13042,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/d2392a5f3ca56035.mp3",
+        "status": 200,
+        "bytes": 55632,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P3-02-768x1024.jpg"
+  },
+  {
+    "id": "P3-02",
+    "width": 1024,
+    "height": 768,
+    "loadMs": 17,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 128,
+      "w": 1024,
+      "h": 512
+    },
+    "scene": {
+      "x": 0,
+      "y": 192,
+      "w": 1024,
+      "h": 448
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 187,
+    "images": 2,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 796,
+          "y": 548.8,
+          "w": 176,
+          "h": 54.4
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 298,
+      "LayoutCount": 3,
+      "RecalcStyleCount": 89,
+      "LayoutDuration": 0.00464,
+      "ScriptDuration": 0.002811,
+      "TaskDuration": 0.054305,
+      "JSHeapUsedSize": 1793680,
+      "JSHeapTotalSize": 3145728
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P3-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/mensaje.webp",
+        "status": 200,
+        "bytes": 13042,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/d2392a5f3ca56035.mp3",
+        "status": 200,
+        "bytes": 55632,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3",
+        "status": 200,
+        "bytes": 8037,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P3-02-1024x768.jpg"
+  },
+  {
+    "id": "P3-02",
+    "width": 1366,
+    "height": 768,
+    "loadMs": 21,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 42.5,
+      "w": 1366,
+      "h": 683
+    },
+    "scene": {
+      "x": 0,
+      "y": 127.9,
+      "w": 1366,
+      "h": 597.6
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 187,
+    "images": 2,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 1061.9,
+          "y": 603.8,
+          "w": 234.8,
+          "h": 72.6
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 294,
+      "LayoutCount": 3,
+      "RecalcStyleCount": 88,
+      "LayoutDuration": 0.005493,
+      "ScriptDuration": 0.003346,
+      "TaskDuration": 0.051105,
+      "JSHeapUsedSize": 1806536,
+      "JSHeapTotalSize": 3407872
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P3-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/mensaje.webp",
+        "status": 200,
+        "bytes": 13042,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/d2392a5f3ca56035.mp3",
+        "status": 200,
+        "bytes": 55632,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P3-02-1366x768.jpg"
+  },
+  {
+    "id": "P3-02",
+    "width": 1920,
+    "height": 1080,
+    "loadMs": 21,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 60,
+      "w": 1920,
+      "h": 960
+    },
+    "scene": {
+      "x": 0,
+      "y": 180,
+      "w": 1920,
+      "h": 840
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 187,
+    "images": 2,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 1492.5,
+          "y": 849,
+          "w": 330,
+          "h": 102
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 298,
+      "LayoutCount": 3,
+      "RecalcStyleCount": 88,
+      "LayoutDuration": 0.006209,
+      "ScriptDuration": 0.00301,
+      "TaskDuration": 0.053259,
+      "JSHeapUsedSize": 1842600,
+      "JSHeapTotalSize": 3407872
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P3-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/mensaje.webp",
+        "status": 200,
+        "bytes": 13042,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/d2392a5f3ca56035.mp3",
+        "status": 200,
+        "bytes": 55632,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3",
+        "status": 200,
+        "bytes": 8037,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P3-02-1920x1080.jpg"
+  },
+  {
+    "id": "P4-01",
+    "width": 844,
+    "height": 390,
+    "loadMs": 18,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 32,
+      "y": 48.8,
+      "w": 780,
+      "h": 341.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 134,
+    "images": 2,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 226,
+      "LayoutCount": 89,
+      "RecalcStyleCount": 91,
+      "LayoutDuration": 0.005651,
+      "ScriptDuration": 0.005781,
+      "TaskDuration": 0.062997,
+      "JSHeapUsedSize": 1758752,
+      "JSHeapTotalSize": 5242880
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P4-01",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/cb7bbe2dda8b680d.mp3",
+        "status": 200,
+        "bytes": 42257,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P4-01-844x390.jpg"
+  },
+  {
+    "id": "P4-02",
+    "width": 844,
+    "height": 390,
+    "loadMs": 20,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 29.8,
+      "y": 48.2,
+      "w": 785.8,
+      "h": 343.8
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 169,
+    "images": 2,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 303,
+      "LayoutCount": 10,
+      "RecalcStyleCount": 87,
+      "LayoutDuration": 0.005791,
+      "ScriptDuration": 0.002771,
+      "TaskDuration": 0.074563,
+      "JSHeapUsedSize": 1920384,
+      "JSHeapTotalSize": 3407872
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P4-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/915cce8ebc736a8d.mp3",
+        "status": 200,
+        "bytes": 9717,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/7e15fe795899f836.mp3",
+        "status": 200,
+        "bytes": 3417,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/4e2f5f0ec04b5fa9.mp3",
+        "status": 200,
+        "bytes": 9237,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P4-02-844x390.jpg"
+  },
+  {
+    "id": "P4-03",
+    "width": 844,
+    "height": 390,
+    "loadMs": 17,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 32,
+      "y": 48.8,
+      "w": 780,
+      "h": 341.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 148,
+    "images": 2,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 256,
+      "LayoutCount": 10,
+      "RecalcStyleCount": 87,
+      "LayoutDuration": 0.00349,
+      "ScriptDuration": 0.003064,
+      "TaskDuration": 0.06987,
+      "JSHeapUsedSize": 1921868,
+      "JSHeapTotalSize": 3407872
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P4-03",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/deedb268557af471.mp3",
+        "status": 200,
+        "bytes": 5877,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/8703ca644601ce09.mp3",
+        "status": 200,
+        "bytes": 5877,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/ae289301ff9f7ceb.mp3",
+        "status": 200,
+        "bytes": 5997,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/1fa00b4cba014cbc.mp3",
+        "status": 200,
+        "bytes": 8517,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P4-03-844x390.jpg"
+  },
+  {
+    "id": "P4-04",
+    "width": 844,
+    "height": 390,
+    "loadMs": 22,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 24.6,
+      "y": 46.2,
+      "w": 802.9,
+      "h": 351.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 146,
+    "images": 3,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 261,
+      "LayoutCount": 49,
+      "RecalcStyleCount": 89,
+      "LayoutDuration": 0.008523,
+      "ScriptDuration": 0.004906,
+      "TaskDuration": 0.07557,
+      "JSHeapUsedSize": 1971248,
+      "JSHeapTotalSize": 4456448
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P4-04",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fruto.webp",
+        "status": 200,
+        "bytes": 4322,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/mensaje.webp",
+        "status": 200,
+        "bytes": 13042,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/bolsito-cerrado.webp",
+        "status": 200,
+        "bytes": 11676,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/71a89b234b0d2251.mp3",
+        "status": 200,
+        "bytes": 16377,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/6cd70663a0ab7fb3.mp3",
+        "status": 200,
+        "bytes": 12537,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/bolsito-abierto.webp",
+        "status": 200,
+        "bytes": 12448,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P4-04-844x390.jpg"
+  },
+  {
+    "id": "P5-01",
+    "width": 844,
+    "height": 390,
+    "loadMs": 22,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 30.2,
+      "y": 46.3,
+      "w": 802.3,
+      "h": 351
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 198,
+    "images": 4,
+    "visibleActions": [
+      {
+        "text": "LISTO",
+        "box": {
+          "x": 682.1,
+          "y": 341.5,
+          "w": 137.9,
+          "h": 42.6
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 391,
+      "LayoutCount": 91,
+      "RecalcStyleCount": 91,
+      "LayoutDuration": 0.011091,
+      "ScriptDuration": 0.006392,
+      "TaskDuration": 0.107395,
+      "JSHeapUsedSize": 1803072,
+      "JSHeapTotalSize": 5242880
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P5-01",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fondo-dia.webp",
+        "status": 200,
+        "bytes": 81188,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria.webp",
+        "status": 200,
+        "bytes": 10320,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/nido.webp",
+        "status": 200,
+        "bytes": 72662,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/7b328461da385a1b.mp3",
+        "status": 200,
+        "bytes": 28883,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/01fe4be37379a435.mp3",
+        "status": 200,
+        "bytes": 24297,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/401863389dd7729c.mp3",
+        "status": 200,
+        "bytes": 14817,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/50e57ffb13ec7ff0.mp3",
+        "status": 200,
+        "bytes": 7797,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P5-01-844x390.jpg"
+  },
+  {
+    "id": "P5-02",
+    "width": 390,
+    "height": 844,
+    "loadMs": 23,
+    "vertical": true,
+    "stage": {
+      "x": 0,
+      "y": 324.5,
+      "w": 390,
+      "h": 195
+    },
+    "scene": {
+      "x": 0,
+      "y": 348.9,
+      "w": 390,
+      "h": 170.6
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "overlayVisible": true,
+    "nodes": 153,
+    "images": 5,
+    "visibleActions": [
+      {
+        "text": "REINICIAR",
+        "box": {
+          "x": 117.5,
+          "y": 441.5,
+          "w": 75.8,
+          "h": 20.7
+        }
+      },
+      {
+        "text": "SALIR",
+        "box": {
+          "x": 202.4,
+          "y": 441.5,
+          "w": 70.1,
+          "h": 20.7
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 264,
+      "LayoutCount": 90,
+      "RecalcStyleCount": 90,
+      "LayoutDuration": 0.010135,
+      "ScriptDuration": 0.005782,
+      "TaskDuration": 0.049939,
+      "JSHeapUsedSize": 1646196,
+      "JSHeapTotalSize": 4980736
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P5-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/bolsito-cerrado.webp",
+        "status": 200,
+        "bytes": 11676,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fb6d10a54d8ca21f.webp",
+        "status": 200,
+        "bytes": 68842,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuela-mapa.webp",
+        "status": 200,
+        "bytes": 31514,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-mapa.webp",
+        "status": 200,
+        "bytes": 28336,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P5-02-390x844.jpg"
+  },
+  {
+    "id": "P5-02",
+    "width": 844,
+    "height": 390,
+    "loadMs": 22,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 32,
+      "y": 48.8,
+      "w": 780,
+      "h": 341.3
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 138,
+    "images": 5,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 238,
+      "LayoutCount": 89,
+      "RecalcStyleCount": 89,
+      "LayoutDuration": 0.008625,
+      "ScriptDuration": 0.005343,
+      "TaskDuration": 0.051325,
+      "JSHeapUsedSize": 1625544,
+      "JSHeapTotalSize": 4980736
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P5-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fb6d10a54d8ca21f.webp",
+        "status": 200,
+        "bytes": 68842,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuela-mapa.webp",
+        "status": 200,
+        "bytes": 31514,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-mapa.webp",
+        "status": 200,
+        "bytes": 28336,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/bolsito-cerrado.webp",
+        "status": 200,
+        "bytes": 11676,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P5-02-844x390.jpg"
+  },
+  {
+    "id": "P5-02",
+    "width": 768,
+    "height": 1024,
+    "loadMs": 23,
+    "vertical": true,
+    "stage": {
+      "x": 0,
+      "y": 320,
+      "w": 768,
+      "h": 384
+    },
+    "scene": {
+      "x": 0,
+      "y": 368,
+      "w": 768,
+      "h": 336
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 1024
+    },
+    "overlayVisible": true,
+    "nodes": 153,
+    "images": 5,
+    "visibleActions": [
+      {
+        "text": "REINICIAR",
+        "box": {
+          "x": 231.4,
+          "y": 550.4,
+          "w": 149.3,
+          "h": 40.8
+        }
+      },
+      {
+        "text": "SALIR",
+        "box": {
+          "x": 398.6,
+          "y": 550.4,
+          "w": 138,
+          "h": 40.8
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 264,
+      "LayoutCount": 89,
+      "RecalcStyleCount": 89,
+      "LayoutDuration": 0.009336,
+      "ScriptDuration": 0.005511,
+      "TaskDuration": 0.04193,
+      "JSHeapUsedSize": 1640880,
+      "JSHeapTotalSize": 4718592
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P5-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fb6d10a54d8ca21f.webp",
+        "status": 200,
+        "bytes": 68842,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuela-mapa.webp",
+        "status": 200,
+        "bytes": 31514,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-mapa.webp",
+        "status": 200,
+        "bytes": 28336,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/bolsito-cerrado.webp",
+        "status": 200,
+        "bytes": 11676,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P5-02-768x1024.jpg"
+  },
+  {
+    "id": "P5-02",
+    "width": 1024,
+    "height": 768,
+    "loadMs": 17,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 128,
+      "w": 1024,
+      "h": 512
+    },
+    "scene": {
+      "x": 0,
+      "y": 192,
+      "w": 1024,
+      "h": 448
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 138,
+    "images": 5,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 238,
+      "LayoutCount": 87,
+      "RecalcStyleCount": 89,
+      "LayoutDuration": 0.006043,
+      "ScriptDuration": 0.005572,
+      "TaskDuration": 0.049454,
+      "JSHeapUsedSize": 1598276,
+      "JSHeapTotalSize": 4980736
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P5-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fb6d10a54d8ca21f.webp",
+        "status": 200,
+        "bytes": 68842,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuela-mapa.webp",
+        "status": 200,
+        "bytes": 31514,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-mapa.webp",
+        "status": 200,
+        "bytes": 28336,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/bolsito-cerrado.webp",
+        "status": 200,
+        "bytes": 11676,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P5-02-1024x768.jpg"
+  },
+  {
+    "id": "P5-02",
+    "width": 1366,
+    "height": 768,
+    "loadMs": 19,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 42.5,
+      "w": 1366,
+      "h": 683
+    },
+    "scene": {
+      "x": 0,
+      "y": 127.9,
+      "w": 1366,
+      "h": 597.6
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 138,
+    "images": 5,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 238,
+      "LayoutCount": 86,
+      "RecalcStyleCount": 87,
+      "LayoutDuration": 0.010675,
+      "ScriptDuration": 0.004949,
+      "TaskDuration": 0.066726,
+      "JSHeapUsedSize": 1588916,
+      "JSHeapTotalSize": 4980736
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P5-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fb6d10a54d8ca21f.webp",
+        "status": 200,
+        "bytes": 68842,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuela-mapa.webp",
+        "status": 200,
+        "bytes": 31514,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-mapa.webp",
+        "status": 200,
+        "bytes": 28336,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/bolsito-cerrado.webp",
+        "status": 200,
+        "bytes": 11676,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P5-02-1366x768.jpg"
+  },
+  {
+    "id": "P5-02",
+    "width": 1920,
+    "height": 1080,
+    "loadMs": 17,
+    "vertical": false,
+    "stage": {
+      "x": 0,
+      "y": 60,
+      "w": 1920,
+      "h": 960
+    },
+    "scene": {
+      "x": 0,
+      "y": 180,
+      "w": 1920,
+      "h": 840
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 138,
+    "images": 5,
+    "visibleActions": [],
+    "metrics": {
+      "Nodes": 238,
+      "LayoutCount": 87,
+      "RecalcStyleCount": 88,
+      "LayoutDuration": 0.011156,
+      "ScriptDuration": 0.00511,
+      "TaskDuration": 0.08138,
+      "JSHeapUsedSize": 1589600,
+      "JSHeapTotalSize": 4980736
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=P5-02",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fb6d10a54d8ca21f.webp",
+        "status": 200,
+        "bytes": 68842,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuela-mapa.webp",
+        "status": 200,
+        "bytes": 31514,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-mapa.webp",
+        "status": 200,
+        "bytes": 28336,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/bolsito-cerrado.webp",
+        "status": 200,
+        "bytes": 11676,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+        "status": 200,
+        "bytes": 28844,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-khabla.webp",
+        "status": 200,
+        "bytes": 223882,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/P5-02-1920x1080.jpg"
+  },
+  {
+    "id": "fin",
+    "width": 844,
+    "height": 390,
+    "loadMs": 21,
+    "vertical": false,
+    "stage": {
+      "x": 32,
+      "y": 0,
+      "w": 780,
+      "h": 390
+    },
+    "scene": {
+      "x": 27.2,
+      "y": 47.5,
+      "w": 792.6,
+      "h": 346.8
+    },
+    "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "overlayVisible": false,
+    "nodes": 160,
+    "images": 3,
+    "visibleActions": [
+      {
+        "text": "REINICIAR",
+        "box": {
+          "x": 347.1,
+          "y": 388.7,
+          "w": 152.8,
+          "h": 42.1
+        }
+      }
+    ],
+    "metrics": {
+      "Nodes": 321,
+      "LayoutCount": 7,
+      "RecalcStyleCount": 88,
+      "LayoutDuration": 0.005185,
+      "ScriptDuration": 0.005306,
+      "TaskDuration": 0.101467,
+      "JSHeapUsedSize": 1870468,
+      "JSHeapTotalSize": 3407872
+    },
+    "responses": [
+      {
+        "url": "modulos/1G-M01-tesoros-en-el-ibera.html?p=fin",
+        "status": 200,
+        "bytes": 243608,
+        "type": "document"
+      },
+      {
+        "url": "modulos/arte/voces/audios.js",
+        "status": 200,
+        "bytes": 180,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/audios.js",
+        "status": 200,
+        "bytes": 2754,
+        "type": "script"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/9038b62b73eb9f04.webp",
+        "status": 200,
+        "bytes": 39180,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fe8448435c07cced.webp",
+        "status": 200,
+        "bytes": 5832,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/fb6d10a54d8ca21f.webp",
+        "status": 200,
+        "bytes": 68842,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/cria-feliz.webp",
+        "status": 200,
+        "bytes": 11166,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/b8ea537b3dfed510.webp",
+        "status": 200,
+        "bytes": 31334,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+        "status": 200,
+        "bytes": 125088,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-tparada.webp",
+        "status": 200,
+        "bytes": 133938,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+        "status": 200,
+        "bytes": 97702,
+        "type": "image"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/debe96ca520e3677.mp3",
+        "status": 200,
+        "bytes": 20757,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/9e011df5cabc1303.mp3",
+        "status": 200,
+        "bytes": 8457,
+        "type": "media"
+      },
+      {
+        "url": "modulos/recursos-1g-m01/voces/01e967bd2f5a1188.mp3",
+        "status": 200,
+        "bytes": 36824,
+        "type": "media"
+      }
+    ],
+    "errors": [],
+    "capture": "capturas/fin-844x390.jpg"
+  }
+]

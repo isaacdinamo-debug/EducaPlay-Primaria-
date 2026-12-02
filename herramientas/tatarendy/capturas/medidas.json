@@ -1,0 +1,202 @@
+{
+ "portada-hoy-h": {
+  "tata": 104,
+  "kapi": 137,
+  "pichon": null
+ },
+ "portada-hoy-v": {
+  "tata": 96,
+  "kapi": 127,
+  "pichon": null
+ },
+ "portada-A-h": {
+  "tata": 130,
+  "kapi": 137,
+  "pichon": null
+ },
+ "portada-A-v": {
+  "tata": 120,
+  "kapi": 127,
+  "pichon": null
+ },
+ "portada-B-h": {
+  "tata": 135,
+  "kapi": 137,
+  "pichon": null
+ },
+ "portada-B-v": {
+  "tata": 125,
+  "kapi": 127,
+  "pichon": null
+ },
+ "portada-C-h": {
+  "tata": 120,
+  "kapi": 137,
+  "pichon": null
+ },
+ "portada-C-v": {
+  "tata": 104,
+  "kapi": 127,
+  "pichon": null
+ },
+ "P1-01-vuelo-hoy-h": {
+  "tata": null,
+  "kapi": 143,
+  "pichon": null
+ },
+ "P1-01-vuelo-hoy-v": {
+  "tata": null,
+  "kapi": 132,
+  "pichon": null
+ },
+ "P1-01-vuelo-C-h": {
+  "tata": null,
+  "kapi": 143,
+  "pichon": null
+ },
+ "P1-01-vuelo-C-v": {
+  "tata": null,
+  "kapi": 132,
+  "pichon": null
+ },
+ "P1-01-hoy-h": {
+  "tata": 107,
+  "kapi": 138,
+  "pichon": null
+ },
+ "P1-01-hoy-v": {
+  "tata": 99,
+  "kapi": 128,
+  "pichon": null
+ },
+ "P1-01-C-h": {
+  "tata": 111,
+  "kapi": 139,
+  "pichon": null
+ },
+ "P1-01-C-v": {
+  "tata": 103,
+  "kapi": 128,
+  "pichon": null
+ },
+ "P1-03-hoy-h": {
+  "tata": 92,
+  "kapi": 137,
+  "pichon": 45
+ },
+ "P1-03-hoy-v": {
+  "tata": 85,
+  "kapi": 127,
+  "pichon": 41
+ },
+ "P1-03-A-h": {
+  "tata": 115,
+  "kapi": 137,
+  "pichon": 43
+ },
+ "P1-03-A-v": {
+  "tata": 107,
+  "kapi": 127,
+  "pichon": 40
+ },
+ "P1-03-B-h": {
+  "tata": 120,
+  "kapi": 137,
+  "pichon": 43
+ },
+ "P1-03-B-v": {
+  "tata": 111,
+  "kapi": 127,
+  "pichon": 40
+ },
+ "P1-03-C-h": {
+  "tata": 100,
+  "kapi": 137,
+  "pichon": 43
+ },
+ "P1-03-C-v": {
+  "tata": 92,
+  "kapi": 127,
+  "pichon": 41
+ },
+ "P5-01-hoy-h": {
+  "tata": 105,
+  "kapi": 142,
+  "pichon": 51
+ },
+ "P5-01-hoy-v": {
+  "tata": 97,
+  "kapi": 131,
+  "pichon": 46
+ },
+ "P5-01-A-h": {
+  "tata": 124,
+  "kapi": 142,
+  "pichon": 50
+ },
+ "P5-01-A-v": {
+  "tata": 115,
+  "kapi": 131,
+  "pichon": 46
+ },
+ "P5-01-B-h": {
+  "tata": 128,
+  "kapi": 142,
+  "pichon": 51
+ },
+ "P5-01-B-v": {
+  "tata": 118,
+  "kapi": 131,
+  "pichon": 47
+ },
+ "P5-01-C-h": {
+  "tata": 109,
+  "kapi": 142,
+  "pichon": 52
+ },
+ "P5-01-C-v": {
+  "tata": 101,
+  "kapi": 132,
+  "pichon": 47
+ },
+ "P5-02-vuelo-hoy-h": {
+  "tata": 101,
+  "kapi": 137,
+  "pichon": null
+ },
+ "P5-02-vuelo-hoy-v": {
+  "tata": 94,
+  "kapi": 127,
+  "pichon": null
+ },
+ "P5-02-vuelo-C-h": {
+  "tata": 105,
+  "kapi": 137,
+  "pichon": null
+ },
+ "P5-02-vuelo-C-v": {
+  "tata": 97,
+  "kapi": 127,
+  "pichon": null
+ },
+ "P5-02-hoy-h": {
+  "tata": 101,
+  "kapi": 137,
+  "pichon": null
+ },
+ "P5-02-hoy-v": {
+  "tata": 94,
+  "kapi": 127,
+  "pichon": null
+ },
+ "P5-02-C-h": {
+  "tata": 105,
+  "kapi": 137,
+  "pichon": null
+ },
+ "P5-02-C-v": {
+  "tata": 97,
+  "kapi": 127,
+  "pichon": null
+ }
+}

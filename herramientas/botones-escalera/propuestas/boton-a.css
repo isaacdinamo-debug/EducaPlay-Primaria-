@@ -1,0 +1,11 @@
+/* A · «Madera con brote»: el mismo botón de madera oliva de la portada, en todos lados. */
+html #app :is(.gcard .gir,.door.descubrir .door-go,.pop-btns .btn-accion){
+  --ficha-color:#617944;--ficha-borde:var(--oliva-canto);--ficha-tinta:var(--papel);--ficha-base:#986139;--ficha-marco:#513322}
+html #app :is(.gcard .gir,.door.descubrir .door-go,.pop-btns .btn-accion) .p-ico{width:22px;height:22px;order:2;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+html #app :is(.gcard:hover .gir,.s-hover) .p-ico{transform:translateX(5px)}
+html #app .gcard:is(:hover) .gir,html #app .s-hover{transform:translateY(-3px);filter:brightness(1.04)}
+html #app .gcard:active .gir,html #app .s-active{transform:translateY(var(--ficha-alto));box-shadow:inset 0 2px 4px #00000018,inset 0 0 0 2px var(--ficha-borde),0 1px 0 var(--ficha-base),0 3px 0 var(--ficha-marco)}
+/* adultos: el enlace de las tarjetas pasa a botón chico de madera en el color de la zona */
+html #app .tcard .tcard-ir{position:relative;align-self:start;justify-self:start;padding:.3em .9em;border:3px solid #513322;border-radius:14px 19px 15px 20px;background:var(--zona);color:var(--papel);box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 #986139,0 6px 0 #513322;margin-bottom:6px}

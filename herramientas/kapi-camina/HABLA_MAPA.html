@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapi habla y mapa</title>
+<style>
+:root{--papel:#FBF5E8;--tinta:#3B2A22;--suave:#6f5b4d;--linea:#e3d6bd;--verde:#2F5D50;--rojo:#b0412e;--tarjeta:#fffdf7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--papel:#231c17;--tinta:#f3e9d8;--suave:#c9b8a3;--linea:#4a3d33;--verde:#8fc7b2;--rojo:#ef8b75;--tarjeta:#2d241e}}
+:root[data-theme="dark"]{--papel:#231c17;--tinta:#f3e9d8;--suave:#c9b8a3;--linea:#4a3d33;--verde:#8fc7b2;--rojo:#ef8b75;--tarjeta:#2d241e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 6px}
+h2{font-size:22px;margin:44px 0 10px;padding-top:14px;border-top:2px solid var(--linea)}
+p,li{max-width:78ch}
+.sub{color:var(--suave);margin:0 0 18px}
+.reco{background:var(--tarjeta);border:2px solid var(--verde);border-radius:16px;padding:16px 18px;margin:18px 0}
+.reco b{color:var(--verde)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--suave);margin-top:6px}
+figcaption b{color:var(--tinta)}
+.tabla{overflow-x:auto}
+table{min-width:560px;border-collapse:collapse;width:100%;font-size:15px;margin:10px 0;background:var(--tarjeta)}
+th,td{border:1px solid var(--linea);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,100,70,.08)}
+img.ancha{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--linea)}
+.etq{position:absolute;left:10px;top:10px;background:rgba(255,253,247,.92);color:#3B2A22;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;z-index:2}
+.globo{position:absolute;left:47%;top:16%;background:#fffdf7;color:#3B2A22;border:2px solid #513322;border-radius:14px;padding:6px 12px;font-weight:600;font-size:15px;opacity:0;transition:opacity .2s}
+.escena.habla .globo{opacity:1}
+/* escena del juego (acostado): Kapi a la escala del juego, a la izquierda, sobre el fondo de día */
+.escena{position:relative;width:100%;aspect-ratio:16/7;overflow:hidden;border-radius:12px;border:1px solid var(--linea);background:#dfe6c8 url(../../modulos/recursos-1g-m01/img/fondo-dia-h.webp) center 70%/cover no-repeat}
+.escena .kapi{position:absolute;left:24%;bottom:8%;height:56%;aspect-ratio:194/250;transform:translateX(-50%)}
+.k{position:absolute;bottom:0;left:50%;height:100%;background-repeat:no-repeat;background-size:calc(var(--n)*100%) 100%;transform:translateX(-50%);transition:opacity .15s}
+.k.quieta{aspect-ratio:194/250;--n:3;background-image:url(../../modulos/recursos-1g-m01/img/kapi-quieta.avif);transform-origin:50% 100%;animation:kparpadeo 4.6s steps(1,end) infinite,krespira 3.4s ease-in-out infinite}
+.k.habla{--n:24;opacity:0;animation:sprite 2s steps(24,jump-none) infinite alternate}
+.k.habla.a{aspect-ratio:218/250;background-image:url(../../modulos/recursos-1g-m01/img/kapi-habla.avif)}
+.k.habla.b{aspect-ratio:214/250;background-image:url(habla-mapa/salida/alternativas/kapi-habla-b.avif)}
+.escena.habla .k.habla{opacity:1}.escena.habla .k.quieta{opacity:0}
+@keyframes sprite{to{background-position:100% 0}}
+@keyframes kparpadeo{0%,88%{background-position:0 0}89.5%{background-position:50% 0}91%{background-position:100% 0}93.5%{background-position:50% 0}95%,100%{background-position:0 0}}
+@keyframes krespira{50%{scale:1.008 1.017}}
+/* mapa de 1.º: mismo mapa y mismo lugar del camino */
+.mapa{position:relative;width:100%;aspect-ratio:1000/680;overflow:hidden;border-radius:12px;border:1px solid var(--linea);background:#a9c287 url(../../arte/mapa-kapi.webp) center/cover no-repeat}
+.mapa .km{position:absolute;left:21%;bottom:12%;height:30%;aspect-ratio:176/250;transform:translateX(-50%);overflow:hidden}
+.mapa .km>i{position:absolute;inset:0 auto 0 0;height:100%;width:500%;background:var(--tira) 0 0/100% 100% no-repeat;transform-origin:10% 100%;animation:km-mira 9.2s steps(1,end) infinite}
+.mapa .km{transform-origin:50% 100%;animation:respira 3.8s ease-in-out infinite}
+@keyframes respira{50%{transform:translateX(-50%) scale(1.012,1.028)}}
+@keyframes km-mira{0%,30%{translate:0}31%{translate:-20%}32.5%{translate:-40%}34%{translate:-20%}35.5%,54%{translate:0}55%,64%{translate:-60%}65%,79%{translate:0}80%,87%{translate:-80%}88%,94%{translate:0}95%{translate:-20%}96%{translate:-40%}97.5%{translate:-20%}99%,100%{translate:0}}
+.mapa .km.viejo{aspect-ratio:560/689;animation:none}
+.mapa .km.viejo>i{width:100%;animation:salto .35s ease-in-out infinite;background:url(../../arte/kapi/reposo.webp) 0 0/100% 100% no-repeat;transform-origin:50% 100%}
+@keyframes salto{50%{transform:translateY(-12%) rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.k,.mapa .km,.mapa .km>i{animation:none!important}}
+code{font-size:.92em}
+a{color:var(--verde)}
+</style>
+</head>
+<body>
+<main>
+<h1>Kapi habla y Kapi en el mapa, en el estilo nuevo</h1>
+<p class="sub">2 de diciembre de 2026 · mismo Kapi y mismo movimiento que la caminata 2b y el Kapi quieto nuevo (ver <a href="PROPUESTAS.html">PROPUESTAS.html</a>) · las dos versiones elegidas ya están integradas</p>
+
+<div class="reco">
+<p><b>Integrado.</b> <b>Habla A</b> en el juego del módulo 1. Kapi abre y cierra la boca con ganas, levanta la palma abierta hacia Tatarendy y vuelve. Tiene anticipación, squash suave y el morral acompaña. Mide lo mismo que el quieto y la caminata. <b>Quieto vivo A</b> en el mapa de 1.º: respira, parpadea rápido y mira a un lado y al otro. Ya no salta.</p>
+<p>Las versiones B quedan abajo como alternativa. Habla B junta las manos en el pecho a mitad de la frase, que se puede leer como nervios. El quieto B saca la lengua y cierra los ojos mucho rato, así que parece dormido.</p>
+</div>
+
+<h2>1 · Kapi habla (juego del módulo 1)</h2>
+<p>La escena alterna 3 s de habla con 2 s de escucha, como en un diálogo. Usa el mismo mecanismo que la tira anterior: mientras suena la voz, el personaje tiene la clase <code>habla</code>. La tira tiene 24 cuadros y va y vuelve a 12 cuadros por segundo, sin límite de duración. Así acompaña voces de cualquier largo y no hubo que tocar la sincronización.</p>
+<div class="grilla">
+<figure><div class="escena" data-ciclo><span class="etq">A · integrada</span><div class="globo">¡Vamos a buscarlos juntos!</div><div class="kapi"><div class="k quieta"></div><div class="k habla a"></div></div></div>
+<figcaption><b>A (intento 1)</b>: palma abierta hacia el costado durante la frase y la boca bien marcada. Pesa 161 KB en AVIF.</figcaption></figure>
+<figure><div class="escena" data-ciclo><span class="etq">B · alternativa</span><div class="globo">¡Vamos a buscarlos juntos!</div><div class="kapi"><div class="k quieta"></div><div class="k habla b"></div></div></div>
+<figcaption><b>B (intento 2)</b>: saluda con la mano y después junta las dos en el pecho. Pesa 156 KB.</figcaption></figure>
+</div>
+<p>Antes: la tira vieja <code>tata-khabla.webp</code> (205 KB, sacada del video de referencia del 25-11). Tenía contorno borroso, otra escala y la sombra de arena. Se borró.</p>
+<img class="ancha" src="habla-mapa/antes-khabla.webp" alt="Seis cuadros de la tira de habla anterior" style="max-width:1152px;background:#e8f0e4">
+
+<h2>2 · Kapi en el mapa de 1.º (Descubrir)</h2>
+<p>Está en el mismo lugar del camino y tiene el mismo alto que el dibujo de reposo. Cuando cambia de lugar se desliza, sin saltitos. Tiene 5 cuadros (abierto, entrecerrado, cerrado, mira a un lado, mira al otro). El parpadeo y las miradas los maneja el CSS en un ciclo de 9,2 s, y la respiración va siempre. Con «reducir movimiento» activado queda quieto.</p>
+<div class="grilla">
+<figure><div class="mapa"><span class="etq">A · integrada</span><div class="km" style="--tira:url(../../arte/kapi/kapi-mapa.avif)"><i></i></div></div>
+<figcaption><b>A (intento 2)</b>: parpadeo rápido y mirada curiosa, siempre con sonrisa. Pesa 32 KB (el reposo de antes pesaba 34 KB).</figcaption></figure>
+<figure><div class="mapa"><span class="etq">B · alternativa</span><div class="km" style="--tira:url(habla-mapa/salida/alternativas/kapi-mapa-b.avif)"><i></i></div></div>
+<figcaption><b>B (intento 1)</b>: los ojos quedan cerrados más tiempo y en el video saca la lengua. Para la tira se tomaron cuadros sin lengua, pero igual se lo ve somnoliento.</figcaption></figure>
+<figure><div class="mapa"><span class="etq">Antes</span><div class="km viejo"><i></i></div></div>
+<figcaption><b>Antes</b>: el dibujo de reposo que saltaba al moverse (acá salta todo el tiempo para que se vea).</figcaption></figure>
+</div>
+
+<h2>3 · En el sitio de verdad</h2>
+<div class="grilla">
+<figure><img class="ancha" src="habla-mapa/capturas/capturas-juego-habla.webp" alt="P1-03 con Kapi hablando"><figcaption>P1-03, 844×390: Kapi habla con la tira nueva.</figcaption></figure>
+<figure><img class="ancha" src="habla-mapa/capturas/capturas-mapa.webp" alt="Mapa de 1.º con el Kapi nuevo"><figcaption>Mapa de 1.º, 1366×900. En el celular parado el mapa es una lista, sin Kapi.</figcaption></figure>
+</div>
+
+<h2>Cómo se hizo, peso y pruebas</h2>
+<div class="tabla"><table>
+<tr><th>Pieza</th><th>Cómo</th><th>Resultado</th></tr>
+<tr><td>Habla, intentos 1 y 2</td><td>Seedance 2.0 mini, 720p, 4 s, sin audio. El Kapi limpio va como primer y último cuadro. Los pies no se mueven en ningún cuadro (fila 969 en los 96).</td><td>A integrada, B alternativa</td></tr>
+<tr><td>Quieto, intentos 1 y 2</td><td>Igual. En el intento 2 se pidió boca cerrada, sin lengua y un solo parpadeo rápido.</td><td>Intento 2 integrado; el 1 queda como alternativa</td></tr>
+<tr><td>Recorte</td><td>Se usaron <code>ronda2/herramientas/bucle.py</code> (fondo y sombra afuera) y <code>habla-mapa/armar.py</code>. Escala, suelo y centro de la cabeza son los de la 2b: figura de 241 px en 250, pies en la fila 248 y sombra neutra fija. En el juego el morral es marrón y en el sitio es verde.</td><td>—</td></tr>
+</table></div>
+<ul>
+<li><b>Créditos de Higgsfield: 16 de 30</b> (4 clips × 4).</li>
+<li><b>Peso hasta poder jugar</b> (<code>medir_peso.js</code>, del sitio a la actividad 1): bajó de 3.449.807 B a 3.410.678 B, 39 KB menos, con los mismos 98 pedidos. La tira de habla pasó de 205 KB a 166 KB y el Kapi del mapa, de 34 KB a 33 KB.</li>
+<li><b>Sin red</b>: la precarga se completa. El mapa, el juego dentro del sitio, P1-03, P3-02, P5-01 y las voces andan sin conexión. El service worker cambió de versión y la lista de precarga se rehízo.</li>
+<li><b>Fase B 5×5</b> (390×844, 844×390, 768×1024, 1024×768 y 1366×768): 0 errores, nada tapado y el giro anda.</li>
+<li><b>probar_vistas</b> (71 vistas, no falta ninguna imagen) y <b>probar_sonido</b>: pasan.</li>
+<li>Fuera: <code>modulos/recursos-1g-m01/img/tata-khabla.webp</code>. <code>arte/kapi/reposo.webp</code> sigue porque lo usan el compañero de las actividades y otras pantallas, donde no salta.</li>
+</ul>
+<p>Hojas de cuadros de los cuatro videos: <a href="habla-mapa/originales/hoja-habla1.webp">habla 1</a>, <a href="habla-mapa/originales/hoja-habla2.webp">habla 2</a>, <a href="habla-mapa/originales/hoja-mapa1.webp">quieto 1</a>, <a href="habla-mapa/originales/hoja-mapa2.webp">quieto 2</a>. Se guardan los videos elegidos (<code>habla-mapa/originales/*.mp4</code>). Capturas: <code>habla-mapa/capturar.js</code>.</p>
+</main>
+<script>
+// diálogo simulado: 3 s hablando, 2 s escuchando
+document.querySelectorAll('[data-ciclo]').forEach((e,i)=>{ const ciclo=()=>{ e.classList.add('habla'); setTimeout(()=>{ e.classList.remove('habla'); setTimeout(ciclo,2000); },3000); }; setTimeout(ciclo,400+i*700); });
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* Base común de las tres propuestas: saca el rojo de ceibo y prepara el ícono (.p-ico)
+   que el botón lleva a la izquierda. K = botones de chicos, AD = botones de adultos. */
+html #app .gcard .gir::after{display:block}
+html #app :is(.gcard .gir,.door.descubrir .door-go,.pop-btns .btn-accion){gap:.55em}
+html #app .p-ico{flex:none;display:inline-block;pointer-events:none;transition:transform 220ms var(--empuje)}
+html #app .gcard:focus-visible{outline:none}
+html #app :is(.gcard:focus-visible .gir,.door:focus-visible .door-go,.s-focus){outline:3px solid #2b1d14;outline-offset:4px;box-shadow:0 0 0 7px #fffaf0,0 0 0 10px #2b1d14}

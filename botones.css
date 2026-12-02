@@ -27,7 +27,14 @@
 
 #app .btn{font-family:var(--fuente-titulo);font-size:1.12rem;line-height:1.2;padding:.55em 1.2em}
 
-#app :is(.btn-accion,.btn-sun,.btn-play){--ficha-color:#617944;--ficha-borde:var(--accion-canto);--ficha-tinta:var(--papel)}
+#app :is(.btn-accion,.btn-sun,.btn-play){--ficha-color:var(--oliva);--ficha-borde:var(--accion-canto);--ficha-tinta:var(--papel)}
+
+/* Botones con letra papel (familia «Entrar»): brillo de arriba más suave para que el texto pase AA
+   en todo el alto del botón (oliva 5,0:1, estero 4,6:1, barro 4,5:1 en lo más claro). */
+#app :is(.btn-accion,.btn-sun,.btn-play,.btn-zona,.btn-primary){
+  background:repeating-linear-gradient(176deg,transparent 0 13px,#24361c0b 14px 15px,transparent 16px 25px),
+    linear-gradient(180deg,color-mix(in srgb,var(--ficha-color),white 9%),var(--ficha-color));
+  text-shadow:0 1px 0 #00000030}
 
 #app :is(.btn-zona,.btn-primary){--ficha-color:var(--zona);--ficha-borde:var(--zona-canto);--ficha-tinta:var(--papel)}
 

@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión del módulo 1</title>
+<style>
+:root{
+  --fondo:#F7F2E7; --papel:#FFFDF8; --tinta:#2B2A26; --suave:#6B6457; --linea:#E2D7C1;
+  --verde:#2F6B4F; --verdeF:#E3F0E6; --rojo:#A3262A; --rojoF:#F8E3E0; --ambar:#8A5A00; --ambarF:#FBEFD3;
+  --azul:#24588F; --azulF:#E2ECF7; --lila:#6A3F8F; --lilaF:#EFE6F7; --acento:#2F5D50;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --fondo:#1C1B18; --papel:#26241F; --tinta:#EFEAE0; --suave:#B5AC9C; --linea:#3D3A33;
+  --verde:#7CC69C; --verdeF:#1F3329; --rojo:#F08C86; --rojoF:#3A2220; --ambar:#F0C36A; --ambarF:#3A3020;
+  --azul:#8DB8E8; --azulF:#1D2B3B; --lila:#C9A6E8; --lilaF:#2E2438; --acento:#8CC7B4; } }
+:root[data-theme="dark"]{
+  --fondo:#1C1B18; --papel:#26241F; --tinta:#EFEAE0; --suave:#B5AC9C; --linea:#3D3A33;
+  --verde:#7CC69C; --verdeF:#1F3329; --rojo:#F08C86; --rojoF:#3A2220; --ambar:#F0C36A; --ambarF:#3A3020;
+  --azul:#8DB8E8; --azulF:#1D2B3B; --lila:#C9A6E8; --lilaF:#2E2438; --acento:#8CC7B4; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acento)}
+nav.top{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1px solid var(--linea);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--tinta);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--linea);background:var(--fondo)}
+nav.top a:hover{border-color:var(--acento)}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:24px;margin:48px 0 8px;padding-top:8px;border-top:3px solid var(--linea)}
+h3{font-size:19px;margin:0 0 6px}
+.bajada{color:var(--suave);margin:0 0 18px;max-width:80ch}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ok{background:var(--verdeF);color:var(--verde)} .ruido{background:var(--rojoF);color:var(--rojo)} .prop{background:var(--azulF);color:var(--azul)}
+.e3{background:var(--lilaF);color:var(--lila)} .dec{background:var(--ambarF);color:var(--ambar)}
+.top5{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:18px 20px;margin:18px 0}
+.top5 ol{margin:6px 0 0;padding-left:22px} .top5 li{margin:6px 0}
+.cuadro{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:18px;margin:18px 0}
+.cuadro .cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:10px}
+.cuadro .cod{font:700 13px ui-monospace,Menlo,monospace;background:var(--fondo);border:1px solid var(--linea);border-radius:6px;padding:2px 8px}
+.caps{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.15fr);gap:10px;align-items:start;margin-bottom:12px}
+.caps.solo{grid-template-columns:minmax(0,1fr)}
+.caps.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--linea);cursor:zoom-in;background:#ddd}
+figcaption{font-size:12.5px;color:var(--suave);margin-top:4px}
+.notas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.nota h4{margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.nota ul{margin:0;padding-left:18px} .nota li{margin:3px 0}
+.nota.ok h4{color:var(--verde);background:none} .nota.ruido h4{color:var(--rojo);background:none} .nota.prop h4{color:var(--azul);background:none} .nota.pide h4{color:var(--suave)}
+.nota,.nota.ok,.nota.ruido,.nota.prop{background:none;color:var(--tinta)}
+.nota.ok{border-left:4px solid var(--verde);padding-left:10px} .nota.ruido{border-left:4px solid var(--rojo);padding-left:10px} .nota.prop{border-left:4px solid var(--azul);padding-left:10px} .nota.pide{border-left:4px solid var(--linea);padding-left:10px}
+.full{grid-column:1/-1}
+.ref{font:700 12px ui-monospace,Menlo,monospace;color:var(--azul);background:var(--azulF);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.foco{border:2px solid var(--rojo)}
+.foco .marca{display:inline-block;font-size:12px;font-weight:800;color:var(--rojo);text-transform:uppercase;letter-spacing:.05em}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:12.5px;color:var(--suave);text-transform:uppercase;letter-spacing:.04em}
+.tabla{overflow-x:auto}
+.si{color:var(--verde);font-weight:700} .no{color:var(--rojo);font-weight:700}
+.esquema{background:var(--papel);border:1px dashed var(--linea);border-radius:12px;padding:10px}
+.esquema svg{width:100%;height:auto;display:block}
+.lista td:first-child{width:34px}
+.lista input{width:20px;height:20px;accent-color:var(--acento)}
+.prio{font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.p1{background:var(--rojoF);color:var(--rojo)} .p2{background:var(--ambarF);color:var(--ambar)} .p3{background:var(--fondo);color:var(--suave);border:1px solid var(--linea)}
+.barra-sel{position:sticky;bottom:0;background:var(--papel);border-top:1px solid var(--linea);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;border-radius:12px 12px 0 0}
+.barra-sel button{font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid var(--acento);background:var(--acento);color:var(--papel);cursor:pointer}
+.barra-sel code{font-size:13px;word-break:break-all}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;place-items:center;z-index:50;padding:16px;cursor:zoom-out}
+#zoom.on{display:grid} #zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.mini{font-size:13px;color:var(--suave)}
+@media (max-width:760px){
+  .lista thead{display:none} .lista table,.lista tbody,.lista td{display:block} .lista tr{display:grid;grid-template-columns:34px auto 1fr;gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--linea)} .lista td{border:0;padding:2px 0} .lista td:nth-child(4),.lista td:nth-child(5){grid-column:2/-1} .lista td:nth-child(5){font-size:13px;color:var(--suave)}
+  .caps,.caps.dos{grid-template-columns:minmax(0,1fr)}
+  .notas{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:24px} h2{font-size:21px}
+}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Secciones">
+  <a href="#resumen">Resumen</a><a href="#a1">1 · Juntando frutos</a><a href="#a2">2 · Camino al nido</a><a href="#a3">3 · Mensajes</a><a href="#a4">4 · Lo que aprendimos</a><a href="#a5">5 · Gran misión</a><a href="#tecnico">Técnico y voces</a><a href="#cambios">Lista de cambios</a>
+</nav>
+<main>
+<p class="top5" style="margin:0 0 14px"><b>Estado de los cambios elegidos:</b> 42 implementados en la etapa 2 (33 hechos, 8 parciales, 1 no hecho), con capturas de antes y después: <a href="ESTADO_ETAPA2_MODULO1.html">ver la página de estado</a>.</p>
+<p class="mini">Etapa 2 · paso 1 · revisión de solo lectura · 30/11/2026 · rama del módulo 1 de los docentes integrado</p>
+<h1>Revisión cuadro por cuadro de los juegos del módulo 1 (1G-M01, Tesoros en el Iberá)</h1>
+<p class="bajada">Recorrí el juego <code>modulos/1G-M01-tesoros-en-el-ibera.html</code> pantalla por pantalla, en escritorio (1366×768) y en celular (390×844 vertical y 844×390 apaisado), y lo comparé con el documento MDDI del módulo (la fuente pedagógica). No toqué código. Cada cuadro trae qué pide el MDDI, qué funciona, qué hace ruido y una propuesta chica con su identificador; al final está la lista para elegir. Tocá cualquier captura para agrandarla.</p>
+<div class="leyenda"><span class="chip ok">Funciona</span><span class="chip ruido">Hace ruido</span><span class="chip prop">Propuesta</span><span class="chip e3">Etapa 3: arte, personajes, animación o voces</span><span class="chip dec">Hay que decidir (difiere del MDDI)</span></div>
+
+<section id="resumen" class="top5">
+  <h3>Los 5 problemas más importantes</h3>
+  <ol>
+    <li><b>La palmera de la actividad 1 muestra frutos que no se pueden tocar.</b> Los únicos frutos que se ven están colgando de la palmera, y lo primero que va a hacer un chico es tocarlos: no pasa nada. Los frutos de verdad están escondidos en 11 matas repartidas por toda la escena, algunas encimadas, una invisible (el irupé) y otra medio tapada por LISTO. Además nadie le dice al chico dónde buscar. <span class="ref">A1-1…A1-4</span></li>
+    <li><b>La consigna de la actividad 3 («Elegí las tarjetas iguales») lleva a la respuesta equivocada.</b> Las tarjetas correctas justamente no son iguales: lo que comparten es la cantidad. Las dos que más se parecen son las dos de frutos, y una es la que está mal. Los mazos tampoco son los del MDDI. <span class="ref">A3-1…A3-3</span></li>
+    <li><b>En la actividad 4 se repasa «son seis pichones», pero el chico nunca contó seis:</b> contó 7 en la actividad 1 y 8 en la 2. Así, el repaso no se apoya en lo que el chico hizo. <span class="ref">A4-1</span></li>
+    <li><b>En la actividad 5, después de un error, el conteo deja marcado el número correcto.</b> El MDDI pide revisar «sin indicar la respuesta», y el chico solo tiene que tocar el que quedó amarillo. <span class="ref">A5-1</span></li>
+    <li><b>En celular cuesta jugar:</b> en vertical el escenario aparece girado 90°, los frutos de la canasta quedan de 18 px (lo mínimo cómodo para un dedo es 44 px), los de la actividad 2 de 23 px y el parlante de la consigna de 28 px. Dentro del sitio, además, hay dos barras apiladas que achican el juego. <span class="ref">T-1, T-2, T-7</span></li>
+  </ol>
+  <p class="mini" style="margin-top:10px">También pesa: en la actividad 2 los frutos aparecen en una grilla sobre la arena y no en la palmera (<span class="ref">A2-1</span>), y cinco frases suenan con la voz robot del dispositivo (<span class="ref">T-6</span>).</p>
+</section>
+
+<!-- ===================================================== ACTIVIDAD 1 -->
+<h2 id="a1">Actividad 1 · Juntando frutos para los pichones de Tatarendy</h2>
+<p class="bajada"><b>MDDI:</b> construir una colección equivalente a otra dada (7 pichones → 7 frutos), con percepción, correspondencia o conteo, y verificar que no sobre ni falte. Pantallas P1-01 (historia), P1-02 (palmera y globo con 7 pichones), P1-03 (buscar frutos escondidos y tocar LISTO).</p>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">Portada</span><h3>Portada del módulo</h3></div>
+  <div class="caps"><figure><img src="capturas/00-portada-d.webp" alt="Portada del módulo en escritorio" loading="lazy"><figcaption>Escritorio</figcaption></figure><figure><img src="capturas/00-portada-m.webp" alt="Portada en celular vertical, girada" loading="lazy"><figcaption>Celular vertical: el escenario aparece girado</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Un solo botón grande (COMENZAR), con Kapi y Tatarendy a la vista.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>En el celular en vertical todo aparece girado (ver <span class="ref">T-2</span>).</li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P1-01</span><h3>La historia: Kapi perdió su mapa</h3></div>
+  <div class="caps dos"><figure><img src="capturas/11-p1-01-inicio-d.webp" alt="Inicio de P1-01" loading="lazy"><figcaption>Arranque: el narrador presenta la barra de botones</figcaption></figure><figure><img src="capturas/12-p1-01-continuar-d.webp" alt="Fin de P1-01 con CONTINUAR" loading="lazy"><figcaption>Fin: aparece CONTINUAR, a los 34 s</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota pide"><h4>Qué pide el MDDI</h4><ul><li>El chico escucha y mira el relato (≈45 s, narrador + diálogo completo) y toca EMPEZAR cuando aparece al final.</li></ul></div>
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Kapi entra caminando y Tatarendy llega volando, con el aleteo; el botón aparece recién al terminar.</li><li>Los subtítulos tienen como máximo dos líneas y llevan el nombre de quien habla.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>Antes del cuento, el narrador presenta PAUSAR, SONIDO, VOZ y AYUDA: son 4 frases de manual que cortan la historia justo al empezar.</li><li>El relato está muy resumido (4 frases contra 11 del MDDI). Se pierde «Tatarendy ve el estero desde el cielo», que después explica por qué ella tiene el pedacito de mapa.</li><li>El botón dice CONTINUAR (en el MDDI, EMPEZAR). No es grave, pero conviene avisarlo.</li><li>Abajo queda una franja blanca de 80 px vacía casi todo el tiempo (ver <span class="ref">T-5</span>).</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A1-11</span> Pasar la presentación de la barra a la portada, o al primer momento en que haga falta (la primera vez que aparece AYUDA), para que el cuento arranque con el cuento.</li><li><span class="ref">T-6</span> <span class="chip e3">Etapa 3 · voces</span> Recuperar las líneas del MDDI que hacen falta para la historia (el juego anterior, <code>js/juego_1g01.js</code>, ya las tiene escritas).</li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P1-02</span><h3>La palmera y el globo con 7 pichones</h3></div>
+  <div class="caps solo"><figure><img src="capturas/13-p1-02-globo-d.webp" alt="P1-02: palmera con racimo y globo con siete pichones" loading="lazy"><figcaption>Escritorio, con CONTINUAR</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota pide"><h4>Qué pide el MDDI</h4><ul><li>El narrador cuenta que los frutos «están escondidos entre las hojas, detrás de los troncos y cerca de los arbustos»; Tatarendy imagina a sus 7 pichones; «¿Podrán encontrar la cantidad de frutos que necesitan?». El chico observa cuántos pichones hay.</li></ul></div>
+    <div class="nota ok"><h4>Funciona</h4><ul><li>El globo de pensamiento aparece con un rebote y se entiende enseguida.</li><li>Los 7 pichones van en dos filas (4 y 3), lo que facilita verlos de un vistazo.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li><b>Nadie dice que los frutos están escondidos ni dónde.</b> Kapi dice «Algunos frutos se cayeron. ¡Hay que encontrarlos!», mientras la palmera muestra un racimo de frutos naranjas bien visibles. El chico entiende que tiene que juntar <i>esos</i>.</li><li>Nadie invita a mirar cuántos pichones hay. Es justo el dato que el chico tiene que retener.</li><li>Los «pichones» están dibujados como guacamayos adultos en miniatura, no como crías.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A1-4</span> Devolver la frase del narrador del MDDI sobre <i>dónde</i> están escondidos y la pregunta del final («¿Podrán encontrar la cantidad…?»). Mientras no esté grabada, puede salir con la voz del sistema. <span class="chip e3">voz en etapa 3</span></li><li><span class="ref">A1-9</span> <span class="chip e3">Etapa 3 · arte</span> Pichones como crías (plumón, pico grande y abierto), en un nido dentro del globo.</li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro foco">
+  <div class="cab"><span class="cod">P1-03</span><h3>Juntando frutos: la escena de la palmera</h3><span class="marca">El cuadro que hace ruido</span></div>
+  <div class="caps"><figure><img src="capturas/15-p1-03-juego-d.webp" alt="P1-03 listo para jugar" loading="lazy"><figcaption>Así lo ve el chico al empezar a jugar</figcaption></figure><figure><img src="capturas/15-p1-03-juego-m.webp" alt="P1-03 en celular vertical" loading="lazy"><figcaption>Celular vertical (girado)</figcaption></figure></div>
+  <div class="caps dos"><figure><img src="capturas/16-p1-03-zonas-diagnostico-d.webp" alt="Diagnóstico: zonas tocables marcadas" loading="lazy"><figcaption><b>Diagnóstico</b> (agregado solo para esta revisión): en verde, las 9 matas con fruto; en rojo, las 2 vacías</figcaption></figure><figure><img src="capturas/14b-p1-03-consigna-atenuada-d.webp" alt="Consigna sonando: escondites atenuados, palmera nítida" loading="lazy"><figcaption>Mientras suena la consigna, las matas se atenúan y la palmera con frutos queda nítida</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota pide full"><h4>Qué pide el MDDI y qué tiene que hacer el chico</h4><ul><li>Consigna: «Reuní los frutos necesarios para que cada pichón reciba uno, sin que sobre ni falte ninguno». El chico toca hojas, tronco y arbustos; cuando hay un fruto, el fruto aparece y vuela a la canasta, y hay un contador visual. Toca LISTO cuando cree que tiene los 7. Globo arriba a la derecha, canasta abajo al centro. Indicaciones del MDDI: «Los espacios son amplios, los elementos ordenados… No se acumulan elementos distractores».</li></ul></div>
+  </div>
+  <h3 style="margin-top:14px">Por qué hace ruido, por partes</h3>
+  <div class="tabla"><table>
+    <thead><tr><th>Parte</th><th>Qué pasa hoy</th><th>Efecto en un chico de 6 años</th></tr></thead>
+    <tbody>
+    <tr><td><b>1. Frutos a la vista que no se tocan</b></td><td>La palmera (<code>palmera(…,{racimo:true})</code>) muestra un racimo de ~15 frutos naranjas. No es tocable: es parte del fondo. Mientras suena la consigna, las matas se atenúan y la palmera queda nítida.</td><td>Es lo primero que va a tocar, y no pasa nada. La escena lo lleva al lugar equivocado.</td></tr>
+    <tr><td><b>2. Escondites por todos lados</b></td><td>11 matas: 5 a la izquierda, 5 a la derecha detrás de Tatarendy y 1 abajo. Hay <b>9 frutos</b> para <b>7 pichones</b>.</td><td>Tiene que recorrer toda la pantalla y acordarse de qué ya tocó. Se le exige memoria de lugares, que no es lo que el módulo evalúa.</td></tr>
+    <tr><td><b>3. Un escondite invisible</b></td><td>La zona «irupé» (<code>ir</code>) tiene fruto, pero el dibujo del irupé quedó vacío (más abajo en el archivo, <code>function irupe(){return ''}</code> lo reemplaza). Se ve solo pasto, encimado con el helecho vacío <code>h4</code>.</td><td>En el helecho de abajo a la derecha, tocar la mitad de abajo da un fruto y la de arriba, nada. Parece que el juego falla.</td></tr>
+    <tr><td><b>4. Escondites encimados</b></td><td>El helecho <code>h2</code> y el junco <code>ju</code> se pisan; también el tronco <code>tr</code> con el helecho <code>h1</code>; Kapi tapa la mitad de <code>h1</code>; el pasto vacío <code>ps</code> queda pegado a LISTO.</td><td>Un dedo agarra dos cosas a la vez, y LISTO puede tocarse sin querer.</td></tr>
+    <tr><td><b>5. Sin marca de «ya busqué acá»</b></td><td>Después de sacar el fruto, la mata queda igual. Tocar una mata vacía no hace nada (el MDDI lo pide así).</td><td>Vuelve a tocar las mismas matas una y otra vez. Sin respuesta, un chico de 6 años piensa que «no anda».</td></tr>
+    <tr><td><b>6. La canasta no ayuda a contar</b></td><td>Los frutos van en filas de 5, separados 44 px, con frutos de 34 px y filas superpuestas 28 px. No hay contador.</td><td>Con 8 o 9 frutos se enciman y no se pueden contar uno por uno. El MDDI pide un «contador visual».</td></tr>
+    <tr><td><b>7. Globo y canasta lejos</b></td><td>Pichones arriba a la derecha y canasta al centro, a unos 500 px de distancia (así lo pide el MDDI).</td><td>Cuesta hacer la correspondencia «uno para cada uno» con la vista. Se puede compensar con la canasta ordenada (punto 6).</td></tr>
+    </tbody></table></div>
+  <h3 style="margin-top:14px">Tamaño de toque (medido)</h3>
+  <div class="tabla"><table>
+    <thead><tr><th>Elemento</th><th>Escritorio 1366×768</th><th>Celular (390×844 o 844×390)</th><th>Mínimo cómodo</th></tr></thead>
+    <tbody>
+    <tr><td>Matas (escondites)</td><td>77–107 px <span class="si">bien</span></td><td>39–54 px; tronco, irupé y pasto: 39 px <span class="no">justo</span></td><td>44 px</td></tr>
+    <tr><td>Fruto en la canasta (para sacarlo)</td><td>36 px</td><td>18 px <span class="no">muy chico</span></td><td>44 px</td></tr>
+    <tr><td>Parlante de la consigna</td><td>55 px</td><td>28 px <span class="no">chico</span></td><td>44 px</td></tr>
+    <tr><td>Botones de la barra (PAUSAR, VOZ…)</td><td>60 px de alto</td><td>30 px de alto <span class="no">chico</span></td><td>44 px</td></tr>
+    <tr><td>LISTO</td><td>235×73 px</td><td>119×37 px</td><td>44 px</td></tr>
+    </tbody></table></div>
+  <div class="caps dos" style="margin-top:14px"><figure><img src="capturas/16-p1-03-zonas-diagnostico-l.webp" alt="Diagnóstico en celular apaisado" loading="lazy"><figcaption>Celular apaisado (844×390): es lo mejor que se ve hoy en un teléfono</figcaption></figure>
+  <div class="esquema" aria-label="Esquema de la propuesta">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Esquema: palmera sin racimo a la izquierda, seis escondites grandes en arco sobre el piso alrededor de la canasta, globo arriba a la derecha y LISTO abajo a la derecha">
+      <rect x="0" y="0" width="640" height="360" rx="10" fill="#DCEBD9"/><rect x="0" y="0" width="640" height="150" fill="#CFE3EA"/>
+      <rect x="0" y="250" width="640" height="110" fill="#EBDDBF"/>
+      <line x1="90" y1="300" x2="90" y2="120" stroke="#8a7a62" stroke-width="10"/><path d="M90 120 q-60 -10 -80 30 M90 120 q60 -10 80 30 M90 120 q-30 -40 -60 -40 M90 120 q30 -40 60 -40" stroke="#4f7f3a" stroke-width="8" fill="none"/>
+      <text x="90" y="335" font-size="13" text-anchor="middle" fill="#2B2A26">palmera sin racimo</text>
+      <g fill="#6E8B3D" stroke="#2F6B4F" stroke-width="3"><ellipse cx="190" cy="270" rx="44" ry="32"/><ellipse cx="250" cy="200" rx="44" ry="32"/><ellipse cx="350" cy="180" rx="44" ry="32"/><ellipse cx="450" cy="200" rx="44" ry="32"/><ellipse cx="510" cy="270" rx="44" ry="32"/><ellipse cx="410" cy="300" rx="40" ry="26"/></g>
+      <g font-size="12" fill="#fff" font-weight="700" text-anchor="middle"><text x="190" y="274">2</text><text x="250" y="204">1</text><text x="350" y="184">2</text><text x="450" y="204">1</text><text x="510" y="274">2</text><text x="410" y="304">1</text></g>
+      <path d="M300 280 h110 l-14 50 h-82z" fill="#A9774A" stroke="#6B4E37" stroke-width="3"/>
+      <g fill="#F4A340" stroke="#6B4E37" stroke-width="1.5"><circle cx="318" cy="270" r="9"/><circle cx="340" cy="270" r="9"/><circle cx="362" cy="270" r="9"/><circle cx="384" cy="270" r="9"/></g>
+      <g fill="none" stroke="#6B4E37" stroke-dasharray="3 3"><circle cx="318" cy="250" r="9"/><circle cx="340" cy="250" r="9"/><circle cx="362" cy="250" r="9"/></g>
+      <rect x="470" y="20" width="160" height="110" rx="40" fill="#FFFDF6" stroke="#9C7A57" stroke-width="3"/><g fill="#C8312D"><circle cx="505" cy="60" r="9"/><circle cx="535" cy="60" r="9"/><circle cx="565" cy="60" r="9"/><circle cx="595" cy="60" r="9"/><circle cx="520" cy="95" r="9"/><circle cx="550" cy="95" r="9"/><circle cx="580" cy="95" r="9"/></g>
+      <rect x="540" y="318" width="90" height="34" rx="10" fill="#A3262A"/><text x="585" y="340" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">LISTO</text>
+      <text x="350" y="236" font-size="12" text-anchor="middle" fill="#2B2A26">canasta con lugares marcados</text>
+      <text x="16" y="24" font-size="12" fill="#2B2A26">6 escondites grandes, sin encimarse (números = frutos)</text>
+    </svg>
+    <p class="mini" style="margin:6px 4px 0">Esquema de la propuesta A1-1/A1-2/A1-5: 6 escondites con 10 frutos en total, como en el juego anterior, en arco sobre el piso y cerca de la canasta; LISTO lejos de los escondites.</p>
+  </div></div>
+  <div class="notas" style="margin-top:12px">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Hay más frutos (9) que pichones (7): el chico puede pasarse y tiene que corregir. Es lo que el MDDI quiere evaluar.</li><li>El fruto que aparece y vuela a la canasta se lee bien. Tocarlo en la canasta lo devuelve a su lugar, como pide el MDDI.</li><li>Las matas «respiran» suave, lo que sugiere que se pueden tocar, sin marcar cuál tiene fruto.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta (chica y por pasos)</h4><ul>
+      <li><span class="ref">A1-1</span> En P1-03 usar la palmera <b>sin racimo</b> (el dibujo ya existe: <code>ASSET_URL.palmeraSin</code>). Así, los únicos frutos que se ven son los que se encuentran. La historia lo explica: «se cayeron».</li>
+      <li><span class="ref">A1-2</span> <b>6 escondites grandes</b> en arco sobre el piso, alrededor de la canasta, sin encimarse y lejos de LISTO, con 10 frutos (de 1 o 2 por escondite, como el juego anterior). Sacar el irupé invisible y el pasto pegado a LISTO, y correr a Kapi para que no tape nada.</li>
+      <li><span class="ref">A1-3</span> Marca de «ya busqué acá»: la mata queda corrida o con una huellita. Si la mata está vacía, un «frrr» suave de hojas, sin mensaje (respeta el MDDI: nada negativo).</li>
+      <li><span class="ref">A1-5</span> Canasta con lugares: los frutos se acomodan en filas de 5 sin encimarse (como un cartón de huevos). Ese es el «contador visual» del MDDI, sin número escrito. Frutos de la canasta de 44 px o más en celular.</li>
+      <li><span class="ref">A1-7</span> Pista a los 20 s, como el juego anterior: la mata se mueve <i>y</i> Kapi la señala con la voz en el mismo momento. Hoy la voz llega recién a los 30 s.</li>
+    </ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P1-03</span><h3>Juntar, y tocar LISTO con menos frutos</h3></div>
+  <div class="caps dos"><figure><img src="capturas/17-p1-03-tres-frutos-d.webp" alt="Tres frutos en la canasta" loading="lazy"><figcaption>Con 3 frutos en la canasta</figcaption></figure><figure><img src="capturas/18-p1-03-faltan-d.webp" alt="LISTO con 3: faltan" loading="lazy"><figcaption>LISTO con 3: tres pichones reciben fruto y Kapi habla</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota pide"><h4>Qué pide el MDDI</h4><ul><li>Los pichones sin fruto, tristes; Kapi: «Mmm… Parece que todavía falta algún fruto. Podés volver a mirar y seguir recolectando». Botones RECOLECTAR / ELIMINAR.</li></ul></div>
+    <div class="nota ok"><h4>Funciona</h4><ul><li><b>Muy buena devolución:</b> cada fruto «se le da» a un pichón y se ve cuáles quedan sin nada. Es la correspondencia uno a uno, mostrada.</li><li>No hay castigo: se vuelve a jugar sin perder lo juntado.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>La devolución dura lo que dura la frase y después los pichones vuelven a la normalidad: el chico pierde de vista cuántos le faltaban.</li><li>No están los botones RECOLECTAR / ELIMINAR del MDDI; el juego sigue directo.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A1-8</span> Que los pichones sin fruto sigan tristes hasta que el chico vuelva a tocar una mata.</li><li><span class="ref">A1-10</span> <span class="chip dec">Decidir</span> Mantener la versión sin RECOLECTAR / ELIMINAR (es más simple para un chico de 6 años) y avisar a MDDI.</li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P1-03</span><h3>Tocar LISTO con más frutos, y el acierto</h3></div>
+  <div class="caps dos"><figure><img src="capturas/19-p1-03-sobran-d.webp" alt="LISTO con 9: sobran" loading="lazy"><figcaption>LISTO con 9: un pichón con «?», y los frutos se enciman</figcaption></figure><figure><img src="capturas/20-p1-03-exito-d.webp" alt="Acierto con 7" loading="lazy"><figcaption>Con 7: los 7 pichones con su fruto y brillitos</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>El pichón con duda y la frase «Cada pichón come uno solo» son claros.</li><li>El festejo se entiende: 7 pichones, 7 frutos, y Tatarendy sale volando.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>Con 9 frutos, las dos filas de la canasta se superponen y no se pueden contar.</li><li>Los frutos que sobran parpadean un instante y no queda marcado cuáles sacar. Un fruto de 18 px en celular es muy difícil de tocar.</li><li>El cierre dice menos que el MDDI («y no sobró ninguno» es justamente la idea clave).</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A1-5</span> (canasta con lugares) resuelve casi todo esto.</li><li><span class="ref">A1-8</span> Los frutos de más quedan marcados (latiendo) hasta que se saca uno.</li><li><span class="ref">A1-12</span> Agregar «y no sobró ninguno» a la frase de Tatarendy, como dice el MDDI. <span class="chip e3">voz</span></li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P1-03</span><h3>Si el chico no toca nada (pistas)</h3></div>
+  <div class="caps dos"><figure><img src="capturas/21-p1-03-pista-visual-d.webp" alt="Pista visual a los 20 s" loading="lazy"><figcaption>A los 20 s: el tronco se sacude (muy poco)</figcaption></figure><figure><img src="capturas/22-p1-03-pista-verbal-d.webp" alt="Pista verbal a los 30 s" loading="lazy"><figcaption>A los 30 s: Kapi señala y dice «¡Parece que vi un fruto detrás del tronco!»</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Sigue el orden del MDDI: primero la pista visual, después la verbal. Kapi cambia a la pose de señalar.</li><li>AYUDA dice la pista cuando el chico la pide.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>El sacudón del tronco (±7°) casi no se ve, y Kapi señala hacia su izquierda (al helecho), no al tronco.</li><li>Cuando ya no quedan frutos en el tronco, la frase cambia a «en el arbusto», «en el pajonal»… y esas frases no tienen voz grabada (se arman en el momento).</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A1-7</span> Pista a los 20 s con la mata que se mueve más (y un brillo) y la voz de Kapi juntas, como en el juego anterior.</li><li><span class="ref">A1-13</span> <span class="chip e3">Etapa 3 · animación y voces</span> Kapi gira hacia la mata que señala, y se graba una frase por escondite.</li></ul></div>
+  </div>
+</div>
+
+<!-- ===================================================== ACTIVIDAD 2 -->
+<h2 id="a2">Actividad 2 · Camino al nido (en el MDDI: «Vuelo a la palmera»)</h2>
+<p class="bajada"><b>MDDI:</b> el conteo como memoria de la cantidad. Se cuentan los pichones del árbol (entre 6 y 10), se va a la palmera, donde ya no se ven, y se eligen tantos frutos como pichones. Si se equivoca, vuelve al árbol a contar (P2-03).</p>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P2-01</span><h3>El árbol de los pichones</h3></div>
+  <div class="caps"><figure><img src="capturas/31-p2-01-contando-d.webp" alt="Contando pichones" loading="lazy"><figcaption>Tocando pichones: aparecen 1, 2, 3 y se escucha el número</figcaption></figure><figure><img src="capturas/31-p2-01-contando-m.webp" alt="Celular" loading="lazy"><figcaption>Celular: cada pichón mide ~35 px</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota pide"><h4>Qué pide el MDDI</h4><ul><li>Kapi: «Tenemos que recordar bien cuántos son». El chico toca cada pichón, que se ilumina con su número en voz, y toca INICIAR.</li></ul></div>
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Muy bien resuelto: cada toque pone una medallita con el número y Kapi lo dice. Tocar dos veces el mismo pichón no suma.</li><li>El ceibo con nidos es lindo y se lee bien.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>Son siempre 8 pichones, de a dos por nido: se pueden contar de a pares o memorizar la escena. El MDDI pide una cantidad entre 6 y 10.</li><li>Nadie invita a tocar los pichones para contarlos; recién a los 25 s Kapi dice «Podés tocarlos si querés».</li><li>El título suena con voz robot («Camino al nido» no está grabado).</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A2-2</span> Cantidad al azar entre 6 y 10, guardada para cuando el chico vuelva a entrar, y nidos con 1, 2 o 3 pichones.</li><li><span class="ref">A2-5</span> Kapi dice, al habilitar el juego: «Tocá cada pichón para contarlo». <span class="chip e3">voz</span></li><li><span class="ref">A2-3</span> Pichones tocables más grandes (de 64 a 84 px de diseño, ≥44 px en celular).</li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro foco">
+  <div class="cab"><span class="cod">P2-02</span><h3>La palmera: elegir los frutos</h3><span class="marca">Otra palmera que hace ruido</span></div>
+  <div class="caps"><figure><img src="capturas/32-p2-02-palmera-d.webp" alt="P2-02: grilla de frutos en la arena" loading="lazy"><figcaption>12 frutos en grilla sobre la arena; la palmera, con racimo y sin tocar</figcaption></figure><figure><img src="capturas/32-p2-02-palmera-m.webp" alt="Celular" loading="lazy"><figcaption>Celular: cada fruto mide ~23 px</figcaption></figure></div>
+  <div class="caps dos"><figure><img src="capturas/33-p2-02-eligiendo-d.webp" alt="Cinco elegidos" loading="lazy"><figcaption>Cinco elegidos: van a la canasta y se enciman</figcaption></figure><figure><img src="capturas/34-p2-02-faltan-d.webp" alt="Faltan" loading="lazy"><figcaption>LISTO con 5: «faltan frutos, ¡volvamos a contar!» → P2-03</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota pide"><h4>Qué pide el MDDI</h4><ul><li>«Palmera con frutos visibles y bien espaciados»; tocar un fruto lo marca con contorno y señal (no solo con color); tocarlo otra vez lo desmarca; botón RECOGER.</li></ul></div>
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Elegir y quitar es reversible y sin límite. La consigna «Elegí tantos frutos como pichones» es corta.</li><li>Si se equivoca, va directo a volver a contar, como pide el MDDI.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li><b>Los frutos flotan en una grilla de 4×3 sobre la arena</b>, al lado de una palmera que tiene su propio racimo (que no se toca). Parece una ficha de ejercicios y no la palmera del cuento.</li><li>La grilla prolija invita a contar filas, pero en la canasta 5 frutos ya se enciman.</li><li>«Tantos… como» es una expresión difícil para un chico de 6 años que recién empieza.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A2-1</span> Los frutos, <b>colgados de la palmera</b> (palmera grande sin racimo, con 12 frutos en racimos separados ≥ 44 px en celular). <span class="chip e3">Etapa 3 · arte de la palmera grande</span>; mientras tanto se puede hacer por código, poniendo los frutos sobre la palmera sin racimo.</li><li><span class="ref">A2-4</span> Consigna en palabras simples: «Elegí un fruto para cada pichón que viste». <span class="chip e3">voz</span></li><li><span class="ref">A1-5</span> La misma canasta con lugares.</li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P2-03</span><h3>Contemos de nuevo</h3></div>
+  <div class="caps dos"><figure><img src="capturas/35-p2-03-contemos-d.webp" alt="Kapi cuenta" loading="lazy"><figcaption>Kapi cuenta solo: 1, 2, 3, 4…</figcaption></figure><figure><img src="capturas/36-p2-03-volver-d.webp" alt="VOLVER" loading="lazy"><figcaption>Al final, VOLVER (a la izquierda)</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>El conteo guiado, pichón por pichón, con números que quedan a la vista, es muy claro.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>Kapi cuenta todo solo y el chico solo mira. En el MDDI el chico «toca los pichones uno por uno» con Kapi acompañando.</li><li>La frase de VOLVER se escucha con voz robot.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A2-6</span> Contar <i>con</i> el chico: cada toque suma un número; si no toca en 5 s, Kapi cuenta el siguiente.</li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P2-04</span><h3>Los pichones comen</h3></div>
+  <div class="caps solo"><figure><img src="capturas/37-p2-04-logro-d.webp" alt="P2-04 logro" loading="lazy"><figcaption>Pichones con fruto y CONTINUAR</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Cierre breve: Tatarendy vuelve y cada pichón tiene su fruto.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>Kapi camina por delante del tronco cuando se van (se encima con el árbol).</li><li>El MDDI tiene un «¡Esta vez sí! ¡Lo hiciste solito!» para cuando acierta en el segundo intento; el juego no lo distingue.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A2-7</span> Frase especial cuando acierta después de volver a contar. <span class="chip e3">voz</span></li></ul></div>
+  </div>
+</div>
+
+<!-- ===================================================== ACTIVIDAD 3 -->
+<h2 id="a3">Actividad 3 · Un mensaje para Tatarendy</h2>
+<p class="bajada"><b>MDDI:</b> reconocer que una misma cantidad puede representarse de distintas maneras. Dos mazos de 4 tarjetas (6 y 7), y en cada uno se eligen las 3 que representan la misma cantidad. Errores frecuentes: la tira 1-2-3-4-5-6 (mazo 1) y el 7 en espejo (mazo 2).</p>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P3-01</span><h3>Kapi deja mensajes</h3></div>
+  <div class="caps solo"><figure><img src="capturas/40-p3-01-entrada-d.webp" alt="P3-01 escena gris" loading="lazy"><figcaption>Escena «calma»: todo en gris, Kapi entrando y pichones llorando</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Es breve (≈8 s) y pasa sola a las tarjetas, como pide el MDDI.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>La paleta gris de toda la actividad 3 (y de la 4) apaga la escena. Se puede leer como «llueve» o «está triste», y sigue gris hasta el repaso festivo.</li><li>Se pierde la idea del MDDI: «Algunos tienen números, otros tienen dibujos y otros muestran puntos». Esa frase prepara al chico para comparar formas distintas.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A3-4</span> Usar el fondo de día (o atardecer suave) en las actividades 3 y 4.</li><li><span class="ref">A3-6</span> Recuperar esa frase del narrador del MDDI. <span class="chip e3">voz</span></li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro foco">
+  <div class="cab"><span class="cod">P3-02 · mazo 1</span><h3>Tarjetas del 6</h3><span class="marca">La consigna empuja al error</span></div>
+  <div class="caps"><figure><img src="capturas/41-p3-02-mazo1-d.webp" alt="Mazo 1" loading="lazy"><figcaption>Dado 6 · 5 frutos · número 6 · 6 frutos</figcaption></figure><figure><img src="capturas/41-p3-02-mazo1-m.webp" alt="Celular" loading="lazy"><figcaption>Celular</figcaption></figure></div>
+  <div class="caps solo"><figure><img src="capturas/42-p3-02-error-d.webp" alt="Error con 5 frutos" loading="lazy"><figcaption>Elegir «5 frutos» y «6»: la tarjeta equivocada titila y Kapi dice «no todas son iguales»</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota pide"><h4>Qué pide el MDDI</h4><ul><li>Consigna: «Observá los mensajes y seleccioná los que representan la misma cantidad». Tarjetas: 6 frutos alineados · <b>la tira 1 2 3 / 4 5 6</b> · el número 6 · 6 puntos de dado. Botón ENVIAR.</li></ul></div>
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Grilla de 2×2 grande, con tilde y borde dorado al elegir: no depende solo del color, como pide el MDDI.</li><li>Distingue entre error («sacá la que no corresponde») y respuesta incompleta («todavía hay otra»).</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li><b>«Elegí las tarjetas iguales»</b>: las correctas no son iguales entre sí. Las que más se parecen son las dos de frutos (5 y 6), así que la consigna empuja hacia el distractor. Kapi refuerza la confusión con «no todas son iguales».</li><li>El distractor es «5 frutos» y no la tira 1-6 del MDDI: el error que el MDDI quiere poner a prueba (confundir la serie con la cantidad) no aparece.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A3-1</span> Consigna: <b>«Elegí los mensajes que dicen la misma cantidad»</b> (o la del MDDI, completa), y en Kapi «no todos dicen lo mismo». <span class="chip e3">voz</span></li><li><span class="ref">A3-2</span> <span class="chip dec">Decidir</span> Mazo 1 como el MDDI (tira 1 2 3 / 4 5 6 en lugar de 5 frutos).</li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P3-02 · mazo 2</span><h3>Tarjetas del 7 y el 7 en espejo</h3></div>
+  <div class="caps dos"><figure><img src="capturas/43-p3-02-mazo2-d.webp" alt="Mazo 2" loading="lazy"><figcaption>7 en espejo · dado 2-3-2 · frutos 3-2-2 · 7</figcaption></figure><figure><img src="capturas/44-p3-02-espejo-d.webp" alt="Espejo elegido" loading="lazy"><figcaption>Con el 7 en espejo: frase específica de Kapi</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>La devolución del 7 en espejo es la del MDDI y está bien dicha («ese número mira para el otro lado»).</li><li>El 7 lleva la barrita escolar (tipografía Andika con dígitos escolares).</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>Las disposiciones no son las del MDDI: puntos 3-3-1 y frutos 2-3-2. En el juego quedaron al revés (puntos 2-3-2, frutos 3-2-2).</li><li>No se escucha el pase de mazo del MDDI («¡Buenísimo! Ya descubrimos los mensajes del 6…»); el juego dice «¡Ahora los mensajes del otro nido!».</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A3-3</span> Corregir las disposiciones del mazo 2 según el MDDI (es un cambio de coordenadas).</li><li><span class="ref">A3-5</span> <span class="chip e3">Etapa 3 · arte</span> Que las tarjetas parezcan «mensajes» (papelito o hoja atada), para sostener el hilo del cuento.</li></ul></div>
+  </div>
+</div>
+
+<!-- ===================================================== ACTIVIDAD 4 -->
+<h2 id="a4">Actividad 4 · Lo que aprendimos (en el juego: «La vuelta a casa»)</h2>
+<p class="bajada"><b>MDDI:</b> sistematizar dos ideas: contar sirve para saber cuántos hay (aunque no se vean) y una misma cantidad se muestra de distintas formas. Dos paneles con CONTINUAR, y las hojas que Kapi guarda en el bolsito.</p>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P4-01</span><h3>¿Qué aprendimos?</h3></div>
+  <div class="caps solo"><figure><img src="capturas/50-p4-01-d.webp" alt="P4-01 hoja" loading="lazy"><figcaption>Aparece la primera hoja: «Contar para saber cuántos hay»</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Las hojas como «tarjetas de lo aprendido» que se guardan en el bolsito son una gran idea, y quedan para la actividad 5.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>El título dice «La vuelta a casa»; el del MDDI es «Lo que aprendimos con Kapi y Tatarendy». Además suena con voz robot.</li><li>El fondo gris (ver <span class="ref">A3-4</span>).</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A4-3</span> Título del MDDI, grabado. <span class="chip e3">voz</span></li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro foco">
+  <div class="cab"><span class="cod">P4-02</span><h3>Contar para saber cuántos hay</h3><span class="marca">No coincide con lo jugado</span></div>
+  <div class="caps solo"><figure><img src="capturas/51-p4-02-d.webp" alt="P4-02 panel" loading="lazy"><figcaption>6 pichones → 6 → 6 frutos</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota pide"><h4>Qué pide el MDDI</h4><ul><li>Imágenes recuperadas de las actividades 1 y 2 (la canasta con los frutos; Tatarendy recogiendo frutos después de mirar a los pichones).</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>«Contamos los pichones: son seis». En la actividad 1 eran 7 y en la 2 eran 8: el repaso habla de algo que el chico no vivió.</li><li>Es solo para mirar y escuchar, unos 6 s. Está bien que sea corto.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A4-1</span> Usar los pichones de la actividad 2 (8, o el número que haya tocado si se hace <span class="ref">A2-2</span>) y la imagen de la palmera. El 6 queda para el panel siguiente, que sí viene del mazo 1. <span class="chip e3">voz para los números</span></li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P4-03 · P4-04</span><h3>Una misma cantidad, distintas formas, y guardar las hojas</h3></div>
+  <div class="caps dos"><figure><img src="capturas/52-p4-03-d.webp" alt="P4-03" loading="lazy"><figcaption>6 frutos · 6 · dado, que se iluminan uno por uno</figcaption></figure><figure><img src="capturas/53-p4-04-d.webp" alt="P4-04" loading="lazy"><figcaption>Las hojas vuelan al bolsito</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>P4-03 es tal cual el MDDI y se entiende bien. Coincide con el mazo 1 (6).</li><li>P4-04 es corto, con las frases del MDDI resumidas.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>Los frutos de P4-03 son chicos al lado del 6 y del dado; conviene que las tres formas tengan el mismo peso.</li><li>En P4-04 las hojas se achican hacia Kapi, pero no se ve el bolsito.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A4-2</span> Las tres representaciones del mismo tamaño.</li><li><span class="ref">A4-4</span> <span class="chip e3">Etapa 3 · animación</span> Bolsito de Kapi que se abre y se cierra.</li></ul></div>
+  </div>
+</div>
+
+<!-- ===================================================== ACTIVIDAD 5 -->
+<h2 id="a5">Actividad 5 · ¡La gran misión de Tatarendy!</h2>
+<p class="bajada"><b>MDDI:</b> armar libremente un grupo de pichones y elegir el número que lo representa (del 1 al 10). Lo correcto es que coincidan; no hay una cantidad «correcta» impuesta. Si no coincide: «Contemos para estar seguros», con conteo animado, <i>sin indicar la respuesta</i>.</p>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P5-01 · consigna 1</span><h3>Formá un grupo de pichones</h3></div>
+  <div class="caps"><figure><img src="capturas/60-p5-01-pichones-d.webp" alt="Pichones dispersos" loading="lazy"><figcaption>10 pichones dispersos; Tatarendy todavía pasa por encima</figcaption></figure><figure><img src="capturas/60-p5-01-pichones-m.webp" alt="Celular" loading="lazy"><figcaption>Celular: cada pichón mide ~32 px</figcaption></figure></div>
+  <div class="caps solo"><figure><img src="capturas/61-p5-01-grupo-d.webp" alt="Grupo de cinco en el nido" loading="lazy"><figcaption>Cinco pichones en el nido</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Tocar → el pichón vuela al nido; tocar otra vez → vuelve a su lugar. Reversible y claro. LISTO se habilita con al menos uno.</li><li>En el nido quedan en fila de 5 + 5, fáciles de contar.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>Hay pichones parados sobre el agua y sobre los irupés.</li><li>Al principio, Tatarendy aterriza en medio de los pichones y los tapa.</li><li>Tamaño de toque en celular: ~32 px.</li><li>No está la presentación del MDDI («con lo que ya sabemos…», «puedo llevar el mensaje en mi pico») que da sentido a la misión.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A5-2</span> Pichones sobre la orilla o las ramas, lejos del recorrido de Tatarendy, y más grandes (≥44 px en celular).</li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro foco">
+  <div class="cab"><span class="cod">P5-01 · consigna 2</span><h3>Elegí el número, y qué pasa si no coincide</h3><span class="marca">Le da la respuesta</span></div>
+  <div class="caps"><figure><img src="capturas/62-p5-01-numeros-d.webp" alt="Serie 1 a 10" loading="lazy"><figcaption>Serie del 1 al 10; eligió 4 con 5 en el nido</figcaption></figure><figure><img src="capturas/62-p5-01-numeros-m.webp" alt="Celular" loading="lazy"><figcaption>Celular</figcaption></figure></div>
+  <div class="caps dos"><figure><img src="capturas/63-p5-01-error-conteo-d.webp" alt="Error: 5 queda iluminado" loading="lazy"><figcaption>Después de «Contemos para estar seguros»: el 5 queda iluminado al lado del 4 elegido</figcaption></figure><figure><img src="capturas/64-p5-01-correcto-d.webp" alt="Correcto" loading="lazy"><figcaption>Con el 5: festejo</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Compara el grupo del chico con su número: no hay una respuesta impuesta, como pide el MDDI.</li><li>El conteo animado (cada pichón salta mientras se ilumina su número) es muy lindo para aprender.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>El conteo termina en el número correcto y lo deja marcado: el chico solo tiene que tocar el amarillo. El MDDI pide «sin indicar la respuesta», aunque el mismo MDDI describe esa animación (se contradice).</li><li>A los 25 s sin tocar, el juego hace solo el mismo conteo, que también da la respuesta.</li><li>La consigna «Elegí el número de pichones del nido» se entiende bien.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A5-1</span> <span class="chip dec">Decidir</span> Contar los pichones con voz y salto, sin iluminar la serie (así el chico tiene que buscar el número), o iluminarla pero apagarla al terminar.</li><li><span class="ref">A5-3</span> Frase de festejo del MDDI: «¡Misión cumplida! Ya estamos listos para nuestra próxima aventura». <span class="chip e3">voz</span></li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">P5-02</span><h3>El primer pedacito de mapa</h3></div>
+  <div class="caps dos"><figure><img src="capturas/65-p5-02-d.webp" alt="P5-02 mapa en el piso" loading="lazy"><figcaption>«¿Qué trae Tatarendy?»: el mapa aparece en el piso, no en su pico</figcaption></figure><figure><img src="capturas/66-p5-02-fin-d.webp" alt="Fin" loading="lazy"><figcaption>CONTINUAR para el cierre del módulo</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>El atardecer marca el cierre. El mapa se guarda junto a Kapi.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>El narrador dice «¿Qué trae Tatarendy?» y el papel ya está en el suelo, al lado de ella.</li><li>No se abre el bolsito con las hojas de la actividad 4, como pide el MDDI.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">A5-4</span> <span class="chip e3">Etapa 3 · arte y animación</span> Tatarendy llega con el papel en el pico y se lo da; el bolsito se abre y muestra el mapa con las dos hojas.</li></ul></div>
+  </div>
+</div>
+
+<!-- ===================================================== TÉCNICO -->
+<h2 id="tecnico">Técnico, ritmo y voces (todas las actividades)</h2>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">Sitio</span><h3>Doble barra y celular dentro del sitio</h3></div>
+  <div class="caps"><figure><img src="capturas/t-doble-barra-d.webp" alt="Doble barra en Descubrir" loading="lazy"><figcaption>Dentro de Descubrir: barra del sitio + barra del juego; el juego queda achicado y con franjas verdes arriba y abajo</figcaption></figure><figure><img src="capturas/t-celular-sitio-m.webp" alt="Celular dentro del sitio" loading="lazy"><figcaption>Celular dentro del sitio: el juego, girado y chico</figcaption></figure></div>
+  <div class="notas">
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li><b>Doble barra</b>: Aventuras y Para casa arriba, y PAUSAR, SONIDO, VOZ y AYUDA debajo. Son unos 170 px de altura en una netbook de 768 px.</li><li><b>Celular en vertical</b>: el juego gira 90° (<code>rotate(90deg)</code>). El chico tiene que girar el teléfono sin que nadie se lo pida, y si el teléfono tiene bloqueada la rotación queda de costado.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">T-1</span> Una sola barra: mientras se juega, el sitio esconde la suya y deja solo un botón «Aventuras» flotante (o el juego suma «Para casa» a su barra).</li><li><span class="ref">T-2</span> <span class="chip dec">Decidir</span> En vertical, en lugar de girar el escenario, mostrar una pantalla con Kapi girando un teléfono: «Girá el celular». Una versión vertical sería mucho más trabajo.</li></ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">Sitio</span><h3>Controles de voz encimados en celular</h3></div>
+  <div class="caps dos"><figure><img src="capturas/t-controles-voz-m.webp" alt="Repetir voz y Detener voz tapan el texto" loading="lazy"><figcaption>«Repetir voz» y «Detener voz» tapan el texto de la guía (mapa de 1.º)</figcaption></figure>
+  <div class="notas" style="grid-template-columns:minmax(0,1fr)">
+    <div class="nota ruido"><h4>Hace ruido</h4><ul><li>Esto pasa en el sitio, no en el juego, pero es lo primero que ve el chico antes de entrar.</li></ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">T-4</span> Que esos dos botones se abran debajo del parlante (o dentro de él), nunca encima del texto.</li></ul></div>
+  </div></div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">Todo el juego</span><h3>Peso, franja de subtítulos y tamaños de toque</h3></div>
+  <div class="notas">
+    <div class="nota ruido"><h4>Hace ruido</h4><ul>
+      <li><b>Peso: 4,95 MB</b> en un solo HTML. Voces: 2,47 MB · imágenes: 1,23 MB · animaciones de Tatarendy: 0,81 MB · tipografía: 0,05 MB. Se descarga todo aunque se abra una sola actividad, y nada queda en caché aparte.</li>
+      <li>La <b>franja de subtítulos</b> (80 px abajo) está vacía casi todo el tiempo: son 80 px que se le quitan a la escena.</li>
+      <li><b>Toques chicos en celular</b> (escala 0,54): frutos de la canasta, 18 px; frutos de la actividad 2, 23 px; pichones, 32–35 px; parlante, 28 px; botones de la barra, 30 px de alto.</li>
+      <li>El avance llega al sitio recién al cambiar de pantalla (se guarda en <code>localStorage</code>).</li>
+    </ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul>
+      <li><span class="ref">T-3</span> Separar voces e imágenes en archivos (mp3 y webp) y cargar por actividad. La primera pantalla bajaría a menos de 1 MB.</li>
+      <li><span class="ref">T-5</span> Subtítulo superpuesto sobre la escena (abajo, con fondo semitransparente) y la escena ocupa también esos 80 px.</li>
+      <li><span class="ref">T-7</span> Regla para todo el juego: nada tocable por debajo de 44 px en un celular de 390 px (en el diseño de 1280, unos 82 px).</li>
+      <li><span class="ref">T-8</span> El juego avisa al sitio con <code>postMessage</code> al terminar cada actividad.</li>
+    </ul></div>
+  </div>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">Todo el juego</span><h3>Ritmo: cuánto espera el chico hasta poder tocar</h3></div>
+  <p class="mini">Medido en tiempo real, con voces y la primera vez (con las presentaciones de botones). Desde que abre la pantalla hasta que puede hacer algo.</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Pantalla</th><th>Segundos</th><th>Comentario</th></tr></thead>
+    <tbody>
+      <tr><td>P1-01 historia</td><td>34</td><td>Incluye ≈10 s de presentación de la barra (<span class="ref">A1-11</span>).</td></tr>
+      <tr><td>P1-02 palmera</td><td>10</td><td>Bien. Faltan las dos frases clave del MDDI (<span class="ref">A1-4</span>).</td></tr>
+      <tr><td>P1-03 juego</td><td>4</td><td>Consigna + «Cuando termines, tocá LISTO» (voz robot).</td></tr>
+      <tr><td>P2-01 árbol</td><td>12</td><td>Bien.</td></tr>
+      <tr><td>P2-03 contemos</td><td>10</td><td>Kapi cuenta solo (<span class="ref">A2-6</span>).</td></tr>
+      <tr><td>P2-04 logro</td><td>8</td><td>Bien.</td></tr>
+      <tr><td>P3-01 entrada</td><td>8</td><td>Bien.</td></tr>
+      <tr><td>P4-01 a P4-04</td><td>20 + 6 + 7 + 6</td><td>Casi 40 s sin jugar; aceptable para un repaso, pero no conviene alargarlo.</td></tr>
+      <tr><td>P5-01 misión</td><td>12</td><td>Bien.</td></tr>
+      <tr><td>P5-02 mapa</td><td>20</td><td>Bien para un cierre.</td></tr>
+    </tbody></table></div>
+  <p class="mini">De abrir el módulo a tocar el primer fruto pasan unos 50 s. Está dentro de lo que pide el MDDI (≈45 s de relato), pero lo que se escucha es instrucción de botones y no cuento.</p>
+</div>
+
+<div class="cuadro">
+  <div class="cab"><span class="cod">Todo el juego</span><h3>Voces</h3></div>
+  <div class="notas">
+    <div class="nota ok"><h4>Funciona</h4><ul><li>Casi todas las frases están grabadas y embebidas; los subtítulos coinciden palabra por palabra con lo que se escucha.</li><li>La consigna se repite con el parlante, y VOZ repite la última frase.</li></ul></div>
+    <div class="nota ruido"><h4>Hace ruido</h4><ul>
+      <li><b>Cinco frases salen con la voz del dispositivo</b> (voz robot, distinta en cada equipo): «Cuando termines, tocá LISTO.», «Camino al nido», «Para volver a elegir los frutos, tocá VOLVER.», «La vuelta a casa», «¡La gran misión de Tatarendy!». También las pistas de Kapi para los escondites que no son el tronco.</li>
+      <li>Las voces del juego no son las del resto del sitio (casting distinto), y el Ministerio pidió voces más cálidas y neutras.</li>
+      <li>El guion está muy recortado respecto del MDDI; el juego anterior (<code>js/juego_1g01.js</code>, objeto <code>J1G</code>) tiene el guion completo del MDDI escrito.</li>
+    </ul></div>
+    <div class="nota prop"><h4>Propuesta</h4><ul><li><span class="ref">T-6</span> <span class="chip e3">Etapa 3 · voces</span> Rescatar del juego anterior el guion del MDDI (solo las líneas que suman al cuento o a la pista) y grabar todo con el casting del sitio. Mientras tanto, completar las 5 frases que faltan.</li><li><span class="ref">T-9</span> <span class="chip e3">Etapa 3 · personajes</span> Pichones como crías en todas las actividades: hoy son guacamayos adultos en miniatura.</li></ul></div>
+  </div>
+</div>
+
+<!-- ===================================================== LISTA -->
+<h2 id="cambios">Lista priorizada de cambios para elegir</h2>
+<p class="bajada">Marcá los que quieras y copiá la selección para pasársela al equipo. Las marcas quedan guardadas solo en este navegador. <b>Alta</b> = cambia lo que aprende o si puede jugar; <b>Media</b> = mejora clara; <b>Baja</b> = pulido. «Código» se puede hacer ya, en la etapa 2; lo marcado como etapa 3 queda anotado para Higgsfield.</p>
+<div class="zona-lista"><div class="tabla lista"><table id="tablaCambios">
+  <thead><tr><th></th><th>Id</th><th>Prioridad</th><th>Qué cambiaría (en palabras simples)</th><th>Tipo</th></tr></thead>
+  <tbody>
+  <tr><td><input type="checkbox" data-id="A1-1" aria-label="A1-1"></td><td><b>A1-1</b></td><td><span class="prio p1">Alta</span></td><td>En el juego de los frutos, la palmera sin racimo: que no haya frutos a la vista que no se puedan tocar.</td><td>Código (el dibujo ya existe)</td></tr>
+  <tr><td><input type="checkbox" data-id="A1-2" aria-label="A1-2"></td><td><b>A1-2</b></td><td><span class="prio p1">Alta</span></td><td>6 escondites grandes alrededor de la canasta, sin encimarse ni tocar LISTO; sacar el irupé invisible y el pasto pegado a LISTO.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A1-4" aria-label="A1-4"></td><td><b>A1-4</b></td><td><span class="prio p1">Alta</span></td><td>Antes de jugar, el narrador dice dónde están escondidos los frutos y pregunta si encontrarán los que necesitan (frases del MDDI).</td><td>Código + <span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A3-1" aria-label="A3-1"></td><td><b>A3-1</b></td><td><span class="prio p1">Alta</span></td><td>Cambiar «Elegí las tarjetas iguales» por «Elegí los mensajes que dicen la misma cantidad».</td><td>Código + <span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A4-1" aria-label="A4-1"></td><td><b>A4-1</b></td><td><span class="prio p1">Alta</span></td><td>En el repaso, usar la cantidad de pichones que el chico contó de verdad (no «seis»).</td><td>Código + <span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A5-1" aria-label="A5-1"></td><td><b>A5-1</b></td><td><span class="prio p1">Alta</span></td><td>Cuando se equivoca en la misión, contar los pichones sin dejar marcado el número correcto.</td><td>Código · <span class="chip dec">decidir</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A2-1" aria-label="A2-1"></td><td><b>A2-1</b></td><td><span class="prio p1">Alta</span></td><td>En el camino al nido, los frutos colgados de la palmera y no en una grilla sobre la arena.</td><td>Código ya · <span class="chip e3">arte de la palmera</span></td></tr>
+  <tr><td><input type="checkbox" data-id="T-1" aria-label="T-1"></td><td><b>T-1</b></td><td><span class="prio p1">Alta</span></td><td>Una sola barra arriba cuando el juego está dentro del sitio.</td><td>Código (sitio)</td></tr>
+  <tr><td><input type="checkbox" data-id="T-2" aria-label="T-2"></td><td><b>T-2</b></td><td><span class="prio p1">Alta</span></td><td>Celular en vertical: pantalla de «Girá el celular» en lugar del escenario girado.</td><td>Código · <span class="chip dec">decidir</span></td></tr>
+  <tr><td><input type="checkbox" data-id="T-7" aria-label="T-7"></td><td><b>T-7</b></td><td><span class="prio p1">Alta</span></td><td>Nada tocable más chico que un dedo (44 px en celular): frutos, pichones, parlante y botones.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A1-3" aria-label="A1-3"></td><td><b>A1-3</b></td><td><span class="prio p2">Media</span></td><td>Que se note qué mata ya se revisó, y que la mata vacía haga un ruidito de hojas (sin mensaje de error).</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A1-5" aria-label="A1-5"></td><td><b>A1-5</b></td><td><span class="prio p2">Media</span></td><td>Canasta con lugares marcados: los frutos en fila, sin encimarse, para poder contarlos.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A1-7" aria-label="A1-7"></td><td><b>A1-7</b></td><td><span class="prio p2">Media</span></td><td>Pista a los 20 s, como en el juego anterior: la mata se mueve y Kapi la nombra al mismo tiempo.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A1-8" aria-label="A1-8"></td><td><b>A1-8</b></td><td><span class="prio p2">Media</span></td><td>Que la devolución quede a la vista: pichones tristes y frutos de más marcados hasta que el chico corrija.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A1-11" aria-label="A1-11"></td><td><b>A1-11</b></td><td><span class="prio p2">Media</span></td><td>Sacar la explicación de los botones del comienzo del cuento.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A2-2" aria-label="A2-2"></td><td><b>A2-2</b></td><td><span class="prio p2">Media</span></td><td>Que la cantidad de pichones del árbol cambie (entre 6 y 10) y no sean siempre 8 de a dos.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A2-3" aria-label="A2-3"></td><td><b>A2-3</b></td><td><span class="prio p2">Media</span></td><td>Pichones del árbol más grandes para tocar.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A2-5" aria-label="A2-5"></td><td><b>A2-5</b></td><td><span class="prio p2">Media</span></td><td>Kapi invita a tocar cada pichón para contarlo.</td><td>Código + <span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A2-6" aria-label="A2-6"></td><td><b>A2-6</b></td><td><span class="prio p2">Media</span></td><td>En «contemos de nuevo», el chico cuenta tocando y Kapi lo acompaña (no cuenta solo).</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A3-2" aria-label="A3-2"></td><td><b>A3-2</b></td><td><span class="prio p2">Media</span></td><td>Mazo del 6 como el MDDI: la tarjeta trampa es «1 2 3 / 4 5 6».</td><td>Código · <span class="chip dec">decidir</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A3-3" aria-label="A3-3"></td><td><b>A3-3</b></td><td><span class="prio p2">Media</span></td><td>Mazo del 7 como el MDDI: puntos 3-3-1 y frutos 2-3-2.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A3-4" aria-label="A3-4"></td><td><b>A3-4</b></td><td><span class="prio p2">Media</span></td><td>Fondo de día (no gris) en las actividades 3 y 4.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A5-2" aria-label="A5-2"></td><td><b>A5-2</b></td><td><span class="prio p2">Media</span></td><td>En la misión, pichones en la orilla (no sobre el agua), más grandes y lejos de Tatarendy.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="T-3" aria-label="T-3"></td><td><b>T-3</b></td><td><span class="prio p2">Media</span></td><td>Bajar el peso: separar voces e imágenes y cargar por actividad.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="T-4" aria-label="T-4"></td><td><b>T-4</b></td><td><span class="prio p2">Media</span></td><td>En el sitio, «Repetir voz» y «Detener voz» sin tapar el texto en celular.</td><td>Código (sitio)</td></tr>
+  <tr><td><input type="checkbox" data-id="T-5" aria-label="T-5"></td><td><b>T-5</b></td><td><span class="prio p2">Media</span></td><td>Subtítulos encima de la escena y escena más grande (sin la franja blanca vacía).</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="T-6" aria-label="T-6"></td><td><b>T-6</b></td><td><span class="prio p2">Media</span></td><td>Voces: completar las 5 frases con voz robot ya; en la etapa 3, grabar todo con el casting del sitio y el guion del MDDI.</td><td><span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A1-10" aria-label="A1-10"></td><td><b>A1-10</b></td><td><span class="prio p3">Baja</span></td><td>Avisar a MDDI que no usamos los botones RECOLECTAR / ELIMINAR (se tocan los frutos directamente).</td><td><span class="chip dec">decidir</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A1-12" aria-label="A1-12"></td><td><b>A1-12</b></td><td><span class="prio p3">Baja</span></td><td>Que Tatarendy diga «y no sobró ninguno» al festejar.</td><td><span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A2-4" aria-label="A2-4"></td><td><b>A2-4</b></td><td><span class="prio p3">Baja</span></td><td>Consigna de la actividad 2 más simple: «Elegí un fruto para cada pichón que viste».</td><td>Código + <span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A2-7" aria-label="A2-7"></td><td><b>A2-7</b></td><td><span class="prio p3">Baja</span></td><td>Frase especial si acierta después de volver a contar («¡Esta vez sí!»).</td><td><span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A3-6" aria-label="A3-6"></td><td><b>A3-6</b></td><td><span class="prio p3">Baja</span></td><td>Antes de las tarjetas, contar que hay mensajes con números, dibujos y puntos.</td><td><span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A4-2" aria-label="A4-2"></td><td><b>A4-2</b></td><td><span class="prio p3">Baja</span></td><td>En el repaso, las tres formas del 6 del mismo tamaño.</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A4-3" aria-label="A4-3"></td><td><b>A4-3</b></td><td><span class="prio p3">Baja</span></td><td>Título de la actividad 4 como el MDDI y con voz grabada.</td><td>Código + <span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A5-3" aria-label="A5-3"></td><td><b>A5-3</b></td><td><span class="prio p3">Baja</span></td><td>Festejo con la frase del MDDI: «¡Misión cumplida!».</td><td><span class="chip e3">voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="T-8" aria-label="T-8"></td><td><b>T-8</b></td><td><span class="prio p3">Baja</span></td><td>El juego avisa al sitio apenas termina una actividad (festejo inmediato).</td><td>Código</td></tr>
+  <tr><td><input type="checkbox" data-id="A1-9" aria-label="A1-9"></td><td><b>A1-9</b></td><td><span class="prio p2">Etapa 3</span></td><td>Pichones dibujados como crías, en un nido dentro del globo.</td><td><span class="chip e3">arte</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A1-13" aria-label="A1-13"></td><td><b>A1-13</b></td><td><span class="prio p3">Etapa 3</span></td><td>Kapi se da vuelta hacia la mata que señala; una frase grabada por escondite.</td><td><span class="chip e3">animación y voz</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A3-5" aria-label="A3-5"></td><td><b>A3-5</b></td><td><span class="prio p3">Etapa 3</span></td><td>Tarjetas con aspecto de «mensaje» (papelito o hoja).</td><td><span class="chip e3">arte</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A4-4" aria-label="A4-4"></td><td><b>A4-4</b></td><td><span class="prio p3">Etapa 3</span></td><td>Bolsito de Kapi que se abre y se cierra con las hojas.</td><td><span class="chip e3">animación</span></td></tr>
+  <tr><td><input type="checkbox" data-id="A5-4" aria-label="A5-4"></td><td><b>A5-4</b></td><td><span class="prio p3">Etapa 3</span></td><td>Tatarendy trae el mapa en el pico y se lo da a Kapi.</td><td><span class="chip e3">arte y animación</span></td></tr>
+  <tr><td><input type="checkbox" data-id="T-9" aria-label="T-9"></td><td><b>T-9</b></td><td><span class="prio p2">Etapa 3</span></td><td>Pichones como crías en todo el módulo.</td><td><span class="chip e3">personajes</span></td></tr>
+  </tbody></table></div>
+<div class="barra-sel"><span><b id="cuenta">0</b> elegidos: <code id="elegidos">—</code></span><button type="button" id="copiar">Copiar selección</button></div></div>
+
+<p class="mini" style="margin-top:28px">Cómo se hizo: Chrome sin interfaz (Playwright) sobre el HTML del juego, abriendo cada pantalla con <code>?p=…</code>. Para las pantallas de paso se usó el modo de prueba (<code>?prueba</code>); para las devoluciones, las pistas y los tiempos, el modo normal, con voces y tiempos reales. La captura «diagnóstico» pinta las zonas tocables solo para esta revisión. Las capturas de la barra doble y del celular dentro del sitio son de la etapa 1 (<code>herramientas/capturas-etapa1-modulo1/</code>).</p>
+</main>
+<div id="zoom" role="dialog" aria-label="Captura ampliada"><img alt=""></div>
+<script>
+(function(){
+  var z=document.getElementById('zoom'), zi=z.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function(im){ im.addEventListener('click',function(){ zi.src=im.src; zi.alt=im.alt; z.classList.add('on'); }); });
+  z.addEventListener('click',function(){ z.classList.remove('on'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') z.classList.remove('on'); });
+  var K='revision-etapa2-m1-elegidos', sel=[];
+  try{ sel=JSON.parse(localStorage.getItem(K)||'[]'); }catch(e){ sel=[]; }
+  var cajas=[].slice.call(document.querySelectorAll('#tablaCambios input'));
+  function pintar(){ var ids=cajas.filter(function(c){return c.checked}).map(function(c){return c.dataset.id});
+    document.getElementById('cuenta').textContent=ids.length; document.getElementById('elegidos').textContent=ids.length?ids.join(', '):'—';
+    try{ localStorage.setItem(K, JSON.stringify(ids)); }catch(e){} return ids; }
+  cajas.forEach(function(c){ c.checked=sel.indexOf(c.dataset.id)>=0; c.addEventListener('change',pintar); });
+  pintar();
+  document.getElementById('copiar').addEventListener('click',function(){ var t='Cambios elegidos (módulo 1): '+pintar().join(', ');
+    var b=this; var ok=function(){ b.textContent='¡Copiado!'; setTimeout(function(){ b.textContent='Copiar selección'; },1500); };
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok,function(){ b.textContent='Copiá el texto de la izquierda'; }); else b.textContent='Copiá el texto de la izquierda'; });
+})();
+</script>
+</body>
+</html>

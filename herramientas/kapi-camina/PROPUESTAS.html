@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapi camina · propuestas</title>
+<style>
+:root{--papel:#FBF5E8;--tinta:#3B2A22;--suave:#6f5b4d;--linea:#e3d6bd;--verde:#2F5D50;--rojo:#b0412e;--tarjeta:#fffdf7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--papel:#231c17;--tinta:#f3e9d8;--suave:#c9b8a3;--linea:#4a3d33;--verde:#8fc7b2;--rojo:#ef8b75;--tarjeta:#2d241e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 6px}
+h2{font-size:22px;margin:44px 0 10px;padding-top:14px;border-top:2px solid var(--linea)}
+h3{font-size:17px;margin:18px 0 6px}
+p,li{max-width:78ch}
+.sub{color:var(--suave);margin:0 0 18px}
+.reco{background:var(--tarjeta);border:2px solid var(--verde);border-radius:16px;padding:16px 18px;margin:18px 0}
+.reco b{color:var(--verde)}
+img.ancha{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--linea);background:#f5ecd7}
+.fila{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.fila img{height:220px;width:auto;border-radius:8px;border:1px solid var(--linea)}
+.mal{color:var(--rojo);font-weight:600}.bien{color:var(--verde);font-weight:600}
+.tabla{overflow-x:auto;margin:10px 0}
+table{min-width:560px;border-collapse:collapse;width:100%;font-size:15px;margin:10px 0;background:var(--tarjeta)}
+th,td{border:1px solid var(--linea);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,100,70,.08)}
+.td-n{text-align:right;white-space:nowrap}
+.controles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.controles button{font:inherit;font-weight:600;border:2px solid var(--tinta);background:var(--tarjeta);color:var(--tinta);border-radius:999px;padding:6px 14px;cursor:pointer}
+.controles button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
+.grilla.v{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--suave);margin-top:6px}
+figcaption b{color:var(--tinta)}
+/* escenario del juego: se diseña en unidades del juego (1280×560 acostado, 640×1200 parado) y se escala */
+.marco{position:relative;width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--linea);background:#F2E4C8}
+.escena{position:absolute;left:0;top:0;transform-origin:0 0;background:#F2E4C8 no-repeat center/cover}
+.escena.h{width:1280px;height:560px;background-image:url(../../modulos/recursos-1g-m01/img/fondo-dia-h.webp)}
+.escena.h.b{background-image:url(../../modulos/recursos-1g-m01/img/fondo-dia-h.webp)}
+.escena.v.b{background-image:url(../../modulos/recursos-1g-m01/img/fondo-dia-v.webp)}
+.kapi .rep{animation:respira2 3.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes respira2{50%{transform:scale(1.008,1.018)}}
+.lazo video{height:250px;width:auto}
+.lazo figcaption,.lazo figcaption b{color:#3B2A22}
+a{color:var(--verde)}
+.escena.v{width:640px;height:1200px;background-image:url(../../modulos/recursos-1g-m01/img/fondo-dia-v.webp);background-position:50% 38%}
+.kapi{position:absolute;bottom:0;transform:translateX(-50%);will-change:left}
+.kapi>div{position:absolute;inset:0;background-repeat:no-repeat;background-size:auto 100%}
+.kapi>.quieto{background-size:contain;background-position:50% 100%}
+.etq{position:absolute;left:10px;top:10px;background:rgba(255,253,247,.92);color:#3B2A22;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.lazo{overflow-x:auto;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;background:#e8f0e4;border-radius:12px;padding:14px}
+.lazo figure{text-align:center}
+.lazo .k{height:250px;background-repeat:no-repeat;background-size:auto 100%}
+video{display:block}
+code{font-size:.92em}
+</style>
+</head>
+<body>
+<main>
+<h1>Kapi entra y sale caminando, sin dejar de ser Kapi</h1>
+<p class="sub">Integrado el 2 de diciembre de 2026 (2b · dibujo animado) · más abajo, las rondas de propuestas · juego del módulo 1 (1G-M01 «Tesoros en el Iberá»)</p>
+
+<section id="integrado">
+<h2 style="border-top:0;margin-top:20px">Integrado · Kapi camina (2b) y Kapi quieto nuevo</h2>
+<div class="reco"><p style="margin-top:0"><b>Qué cambió en el juego del módulo 1.</b> Todas las entradas, salidas y caminatas de Kapi pasan por un solo lugar (<code>d.ir()</code> en <code>modulos/1G-M01-tesoros-en-el-ibera.html</code>), así que las cambia todas de una vez. Las usan P1-03, P2-01, P2-02, P2-04, P4-01 y P5-01, más los movimientos dentro de cada escena.</p>
+<ul style="margin-bottom:0">
+<li><b>Caminata</b>: el video 2b. Un ciclo de dos pasos en 12 cuadros, con el morral marrón y la misma escala que la tira de habla: Kapi no cambia de tamaño al pararse ni al hablar. En Chrome, Edge, Firefox y Android va en webm con transparencia (<code>kapi-camina.webm</code>, 43 KB). En Safari y en todo iOS, que no muestran esa transparencia, va la tira AVIF (<code>kapi-camina.avif</code>, 81 KB), con WebP de respaldo.</li>
+<li><b>Sin patinar</b>: el avance lo hace el código, paso a paso. Se adelanta más cuando el cuerpo sube y se impulsa y casi nada cuando apoya el pie. La cantidad de pasos se elige para que cada paso mida cerca de medio cuerpo, y el ritmo de los cuadros se ajusta a la duración que ya tenía cada caminata, así no cambia ningún tiempo de las escenas. En las salidas, que son rápidas (1.255 px en 2 s), trota con pasos más seguidos en lugar de dar trancos largos. Mientras camina, el cuerpo gira levemente hacia donde va (16°), para que se lea menos de frente.</li>
+<li><b>Se para sin salto</b>: arranca y se frena en el cuadro del ciclo más parecido al quieto y pasa al <b>Kapi quieto nuevo</b> (<code>kapi-quieta.avif</code>, 21 KB). Es el mismo dibujo que la caminata: respira siempre y parpadea cada 4,6 s. El quieto y el habla ya no se espejan al mirar a Tatarendy, así que el morral no cambia de lado al pararse.</li>
+<li><b>Siempre apoyado</b>: en cada cuadro, el pie más bajo toca el suelo. Durante el clip el video se acercaba un 6 %, y eso se compensó para que la caminata y el quieto midan lo mismo.</li>
+<li><b>Fuera</b>: <code>tata-kcamina.webp</code> (125 KB) y <code>tata-kquieta.webp</code> (29 KB), las variantes no elegidas de las rondas 1 y 2 y sus videos.</li>
+</ul></div>
+<h3>Antes y después en el juego (P2-01, Kapi entra por la izquierda) · acostado 844×390</h3>
+<p class="sub">Antes</p><img class="ancha" src="integrado/antes-h.webp" alt="Antes: Kapi entra de perfil con la tira vieja" loading="lazy">
+<p class="sub" style="margin-top:10px">Después</p><img class="ancha" src="integrado/despues-h.webp" alt="Después: Kapi entra caminando con el video 2b" loading="lazy">
+<h3>Parado 390×844</h3>
+<p class="sub">Antes</p><img class="ancha" src="integrado/antes-v.webp" alt="Antes, parado" loading="lazy">
+<p class="sub" style="margin-top:10px">Después</p><img class="ancha" src="integrado/despues-v.webp" alt="Después, parado" loading="lazy">
+<h3>En vivo, con los archivos del juego</h3>
+<div class="controles" role="group" aria-label="Orientación">
+<button type="button" data-o2="h" aria-pressed="true">Acostado (horizontal)</button>
+<button type="button" data-o2="v" aria-pressed="false">Parado (vertical)</button>
+<button type="button" id="pausa2" aria-pressed="false">Pausa</button>
+<button type="button" id="lento2" aria-pressed="false">Cámara lenta</button>
+</div>
+<div class="grilla" id="grilla2"></div>
+<div class="lazo" id="lazo2" style="margin-top:14px"></div>
+<h3>Pruebas</h3>
+<div class="tabla"><table>
+<tr><th>Prueba</th><th>Resultado</th></tr>
+<tr><td>Peso hasta poder jugar (medir_peso.js, sin compresión)</td><td class="bien">Antes (main con Tatarendy C) 3.515.562 B → después 3.449.807 B: <b>66 KB menos</b>. La caminata pasa de 125 KB a 43 KB y el quieto, de 29 a 21 KB. Mismos 98 pedidos</td></tr>
+<tr><td>Sin red (precarga del módulo y volver a abrir sin conexión)</td><td class="bien">Precarga completa; sitio, juego, P1-03, P3-02, P5-01 y voces andan sin red. El webm entra en la precarga</td></tr>
+<tr><td>Fase B 5×5 (5 actividades enteras con error y reintento, con giro)</td><td class="bien">390×844, 844×390, 768×1024, 1024×768 y 1366×768: 0 errores, nada tapado ni recortado y Kapi no toca el nido; el giro conserva el estado</td></tr>
+<tr><td>probar_vistas · probar_sonido</td><td class="bien">Pasan</td></tr>
+<tr><td>Safari</td><td>No se pudo automatizar: falta activar «Permitir automatización remota» en Safari. Se probó el camino de Safari en Chrome con su user-agent: usa la tira AVIF, cambia de cuadro con cada paso y se frena en el mismo cuadro</td></tr>
+</table></div>
+<p>Rehacer las tiras: <code>integrar/armar_tiras.py</code> (a partir de los cuadros que deja <code>ronda2/herramientas/bucle.py</code>). Las capturas se rehacen con <code>capturar_caminata.js</code>.</p>
+</section>
+<section id="ronda2">
+<h2 style="border-top:0;margin-top:20px">Ronda 2 · El camino A (video), con mejor andar</h2>
+<p>Isaac eligió el camino A. En esta ronda cambia sólo el movimiento: el Kapi es el mismo (el reposo oficial, limpio de pasto y sombra, va como primer y último cuadro de cada video) y el morral es el mismo. Se probaron dos direcciones con dos intentos cada una, más el Kapi quieto en el mismo estilo.</p>
+<div class="reco" id="reco2"><p style="margin-top:0"><b>Recomendación de la ronda 2:</b> <b>2b · dibujo animado</b>, con el <b>Kapi quieto nuevo</b>. Tiene los principios de animación que pedía Isaac: una pequeña anticipación, squash suave al apoyar, rebote en cada paso, la cabeza y las orejas que acompañan con un leve retraso y el morral que se balancea y se asienta. Es alegre y amable y no cambia la forma de Kapi en ningún cuadro. Pesa 49 KB en webm, apenas más que los 44 KB de la ronda 1, y 85 KB en la tira AVIF para Safari. Al pararse pasa al quieto nuevo (21 KB) con el mismo trazo y la misma nitidez, así que no salta ni se ve borroso.</p>
+<p style="margin-bottom:0">Si se prefiere un andar más sereno, la <b>1b · natural</b> es la mejor segunda opción y la más liviana (34 KB): pasa el peso de verdad de una pata a la otra. Sigue siendo una caminata en el lugar casi de frente, así que el avance por pasos disimula mucho el patinado pero no lo elimina del todo. En la 2b se nota menos porque el rebote marca cada paso.</p></div>
+<h3>Cómo se hizo y cuánto pesa</h3>
+<div class="tabla"><table>
+<tr><th>Versión</th><th>Movimiento</th><th>Bucle</th><th class="td-n">Peso</th><th>Resultado</th></tr>
+<tr><td>Ronda 1 · A</td><td>Camina en el lugar, parejo</td><td>10 cuadros · 0,83 s · 2 pasos</td><td class="td-n">44 KB webm</td><td>Fiel, pero sin peso y el desplazamiento era lineal (patinaba)</td></tr>
+<tr><td>1a · natural, intento 1</td><td>Andar natural: peso, balanceo, patas que apoyan</td><td>—</td><td class="td-n">—</td><td class="mal">Descartado: casi no da pasos, se queda parado moviendo los brazos (<a href="ronda2/originales/hoja-nat1.webp">cuadros</a>)</td></tr>
+<tr><td><b>1b · natural, intento 2</b></td><td>Pasa el peso de una pata a la otra, el cuerpo se balancea, cada pata apoya plana</td><td>9 cuadros · 0,75 s · 2 pasos</td><td class="td-n"><b>34 KB webm</b><br>61 KB avif</td><td class="bien">Andar creíble y tranquilo, el más liviano</td></tr>
+<tr><td>2a · dibujo animado, intento 1</td><td>Rebote, braceo amplio, cabeza y orejas con retraso</td><td>10 cuadros · 0,83 s · 2 pasos</td><td class="td-n">41 KB webm<br>71 KB avif</td><td>Muy vivo. En dos cuadros cierra los ojos de contento y en el rebote despegaba 43 px del suelo (ya corregido: se alinea el pie más bajo al suelo en cada cuadro)</td></tr>
+<tr><td><b>2b · dibujo animado, intento 2</b></td><td>Anticipación, squash suave al apoyar, rebote en cada paso, morral que se balancea y asienta</td><td>12 cuadros · 1 s · 2 pasos</td><td class="td-n"><b>49 KB webm</b><br>85 KB avif</td><td class="bien">El más «de dibujo animado» y alegre sin perder la forma</td></tr>
+<tr><td>Quieto, intento 1</td><td>Respira y parpadea</td><td>—</td><td class="td-n">—</td><td class="mal">Descartado: saca la lengua y mueve los pies (<a href="ronda2/originales/hoja-rep1.webp">cuadros</a>)</td></tr>
+<tr><td><b>Quieto, intento 2</b></td><td>Quieto, respira y parpadea una vez</td><td>3 cuadros (abierto, entrecerrado, cerrado) + respiración por CSS</td><td class="td-n"><b>21 KB avif</b></td><td class="bien">Mismo trazo y nitidez que la caminata: al pararse no cambia de dibujo ni se ve borroso</td></tr>
+</table></div>
+<p>Créditos de Higgsfield en la ronda 2: <b>24 de 35</b>. Seedance 2.0 mini a 720p, 4 s, sin audio: 4 créditos por clip × 6 clips (4 caminatas y 2 quietos). Los originales están en <code>ronda2/originales/</code> y los scripts de recorte en <code>ronda2/herramientas/</code>. Cada cuadro se alinea para que el pie más bajo toque el suelo, porque en el rebote el video despegaba hasta 43 px. En el juego van los archivos <code>-marron</code> (el morral teñido como en las tiras del juego) y en el sitio, los <code>-verde</code>. Safari no muestra la transparencia del webm: ahí se usa la tira AVIF del mismo bucle, que es la que mueve estas escenas.</p>
+<p class="sub">Elegida por Isaac: 2b. Los archivos de las variantes no elegidas se borraron; quedan sus cuadros en <code>ronda2/originales/hoja-*.webp</code>.</p>
+</section>
+<h2 style="margin-top:56px">Ronda 1</h2>
+<div class="reco">
+<p style="margin-top:0"><b>Recomendación de la ronda 1:</b> reemplazar la tira de caminata actual por la <b>propuesta B1: lámina de 6 cuadros en vista 3/4</b> (Nano Banana 2 con el Kapi oficial como referencia). Es la única de las tres que camina de verdad hacia un costado y a la vez conserva la cabeza redonda, las dos orejas, los ojos grandes, el hocico ancho y el morral. Además cierra sin salto con la pose de reposo, porque las dos miran casi de frente. Pesa 38 KB en AVIF contra los 125 KB de la tira actual.</p>
+<p style="margin-bottom:0">La propuesta A (video) también queda fiel, pero Kapi camina en el lugar mirando a cámara: al desplazarse parece que patina. La B2 (perfil puro) mejora mucho a la actual, pero de perfil la cabeza se estira y se pierde la cara de frente que tiene el Kapi oficial.</p>
+</div>
+
+<h2>1 · Diagnóstico: dónde se deforma hoy</h2>
+<p>Hoy Kapi camina en un solo lugar con tira de cuadros: el juego del módulo 1 (<code>modulos/1G-M01-tesoros-en-el-ibera.html</code>, tira <code>recursos-1g-m01/img/tata-kcamina.webp</code>, 14 cuadros a 14 cuadros por segundo). La usan las escenas P1-03, P2-01, P2-02, P2-04, P4-01 y P5-01 (<code>entrar()</code>, <code>saleKapi()</code>, <code>irseJuntos()</code>). En el mapa del sitio (<code>js/arte.js</code>), en el juego anterior (<code>js/juego_1g01.js</code>) y en Habitar, Kapi «camina» como el dibujo de reposo quieto que salta con CSS (<code>@keyframes camina</code>, <code>j1-camina</code>). Ahí la forma no se rompe, sólo no se mueven las patas. Los loops de la bienvenida (<code>arte/bienvenida/loops-v4/kapi.webm</code>) no tienen caminata.</p>
+
+<h3>El Kapi oficial (reposo, «¡uy!», «¡dale, otra vez!», anima y la tira quieta del juego)</h3>
+<img class="ancha" src="diagnostico/kapi-oficial.webp" alt="Cinco poses oficiales de Kapi, de frente" loading="lazy">
+
+<h3>La tira de caminata actual, cuadro por cuadro</h3>
+<img class="ancha" src="diagnostico/tira-actual-14.webp" alt="Los 14 cuadros de la caminata actual" loading="lazy">
+<div class="tabla"><table>
+<tr><th>Rasgo</th><th>Kapi oficial</th><th>Tira actual</th><th>Cuadros</th></tr>
+<tr><td>Vista</td><td>De frente</td><td class="mal">El cuadro 1 está en 3/4 y del 2 al 14 está de perfil. Al pararse vuelve de golpe al frente (se ve el fundido doble en la captura)</td><td>1 → 2, último → reposo</td></tr>
+<tr><td>Cabeza</td><td>Redonda, tan ancha como el cuerpo</td><td class="mal">Más chica y alargada, como la de un carpincho real</td><td>2–14</td></tr>
+<tr><td>Orejas</td><td>Dos, redondas, arriba</td><td class="mal">Una sola, chica y atrás. Cambia de tamaño entre cuadros</td><td>2–14</td></tr>
+<tr><td>Hocico</td><td>Mancha marrón ancha y redonda en el centro de la cara</td><td class="mal">Hocico largo hacia adelante con la nariz en la punta</td><td>2–14</td></tr>
+<tr><td>Ojos</td><td>Dos, grandes, con brillo</td><td class="mal">Uno, más chico y más arriba</td><td>2–14</td></tr>
+<tr><td>Cola</td><td>No tiene</td><td class="mal">Le aparece una cola o mechón atrás</td><td>3–8</td></tr>
+<tr><td>Cuerpo y patas</td><td>Petiso y redondo, patas cortas</td><td class="mal">Más alto y angosto, panza saliente y patas más largas. En 10–14 se inclina hacia adelante</td><td>2–14, sobre todo 10–14</td></tr>
+<tr><td>Morral</td><td>Verde oliva (dibujos) o marrón (tiras del juego)</td><td class="mal">Marrón, cambia de lugar y de tamaño. La pata se convierte en garra encima</td><td>9–14</td></tr>
+<tr><td>Color y contorno</td><td>Naranja plano, contorno marrón oscuro grueso</td><td class="mal">Naranja más claro con sombreado de video, contorno fino y borroso</td><td>todos</td></tr>
+</table></div>
+
+<h3>Así se ve en el juego (P2-01, Kapi entra por la izquierda)</h3>
+<p>Acostado, 844×390. Del cuarto cuadro en adelante entra de perfil y en el último se superpone con el Kapi de frente:</p>
+<img class="ancha" src="diagnostico/juego-h-secuencia.webp" alt="Secuencia de capturas del juego acostado" loading="lazy">
+<p>Parado, 390×844:</p>
+<img class="ancha" src="diagnostico/juego-v-secuencia.webp" alt="Secuencia de capturas del juego parado" loading="lazy">
+<div class="fila" aria-label="Capturas sueltas">
+<img src="capturas/juego-h-07.webp" alt="Captura: Kapi de perfil entrando" loading="lazy">
+<img src="capturas/juego-h-09.webp" alt="Captura: Kapi de perfil" loading="lazy">
+<img src="capturas/juego-h-10.webp" alt="Captura: cambio de perfil a frente" loading="lazy">
+</div>
+
+<h2>Ronda 1 · Cómo se hizo y cuánto pesa</h2>
+<div class="tabla"><table>
+<tr><th>Versión</th><th>Cómo</th><th>Cuadros</th><th class="td-n">Peso</th><th>Forma de Kapi</th></tr>
+<tr><td>Actual</td><td>Video de referencia del 25-11 → tira</td><td>14 · 159×250</td><td class="td-n">125 KB webp</td><td class="mal">Se convierte en otro carpincho</td></tr>
+<tr><td>A · video</td><td>Seedance 2.5, de imagen a video, 4 s a 480p, con el reposo como primer y último cuadro. Bucle de 20 cuadros (0,83 s) donde el primero y el último casi coinciden (diferencia media 1,2/255). Fondo y sombra quitados por color</td><td>20 en webm · 10 en tira · 183×250</td><td class="td-n">44 KB webm<br>69 KB avif · 115 KB webp</td><td class="bien">Fiel, de frente. Camina en el lugar, así que al desplazarse patina</td></tr>
+<tr><td>B1 · lámina 3/4</td><td>Nano Banana 2 con reposo, «¡dale!» y «¡uy!» como referencia. Recorte automático, pies alineados en la misma línea y cabeza centrada</td><td>6 · 140×250 · 10 cps</td><td class="td-n"><b>38 KB avif</b><br>67 KB webp</td><td class="bien">Fiel. Camina hacia un costado. Detalle: en el cuadro 4 el mechón es un poco más grande</td></tr>
+<tr><td>B2 · lámina perfil</td><td>Igual, pidiendo perfil estricto</td><td>6 · 126×250 · 10 cps</td><td class="td-n">32 KB avif<br>57 KB webp</td><td>Sin cola ni hocico largo, pero la cabeza se estira y queda un solo ojo</td></tr>
+<tr><td>B1b · lámina 3/4 de 8</td><td>Igual, 8 cuadros, con B1 como referencia extra</td><td>—</td><td class="td-n">—</td><td class="mal">Falló: salió en dos filas y con los de abajo cortados . No se repitió</td></tr>
+</table></div>
+<p>Créditos de Higgsfield: 18 de 40 (video 12, tres láminas 2 cada una). Sus archivos se borraron al elegirse el camino A. Las capturas se rehacen con <code>capturar_caminata.js</code>.</p>
+
+</main>
+<script>
+/* Escena en vivo con los archivos del juego y el mismo motor que caminarKapi(): entra (2,2 s), se queda quieto
+   (respira y parpadea), sale (2 s hasta x = 1460, como saleKapi). Chrome usa el webm; aquí se muestra la tira
+   AVIF para que cuadro y avance vayan con el mismo reloj en cualquier navegador. */
+(()=>{
+const IMG='../../modulos/recursos-1g-m01/img/', H=208, FW=194;
+const CK={n:12,parar:4,alt:[230,228,225,226,232,233,232,229,225,226,228,231]};
+{ const mn=Math.min(...CK.alt), w=CK.alt.map(a=>a-mn+1.5), t=w.reduce((a,b)=>a+b,0); CK.cum=[0]; w.forEach((x,i)=>CK.cum.push(CK.cum[i]+x/t)); }
+CK.pos=f=>{ const F=Math.floor(f), q=f-F, at=k=>{ const j=CK.parar+k; return Math.floor(j/CK.n)+CK.cum[j%CK.n]-CK.cum[CK.parar]; }; return at(F)+(at(F+1)-at(F))*q; };
+function plan(dist,T){ let m=null; for(let c=1;c<=16;c++){ const f=c*CK.n/T; if(f<9||f>24) continue; const e=Math.abs(dist/(2*c)-0.48*H); if(!m||e<m.e) m={c,e}; } if(!m) m={c:Math.max(1,Math.round(T))}; m.F=m.c*CK.n; m.T=T; return m; }
+const ORI={h:{W:1280,Hs:560,pie:545,desde:-150,para:205,hasta:1460},v:{W:640,Hs:1200,pie:1010,desde:-170,para:212,hasta:810}};
+let ori='h',pausa=false,lento=false,reloj=0,ultimo=performance.now();
+const g=document.getElementById('grilla2');
+function armar(){ const o=ORI[ori]; g.className='grilla'+(ori==='v'?' v':'');
+  const w=Math.round(H*FW/250);
+  g.innerHTML=`<figure><div class="marco" style="aspect-ratio:${o.W}/${o.Hs}"><div class="escena ${ori} b"><div class="kapi" id="k2" style="height:${H}px;width:${w}px;top:${o.pie-H}px"><div class="anda" style="background-image:url(${IMG}kapi-camina.avif);background-size:1200% 100%;width:${w}px"></div><div class="quieto rep" style="background-image:url(${IMG}kapi-quieta.avif);background-size:300% 100%;width:${w}px"></div></div></div><span class="etq">Integrado · 2b</span></div><figcaption><b>Integrado</b> · entra, se queda quieto (respira y parpadea) y sale, como en el juego</figcaption></figure>`;
+  esc(); }
+function esc(){ g.querySelectorAll('.marco').forEach(m=>m.firstElementChild.style.transform=`scale(${m.clientWidth/ORI[ori].W})`); }
+addEventListener('resize',esc);
+document.querySelectorAll('[data-o2]').forEach(b=>b.onclick=()=>{ori=b.dataset.o2;document.querySelectorAll('[data-o2]').forEach(x=>x.setAttribute('aria-pressed',x===b));reloj=0;armar();});
+document.getElementById('pausa2').onclick=e=>{pausa=!pausa;e.target.setAttribute('aria-pressed',pausa)};
+document.getElementById('lento2').onclick=e=>{lento=!lento;e.target.setAttribute('aria-pressed',lento)};
+const parpadeo=t=>{ const c=(t%4.6)/4.6; return c<.885?0:c<.90?1:c<.925?2:c<.95?1:0; };
+const QUIETO=3, VACIO=.6;
+function cuadro(now){ const dt=(now-ultimo)/1000; ultimo=now; if(!pausa) reloj+=dt*(lento?.25:1);
+  const o=ORI[ori], k=document.getElementById('k2'); if(!k){ requestAnimationFrame(cuadro); return; }
+  const p1=plan(o.para-o.desde,2.2), p2=plan(o.hasta-o.para,2.0), TT=2.2+QUIETO+2.0+VACIO, t=reloj%TT;
+  let X,f=null,dir=1;
+  if(t<2.2){ f=t/2.2*p1.F; X=o.desde+(o.para-o.desde)*Math.min(1,CK.pos(f)/p1.c); }
+  else if(t<2.2+QUIETO){ X=o.para; }
+  else if(t<2.2+QUIETO+2){ f=(t-2.2-QUIETO)/2*p2.F; X=o.para+(o.hasta-o.para)*Math.min(1,CK.pos(f)/p2.c); }
+  else X=o.hasta;
+  k.style.left=X+'px'; const a=k.firstElementChild,q=k.lastElementChild,w=parseFloat(a.style.width);
+  a.style.left=q.style.left='50%'; a.style.marginLeft=q.style.marginLeft=(-w/2)+'px';
+  if(f!==null){ const fr=(CK.parar+Math.floor(Math.min(f,(t<2.2?p1.F:p2.F)-0.001)))%CK.n; a.style.backgroundPosition=fr*100/(CK.n-1)+'% 0'; a.style.opacity=1; q.style.opacity=0;
+    a.style.transform='perspective(520px) rotateY(-16deg)'; }
+  else { a.style.opacity=0; q.style.opacity=1; q.style.backgroundPosition=parpadeo(reloj)*50+'% 0'; }
+  requestAnimationFrame(cuadro); }
+document.getElementById('lazo2').innerHTML=`<figure><video src="${IMG}kapi-camina.webm" autoplay loop muted playsinline></video><figcaption><b>Caminata</b> · webm con transparencia, 43 KB</figcaption></figure><figure><div class="k rep" id="rep2" style="width:${FW}px;background-image:url(${IMG}kapi-quieta.avif);background-size:300% 100%"></div><figcaption><b>Quieto</b> · 3 cuadros + CSS, 21 KB</figcaption></figure>`;
+setInterval(()=>{ const e=document.getElementById('rep2'); if(e) e.style.backgroundPosition=parpadeo(performance.now()/1000)*50+'% 0'; },40);
+armar(); requestAnimationFrame(cuadro);
+})();
+</script>
+</body>
+</html>

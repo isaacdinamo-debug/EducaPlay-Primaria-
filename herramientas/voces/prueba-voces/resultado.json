@@ -1,0 +1,35 @@
+{
+ "dentro del sitio (marco) · 390×844": {
+  "ok": true,
+  "segundos": 8.973,
+  "voces": 4,
+  "terminaron": 4,
+  "problemas": [],
+  "pasos": [
+   "[0.3 s] el marco usa el reproductor del sitio",
+   "[9.0 s] cuento de P1-01 completo"
+  ],
+  "detalle": [
+   {
+    "voz": "kapi|¡Ay, perdí mi mapa! ¿Cómo vuelvo a casa?",
+    "seg": 1.46,
+    "terminó": true
+   },
+   {
+    "voz": "guacamayo|¡Hola, Kapi! Yo te ayudo a volver, pero antes, ¿me ayudás con frutos para mis pichones?",
+    "seg": 2.16,
+    "terminó": true
+   },
+   {
+    "voz": "kapi|¡Claro que sí! ¡Vamos!",
+    "seg": 0.77,
+    "terminó": true
+   },
+   {
+    "voz": "narrador|Juntá un fruto para cada pichón.",
+    "seg": 0.69,
+    "terminó": true
+   }
+  ]
+ }
+}

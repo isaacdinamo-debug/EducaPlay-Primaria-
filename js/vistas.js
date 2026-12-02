@@ -13,52 +13,74 @@ const chipDato = (icono, texto) => `<span class="chip dato">${ico(icono)}${texto
 const modsOfGrade = g => Object.values(MODS).filter(m=>m.grade===g);
 const CUR = { g:null };
 const SELLO_DEMO = `<span class="sello-demo">${ico('lapiz')}Contenido de demostración</span>`;
-const qs = o => '?'+Object.entries(o).filter(([k,v])=>v).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+const qs = o => { const p=Object.entries(o).filter(([k,v])=>v).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&'); return p?'?'+p:''; };
 const li = arr => `<ul>${arr.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const crumbs = list => `<nav class="crumbs" aria-label="Estás en">${list.map((c,i)=>(c[1]?`<a href="${c[1]}">${c[0]}</a>`:`<span aria-current="page">${c[0]}</span>`)+(i<list.length-1?'<span aria-hidden="true">›</span>':'')).join('')}</nav>`;
 const SALTO = `<a class="salto" href="#main" data-act="saltar">Saltar al contenido</a>`;
 
-/* Pie institucional. Los logos definitivos todavía no están: van los
-   nombres en su lugar, con el mismo orden del membrete. */
+/* Pie institucional con el escudo y nombre oficial de la provincia. */
 const pie = () => `<footer class="pie no-print">
-  <div class="pie-in"><div class="pie-inst"><span class="pie-logo">Gobierno de la Provincia de Corrientes</span><span class="pie-logo">Ministerio de Educación</span><span class="pie-logo">Secretaría de Desarrollo Audiovisual</span></div>
-  <p>Educaplay Primaria · Versión de trabajo, con contenido de demostración.</p></div></footer>`;
+  <div class="pie-in"><div class="pie-inst"><img class="pie-gob" src="arte/marca/corrientes-horizontal.webp" alt="Gobierno de Corrientes" width="1990" height="726"><span class="pie-logo">Ministerio de Educación</span><span class="pie-logo">Subsecretaría de Contenidos Audiovisuales</span></div></div></footer>`;
 
 /* ---------- Bienvenida: el paisaje de los Esteros a pantalla completa ---------- */
 function vIntro(){
-  const amigos = [
-    ['arandu','Arandu · Sabio'],['tortuga','Yvy'],['garza','Yrupé'],
-    ['kapi','Kapi'],['yarara','Mbyja'],['caraya','Yvytu'],
-    ['yabiru','Ñasaindy'],['guacamayo','Tataendy']
-  ];
+  const animar = !SIN_MOVIMIENTO && VIDEO_SIN_FONDO && window.matchMedia('(min-width: 900px)').matches;
+  const amigos = BIENVENIDA_AMIGOS;
   const figura = (id, i) => {
     if(id==='guacamayo') return `<img class="tataendy-vuelo" src="arte/bienvenida/tataendy-vuelo-v2.webp" alt="" width="1536" height="1024" draggable="false">`;
     const poster = `arte/bienvenida/${id}.webp`;
-    if(SIN_MOVIMIENTO || !VIDEO_SIN_FONDO) return `<img src="${poster}" alt="" draggable="false">`;
-    return `<video src="arte/bienvenida/loops-v4/${id}.webm" poster="${poster}" data-loop-offset="${(i*.83).toFixed(2)}" autoplay loop muted playsinline aria-hidden="true"></video>`;
+    if(!animar) return `<img src="${poster}" alt="" draggable="false">`;
+    // Fase C (auditoría M1): el video (≈ 3 MB entre todos) se pide recién si el chico se queda en la bienvenida;
+    // mientras tanto se ve la imagen quieta del mismo personaje (poster).
+    return `<video data-src="arte/bienvenida/loops-web/${id}.webm" poster="${poster}" data-loop-offset="${(i*.83).toFixed(2)}" preload="none" loop muted playsinline aria-hidden="true"></video>`;
   };
   return `<section class="intro intro-ibera">${SALTO}
-   <picture class="bienvenida-paisaje" aria-hidden="true"><source media="(min-aspect-ratio: 21/10)" srcset="arte/bienvenida/estero-panoramico-v2.webp"><source media="(max-aspect-ratio: 4/5)" srcset="arte/bienvenida/estero-vertical-v3.webp"><img src="arte/bienvenida/estero-horizontal-v2.webp" alt="" fetchpriority="high" width="1672" height="941"></picture>
-   <header class="intro-inst">${controlesVoz()}<span class="pie-logo">Gobierno de la Provincia de Corrientes</span><span class="pie-logo">Ministerio de Educación</span></header>
+   <picture class="bienvenida-paisaje" aria-hidden="true"><source media="(min-aspect-ratio: 21/10)" type="image/avif" srcset="arte/bienvenida/estero-panoramico-v2.avif"><source media="(min-aspect-ratio: 21/10)" srcset="arte/bienvenida/estero-panoramico-v2.webp"><source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="arte/bienvenida/estero-vertical-v3.avif"><source media="(max-aspect-ratio: 4/5)" srcset="arte/bienvenida/estero-vertical-v3.webp"><source type="image/avif" srcset="arte/bienvenida/estero-horizontal-v2.avif"><img src="arte/bienvenida/estero-horizontal-v2.webp" alt="" fetchpriority="high" width="1672" height="941"></picture>
+   <header class="intro-inst"><picture class="intro-gob"><source media="(max-width: 700px)" srcset="arte/marca/corrientes-vertical.webp"><img src="arte/marca/corrientes-horizontal.webp" alt="Gobierno de Corrientes" width="1990" height="726"></picture>${controlesVoz()}</header>
    <main class="intro-c" id="main" tabindex="-1">
      <div class="bienvenida-cabecera">
        <h1 class="intro-marca">
-         <img class="intro-wm" src="arte/marca/educaplay.webp" alt="Educaplay" width="1200" height="233">
+         <span class="intro-logo"><img class="intro-wm" src="arte/marca/educaplay-negro.png" alt="Educaplay" width="770" height="197"></span>
          <span class="intro-prim"><img class="intro-primaria" src="arte/marca/primaria.webp" alt="Primaria" width="748" height="316"></span>
        </h1>
        <p class="sr">Un lugar para explorar, aprender y descubrir junto a los animales del Iberá.</p>
        <div class="bienvenida-entrada"><a class="intro-go" href="#/inicio"><span class="intro-go-ico" aria-hidden="true"><svg viewBox="0 0 28 32"><path d="M5 3Q3 2 3 5v22q0 3 3 1l19-11q2-1 0-3Z"/></svg></span><span>Comenzar</span><svg class="intro-go-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a></div>
-       <p class="bienvenida-voz" id="voz-texto"></p>
      </div>
      <div class="bienvenida-amigos" role="group" aria-label="Conocé a los compañeros del Iberá">
-       ${amigos.map(([id,nombre],i)=>`<figure class="bienvenida-amigo amigo-${id}"><div class="bienvenida-figura" aria-hidden="true">${figura(id,i)}</div><figcaption>${nombre}</figcaption></figure>`).join('')}
+       ${amigos.map(([id,nombre,quien],i)=>`<figure class="bienvenida-amigo amigo-${id}"><div class="bienvenida-figura" aria-hidden="true">${figura(id,i)}</div><figcaption>${nombre}</figcaption><button class="amigo-toque" data-act="presentar" data-quien="${id}" aria-label="Escuchar a ${nombre}, ${quien}"></button></figure>`).join('')}
      </div>
    </main></section>`;
 }
 
+/* Los personajes de la portada se presentan al tocarlos: dicen su nombre
+   y el rótulo escrito se resalta mientras habla (devolución del 18/11). */
+const BIENVENIDA_AMIGOS = [
+  ['arandu','Arandu','el yaguareté'],['tortuga','Yvy','la tortuga'],['garza','Yrupe','la garza'],
+  ['kapi','Kapi','el carpincho'],['yarara','Mbyja','la yarará'],['caraya','Yvytu','la mona carayá'],
+  ['yabiru','Ñasaindy','la yabirú'],['guacamayo','Tatarendy','el guacamayo rojo']
+];
+const presentacionAmigo = nombre => 'Soy '+nombre+'. ¡Vamos a explorar juntos!';
+function presentarAmigo(id){
+  const a=BIENVENIDA_AMIGOS.find(x=>x[0]===id); if(!a) return;
+  document.querySelectorAll('.bienvenida-amigo.presenta').forEach(f=>f.classList.remove('presenta'));
+  const fig=document.querySelector('.amigo-'+id); if(!fig) return;
+  void fig.offsetWidth; fig.classList.add('presenta');
+  clearTimeout(presentarAmigo.reloj);
+  presentarAmigo.reloj=setTimeout(()=>fig.classList.remove('presenta'),3200);
+  speak(presentacionAmigo(a[1]),{personaje:id,manual:true});
+}
+
 /* Cada compañero comienza en un momento distinto de su loop cerrado. */
 function iniciarBienvenida(){
-  document.querySelectorAll('.intro-ibera video[data-loop-offset]').forEach(video=>{
+  const intro=document.querySelector('.intro-ibera'); if(!intro) return;
+  // Fase C: los loops arrancan a los 2,5 s si todavía estamos en la bienvenida y con la pestaña a la vista
+  clearTimeout(iniciarBienvenida.reloj);
+  iniciarBienvenida.reloj=setTimeout(()=>{ if(!intro.isConnected || document.hidden) return; animarBienvenida(intro); }, 2500);
+}
+function animarBienvenida(intro){
+  intro.querySelectorAll('video[data-loop-offset]').forEach(video=>{
+    if(video.dataset.src && !video.getAttribute('src')){ video.src=video.dataset.src; video.preload='auto'; video.play().catch(()=>{}); }
+
     const iniciar=()=>{
       if(Number.isFinite(video.duration) && video.duration>0){
         video.currentTime=Number(video.dataset.loopOffset)%video.duration;
@@ -69,22 +91,21 @@ function iniciarBienvenida(){
   });
 }
 
-/* ---------- Selección de entrada: Descubrir manda (P40) ---------- */
+/* ---------- Selección de entrada: Descubrir al centro (P40, devolución 18/11) ---------- */
 function vInicio(){
   return `<div class="inicio">${SALTO}<main class="home" id="main" tabindex="-1">
-   <a class="home-marca" href="#/" aria-label="Educaplay Primaria, volver a la bienvenida">${marca()}</a>
-   ${panelVoz()}<h1>¿Cómo querés entrar hoy?</h1>
-   <p class="lead">Un mismo territorio, tres maneras de recorrerlo. Cada espacio tiene su propia mirada, pero los tres están conectados.</p>
+   <div class="home-cabeza"><a class="home-marca" href="#/" aria-label="Educaplay Primaria, volver a la bienvenida">${marca()}</a>
+   <h1>¿Cómo querés entrar hoy?</h1>${panelVoz()}</div>
    <div class="doors">
-    <a class="door descubrir" href="#/descubrir">
-      <span class="door-w">${ico('ninos')}Para niñas y niños</span><h2 class="door-t">Descubrir</h2>
-      <p class="door-d">Entrá a los mundos de aprendizaje: el núcleo de la experiencia.</p>
-      <span class="descubrir-grupo" aria-hidden="true"><img src="arte/descubrir-grupo.webp" alt="" width="1122" height="1402" draggable="false"></span>
-      <span class="btn btn-accion btn-big door-go">Entrar ${ico('flecha')}</span></a>
-    <a class="door proyectar" href="#/proyectar"><span class="door-foto" aria-hidden="true" style="background-image:url(arte/aula.webp)"></span>
+    <a class="door proyectar" href="#/proyectar"><span class="door-foto" aria-hidden="true" style="background-image:url(arte/aula.webp);background-image:image-set(url(arte/aula.avif) type('image/avif'),url(arte/aula.webp) type('image/webp'))"></span>
       <span class="door-w">${ico('docente')}Para docentes</span><h2 class="door-t">Proyectar</h2>
       <p class="door-d">Mediaciones y recursos para enseñar a partir de cada experiencia.</p><span class="btn btn-zona door-go">Entrar ${ico('flecha')}</span></a>
-    <a class="door acompanar" href="#/acompanar"><span class="door-foto" aria-hidden="true" style="background-image:url(arte/galeria.webp)"></span>
+    <a class="door descubrir" href="#/descubrir">
+      <span class="door-w">${ico('ninos')}Para niñas y niños</span><h2 class="door-t">Descubrir</h2>
+      <p class="door-d">Entrá a los mundos de aprendizaje.</p>
+      <span class="descubrir-grupo" aria-hidden="true"><picture><source type="image/avif" srcset="arte/descubrir-grupo.avif"><img src="arte/descubrir-grupo.webp" alt="" width="1122" height="1402" draggable="false"></picture></span>
+      <span class="btn btn-accion btn-big door-go">Entrar ${ico('flecha')}</span></a>
+    <a class="door acompanar" href="#/acompanar"><span class="door-foto" aria-hidden="true" style="background-image:url(arte/galeria.webp);background-image:image-set(url(arte/galeria.avif) type('image/avif'),url(arte/galeria.webp) type('image/webp'))"></span>
       <span class="door-w">${ico('cerca')}Para familias y otros adultos</span><h2 class="door-t">Acompañar</h2>
       <p class="door-d">Recursos para acompañar el aprendizaje.</p><span class="btn btn-zona door-go">Entrar ${ico('flecha')}</span></a>
    </div></main>${pie()}</div>`;
@@ -92,9 +113,9 @@ function vInicio(){
 
 /* ---------- Página interna para el equipo (no figura en la navegación) ---------- */
 const TOURS = [
-  {t:'Recorrido niño',steps:[['Bienvenida','#/'],['Selección de entrada','#/inicio'],['Elegí tu mundo','#/descubrir'],['Mundo de Kapi: el mapa','#/descubrir/1'],['Módulo: Los frutos del monte','#/descubrir/1/modulo/frutos']]},
-  {t:'Recorrido docente',steps:[['Proyectar','#/proyectar'],['Guías docentes','#/proyectar/guias'],['1.º grado · Matemática','#/proyectar/guias?g=1&a=mat'],['Ficha del módulo','#/proyectar/modulo/frutos'],['Mapa de Verbos','#/proyectar/aprendizajes'],['Verbo: comparar','#/proyectar/aprendizajes/comparar'],['Qué pasa si…','#/proyectar/que-pasa-si'],['Buscador','#/proyectar/buscar?q=comparaci%C3%B3n%20de%20colecciones']]},
-  {t:'Recorrido adulto',steps:[['Acompañar','#/acompanar'],['Conocer Educaplay Primaria','#/acompanar/conocer'],['Estar cerca: Los frutos del monte','#/acompanar/tarjeta/frutos'],['Mapa de Verbos','#/acompanar/aprendizajes'],['Habitar lo digital','#/acompanar/habitar'],['Preguntas que nos hacemos','#/acompanar/preguntas/resolver']]}
+  {t:'Recorrido niño · módulo 1',steps:[['Bienvenida','#/'],['Selección de entrada','#/inicio'],['Elegí tu grado','#/descubrir'],['Kapi y el camino a casa: el mapa','#/descubrir/1'],['Módulo 1: Tesoros en el Iberá (juego de los docentes)','#/descubrir/1/mddi/1g-01'],['Actividad 3 directa','#/descubrir/1/mddi/1g-01?act=3'],['Versión anterior de EducaPlay, para comparar','#/descubrir/1/mddi/1g-01?version=educaplay'],['2.º grado: Kapi y el mensaje oculto','#/descubrir/2']]},
+  {t:'Recorrido docente · módulo 1',steps:[['Proyectar','#/proyectar'],['Guías docentes','#/proyectar/guias'],['1.º grado · Matemática','#/proyectar/guias?g=1&a=mat'],['Guía docente: Tesoros en el Iberá','#/proyectar/guias/1g-01?g=1&a=mat'],['Guía: Inicio','#/proyectar/guias/1g-01?g=1&a=mat&tab=inicio'],['Guía: las 5 actividades','#/proyectar/guias/1g-01?g=1&a=mat&tab=actividades'],['Guía: Materiales para imprimir','#/proyectar/guias/1g-01?g=1&a=mat&tab=materiales'],['Probar la actividad 3','#/proyectar/actividad/1g-01/3?g=1&a=mat'],['Sin pantallas','#/proyectar/sin-pantallas?g=1&a=mat'],['Aprendizajes en acción','#/proyectar/aprendizajes'],['Aprendizajes por módulo','#/proyectar/aprendizajes?ver=modulo'],['Verbo: contar','#/proyectar/aprendizajes/contar'],['Buscador: conteo','#/proyectar/buscar?q=conteo&g=1&a=mat'],['Qué pasa si…','#/proyectar/que-pasa-si']]},
+  {t:'Recorrido adulto · módulo 1',steps:[['Acompañar','#/acompanar'],['Conocer Educaplay Primaria','#/acompanar/conocer'],['Estar cerca','#/acompanar/estar-cerca'],['Estar cerca: Tesoros en el Iberá','#/acompanar/mddi/1g-01'],['Aprendizajes en acción','#/acompanar/aprendizajes'],['Verbo: comparar','#/acompanar/aprendizajes/comparar'],['Habitar lo digital','#/acompanar/habitar'],['Preguntas que nos hacemos','#/acompanar/preguntas/resolver']]}
 ];
 function vEquipo(){
   return `<main class="home" id="main" tabindex="-1"><a class="home-marca" href="#/inicio">${marca()}</a>
@@ -106,13 +127,14 @@ function vEquipo(){
 /* ---------- Barra de Descubrir ----------
    Todo lo que toca un chico mide 64 px o más. */
 function kbar(title, back, backLabel){
-  const n = state.col.length;
   return `<header class="kbar"><a class="kb-btn" href="${back}">${boton('volver')}<span>${backLabel}</span></a>
    <div class="grow kb-title">${title}</div>
    ${state.me?`<button class="kb-btn kb-yo" data-act="cambiarme" aria-label="Cambiar mi dibujo">${companeroVivo(state.me,'reposo')}</button>`:''}
-   ${controlesVoz()}
-   <button class="kb-btn" data-act="cuaderno" aria-label="Mi cuaderno de campo: ${n} ${n===1?'hallazgo':'hallazgos'}">${boton('cuaderno')}<span>Cuaderno</span><span class="badge ${state.nuevoHallazgo?'salta':''}">${n}</span></button></header>`;
+   ${controlesVoz()}</header>`;
 }
+/* Si la aventura se abrió desde una guía docente, la barra vuelve a ella. */
+const volverAventuras = () => state.volverA || '#/descubrir/1';
+const volverAventurasTexto = () => state.volverA ? 'Volver a la guía docente' : 'Volver a las aventuras';
 const botonVoz = () => `<button class="kb-btn kb-voz ${state.voz?'on':''}" data-act="voz" aria-pressed="${state.voz}" aria-label="${state.voz?'Silenciar voz':'Activar voz'}">${boton('voz')}<span>Voz</span></button>`;
 
 const controlesVoz = () => `<div class="voz-controles" role="group" aria-label="Controles de voz">${botonVoz()}<button class="voz-accion" data-act="repetirVoz">Repetir voz</button><button class="voz-accion" data-act="detenerVoz">Detener voz</button></div>`;
@@ -121,8 +143,8 @@ const panelVoz = () => `<section class="guia-voz" aria-label="Guía por voz">${c
 /* ---------- Elegir dibujo: sin cuentas y sin escribir ---------- */
 function vElegir(){
   return `${kbar('Descubrir','#/inicio','Inicio')}<main class="pick elegir" id="main" tabindex="-1"><p class="guia-texto" id="voz-texto"></p>
-   <div class="titulo-oir"><h1>¿Quién sos hoy?</h1><button class="btn-oir" data-act="say" data-text="¿Quién sos hoy? Tocá un dibujo para tu cuaderno de campo." aria-label="Escuchar">${ico('parlante')}</button></div>
-   <p class="sub">Tocá un dibujo para tu cuaderno de campo.</p>
+   <div class="titulo-oir"><h1>¿Quién sos hoy?</h1><button class="btn-oir" data-act="say" data-text="¿Quién sos hoy? Tocá un dibujo para elegir a tu compañero." aria-label="Escuchar">${ico('parlante')}</button></div>
+   <p class="sub">Tocá un dibujo para elegir a tu compañero.</p>
    <div class="comp-grid">${COMPANEROS.map(([k,n,q])=>`<button class="comp" data-act="elegirme" data-me="${k}" aria-label="${n}, ${q}">${companeroVivo(k,'reposo')}<span>${n}</span><small>${q}</small></button>`).join('')}</div></main>`;
 }
 
@@ -133,11 +155,11 @@ function vExplorar(){
   const card = g => {
     const w=WORLDS[g];
     const art = g===1 ? kapiPose('senala') : `<img class="kapi-pose" src="arte/cuerpo/${w.avatar}.webp" alt="" draggable="false">`;
-    return `<a class="gcard g${g}" href="#/descubrir/${g}" style="--mapa:url(arte/mapa-${w.id}.webp)"><span class="gfoto" aria-hidden="true"></span><span class="gart" aria-hidden="true">${art}</span><span class="gnum">${ordinal(g)}</span><span class="gname">${w.name}</span><span class="gsub">${w.place}</span><span class="btn btn-accion btn-big gir">Entrar</span></a>`;
+    return `<a class="gcard g${g}" href="#/descubrir/${g}" style="--mapa:${mapaURL(w)};--mapa-set:${mapaSet(w)}"><span class="gfoto" aria-hidden="true"></span><span class="gart" aria-hidden="true">${art}</span><span class="gnum">${ordinal(g)}</span><span class="gname">${esc(w.name)}</span><span class="gsub">Aventuras de ${ordinal(g)} grado</span><span class="btn btn-accion btn-big gir">Entrar ${ico('flecha')}</span></a>`;
   };
   return `${kbar('Descubrir','#/inicio','Inicio')}<main class="pick" id="main" tabindex="-1">
-   <p class="guia-texto" id="voz-texto"></p><div class="titulo-oir"><h1>Elegí tu mundo</h1><button class="btn-oir" data-act="say" data-text="Elegí tu mundo. Cada grado tiene su propio universo, su mapa y sus personajes." aria-label="Escuchar">${ico('parlante')}</button></div>
-   <p class="sub">Cada grado tiene su propio universo, su mapa y sus personajes.</p>
+   <p class="guia-texto" id="voz-texto"></p><div class="titulo-oir"><h1>Elegí tu grado</h1><button class="btn-oir" data-act="say" data-text="Elegí tu grado para conocer las aventuras del Iberá." aria-label="Escuchar">${ico('parlante')}</button></div>
+   <p class="sub">Cada grado tiene cinco aventuras en el Iberá.</p>
    <div class="gradegrid">${listos.map(card).join('')}</div>
    <div class="pronto-fila" aria-label="Mundos que se están preparando"><span class="pronto-t">${ico('niebla')}Se están preparando</span>${faltan.map(g=>`<span class="pronto">${ordinal(g)}</span>`).join('')}</div></main>`;
 }
@@ -152,12 +174,22 @@ function vSoonWorld(g){
    Todos los lugares se pueden tocar desde el inicio. La niebla se despeja
    al terminar cada aventura: es recompensa, no candado (P6, P38). */
 const isUnlocked = () => true;
+/* Cada lugar del mapa se juega como módulo de los docentes, piloto de MDDI o módulo del sitio. */
+const nodoClave = n => n.mddi ? 'mddi-'+n.mddi : n.mod;
+function nodoInfo(n){
+  if(n.mddi){
+    const x=mddiModule(n.mddi), d=docentesDe(n.mddi);
+    return {title:d?d.title:x.title, blurb:d?d.blurb:((typeof MDDI_FRASE_NINO!=='undefined'&&MDDI_FRASE_NINO[n.mddi])||x.title), icon:d?d.icon:n.icon, href:`#/descubrir/${x.grade}/mddi/${n.mddi}`};
+  }
+  if(n.mod && MODS[n.mod]){ const m=MODS[n.mod]; return {title:m.title, blurb:m.blurb, icon:m.icon, href:`#/descubrir/${m.grade}/modulo/${m.id}`}; }
+  return {title:n.title||n.zone, blurb:n.blurb||'', icon:n.icon, href:null};
+}
 function currentNode(w){
-  return w.nodes.find(n=>!n.soon && !(n.mod&&state.done[n.mod])) || w.nodes.filter(n=>!n.soon).slice(-1)[0];
+  return w.nodes.find(n=>!n.soon && !state.done[nodoClave(n)]) || w.nodes.filter(n=>!n.soon).slice(-1)[0];
 }
 function nodeStatus(w,n){
   if(n.soon) return 'pronto';
-  if(n.mod && state.done[n.mod]) return 'hecho';
+  if(nodoClave(n) && state.done[nodoClave(n)]) return 'hecho';
   return currentNode(w)===n ? 'actual' : 'niebla';
 }
 function mapView(w){
@@ -172,11 +204,11 @@ function mapView(w){
     avatar:{x:tx,y:ty,fromX:prev.x,fromY:prev.y}
   };
 }
-const ESTADO_TXT = {actual:'Empezá por acá', hecho:'Ya lo jugaste', niebla:'Con niebla', pronto:'Próximamente'};
+const ESTADO_TXT = {actual:'Empezá por acá', hecho:'Ya lo jugaste', niebla:'Con niebla', pronto:'En proceso'};
 function vWorld(g){
   const w=WORLDS[g]; if(!w.ready) return vSoonWorld(g);
   CUR.g=g;
-  const playable=w.nodes.filter(n=>n.mod), done=playable.filter(n=>state.done[n.mod]).length;
+  const playable=w.nodes.filter(n=>!n.soon && nodoClave(n)), done=playable.filter(n=>state.done[nodoClave(n)]).length;
   const senda = w.nodes.map(n=>{ const st=nodeStatus(w,n); return `<li><button class="paso ${st}" data-node="${n.id}"><span class="paso-ico">${glifo(n.icon)}${st==='hecho'?`<span class="paso-tilde">${ico('tilde')}</span>`:''}</span><span class="paso-txt"><b>${n.zone}</b><small>${ESTADO_TXT[st]}</small></span></button></li>`; }).join('');
   return `${kbar(w.name,'#/descubrir','Mundos')}<main class="mapscreen" id="main" tabindex="-1">
    <p class="guia-texto" id="voz-texto"></p><div class="mapwrap"><div class="map" id="map">${mapSVG(w,mapView(w))}<ol class="senda" aria-label="Lugares de ${w.name}">${senda}</ol></div></div>
@@ -189,19 +221,23 @@ function mountMap(g){
   const av=$('#avatar');
   if(av){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ av.style.transform=`translate(${view.avatar.x}px,${view.avatar.y}px)`; })); }
   state.avatar[w.id]={x:view.avatar.x,y:view.avatar.y};
-  w.nodes.forEach(n=>{ if(n.mod && state.done[n.mod]) state.seenScenery[w.id+':'+n.mod]=true; });
+  w.nodes.forEach(n=>{ const k=nodoClave(n); if(k && state.done[k]) state.seenScenery[w.id+':'+k]=true; });
 }
 function openPop(id){
   const w=WORLDS[CUR.g]; if(!w) return;
   const n=w.nodes.find(x=>x.id===id); if(!n) return;
   closePop();
-  const st=nodeStatus(w,n), m=n.mod?MODS[n.mod]:null;
+  const st=nodeStatus(w,n), m=nodoInfo(n);
+  /* Fase A · G-4: el lugar «actual» abre el juego en un solo toque (ese toque ya cuenta como «empezar»).
+     La tarjeta con «Entrar» queda para los lugares ya jugados. */
+  if(st==='actual' && m.href){ detenerVoz(); location.hash=m.href.replace(/^#/,''); return; }
   let inner;
+
   if(st==='pronto'){
     inner=`<div class="pop-ico">${glifo(n.icon)}</div><h3>${n.title}</h3><p>${n.blurb} Volvé pronto: acá va a haber una nueva aventura.</p><div class="pop-btns"><button class="btn btn-big" data-act="popclose">Entendido</button></div>`;
   } else {
     inner=`${n.guia?`<div class="pop-guia" title="${PERSONAJES_1[n.guia]}">${companeroVivo(n.guia,'reposo')}</div>`:''}<div class="pop-ico">${glifo(m.icon)}</div><h3>${m.title}</h3><p>${m.blurb}</p>
-      <div class="pop-btns"><a class="btn btn-accion btn-big" href="#/descubrir/${m.grade}/modulo/${m.id}">${ico('jugar')}${st==='hecho'?'Jugar otra vez':'Entrar'}</a><button class="btn-oir" data-act="say" data-personaje="${n.guia || w.avatar}" data-text="${esc(m.title+'. '+m.blurb)}" aria-label="Escuchar">${ico('parlante')}</button></div>`;
+      <div class="pop-btns"><a class="btn btn-accion btn-big" href="${m.href}">${ico('jugar')}${st==='hecho'?'Jugar otra vez':'Entrar'}</a><button class="btn-oir" data-act="say" data-personaje="${n.guia || w.avatar}" data-text="${esc(m.title+'. '+m.blurb)}" aria-label="Escuchar">${ico('parlante')}</button></div>`;
   }
   const el=document.createElement('div');
   el.className='pop'; el.id='pop'; el.setAttribute('role','dialog'); el.setAttribute('aria-label',n.title||m.title);
@@ -210,17 +246,18 @@ function openPop(id){
   el.innerHTML = `<button class="pop-x" data-act="popclose" aria-label="Cerrar">${boton('cerrar')}</button>${inner}`;
   $('#map').appendChild(el);
   gestoCompanero($('.pop-guia video',el),'saluda');
-  speak(st==='pronto' ? n.title+'. '+n.blurb+' Volvé pronto.' : m.title+'. '+m.blurb+' Tocá Entrar para jugar.',{personaje:n.guia || w.avatar});
+  speak(st==='pronto' ? n.zone+'. '+n.blurb+' Volvé pronto.' : m.title+'. '+m.blurb+' Tocá Entrar para jugar.',{personaje:n.guia || w.avatar});
   const focusEl=$('a.btn,button.btn',el); if(focusEl) focusEl.focus({preventScroll:true});
 }
 function closePop(){ const p=$('#pop'); if(p){ detenerVoz(); p.remove(); } }
 
 /* ---------- Módulo ----------
    "Mapa" vuelve al mapa: no hay cruz, porque volver no es salir. */
-/* Tataendy, el guacamayo, acompaña en vivo; Kapi usa sus poses. */
+/* Tatarendy, el guacamayo, acompaña en vivo; Kapi usa sus poses. */
 const BUDDY = { guaca:companeroVivo('guacamayo','reposo'), kapi:kapiPose('reposo'), yaca:companeroVivo('ita','reposo') };
 function vModule(g,id){
   const m=MODS[id];
+  if(m.html) return vModuloHTML(g,m);
   return `<div class="kmod"><header class="kbar"><a class="kb-btn" href="#/descubrir/${g}" aria-label="Volver al mapa">${boton('mapa')}<span>Mapa</span></a>
     <div class="grow kb-title">${glifo(m.icon)}<span>${m.title}</span></div>
     <div class="riel" id="dots" aria-label="Actividades de esta aventura">${m.stations.map(()=>`<i>${ico('huella')}</i>`).join('')}</div>
@@ -233,195 +270,198 @@ function vModule(g,id){
 /* =========================================================
    Barra de Proyectar y de Acompañar: misma estructura, otro acento
    ========================================================= */
-function searchForm(q){
-  return `<form class="psearch" data-form="search" role="search"><label class="sr" for="sq">Buscar contenido o concepto</label><span class="psearch-ico">${ico('buscar')}</span><input id="sq" name="q" type="search" placeholder="Buscar contenido o concepto" value="${esc(q||'')}" autocomplete="off"><button class="btn btn-zona btn-sm" type="submit">Buscar</button></form>`;
+function searchForm(q, filtros={}){
+  const ocultos=Object.entries(filtros).filter(([k,v])=>v).map(([k,v])=>`<input type="hidden" name="${k}" value="${esc(v)}">`).join('');
+  return `<form class="psearch" data-form="search" role="search">${ocultos}<label class="sr" for="sq">Buscar contenido o concepto</label><span class="psearch-ico">${ico('buscar')}</span><input id="sq" name="q" type="search" placeholder="Buscar contenido o concepto" value="${esc(q||'')}" autocomplete="off"><button class="btn btn-zona btn-sm" type="submit">Buscar</button></form>`;
 }
-function topnav(zone,q){
+function topnav(zone,q,filtros){
   const tabs=[['descubrir','Descubrir'],['proyectar','Proyectar'],['acompanar','Acompañar']];
   return `${SALTO}<header class="znav no-print"><a class="znav-marca" href="#/inicio" aria-label="Educaplay Primaria, ir a la selección de entrada">${marca()}</a>
    <span class="znav-zona">${zone==='proyectar'?'Para docentes':'Para familias y otros adultos'}</span>
-   ${zone==='proyectar'?searchForm(q):''}
+   ${zone==='proyectar'?searchForm(q,filtros):''}
    <nav class="ztabs" aria-label="Espacios de Educaplay Primaria">${tabs.map(([k,l])=>`<a href="#/${k}" ${k===zone?'aria-current="page"':''}>${l}</a>`).join('')}</nav></header>`;
 }
-const membrete = titulo => `<div class="membrete solo-print"><b>Gobierno de la Provincia de Corrientes · Ministerio de Educación</b><span>Educaplay Primaria · ${titulo}</span></div>`;
+const membrete = titulo => `<div class="membrete solo-print"><img src="arte/marca/corrientes-horizontal.webp" alt="Gobierno de Corrientes" width="1990" height="726"><b>Ministerio de Educación</b><span>Educaplay Primaria · ${titulo}</span></div>`;
 
 /* =========================================================
    PROYECTAR
    ========================================================= */
 function vProyectarHub(){
-  const nMods=Object.keys(MODS).length;
   const cards=[
-    {href:'#/proyectar/guias', ic:'guias', t:'Guías docentes', d:'Encontrá una experiencia por grado, área, eje y contenido. Incluye las propuestas sin pantallas, los recursos para el aula y las ideas para el cuaderno.'},
-    {href:'#/proyectar/aprendizajes', ic:'aprendizajes', t:'Aprendizajes en acción', d:'El Mapa de Verbos: qué hace cada chico o chica en cada experiencia, qué puede empezar a comprender y con qué contenido se relaciona.'},
+    {href:'#/proyectar/guias', ic:'guias', t:'Guías docentes', d:'Los módulos de MDDI por grado y área, con sus orientaciones didácticas y sus cinco actividades de libre acceso. Incluye las propuestas sin pantallas, los recursos para el aula y las opciones para el cuaderno.'},
+    {href:'#/proyectar/aprendizajes', ic:'aprendizajes', t:'Aprendizajes en acción', d:'El Mapa de Verbos de MDDI: qué hace cada chico o chica en cada módulo, qué puede empezar a comprender y con qué contenido se relaciona.'},
     {href:'#/proyectar/que-pasa-si', ic:'quepasa', t:'Qué pasa si…', d:'Respuestas a las dudas más frecuentes sobre el uso en el aula.'}
   ];
   return `${topnav('proyectar')}<main class="pmain" id="main" tabindex="-1">
    <header class="zhero con-arte" style="--arte:url(arte/aula.webp)"><h1>Mediaciones y recursos para enseñar</h1>
    <p>Una experiencia lúdica digital adquiere nuevos sentidos cuando se recupera, se contextualiza y se pone en diálogo con las prácticas de enseñanza. Elegí por dónde empezar.</p></header>
    <div class="cards3">${cards.map(c=>`<a class="tcard con-dib" href="${c.href}">${seccion(c.ic)}<h2>${c.t}</h2><p>${c.d}</p><span class="tcard-ir">Entrar ${ico('flecha')}</span></a>`).join('')}</div>
-   <p class="rescount">${nMods} experiencias con ficha docente cargada.</p></main>${pie()}`;
+   <p class="rescount">${MDDI_MODULES.length} módulos de MDDI con guía docente.</p></main>${pie()}`;
 }
+
+/* =========================================================
+   Guías docentes: todo sale de los módulos MDDI (js/mddi.js).
+   Cada módulo muestra su propuesta, sus cinco actividades de libre
+   acceso, las orientaciones didácticas y su parte del Mapa de Verbos.
+   Los filtros (g, a) viajan en la dirección para poder volver.
+   ========================================================= */
+const mddiText = value => esc(value || '').replace(/\n/g,'<br>');
+const mddiModule = id => MDDI_MODULES.find(m=>m.id===id);
+const MDDI_PILOTOS = ['1g-01','1g-02','1g-03'];
+/* Módulos que los equipos docentes produjeron completos (juego, guía docente y
+   Estar cerca). Para ellos, lo de los docentes manda sobre la ficha de MDDI:
+   ver js/guia_docentes_1g01.js. */
+const MODULO_DOCENTES = {'1g-01':'tesoros'};
+const docentesDe = id => (typeof MODS!=='undefined' && MODS[MODULO_DOCENTES[id]]) || null;
+/* Los verbos de un módulo: los del cuadro de los docentes, si los hay; si no, los de MDDI. */
+const verbosDe = m => { const d=docentesDe(m.id); return d && d.apr ? d.apr.map(a=>({verb:a.verbo.toLowerCase(), other:(a.otro||'').toLowerCase(), does:a.hace, understands:a.comprende, curricular:a.curricular.join(' · '), experience:d.activity})) : (m.verbs||[]); };
+const mddiArea = m => Object.keys(AREAS).find(k=>norm(m.area).startsWith(norm(AREAS[k]))) || 'otra';
+const mddiAreaNombre = k => AREAS[k] || 'Otra área';
+const mddiGrupo = (m, id) => (m.didactic||[]).find(x=>x.id===id);
+const mddiCampo = (m, grupo, campo) => { const g=mddiGrupo(m,grupo); const f=g && g.fields.find(x=>x[0]===campo); return f ? f[1] : ''; };
+const filtrosGuia = q => ({g:q.g, a:q.a});
+const guiaHref = (id, q, extra={}) => '#/proyectar/guias/'+id+qs({...filtrosGuia(q||{}), ...extra});
+const volverGuias = q => '#/proyectar/guias'+qs(filtrosGuia(q||{}));
+const chipMddi = m => `<span class="chip area ${mddiArea(m)}"><i aria-hidden="true"></i>${mddiText(m.area)} · ${ordinal(m.grade)} grado</span>`;
+const botonVolverGuias = q => `<a class="btn btn-sm volver-guias no-print" href="${volverGuias(q)}">${ico('volver')}Volver a Guías docentes</a>`;
+/* Dentro de una página: baja hasta la sección sin tocar la ruta. */
+const irA = (sec, texto) => `<button class="enlace ir-a" data-act="ir" data-sec="${sec}">${texto}</button>`;
 
 /* Guías docentes integra Sin pantallas, Recursos para el aula y Para el
-   cuaderno (D2, D3): son pestañas de una misma sección. */
-const GUIAS_TABS=[['guias','Por contenido'],['sin-pantallas','Sin pantallas'],['recursos','Recursos para el aula'],['cuaderno','Para el cuaderno']];
-const guiasNav = cur => `<nav class="subtabs no-print" aria-label="Secciones de Guías docentes">${GUIAS_TABS.map(([k,l])=>`<a href="#/proyectar/${k}" ${k===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+   cuaderno: son pestañas de una misma sección, con los mismos filtros. */
+const GUIAS_TABS=[['guias','Por grado y área'],['sin-pantallas','Sin pantallas'],['recursos','Recursos para el aula'],['cuaderno','Para el cuaderno']];
+const guiasNav = (cur, q) => `<nav class="subtabs no-print" aria-label="Secciones de Guías docentes">${GUIAS_TABS.map(([k,l])=>`<a href="#/proyectar/${k}${qs(filtrosGuia(q||{}))}" ${k===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
 
-function mcard(id){
-  const m=MODS[id];
-  return `<article class="mc"><div class="ic" aria-hidden="true">${glifo(m.icon)}</div><div><h3>${m.title}</h3><p>${m.blurb}</p>
-    <div class="meta">${chipArea(m.area,m.grade)}${chipDato('huella',m.stations.length+' actividades')}${chipDato('reloj',m.duration)}</div></div>
-    <div class="acts"><a class="btn btn-sm btn-zona" href="#/proyectar/modulo/${id}">${ico('ficha')}Ficha docente</a><a class="enlace" href="#/descubrir/${m.grade}/modulo/${id}">Ver el módulo</a></div></article>`;
+function filtrosMddi(q, base){
+  const g=+q.g||0, a=q.a||'';
+  const grados=[...new Set(MDDI_MODULES.map(m=>m.grade))];
+  const deGrado=MDDI_MODULES.filter(m=>!g||m.grade===g);
+  const areas=[...new Set(deGrado.map(mddiArea))];
+  const lista=deGrado.filter(m=>!a||mddiArea(m)===a);
+  const seg = (items, cur, mk) => `<div class="seg">${items.map(i=>i.off?`<span title="Próximamente">${i.t}</span>`:`<a href="${base}${mk(i)}" ${String(i.v)===String(cur)?'aria-current="true"':''}>${i.t}</a>`).join('')}</div>`;
+  /* Sólo se ofrecen los grados y las áreas que aborda MDDI. */
+  const html = `<div class="fgroup"><h3><em>1</em> Grado</h3>${seg([{v:0,t:'Todos'},...GRADES.map(x=>({v:x,t:ordinal(x),off:!grados.includes(x)}))],g,i=>qs({g:i.v||'',a:areas.includes(a)?a:''}))}<small class="ayuda">${GRADES.filter(x=>!grados.includes(x)).map(ordinal).join(', ')}: próximamente.</small></div>
+    <div class="fgroup"><h3><em>2</em> Área</h3>${seg([{v:'',t:'Todas'},...areas.map(k=>({v:k,t:mddiAreaNombre(k)}))],a,i=>qs({g,a:i.v}))}<small class="ayuda">Las áreas que abordan hoy los módulos de MDDI.</small></div>`;
+  return {g,a,lista,html};
 }
+
+function mddiCard(m, q){
+  return `<article class="mc mddi-guia-card"><div class="ic mddi-code" aria-hidden="true">${mddiText(m.code)}</div><div><h3>${mddiText(m.title)}</h3>
+    <div class="meta">${chipMddi(m)}${chipDato('huella',m.activities.length+' actividades')}${docentesDe(m.id)?chipDato('jugar','Módulo de los docentes'):MDDI_PILOTOS.includes(m.id)?chipDato('jugar','Piloto jugable'):''}</div>
+    <p class="mddi-summary"><b>Eje:</b> ${mddiText(m.axis)}</p>
+    <ol class="mddi-mini">${m.activities.map(a=>`<li>${mddiText(a.title)}</li>`).join('')}</ol></div>
+    <div class="acts"><a class="btn btn-sm btn-zona" href="${guiaHref(m.id,q)}">${ico('ficha')}Ver guía y actividades</a>${docentesDe(m.id)?`<a class="enlace" href="${visorHref(m.id,0,q)}">Probar el módulo</a>`:''}</div></article>`;
+}
+
 function vGuias(q){
-  const g=+q.g||0, a=q.a||'', e=q.e||'', c=q.c||'';
-  const data = g ? CURR[g] : null;
-  const seg = (items, cur, mk) => `<div class="seg">${items.map(i=>i.off?`<span title="Próximamente">${i.t}</span>`:`<a href="#/proyectar/guias${mk(i)}" ${String(i.v)===String(cur)?'aria-current="true"':''}>${i.t}</a>`).join('')}</div>`;
-  /* Los grados sin contenido se ven, pero no se pueden elegir (P14). */
-  let filters = `<div class="fgroup"><h3><em>1</em> Grado</h3>${seg(GRADES.map(x=>({v:x,t:ordinal(x),off:!CURR[x]})),g,i=>qs({g:i.v}))}<small class="ayuda">3.º a 6.º: próximamente.</small></div>`;
-  let right='', trail=[['Proyectar','#/proyectar'],['Guías docentes','#/proyectar/guias']];
-  if(!g || !data){
-    right = `<div class="vacio"><h2>Empezá eligiendo un grado</h2><p>Después vas a poder elegir área, eje y contenido. También podés buscar un concepto, por ejemplo:</p>
-      <div class="seg">${['comparación de colecciones','correspondencia','carta','clasificar animales','precios'].map(t=>`<a href="#/proyectar/buscar?q=${encodeURIComponent(t)}">${t}</a>`).join('')}</div></div>`;
-  } else {
-    trail.push([ordinal(g)+' grado', '#/proyectar/guias'+qs({g})]);
-    const areaKeys=Object.keys(data);
-    filters += `<div class="fgroup"><h3><em>2</em> Área</h3>${seg(areaKeys.map(k=>({v:k,t:AREAS[k]})),a,i=>qs({g,a:i.v}))}</div>`;
-    let ejes=[], eje=null, cont=null;
-    if(a && data[a]){
-      trail.push([AREAS[a], '#/proyectar/guias'+qs({g,a})]);
-      ejes=data[a].eje; eje=ejes.find(x=>x.id===e);
-      filters += `<div class="fgroup"><h3><em>3</em> Eje</h3><div class="flist">${ejes.map(x=>`<a href="#/proyectar/guias${qs({g,a,e:x.id})}" ${x.id===e?'aria-current="true"':''}>${x.name}</a>`).join('')}</div></div>`;
-      if(eje){
-        trail.push([eje.name, '#/proyectar/guias'+qs({g,a,e})]);
-        cont=eje.cont.find(x=>x.id===c);
-        filters += `<div class="fgroup"><h3><em>4</em> Contenido</h3><div class="flist">${eje.cont.map(x=>`<a href="#/proyectar/guias${qs({g,a,e,c:x.id})}" ${x.id===c?'aria-current="true"':''}>${x.name}</a>`).join('')}</div></div>`;
-        if(cont) trail.push([cont.name,null]);
-      }
-    }
-    let ids=[];
-    if(cont) ids=cont.mods; else if(eje) eje.cont.forEach(x=>x.mods.forEach(i=>ids.push(i))); else if(a&&data[a]) data[a].eje.forEach(x=>x.cont.forEach(y=>y.mods.forEach(i=>ids.push(i)))); else areaKeys.forEach(k=>data[k].eje.forEach(x=>x.cont.forEach(y=>y.mods.forEach(i=>ids.push(i)))));
-    ids=[...new Set(ids)];
-    const areasHTML = !a ? `<h2 class="h2">Áreas de ${ordinal(g)} grado</h2><div class="areas">${areaKeys.map(k=>{ const n=new Set(); data[k].eje.forEach(x=>x.cont.forEach(y=>y.mods.forEach(i=>n.add(i)))); return `<a class="acard area ${k}" href="#/proyectar/guias${qs({g,a:k})}"><i aria-hidden="true"></i><b>${AREAS[k]}</b><span>${n.size} ${n.size===1?'módulo':'módulos'}</span></a>`; }).join('')}</div>` : '';
-    right = `${areasHTML}<h2 class="h2">Módulos</h2><p class="rescount">${ids.length} ${ids.length===1?'módulo':'módulos'}${cont?' para este contenido':''}</p>
-      <div class="mcards">${ids.length?ids.map(mcard).join(''):`<div class="vacio"><p>Este contenido todavía no tiene módulos. Cuando se carguen van a aparecer acá, con su ficha y su propuesta para las familias.</p></div>`}</div>`;
-  }
-  return `${topnav('proyectar')}<main class="pmain" id="main" tabindex="-1">${crumbs(trail)}<h1 class="ph1 con-dib">${seccion('guias')}${g&&data?`Contenidos y módulos de ${ordinal(g)} grado`:'Guías docentes'}</h1>
-    <p class="bajada">Encontrá lo que necesitás para enseñar.</p>${guiasNav('guias')}
-    <div class="pgrid"><aside class="filters" aria-label="Filtros"><p class="ayuda">Elegí de a un paso, o escribí un concepto en el buscador de la barra superior.</p>${filters}</aside><section aria-live="polite">${right}</section></div></main>${pie()}`;
+  const f=filtrosMddi(q,'#/proyectar/guias');
+  const trail=[['Proyectar','#/proyectar'],['Guías docentes',f.g||f.a?'#/proyectar/guias':null]];
+  if(f.g) trail.push([ordinal(f.g)+' grado', f.a?'#/proyectar/guias'+qs({g:f.g}):null]);
+  if(f.a) trail.push([mddiAreaNombre(f.a),null]);
+  const titulo = [f.g?ordinal(f.g)+' grado':'', f.a?mddiAreaNombre(f.a):''].filter(Boolean).join(' · ');
+  return `${topnav('proyectar','',filtrosGuia(q))}<main class="pmain" id="main" tabindex="-1">${crumbs(trail)}<h1 class="ph1 con-dib">${seccion('guias')}Guías docentes</h1>
+    <p class="bajada">Los módulos diseñados en MDDI, con sus orientaciones didácticas y sus cinco actividades. Cada docente elige libremente la que le sirva para su clase.</p>${guiasNav('guias',q)}
+    <div class="pgrid"><aside class="filters" aria-label="Filtros"><p class="ayuda">Elegí grado y área, o escribí un concepto en el buscador de la barra superior.</p>${f.html}</aside>
+    <section aria-live="polite"><h2 class="h2">${titulo?`Módulos de ${titulo}`:'Todos los módulos'}</h2><p class="rescount">${f.lista.length} ${f.lista.length===1?'módulo':'módulos'}</p>
+    <div class="mcards">${f.lista.length?f.lista.map(m=>mddiCard(m,q)).join(''):`<div class="vacio"><p>No hay módulos de MDDI para esta combinación todavía.</p></div>`}</div></section></div></main>${pie()}`;
 }
 
+/* Dos campos de MDDI con el mismo texto se muestran una sola vez (G1). */
+const mismoTexto = (a, b) => !!a && !!b && norm(a).replace(/[^a-z0-9]/g,'')===norm(b).replace(/[^a-z0-9]/g,'');
+function dlCampos(fields){ return `<dl class="dl">${fields.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${mddiText(v)}</dd>`).join('')}</dl>`; }
+const ORIENTACIONES = ['inicio','desarrollo','desconectada','cierre','cuaderno','materiales','referencias'];
+
+function vGuiaMddi(id, q){
+  const m=mddiModule(id); if(!m) return null;
+  const docentes=docentesDe(id); if(docentes) return vGuiaDocentes(m, docentes, q||{});
+  const piloto=MDDI_PILOTOS.includes(m.id);
+  const desde=encodeURIComponent(guiaHref(m.id,q,{sec:'g-actividades'}));
+  const ficha=mddiGrupo(m,'ficha'), objetivos=mddiGrupo(m,'objetivos');
+  const orient=ORIENTACIONES.map(k=>mddiGrupo(m,k)).filter(Boolean);
+  const indice=[['g-propuesta','Propuesta'],['g-actividades','Las cinco actividades'],['g-orientaciones','Orientaciones didácticas'],['g-verbos','Aprendizajes en acción'],['g-familias','Para las familias']];
+  return `${topnav('proyectar','',filtrosGuia(q))}<main class="pmain ficha" id="main" tabindex="-1">${membrete('Guía docente')}${crumbs([['Proyectar','#/proyectar'],['Guías docentes',volverGuias(q)],[m.title,null]])}
+   <div class="sheethead"><div class="grow"><span class="chip dato">${mddiText(m.code)} · v${mddiText(m.version)}</span><h1 class="ph1">${mddiText(m.title)}</h1><div class="meta">${chipMddi(m)}${chipDato('huella',m.activities.length+' actividades')}</div></div>
+    <div class="sheet-acts no-print">${botonVolverGuias(q)}<button class="btn btn-zona" data-act="print">${ico('descargar')}Guía en PDF</button></div></div>
+   <p class="mddi-aviso"><b>En diseño docente.</b> Contenido tomado de MDDI para consulta y revisión.</p>
+   <nav class="indice no-print" aria-label="En esta guía">${indice.map(([s,t])=>irA(s,t)).join('')}</nav>
+   <section class="panel mddi-copy" id="g-propuesta"><h2>Propuesta pedagógica</h2><dl class="dl"><dt>Eje curricular</dt><dd>${mddiText(m.axis)}</dd><dt>Contenido</dt><dd>${mddiText(m.content)}</dd>
+    ${ficha?ficha.fields.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${mddiText(v)}</dd>`).join(''):''}</dl>
+    <h3>Propósito</h3><p>${mddiText(m.purpose)}</p><h3>Aprendizaje esperado</h3><p>${mddiText(m.expected)}</p>
+    ${m.curricular&&!mismoTexto(m.curricular,mddiCampo(m,'ficha','Referencias curriculares'))?`<h3>Relación curricular</h3><p>${mddiText(m.curricular)}</p>`:''}
+    ${objetivos&&!mismoTexto(objetivos.fields[0][1],m.expected)?`<h3>Objetivos de aprendizaje</h3><p>${mddiText(objetivos.fields[0][1])}</p>`:''}</section>
+   <section class="panel" id="g-actividades"><h2>Las cinco actividades</h2>
+    <p class="ayuda">De libre acceso: elegí la que te resulte útil para tu clase. ${piloto?'Cada una se abre directamente en Descubrir.':'El juego de este módulo está en preparación; la secuencia ya se puede consultar.'}</p>
+    <ol class="mddi-steps">${m.activities.map((a,i)=>`<li><div><span class="mddi-moment">Actividad ${i+1} · ${mddiText(m.moments[i]?m.moments[i].name:'')}</span><h3>${mddiText(a.title)}</h3><p>${mddiText(a.objective)}</p>${a.instruction?`<p class="mddi-consigna"><b>Consigna en pantalla:</b> ${mddiText(a.instruction)}</p>`:''}${a.instructionExtra?`<details class="res-det"><summary>Otros textos de la actividad</summary><p>${mddiText(a.instructionExtra)}</p></details>`:''}
+      ${m.moments[i]&&m.moments[i].description?`<details class="res-det"><summary>Situación de este momento</summary><p>${mddiText(m.moments[i].description)}</p></details>`:''}
+      <div class="fila no-print">${piloto?`<a class="btn btn-sm btn-zona" href="#/descubrir/${m.grade}/mddi/${m.id}?act=${i+1}&desde=${desde}">${ico('jugar')}Abrir la actividad ${i+1}</a>`:`<span class="chip dato">${ico('reloj')}Juego en preparación</span>`}</div></div></li>`).join('')}</ol></section>
+   <section class="panel" id="g-orientaciones"><h2>Orientaciones didácticas</h2>
+    ${orient.length?orient.map((g,i)=>`<details class="orient" id="g-${g.id}" ${i===0?'open':''}><summary>${esc(g.title)}</summary>${dlCampos(g.fields)}</details>`).join('')
+      :`<p class="pendiente">Las orientaciones de las actividades inicial, de desarrollo y de cierre todavía no están cargadas en MDDI para este módulo.</p>`}</section>
+   <section class="panel" id="g-verbos"><h2>Aprendizajes en acción</h2><p>Los verbos de este módulo según el Mapa de Verbos de MDDI. Tocá uno para ver en qué otros módulos aparece.</p>
+    ${m.verbs&&m.verbs[0]&&m.verbs[0].experience?`<p class="ayuda"><b>Actividad o experiencia:</b> ${mddiText(m.verbs[0].experience)}</p>`:''}
+    <div class="stlist">${(m.verbs||[]).map(v=>`<div class="verbo-ficha"><div class="fila">${v.verb?verboLink('proyectar',v.verb):'<span class="chip dato">Verbo sin cargar en MDDI</span>'}${v.proposal?'<span class="chip dato">propuesta nueva</span>':''}${v.other?`<span class="chip dato">otro verbo considerado: ${esc(v.other)}</span>`:''}</div>
+      <dl class="dl"><dt>¿Qué hace el niño o la niña?</dt><dd>${mddiText(v.does)}</dd><dt>¿Qué puede empezar a comprender, construir o hacer?</dt><dd>${mddiText(v.understands)}</dd><dt>Referencia curricular</dt><dd>${mddiText(v.curricular)}</dd></dl></div>`).join('')||'<p class="pendiente">Sin verbos cargados en MDDI.</p>'}</div></section>
+   <section class="panel" id="g-familias"><div class="linkcard puente"><span class="linkcard-ico">${ico('cerca')}</span><div><b>Estar cerca: ${mddiText(m.family.title||m.title)}</b><p>${mddiText(m.family.idea)}</p></div><a class="btn" href="#/acompanar/mddi/${m.id}">Abrir en Acompañar</a></div></section>
+   <div class="fila no-print">${botonVolverGuias(q)}</div></main>${pie()}`;
+}
+
+/* Las pestañas reúnen, módulo por módulo, una parte de las orientaciones. */
+function listaMddi(cur, titulo, bajada, grupo, campos, q){
+  const f=filtrosMddi(q,'#/proyectar/'+cur);
+  return `${topnav('proyectar','',filtrosGuia(q))}<main class="pmain" id="main" tabindex="-1">${crumbs([['Proyectar','#/proyectar'],['Guías docentes',volverGuias(q)],[titulo,null]])}
+   <h1 class="ph1 con-dib">${seccion(cur==='sin-pantallas'?'sinpantallas':'guias')}Guías docentes</h1><p class="bajada">${bajada}</p>${guiasNav(cur,q)}
+   <div class="pgrid"><aside class="filters" aria-label="Filtros">${f.html}</aside><section aria-live="polite"><div class="mcards">${f.lista.map(m=>{
+     const dd=docentesDe(m.id), res=dd?resumenDocentes(dd,grupo):null;
+     const g=mddiGrupo(m,grupo), datos=res?res.campos:g?g.fields.filter(x=>campos.includes(x[0])):[];
+     return `<article class="mc"><div class="ic mddi-code" aria-hidden="true">${mddiText(m.code)}</div><div><h3>${mddiText(m.title)}</h3><div class="meta">${chipMddi(m)}</div>
+       ${datos.length?dlCampos(datos):'<p class="pendiente">Todavía no está cargado en MDDI.</p>'}</div>
+       <div class="acts"><a class="btn btn-sm btn-zona" href="${guiaHref(m.id,q,res?{tab:res.tab}:{sec:'g-'+grupo})}">Ver en la guía</a></div></article>`; }).join('')}</div></section></div></main>${pie()}`;
+}
+const vSinPantallasList = q => listaMddi('sin-pantallas','Sin pantallas','La actividad desconectada de cada módulo: lo digital no es el final de la experiencia.','desconectada',['Tipo de actividad','Consigna de trabajo'],q||{});
+const vRecursosAula = q => listaMddi('recursos','Recursos para el aula','Materiales y preparación previa de cada módulo, según MDDI.','materiales',['Recursos digitales','Recursos analógicos'],q||{});
+const vCuadernoList = q => listaMddi('cuaderno','Para el cuaderno','Qué queda registrado en el cuaderno de clase a partir de cada módulo.','cuaderno',['Consigna de qué queda registrado','Formato de registro'],q||{});
+
+/* ---------- Buscador: recorre los módulos MDDI completos ---------- */
+function mddiTextoBusqueda(m){
+  const d=docentesDe(m.id);
+  if(d) return {
+    fuerte: norm([m.title,m.area,m.axis,m.content,d.title,d.codigo,d.kw,d.cont.join(' '),d.activity,d.eje,...d.stations.map(s=>s.title+' '+s.pantalla),...verbosDe(m).map(v=>v.verb+' '+v.other)].join(' ')),
+    todo: norm(JSON.stringify(d.guia)+' '+JSON.stringify(d.apr)+' '+d.stations.map(s=>s.aim+' '+s.queHace+' '+s.consigna).join(' '))
+  };
+  return {
+    fuerte: norm([m.title,m.area,m.axis,m.content,...m.activities.map(a=>a.title),...(m.verbs||[]).map(v=>v.verb)].join(' ')),
+    todo: norm([m.purpose,m.expected,m.curricular,...m.activities.flatMap(a=>[a.objective,a.instruction]),...(m.didactic||[]).flatMap(g=>g.fields.map(f=>f[1])),...(m.verbs||[]).flatMap(v=>[v.does,v.understands,v.curricular])].join(' '))
+  };
+}
 function search(qq){
   const toks=norm(qq).split(/\s+/).filter(t=>t.length>=3); if(!toks.length) return [];
-  return Object.values(MODS).map(m=>{
-    const strong=norm([m.title,m.kw,m.cont.join(' '),m.activity,AREAS[m.area]].join(' '));
-    const hay=norm(JSON.stringify(m.sheet)+' '+strong);
-    let s=0; toks.forEach(t=>{ if(strong.includes(t)) s+=3; else if(hay.includes(t)) s+=1; });
-    if(strong.includes(norm(qq).trim())) s+=6;
+  return MDDI_MODULES.map(m=>{
+    const t=mddiTextoBusqueda(m); let s=0;
+    toks.forEach(k=>{ if(t.fuerte.includes(k)) s+=3; else if(t.todo.includes(k)) s+=1; });
+    if(t.fuerte.includes(norm(qq).trim())) s+=6;
     return {m,s};
   }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).filter((x,i,arr)=>x.s>=arr[0].s*0.3).map(x=>x.m);
 }
+const SUGERENCIAS = ['conteo','descripción','suma','medir longitudes','adivinanzas','letras'];
 function vSearch(q){
   const qq=q.q||''; const res=search(qq);
-  const sugerencias = lista => `<div class="seg">${lista.map(t=>`<a href="#/proyectar/buscar?q=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>`;
-  const body = !qq.trim() ? `<div class="vacio"><p>Escribí un concepto o contenido, por ejemplo “correspondencia” o “carta”, y presioná Buscar.</p></div>`
-   : !res.length ? `<div class="vacio"><h2>No encontramos resultados para “${esc(qq)}”</h2><p>Probá con una palabra más general o con alguna de estas búsquedas:</p>${sugerencias(['comparación de colecciones','conteo','clasificar','lectura','precios'])}</div>`
-   : res.map(m=>{ const s=m.sheet; return `<article class="mc"><div class="ic" aria-hidden="true">${glifo(m.icon)}</div><div>
-      <h3>${m.title}</h3><p><b>Actividad:</b> ${m.activity}</p>
-      <div class="meta">${chipArea(m.area,m.grade)}<span class="chip dato">Contenido: ${m.cont[0]}</span></div></div>
-      <div class="acts"><a class="btn btn-sm btn-zona" href="#/proyectar/modulo/${m.id}">${ico('ficha')}Ficha docente</a><a class="enlace" href="#/descubrir/${m.grade}/modulo/${m.id}">Ver el módulo</a></div>
-      <details class="res-det"><summary>Ver orientaciones</summary><dl class="dl">
-       <dt>Propósito</dt><dd>${s.proposito}</dd><dt>Aprendizaje</dt><dd>${li(s.aprendizajes)}</dd><dt>Contenido</dt><dd>${li(m.cont)}</dd>
-       <dt>Procedimientos esperables</dt><dd>${li(s.esperables)}</dd><dt>Estrategias</dt><dd>${li(s.estrategias)}</dd>
-       <dt>Errores frecuentes</dt><dd>${li(s.errores.map(x=>x.e))}</dd><dt>Variables didácticas</dt><dd>${li(s.variables.map(x=>`<b>${x.v}:</b> ${x.d}`))}</dd>
-       <dt>Anticipaciones</dt><dd>${li(s.anticipaciones)}</dd><dt>Orientaciones</dt><dd>${li(s.intervenciones)}</dd></dl></details></article>`; }).join('');
-  return `${topnav('proyectar',qq)}<main class="pmain" id="main" tabindex="-1">${crumbs([['Proyectar','#/proyectar'],['Búsqueda',null]])}<h1 class="ph1">${qq.trim()?`Resultados para “${esc(qq)}”`:'Buscador por contenido o concepto'}</h1>
-   <p class="rescount">${qq.trim()?`${res.length} ${res.length===1?'resultado':'resultados'}`:''}</p><div class="mcards results">${body}</div></main>${pie()}`;
-}
-
-function listaGuias(cur, titulo, bajada, fila){
-  return `${topnav('proyectar')}<main class="pmain" id="main" tabindex="-1">${crumbs([['Proyectar','#/proyectar'],['Guías docentes','#/proyectar/guias'],[titulo,null]])}
-   <h1 class="ph1 con-dib">${seccion(cur==='sin-pantallas'?'sinpantallas':'guias')}Guías docentes</h1><p class="bajada">${bajada}</p>${guiasNav(cur)}
-   <div class="mcards">${Object.values(MODS).map(fila).join('')}</div></main>${pie()}`;
-}
-function vSinPantallasList(){
-  return listaGuias('sin-pantallas','Sin pantallas','Lo digital no es el final de la experiencia. Cada propuesta retoma un módulo y lo continúa con objetos, conversación o movimiento.',
-   m=>`<article class="mc"><div class="ic" aria-hidden="true">${glifo(m.icon)}</div><div><h3>${m.card.consigna.split('.')[0]}.</h3>
-    <div class="meta">${chipArea(m.area,m.grade)}<span class="chip dato">Retoma: ${m.title}</span>${chipDato('reloj',m.card.tiempo)}${chipDato('materiales',m.card.materiales)}</div></div>
-    <div class="acts"><a class="btn btn-sm btn-zona" href="#/proyectar/sin-pantallas/${m.id}">Ver propuesta</a></div></article>`);
-}
-function vSinPantallasItem(id){
-  const m=MODS[id]; if(!m) return null; const c=m.card;
-  return `${topnav('proyectar')}<main class="pmain" id="main" tabindex="-1">${crumbs([['Proyectar','#/proyectar'],['Guías docentes','#/proyectar/guias'],['Sin pantallas','#/proyectar/sin-pantallas'],[m.title,null]])}
-   <div class="sheethead"><div><h1 class="ph1">${c.consigna.split('.')[0]}.</h1><div class="meta">${chipArea(m.area,m.grade)}<span class="chip dato">Retoma: ${m.title}</span></div></div>
-    <a class="btn btn-zona" href="#/proyectar/modulo/${m.id}?tab=profundizar">${ico('ficha')}Ver en la ficha docente</a></div>
-   <div class="panel"><div class="twocol"><div><h3>Consigna</h3><p>${c.consigna}</p><h3>Materiales</h3><p>${c.materiales}</p><h3>Tiempo aproximado</h3><p>${c.tiempo}</p></div>
-    <div><h3>Para conversar</h3>${li(c.preguntas)}<h3>Para quien coordina</h3><p>${c.orientacion}</p></div></div></div>
-   <div class="linkcard puente"><span class="linkcard-ico">${ico('cerca')}</span><div><b>También está disponible para las familias</b><p>La misma propuesta, en el lenguaje de Acompañar.</p></div><a class="btn" href="#/acompanar/tarjeta/${m.id}">Ver en Estar cerca</a></div></main>${pie()}`;
-}
-function vRecursosAula(){
-  return listaGuias('recursos','Recursos para el aula','Imprimibles, modo aula y materiales de apoyo, organizados por módulo.',
-   m=>`<article class="mc"><div class="ic" aria-hidden="true">${glifo(m.icon)}</div><div><h3>${m.title}</h3><p>${m.sheet.recursos[0]}</p><div class="meta">${chipArea(m.area,m.grade)}</div></div>
-    <div class="acts"><a class="btn btn-sm btn-zona" href="#/proyectar/modulo/${m.id}?tab=recursos">Ver recursos</a></div></article>`);
-}
-function vCuadernoList(){
-  return listaGuias('cuaderno','Para el cuaderno','Propuestas para trabajar en el cuaderno de clase a partir de cada módulo.',
-   m=>`<article class="mc"><div class="ic" aria-hidden="true">${glifo(m.icon)}</div><div><h3>${m.title}</h3><p class="pendiente">Propuesta para el cuaderno: a completar por el equipo de contenidos.</p><div class="meta">${chipArea(m.area,m.grade)}</div></div>
-    <div class="acts"><a class="btn btn-sm btn-zona" href="#/proyectar/modulo/${m.id}?tab=cuaderno">Ver en la ficha</a></div></article>`);
-}
-
-/* ---------- Ficha del módulo: Antes, Durante, Después (P47) ----------
-   Las doce pestañas del prototipo se agrupan en tres momentos. Las
-   claves viejas (?tab=accion, ?tab=recursos…) siguen funcionando: abren
-   el momento que las contiene y bajan hasta el bloque. */
-const FICHA = [
-  ['antes','Antes','Para preparar la clase',[['propuesta','La propuesta'],['curriculo','Currículo'],['aprendizajes','Aprendizajes esperados'],['accion','Aprendizajes en acción']]],
-  ['durante','Durante','Mientras juegan',[['actividades','Actividades del módulo'],['procedimientos','Procedimientos'],['errores','Errores frecuentes'],['variables','Variables didácticas'],['intervenciones','Intervenciones']]],
-  ['despues','Después','Para retomar y seguir',[['profundizar','Profundizar'],['sinpantallas','Sin pantallas'],['cuaderno','Para el cuaderno'],['recursos','Recursos para el aula'],['acompanar','Para las familias']]]
-];
-const momentoDe = k => (FICHA.find(f=>f[0]===k) || FICHA.find(f=>f[3].some(s=>s[0]===k)) || FICHA[0])[0];
-const verboLink = (zone, v) => `<a class="chip verbo" href="#/${zone}/aprendizajes/${encodeURIComponent(norm(v))}">${v}</a>`;
-function sheetPanel(k,m){
-  const s=m.sheet, c=m.card;
-  switch(k){
-    case 'propuesta': return `<h3>Propósito</h3><p>${s.proposito}</p><h3>Situación de enseñanza</h3><p>${s.situacion}</p><h3>Organización</h3><p>${m.stations.length} actividades · duración aproximada ${m.duration} · trabajo individual o en parejas.</p>`;
-    case 'curriculo': return `<dl class="dl"><dt>Grado</dt><dd>${ordinal(m.grade)} grado</dd><dt>Área</dt><dd>${AREAS[m.area]}</dd><dt>Eje</dt><dd>${m.eje}</dd><dt>Contenidos</dt><dd>${li(m.cont)}</dd><dt>Referencia</dt><dd>${s.curriculo.ref}</dd></dl><p class="note">${s.curriculo.nota}</p>`;
-    case 'aprendizajes': return `<div class="twocol"><div><h3>Aprendizajes esperados</h3>${li(s.aprendizajes)}</div><div><h3>Conocimientos previos</h3>${li(s.previos)}</div></div>`;
-    case 'accion': return `<p>Los verbos de este módulo, según el Mapa de Verbos. Tocá uno para ver en qué otros módulos se ejercita.</p>
-      <div class="stlist">${(m.apr||[]).map(a=>`<div class="verbo-ficha"><div class="fila">${verboLink('proyectar',a.verbo)}${a.otro?`<span class="chip dato">otro verbo posible: ${a.otro}</span>`:''}</div>
-        <dl class="dl"><dt>¿Qué hace el niño o la niña?</dt><dd>${a.hace}</dd><dt>¿Qué puede empezar a comprender, construir o hacer?</dt><dd>${a.comprende}</dd><dt>Referencia curricular</dt><dd>${a.curricular}</dd></dl></div>`).join('')}</div>`;
-    case 'actividades': return `<div class="stlist">${m.stations.map((st,i)=>`<div class="stitem"><div><b>${st.title}</b><p>${st.aim}</p></div><a class="btn btn-sm" href="#/descubrir/${m.grade}/modulo/${m.id}?est=${i}">${ico('jugar')}Probar</a></div>`).join('')}</div>`;
-    case 'procedimientos': return `<div class="twocol"><div><h3>Procedimientos esperables</h3>${li(s.esperables)}</div><div><h3>Procedimientos posibles</h3>${li(s.posibles)}</div></div><h3>Estrategias</h3>${li(s.estrategias)}<h3>Anticipaciones</h3>${li(s.anticipaciones)}`;
-    case 'errores': return s.errores.map(x=>`<div class="errbox"><b>${x.e}</b><span class="q">Qué hacer: ${x.q}</span></div>`).join('');
-    case 'variables': return `<table class="vtable"><tbody>${s.variables.map(x=>`<tr><th scope="row">${x.v}</th><td>${x.d}</td></tr>`).join('')}</tbody></table>`;
-    case 'intervenciones': return `<h3>Preguntas y orientaciones para el docente</h3>${li(s.intervenciones)}`;
-    case 'profundizar': return `<p>Propuestas para volver sobre la experiencia, plantear nuevos desafíos y ponerla en diálogo con la enseñanza.</p>
-      <div class="twocol"><div><h3>Nuevos desafíos</h3>${li(m.prof?.desafios||['A completar por el equipo docente.'])}</div><div><h3>Para conversar y recuperar</h3>${li(m.prof?.conversar||['A completar por el equipo docente.'])}</div></div>
-      <h3>Para crear nuevas situaciones</h3>${li(m.prof?.crear||['A completar por el equipo docente.'])}`;
-    case 'sinpantallas': return `<p>La misma experiencia, con materiales concretos.</p><p class="consigna">${c.consigna}</p><div class="meta">${chipDato('reloj',c.tiempo)}${chipDato('materiales',c.materiales)}</div><p><a class="enlace" href="#/proyectar/sin-pantallas/${m.id}">Ver la propuesta completa</a></p>`;
-    case 'cuaderno': return `<p class="pendiente">Propuesta para trabajar en el cuaderno de clase a partir de este módulo: a completar por el equipo de contenidos.</p>`;
-    case 'recursos': return `${li(s.recursos)}<div class="fila no-print"><button class="btn btn-sm" data-act="toast" data-msg="Demostración: acá se abriría el modo aula a pantalla completa.">${ico('pantalla')}Modo aula</button><button class="btn btn-sm" data-act="toast" data-msg="Demostración: acá se descargarían los imprimibles.">${ico('imprimir')}Imprimibles</button></div>`;
-    case 'acompanar': return `<div class="linkcard puente"><span class="linkcard-ico">${ico('cerca')}</span><div><b>Para hacer juntos en casa</b><p>${c.consigna}</p><div class="meta">${chipDato('reloj',c.tiempo)}${chipDato('personas',c.con)}</div></div><a class="btn" href="#/acompanar/tarjeta/${m.id}">Abrir en Acompañar</a></div><p class="note">La propuesta es opcional. Se puede retomar en el aula pidiendo que cuenten cómo lo resolvieron, sin calificar. Para hacerla llegar a las familias, se puede imprimir desde Acompañar.</p>`;
-  }
-}
-function vSheet(id,tab){
-  const m=MODS[id]; const t=momentoDe(tab);
-  return `${topnav('proyectar')}<main class="pmain ficha" id="main" tabindex="-1">${membrete('Guía docente')}${crumbs([['Proyectar','#/proyectar'],['Guías docentes','#/proyectar/guias'],[ordinal(m.grade)+' grado','#/proyectar/guias'+qs({g:m.grade})],[AREAS[m.area],'#/proyectar/guias'+qs({g:m.grade,a:m.area})],[m.title,null]])}
-   <div class="sheethead"><span class="sheet-ico" aria-hidden="true">${glifo(m.icon)}</span><div class="grow"><h1 class="ph1">${m.title}</h1><div class="meta">${chipArea(m.area,m.grade)}<span class="chip dato">${m.eje}</span>${chipDato('reloj',m.duration)}${SELLO_DEMO}</div></div>
-    <div class="sheet-acts no-print"><button class="btn btn-zona" data-act="print">${ico('descargar')}Guía en PDF</button><a class="btn" href="#/descubrir/${m.grade}/modulo/${m.id}">${ico('jugar')}Ver el módulo</a></div></div>
-   <div class="tablist no-print" role="tablist" aria-label="Momentos de la clase">${FICHA.map(([k,l,sub])=>`<button role="tab" id="tab-${k}" aria-controls="p-${k}" aria-selected="${k===t}" tabindex="${k===t?0:-1}" data-act="tab" data-tab="${k}"><b>${l}</b><small>${sub}</small></button>`).join('')}</div>
-   ${FICHA.map(([k,l,sub,secs])=>`<div class="tpanel" role="tabpanel" id="p-${k}" aria-labelledby="tab-${k}" ${k===t?'':'hidden'}><h2 class="solo-print momento">${l} · ${sub}</h2>
-     ${secs.map(([sk,sl])=>`<section class="fsec" id="s-${sk}"><h2>${sl}</h2>${sheetPanel(sk,m)}</section>`).join('')}</div>`).join('')}</main>${pie()}`;
+  const sugerencias = lista => `<div class="seg">${lista.map(t=>`<a href="#/proyectar/buscar${qs({q:t,...filtrosGuia(q)})}">${t}</a>`).join('')}</div>`;
+  const body = !qq.trim() ? `<div class="vacio"><p>Escribí un concepto o contenido, por ejemplo “conteo” o “rima”, y presioná Buscar.</p>${sugerencias(SUGERENCIAS)}</div>`
+   : !res.length ? `<div class="vacio"><h2>No encontramos resultados para “${esc(qq)}”</h2><p>Probá con una palabra más general o con alguna de estas búsquedas:</p>${sugerencias(SUGERENCIAS)}</div>`
+   : res.map(m=>mddiCard(m,q)).join('');
+  return `${topnav('proyectar',qq,filtrosGuia(q))}<main class="pmain" id="main" tabindex="-1">${crumbs([['Proyectar','#/proyectar'],['Guías docentes',volverGuias(q)],['Búsqueda',null]])}
+   <div class="sheethead"><h1 class="ph1 grow">${qq.trim()?`Resultados para “${esc(qq)}”`:'Buscador por contenido o concepto'}</h1>${botonVolverGuias(q)}</div>
+   <p class="rescount">${qq.trim()?`${res.length} ${res.length===1?'módulo':'módulos'}`:''}</p><div class="mcards results">${body}</div></main>${pie()}`;
 }
 
 /* ---------- Qué pasa si… (D4): FAQ docente, con respuestas de demostración ---------- */
 const QUE_PASA = [
-  ['…no hay conexión en el aula?','Un módulo que ya se abrió se puede terminar sin internet. Conviene abrirlo antes de la clase. Mientras tanto, la propuesta sin pantallas de cada ficha permite trabajar el mismo contenido con materiales concretos.'],
-  ['…hay pocos dispositivos?','Las actividades admiten el trabajo en parejas o en pequeños grupos alrededor de una misma pantalla. La pestaña Durante de cada ficha sugiere cómo organizar los turnos.'],
-  ['…alguien termina mucho antes que el resto?','Puede volver a jugar la aventura. En Después, cada ficha propone nuevos desafíos para seguir.'],
-  ['…alguien no llega a terminar?','No hace falta terminar en una sola clase. El avance queda guardado en el dispositivo y se puede retomar desde el mapa.'],
+  ['…no hay conexión en el aula?','Un módulo que ya se abrió se puede terminar sin internet. Conviene abrirlo antes de la clase. Mientras tanto, la actividad desconectada de cada guía permite trabajar el mismo contenido con materiales concretos.'],
+  ['…hay pocos dispositivos?','Las actividades admiten el trabajo en parejas o en pequeños grupos alrededor de una misma pantalla. Las orientaciones didácticas de cada guía sugieren cómo organizar los grupos.'],
+  ['…alguien termina mucho antes que el resto?','Puede volver a jugar la aventura. Cada guía propone una actividad de cierre y opciones para el cuaderno.'],
+  ['…alguien no llega a terminar?','No hace falta terminar en una sola clase. El avance queda guardado en el dispositivo y se puede retomar desde la lista de aventuras.'],
   ['…todavía no leen por su cuenta?','Todas las consignas se pueden escuchar: el botón de voz lee en voz alta cada pantalla y se puede activar o apagar en cualquier momento.'],
-  ['…quiero que la familia participe?','Cada módulo tiene una idea breve para hacer en casa. Está en Después, dentro de la ficha, y se puede imprimir desde Acompañar.']
+  ['…quiero que la familia participe?','Cada módulo tiene una idea breve para hacer en casa. Está al final de cada guía docente y en Estar cerca, dentro de Acompañar.']
 ];
 function vQuePasaSi(){
   return `${topnav('proyectar')}<main class="pmain" id="main" tabindex="-1">${crumbs([['Proyectar','#/proyectar'],['Qué pasa si…',null]])}
@@ -430,33 +470,73 @@ function vQuePasaSi(){
 }
 
 /* =========================================================
-   Aprendizajes en acción: el Mapa de Verbos (D5, D6)
-   Un solo componente con dos vistas. La docente muestra la referencia
-   curricular; la de familias, no. Se entra por un verbo y se llega a los
-   módulos que lo ejercitan; desde cada módulo se vuelve a sus verbos.
+   Aprendizajes en acción: el Mapa de Verbos de MDDI (sección 13 de
+   cada módulo). Sólo se muestran los verbos que trae MDDI; si los datos
+   no llegan, la sección avisa que el mapa está en carga.
    ========================================================= */
-const modsDeVerbo = v => Object.values(MODS).flatMap(m=>(m.apr||[]).filter(a=>norm(a.verbo)===norm(v)).map(a=>({...a,m})));
-function vVerbos(zone, verbo){
+const verboLink = (zone, v) => `<a class="chip verbo" href="#/${zone}/aprendizajes/${encodeURIComponent(norm(v))}">${esc(v)}</a>`;
+const MDDI_VERBOS = (()=>{
+  const mapa=new Map();
+  (typeof MDDI_MODULES!=='undefined'?MDDI_MODULES:[]).forEach(m=>verbosDe(m).forEach(v=>{
+    if(!v.verb) return;
+    const k=norm(v.verb); if(!mapa.has(k)) mapa.set(k,{verb:v.verb,items:[]});
+    mapa.get(k).items.push({...v,m});
+  }));
+  return [...mapa.values()].sort((a,b)=>a.verb.localeCompare(b.verb,'es'));
+})();
+function vVerbos(zone, verbo, q={}){
   const doc = zone==='proyectar';
   const base = [[doc?'Proyectar':'Acompañar','#/'+zone],['Aprendizajes en acción', verbo?`#/${zone}/aprendizajes`:null]];
   const main = doc ? 'pmain' : 'amain';
+  const volver = `<p class="no-print"><a class="btn btn-sm" href="#/${zone}/aprendizajes">${ico('volver')}Volver al Mapa de Verbos</a></p>`;
   if(verbo){
-    const fichas = modsDeVerbo(verbo), fam = VERB_FAMILIES.find(f=>f.verbs.some(v=>norm(v)===norm(verbo)));
-    const nombre = fam ? fam.verbs.find(v=>norm(v)===norm(verbo)) : verbo;
-    return `${topnav(zone)}<main class="${main}" id="main" tabindex="-1">${crumbs([...base,[nombre,null]])}
-     <header class="zhero verbo-hero ${fam?fam.id:''}"><span class="chip dato">${fam?fam.name:'Verbo'}</span><h1>${nombre}</h1>
-      <p>${fichas.length?`${fichas.length} ${fichas.length===1?'módulo lo pone':'módulos lo ponen'} en juego.`:'Todavía no hay módulos cargados para este verbo.'}</p></header>
-     <div class="mcards">${fichas.map(a=>`<article class="mc verbo-mod"><div class="ic" aria-hidden="true">${glifo(a.m.icon)}</div><div><h2>${a.m.title}</h2><div class="meta">${chipArea(a.m.area,a.m.grade)}</div>
-       <dl class="dl"><dt>¿Qué hace el niño o la niña?</dt><dd>${a.hace}</dd><dt>¿Qué puede empezar a comprender?</dt><dd>${a.comprende}</dd>${doc?`<dt>Referencia curricular</dt><dd>${a.curricular}</dd>`:''}</dl>
-       <div class="fila"><span class="ayuda">Otros verbos de este módulo:</span>${(a.m.apr||[]).filter(x=>norm(x.verbo)!==norm(verbo)).map(x=>verboLink(zone,x.verbo)).join('')||'<span class="ayuda">ninguno cargado.</span>'}</div></div>
-       <div class="acts">${doc?`<a class="btn btn-sm btn-zona" href="#/proyectar/modulo/${a.m.id}?tab=accion">${ico('ficha')}Ver la ficha</a>`:`<a class="btn btn-sm btn-zona" href="#/acompanar/tarjeta/${a.m.id}">Idea para estar cerca</a>`}</div></article>`).join('')}</div>
-     <p><a class="enlace" href="#/${zone}/aprendizajes">${ico('volver')}Volver al Mapa de Verbos</a></p></main>${pie()}`;
+    const v = MDDI_VERBOS.find(x=>norm(x.verb)===norm(verbo));
+    if(!v) return `${topnav(zone)}<main class="${main}" id="main" tabindex="-1">${crumbs([...base,[esc(verbo),null]])}<div class="vacio"><h1>Este verbo no figura en el Mapa de Verbos de MDDI</h1></div>${volver}</main>${pie()}`;
+    return `${topnav(zone)}<main class="${main}" id="main" tabindex="-1">${crumbs([...base,[esc(v.verb),null]])}
+     <header class="zhero verbo-hero"><span class="chip dato">Mapa de Verbos de MDDI</span><h1>${esc(v.verb)}</h1>
+      <p>${v.items.length} ${v.items.length===1?'módulo lo pone':'módulos lo ponen'} en juego.</p></header>${volver}
+     <div class="mcards">${v.items.map(a=>`<article class="mc verbo-mod"><div class="ic mddi-code" aria-hidden="true">${mddiText(a.m.code)}</div><div><h2>${mddiText(a.m.title)}</h2><div class="meta">${chipMddi(a.m)}</div>
+       <dl class="dl"><dt>¿Qué hace el niño o la niña?</dt><dd>${mddiText(a.does)}</dd><dt>¿Qué puede empezar a comprender, construir o hacer?</dt><dd>${mddiText(a.understands)}</dd>${doc?`<dt>Referencia curricular</dt><dd>${mddiText(a.curricular)}</dd>${a.other?`<dt>Otro verbo considerado</dt><dd>${esc(a.other)}</dd>`:''}`:''}</dl>
+       <div class="fila"><span class="ayuda">Otros verbos de este módulo:</span>${verbosDe(a.m).filter(x=>x.verb && norm(x.verb)!==norm(v.verb)).map(x=>verboLink(zone,x.verb)).join('')||'<span class="ayuda">ninguno cargado.</span>'}</div></div>
+       <div class="acts">${doc?`<a class="btn btn-sm btn-zona" href="${guiaHref(a.m.id,{},docentesDe(a.m.id)?{tab:'ficha'}:{sec:'g-verbos'})}">${ico('ficha')}Ver la guía</a>`:`<a class="btn btn-sm btn-zona" href="#/acompanar/mddi/${a.m.id}">Idea para estar cerca</a>`}</div></article>`).join('')}</div>
+     ${volver}</main>${pie()}`;
   }
-  const familia = f => `<section class="fam ${f.id}"><h2><img class="fam-ico" src="arte/verbos/${f.id}.webp" alt="">${f.name}</h2><div class="fila">${f.verbs.map(v=>{ const n=modsDeVerbo(v).length; return n ? `<a class="chip verbo" href="#/${zone}/aprendizajes/${encodeURIComponent(norm(v))}">${v}<b>${n}</b></a>` : `<span class="chip verbo vacio" title="Sin módulos todavía">${v}</span>`; }).join('')}</div></section>`;
+  /* Índice: buscador y dos vistas, por verbo y por módulo (prototipo de los docentes, 27/11). */
+  const ver = q.ver==='modulo' ? 'modulo' : 'verbo', filtro = q.q||'';
+  const fichaVerbo = a => `<dl class="dl"><dt>¿Qué hace el niño o la niña?</dt><dd>${mddiText(a.does)}</dd><dt>¿Qué puede empezar a comprender, construir o hacer?</dt><dd>${mddiText(a.understands)}</dd>${doc?`<dt>Referencia curricular</dt><dd>${mddiText(a.curricular)}</dd>`:''}</dl>`;
+  const irModulo = m => doc ? `<a class="btn btn-sm btn-zona" href="${guiaHref(m.id,{},docentesDe(m.id)?{tab:'ficha'}:{sec:'g-verbos'})}">${ico('ficha')}Ver la guía</a>` : `<a class="btn btn-sm btn-zona" href="#/acompanar/mddi/${m.id}">Idea para estar cerca</a>`;
+  const areas=[...new Set(MDDI_MODULES.map(mddiArea))];
+  const familia = k => { const lista=MDDI_VERBOS.map(v=>({v,n:v.items.filter(a=>mddiArea(a.m)===k).length})).filter(x=>x.n);
+    return `<section class="fam area-${k}"><h2>${mddiAreaNombre(k)}</h2><div class="fila">${lista.map(({v,n})=>`<a class="chip verbo" data-texto="${esc(v.items.map(a=>textoVerbo(a,doc)).join(' '))}" href="#/${zone}/aprendizajes/${encodeURIComponent(norm(v.verb))}">${esc(v.verb)}<b>${n}</b></a>`).join('')}</div></section>`; };
+  const porVerbo = `<p class="ayuda">Tocá un verbo para ver los módulos que lo ponen en juego. El número indica cuántos módulos de esa área lo usan.</p>
+   <div class="verbos">${areas.map(familia).join('')}</div>
+   <h2 class="h2">Cada verbo en sus módulos</h2>
+   <div class="mcards">${MDDI_VERBOS.map(v=>`<article class="mc verbo-res" data-texto="${esc(v.items.map(a=>textoVerbo(a,doc)).join(' '))}"><div class="ic" aria-hidden="true">${verboLink(zone,v.verb)}</div><div>
+     ${v.items.map(a=>`<h3>${mddiText(a.m.title)} <small class="ayuda">· ${mddiText(a.m.code)} · ${ordinal(a.m.grade)} grado · ${mddiText(a.m.area)}</small></h3>${fichaVerbo(a)}`).join('')}</div>
+     <div class="acts">${v.items.map(a=>irModulo(a.m)).join('')}</div></article>`).join('')}</div>`;
+  const porModulo = `<div class="mcards">${MDDI_MODULES.map(m=>{ const vs=verbosDe(m).filter(x=>x.verb); return `<article class="panel modulo-verbos" data-texto="${esc(vs.map(a=>textoVerbo({...a,m},doc)).join(' ')||norm(m.title))}">
+     <div class="sheethead"><div class="grow"><span class="mddi-code">${mddiText(m.code)}</span><h2>${mddiText(m.title)}</h2><div class="meta">${chipMddi(m)}</div></div>${irModulo(m)}</div>
+     ${vs[0]&&vs[0].experience?`<p><b>Actividad o experiencia:</b> ${mddiText(vs[0].experience)}</p>`:''}
+     <div class="stlist">${vs.map(a=>`<div class="verbo-ficha"><div class="fila">${verboLink(zone,a.verb)}${a.other?`<span class="chip dato">Otro verbo considerado: ${esc(a.other)}</span>`:''}</div>${fichaVerbo(a)}</div>`).join('')||'<p class="pendiente">Sin verbos cargados en MDDI.</p>'}</div></article>`; }).join('')}</div>`;
   return `${topnav(zone)}<main class="${main}" id="main" tabindex="-1">${crumbs(base)}
-   <header class="zhero">${seccion('aprendizajes','zhero-dib')}<h1>Aprendizajes en acción</h1><p>${doc?'El verbo es una etiqueta breve y reutilizable; la explicación la contextualiza en cada experiencia.':'Mientras juegan, exploran, conversan o resuelven, chicos y chicas ponen en acción conocimientos, habilidades y maneras de pensar.'}</p></header>
-   <p class="ayuda">Tocá un verbo para ver los módulos que lo ejercitan. El número indica cuántos hay; los verbos en gris todavía no tienen módulos.</p>
-   <div class="verbos">${VERB_FAMILIES.map(familia).join('')}</div></main>${pie()}`;
+   <header class="zhero">${seccion('aprendizajes','zhero-dib')}<h1>Aprendizajes en acción</h1><p>${doc?'El verbo es una etiqueta breve y reutilizable; la explicación la contextualiza en cada módulo. Son los verbos que cargaron en MDDI los equipos docentes.':'Mientras juegan, exploran, conversan o resuelven, chicos y chicas ponen en acción conocimientos, habilidades y maneras de pensar.'}</p></header>
+   ${MDDI_VERBOS.length?`<form class="vbuscar" data-form="verbos" role="search"><label for="vq">Buscar por verbo, contenido o módulo</label><div class="psearch"><span class="psearch-ico">${ico('buscar')}</span><input id="vq" name="q" type="search" value="${esc(filtro)}" placeholder="Por ejemplo: contar, cantidades, Tesoros" autocomplete="off" data-filtro="verbos" data-zona="${zone}" data-ver="${ver}"></div></form>
+   <nav class="subtabs" aria-label="Cómo ver los aprendizajes"><a href="#/${zone}/aprendizajes${qs({q:filtro})}" ${ver==='verbo'?'aria-current="page"':''}>Por verbo</a><a href="#/${zone}/aprendizajes${qs({ver:'modulo',q:filtro})}" ${ver==='modulo'?'aria-current="page"':''}>Por módulo</a></nav>
+   <p class="ayuda vbuscar-res" id="vres" aria-live="polite"></p>
+   ${ver==='modulo'?porModulo:porVerbo}`
+   :`<div class="vacio"><h2>El Mapa de Verbos de MDDI está en carga</h2><p>Cuando los módulos traigan su mapa de verbos, van a aparecer acá.</p></div>`}</main>${pie()}`;
+}
+/* texto donde busca el filtro: verbo, otro verbo, explicación, módulo y contenidos */
+const textoVerbo = (a, doc) => norm([a.verb, a.other, a.does, a.understands, a.m.title, a.m.code, a.m.area, ordinal(a.m.grade)+' grado', a.m.content, doc?a.curricular:''].join(' '));
+/* filtra en el lugar lo que se ve en Aprendizajes en acción */
+function filtrarVerbos(input){
+  const toks=norm(input.value).split(/\s+/).filter(Boolean);
+  const cabe = el => toks.every(t=>(el.dataset.texto||'').includes(t));
+  let n=0;
+  $$('#main .verbo-res, #main .modulo-verbos').forEach(el=>{ const si=cabe(el); el.hidden=!si; if(si) n++; });
+  $$('#main .fam .chip.verbo').forEach(el=>el.classList.toggle('apagado', toks.length>0 && !cabe(el)));
+  const r=$('#vres'); if(r) r.textContent = toks.length ? (n ? `${n} ${n===1?'resultado':'resultados'} para «${input.value.trim()}».` : `No hay módulos con «${input.value.trim()}». Probá con otro verbo o con una palabra más general.`) : '';
+  try{ const ver=input.dataset.ver==='modulo'?{ver:'modulo'}:{}; history.replaceState(null,'',`#/${input.dataset.zona}/aprendizajes${qs({...ver,q:input.value.trim()})}`); }catch(e){}
 }
 
 /* =========================================================
@@ -484,37 +564,140 @@ function vConocer(){
    <article class="res-body">${CONOCER.parrafos.map(p=>`<p>${p}</p>`).join('')}</article>
    <h2 class="h2" id="mundos">Conocer los mundos</h2><p class="bajada">${CONOCER.mundosBajada}</p>
    <div class="cards3">${GRADES.map(g=>{ const w=WORLDS[g]; return w.ready
-      ? `<a class="tcard mundo" href="#/descubrir/${g}"><span class="tcard-foto" aria-hidden="true" style="background-image:url(arte/mapa-${w.id}.webp)"></span><h3>${w.name}</h3><p>${w.place} · ${ordinal(g)} grado</p><span class="chip dato">${ico('video')}Video a incorporar</span></a>`
+      ? `<a class="tcard mundo" href="#/descubrir/${g}"><span class="tcard-foto" aria-hidden="true" style="background-image:url(arte/mapa-${w.id}.webp);background-image:${mapaSet(w)}"></span><h3>${w.name}</h3><p>${w.place} · ${ordinal(g)} grado</p><span class="chip dato">${ico('video')}Video a incorporar</span></a>`
       : `<div class="tcard soon"><span class="tcard-ico">${ico('niebla')}</span><h3>Universo del ${ordinal(g)} grado</h3><p>Se está preparando.</p></div>`; }).join('')}</div>
    <div class="fila"><a class="btn btn-zona" href="#/acompanar/estar-cerca">Ver ideas para estar cerca ${ico('flecha')}</a></div></main>${pie()}`;
 }
+/* Estar cerca: sólo las propuestas de los módulos MDDI (sección 12). */
 function vEstarCerca(){
-  const mods=Object.values(MODS);
   return `${topnav('acompanar')}<main class="amain" id="main" tabindex="-1">${crumbs([['Acompañar','#/acompanar'],['Estar cerca',null]])}
    ${ahero('cerca','Estar cerca','Acompañar también es estar cerca de lo que descubren, preguntan y disfrutan. Pequeños momentos compartidos pueden abrir nuevas oportunidades para aprender.')}
-   <p class="bajada">Una idea breve por cada módulo de Descubrir.</p>
-   <div class="cards3">${mods.map(m=>`<a class="tcard ${state.done[m.id]?'jugado':''}" href="#/acompanar/tarjeta/${m.id}"><span class="from">${glifo(m.icon)}${chipArea(m.area,m.grade)}</span><h3>${m.title}</h3><p>${m.card.consigna}</p><span class="fila">${chipDato('reloj',m.card.tiempo)}${state.done[m.id]?`<span class="chip jugado">${ico('tilde')}Ya lo jugó</span>`:''}</span></a>`).join('')}</div></main>${pie()}`;
+   <p class="bajada">Una idea breve para hacer en casa por cada módulo de 1.º y 2.º grado.</p>
+   <div class="cards3">${MDDI_MODULES.map(m=>{ const d=docentesDe(m.id), idea=d?d.card.idea:mddiText((m.family.idea||'').split('\n')[0]), tiempo=d?d.card.tiempo:mddiText(m.family.time||'');
+     return `<a class="tcard ${state.done['mddi-'+m.id]?'jugado':''}" href="#/acompanar/mddi/${m.id}"><span class="mddi-code">${mddiText(m.code)} · ${ordinal(m.grade)} grado</span><h3>${mddiText(m.family.title||m.title)}</h3><p>${idea}</p><span class="fila">${tiempo?chipDato('reloj',tiempo):''}${state.done['mddi-'+m.id]?`<span class="chip jugado">${ico('tilde')}Ya lo jugó</span>`:''}</span><span class="tcard-ir">Ver la propuesta ${ico('flecha')}</span></a>`; }).join('')}</div></main>${pie()}`;
+}
+function vMddiFamily(id){
+  const m=mddiModule(id); if(!m) return null; const f=m.family;
+  const docentes=docentesDe(id); if(docentes) return vTarjetaDocentes(m, docentes);
+  const otros=MDDI_MODULES.filter(x=>x.grade===m.grade && x.id!==m.id);
+  return `${topnav('acompanar')}<main class="amain" id="main" tabindex="-1">${membrete('Estar cerca · idea para hacer en casa')}${crumbs([['Acompañar','#/acompanar'],['Estar cerca','#/acompanar/estar-cerca'],[mddiText(f.title||m.title),null]])}
+   <header class="zhero"><span class="chip dato">${mddiText(m.code)} · ${ordinal(m.grade)} grado</span><h1>${mddiText(f.title||m.title)}</h1><p>${mddiText(f.idea)}</p></header>
+   <p class="mddi-aviso"><b>Idea preparada por los docentes del módulo.</b> Puede revisarse antes de su publicación.</p>
+   <article class="panel mddi-copy"><h2>Una idea para hacer en casa</h2><p class="consigna">${mddiText(f.instruction)}</p><dl class="dl"><dt>Tiempo aproximado</dt><dd>${mddiText(f.time)}</dd><dt>Con quién</dt><dd>${mddiText(f.with)}</dd><dt>Materiales</dt><dd>${mddiText(f.materials)}</dd></dl><h3>Preguntas para conversar</h3><ul>${f.questions.filter(Boolean).map(q=>`<li>${mddiText(q)}</li>`).join('')}</ul><h3>Para quien acompaña</h3><p>${mddiText(f.guidance)}</p>
+   ${f.seguir?`<h3>Si quieren seguir</h3><p>${mddiText(f.seguir)}</p>`:''}${f.llevar?`<h3>Para llevar a la escuela</h3><p>${mddiText(f.llevar)}</p>`:''}
+   ${f.pocoTiempo||f.sinObjetos?`<h3>Otras formas</h3><dl class="dl">${f.pocoTiempo?`<dt>Si hay poco tiempo</dt><dd>${mddiText(f.pocoTiempo)}</dd>`:''}${f.sinObjetos?`<dt>Si no hay objetos</dt><dd>${mddiText(f.sinObjetos)}</dd>`:''}</dl>`:''}
+   <p class="aviso">${mddiText(f.fixed||'Esta propuesta es opcional y no se evalúa. Si no pueden hacerla, no pasa nada: el niño puede seguir jugando y aprendiendo igual.')}</p></article>
+   <details class="panel orient" open><summary>Cómo se relaciona con lo que hace en la escuela</summary><dl class="dl">
+    ${f.retoma?`<dt>¿Qué del módulo retoma?</dt><dd>${mddiText(f.retoma)}</dd>`:''}${f.cotidiana?`<dt>¿Con qué de la vida cotidiana o la comunidad se conecta?</dt><dd>${mddiText(f.cotidiana)}</dd>`:''}
+    ${f.hace?`<dt>¿Qué hace el niño o la niña?</dt><dd>${mddiText(f.hace)}</dd>`:''}${f.verbo?`<dt>Verbo del Mapa de Verbos</dt><dd>${MDDI_VERBOS.some(v=>norm(v.verb)===norm(f.verbo))?verboLink('acompanar',f.verbo):esc(f.verbo)}</dd>`:''}
+    ${f.escuela?`<dt>¿Cómo aparece esto después en la escuela?</dt><dd>${mddiText(f.escuela)}</dd>`:''}</dl></details>
+   <div class="fila no-print"><a class="btn" href="#/acompanar/estar-cerca">${ico('volver')}Volver a Estar cerca</a><button class="btn" data-act="say" data-text="${esc(f.instruction)}">${ico('parlante')}Escuchar</button><button class="btn" data-act="print">${ico('imprimir')}Imprimir</button></div>
+   ${otros.length?`<h2 class="h2 no-print">Otras ideas de ${ordinal(m.grade)} grado</h2><div class="cards3 no-print">${otros.map(x=>`<a class="tcard" href="#/acompanar/mddi/${x.id}"><span class="mddi-code">${mddiText(x.code)}</span><h3>${mddiText(x.family.title||x.title)}</h3>${x.family.time?`<span class="fila">${chipDato('reloj',mddiText(x.family.time))}</span>`:''}</a>`).join('')}</div>`:''}</main>${pie()}`;
+}
+/* ---------- Habitar lo digital ----------
+   Un solo foco por pantalla. Arriba, un solo selector: el tema con su personaje.
+   Debajo, «Para jugar ahora» (lo que ya está listo, una sola forma de llegar a cada cosa).
+   Al elegir una propuesta, la pantalla queda solo para ella. Lo que está en proceso no se muestra. */
+const habKapi = k => HABITAR[k].personaje==='kapi';
+const habImg = (k,pose='saluda') => habKapi(k) ? `arte/kapi/${pose}.webp` : `arte/habitar/${HABITAR[k].personaje}.webp`;
+const habVozId = k => habKapi(k) ? 'kapi' : 'h'+HABITAR[k].personaje;
+const habPj = (k, cls='', id='', pose) => `<figure class="hab-pj ${habKapi(k)?'es-kapi':''} ${cls}" data-hablapj="${habVozId(k)}" ${id?`id="${id}"`:''}><img src="${habImg(k,pose)}" alt="" draggable="false"></figure>`;
+const HABUI = {sub:'autonomia', item:null};
+const habEscDe=(g,t)=>t&&t.ids?g.escenas.filter(e=>t.ids.includes(e.id)):g.escenas;
+/* Lo que se puede jugar hoy en un tema: las situaciones (para pensar entre adultos) y los juegos (para hacer juntos). */
+function habItems(sub){
+  const g=HABITAR[sub], out=[];
+  g.temas.forEach(t=>{ if(t.esc) habEscDe(g,t).forEach(e=>out.push({tipo:'esc',capa:'a',id:e.id,t:e.title})); });
+  g.temas.forEach(t=>{ if(t.juego) out.push({tipo:'juego',capa:'j',juego:t.juego,t:t.t,tema:t}); });
+  return out;
+}
+/* Lo que dice el personaje al elegir su tema */
+const habSaludo = k => habItems(k).length ? `${HABITAR[k].title}. ${HABITAR[k].sub} Elegí una situación o un juego.` : `${HABITAR[k].title}. ${HABITAR[k].sub} Estas propuestas se están preparando. ¡Volvé pronto!`;
+function habTabs(){
+  return `<div class="hab-tabs" role="tablist" aria-label="Elegir tema">${Object.entries(HABITAR).map(([s,g])=>`<button type="button" class="hab-tab ${g.personaje}" role="tab" data-act="habSub" data-s="${s}" aria-selected="${s===HABUI.sub}"><span class="hab-tab-pj"><img src="${habImg(s)}" alt="" draggable="false"></span><span class="hab-tab-t"><b>${g.title}</b><small>${g.sub}</small></span></button>`).join('')}</div>`;
+}
+function habPropuestas(){
+  const k=HABUI.sub, items=habItems(k);
+  if(!items.length) return `<div class="hab-escenario hab-pronto">${habPj(k,'grande','hab-pj')}<div class="hab-globo"><p>${habSaludo(k)}</p><button type="button" class="btn btn-sm" data-act="say" data-personaje="${habVozId(k)}" data-text="${esc(habSaludo(k))}">${ico('parlante')}Escuchar</button></div></div>`;
+  const boton=(o,i)=>`<button type="button" class="btn hab-item ${o.capa}" data-act="habItem" data-i="${i}"><i aria-hidden="true">${ico(o.tipo==='juego'?'jugar':'chat')}</i><span>${o.t}</span></button>`;
+  const grupo=(capa,titulo,ic)=>{ const l=items.map((o,i)=>[o,i]).filter(([o])=>o.capa===capa); return l.length?`<h3 class="hab-grupo ${capa}">${ico(ic)}${titulo}</h3><div class="hab-items">${l.map(([o,i])=>boton(o,i)).join('')}</div>`:''; };
+  return `<section class="hab-jugar" aria-labelledby="hab-jugar-t"><h2 class="h2" id="hab-jugar-t">Para jugar ahora</h2>
+    ${grupo('a','Para pensar entre adultos','chat')}${grupo('j','Para hacer juntos','personas')}</section>`;
+}
+function habSegundo(){
+  const l=HABITAR[HABUI.sub].temas.filter(t=>t.sc);
+  return `<details class="hab-sc"><summary>¿Y en segundo ciclo? <small>${HAB_CICLOS.sc.g}</small></summary><p class="ayuda">Cómo crece cada tema. Los recursos se preparan más adelante.</p><dl>${l.map(t=>`<dt>${t.t}</dt><dd>${t.sc}</dd>`).join('')}</dl></details>`;
+}
+function habFoco(){
+  const k=HABUI.sub, o=habItems(k)[HABUI.item];
+  const arriba=`<div class="hab-barra no-print"><button type="button" class="btn btn-sm" data-act="habLista">${ico('volver')}Todas las propuestas</button>${botonVoz()}</div>`;
+  if(o.tipo==='esc') return `${arriba}<h2 class="h2 hab-h">${o.t}</h2><section class="hab-st" id="hab-st" aria-live="polite"></section>`;
+  const t=o.tema, gu=HJ_GUIA[o.juego];
+  return `${arriba}<h2 class="h2 hab-h">${t.t}</h2><p class="hab-consigna1">${gu.hace}</p>
+   <details class="hab-adulto"><summary>Guía para la persona adulta</summary><p>${t.d}</p><p>${gu.adulto}</p></details>
+   <section class="hab-juego-st hj" id="hab-juego" aria-live="polite"></section>`;
+}
+function habRoot(){
+  if(HABUI.item!==null && habItems(HABUI.sub)[HABUI.item]) return habFoco();
+  HABUI.item=null;
+  return `${ahero('habitar','Habitar lo digital','Una pantalla en la mesa, un rato de juego, una pausa a tiempo: las experiencias digitales se van construyendo con pequeñas decisiones de todos los días. Acá ofrecemos algunas claves para tomarlas con confianza.')}
+   <div class="hab-arriba">${habTabs()}<div class="hab-voz no-print">${botonVoz()}</div></div>
+   ${habPropuestas()}${habSegundo()}<p class="consigna hab-frase">${HABITAR_FRASE}</p>`;
 }
 function vHabitar(topic){
-  if(!topic){
-    return `${topnav('acompanar')}<main class="amain" id="main" tabindex="-1">${crumbs([['Acompañar','#/acompanar'],['Habitar lo digital',null]])}
-     ${ahero('habitar','Habitar lo digital','Una pantalla en la mesa, un rato de juego, una pausa a tiempo: las experiencias digitales se van construyendo con pequeñas decisiones de todos los días. Acá ofrecemos algunas claves para tomarlas con confianza.')}
-     <div class="cards3">${Object.entries(HABITAR).map(([k,g])=>`<a class="tcard" href="#/acompanar/habitar/${k}"><h2>${g.title}</h2><p>${g.sub}</p><span class="tcard-ir">${g.items.length} recursos ${ico('flecha')}</span></a>`).join('')}</div>
-     <p class="consigna">${HABITAR_FRASE}</p></main>${pie()}`;
+  if(topic && HABITAR[topic]) HABUI.sub=topic;
+  HABUI.item=null;
+  return `${topnav('acompanar')}<main class="amain hab" id="main" tabindex="-1">${crumbs([['Acompañar','#/acompanar'],['Habitar lo digital',null]])}
+   <div id="hab-root">${habRoot()}</div></main>${pie()}`;
+}
+function habRefrescar(hablar=false, arriba=true){
+  const r=$('#hab-root'); if(!r) return;
+  r.innerHTML=habRoot(); habMontar(hablar);
+  if(arriba) window.scrollTo(0,0);
+}
+function habMontar(hablar=false){
+  const o=HABUI.item!==null && habItems(HABUI.sub)[HABUI.item];
+  if(!o) return;
+  if(o.tipo==='esc') habIniciar(HABUI.sub,o.id,hablar); else hjIniciar(o.juego,hablar);
+}
+/* Recorrido de una situación: Kapi cuenta, la persona adulta elige y prueba */
+const HAB = {topic:null, id:null, paso:0, vistas:[], sel:null, hechos:-1, voz:''};
+const habEsc = () => HABITAR[HAB.topic].escenas.find(e=>e.id===HAB.id);
+const habPasosDe = e => ['escena','elegir',...(e.fondo?['fondo']:[]),...(e.idea?['idea']:[]),'fin'];
+const HAB_POSE = {escena:'senala', elegir:'piensa', fondo:'anima', idea:'senala', fin:'celebra'};
+function habIniciar(topic,id,hablar=false){ Object.assign(HAB,{topic,id,paso:0,vistas:[],sel:null,hechos:-1,voz:''}); habPintar(hablar); }
+function habPintar(hablar=true){
+  const st=$('#hab-st'); if(!st) return;
+  const e=habEsc(), pasos=habPasosDe(e), tipo=pasos[HAB.paso], k=HAB.topic;
+  let chip='', bub='', voz='', cuerpo='';
+  if(tipo==='escena'){ chip='La situación'; bub=e.texto; voz=e.texto; }
+  if(tipo==='elegir'){
+    chip='Tu turno'; bub='¿Qué harías vos? Elegí la respuesta que más se parezca a lo que harías.'; voz=bub;
+    const o=HAB.sel!==null?e.opc[HAB.sel]:null;
+    cuerpo=`<div class="hab-opcs">${e.opc.map((x,n)=>`<button type="button" class="btn hab-tile ${HAB.sel===n?'sel':''}" data-act="habOpc" data-i="${n}" aria-pressed="${HAB.sel===n}"><span class="hab-letra">${'abc'[n]}</span><span>${x.q}</span></button>`).join('')}</div>
+     ${o?`<div class="hab-res" aria-live="polite"><p>${o.r1}</p>${o.r2?`<details><summary>Leer más</summary><p>${o.r2}</p></details>`:''}</div>`:''}`;
   }
-  const g=HABITAR[topic]; if(!g) return null;
-  return `${topnav('acompanar')}<main class="amain" id="main" tabindex="-1">${crumbs([['Acompañar','#/acompanar'],['Habitar lo digital','#/acompanar/habitar'],[g.title,null]])}
-   ${ahero('habitar',g.title,g.sub)}
-   <div class="cards3">${g.items.map(i=>`<a class="tcard" href="#/acompanar/habitar/${topic}/${i.id}"><h2>${i.title}</h2><p>${i.sum}</p><span class="fila">${chipDato('reloj','Lectura de '+i.min+' min')}<span class="chip dato">${i.grade}</span></span></a>`).join('')}</div>
-   <div class="fila"><span class="ayuda">Seguir con:</span>${Object.keys(HABITAR).filter(k=>k!==topic).map(k=>`<a class="btn btn-sm" href="#/acompanar/habitar/${k}">${HABITAR[k].title}</a>`).join('')}</div></main>${pie()}`;
+  if(tipo==='fondo'){ chip='Para llevarse'; bub=e.fondo; voz='Para llevarse. '+e.fondo; }
+  if(tipo==='idea'){
+    const i=e.idea; chip='Una idea para probar esta semana'; bub=`<b>${i.t}.</b> ${i.txt}`; voz='Una idea para probar esta semana. '+i.t+'. '+i.txt;
+    if(i.pasos){
+      cuerpo=`<div class="hab-escalera" role="group" aria-label="Escalera de ayudas">${i.pasos.map((p,n)=>`<div class="esc-col" style="--h:${56+n*34}px">${HAB.hechos===n?`<img class="esc-mini" src="${habImg(k,'anima')}" alt="">`:''}<button type="button" class="esc-b ${n<=HAB.hechos?'on':''}" data-act="habPaso" data-n="${n}" aria-pressed="${n<=HAB.hechos}" aria-label="Escalón ${n+1}: ${esc(p)}">${n+1}</button></div>`).join('')}</div>
+       <p class="hab-paso-txt" aria-live="polite">${HAB.hechos>=0?i.pasos[HAB.hechos]:'Tocá el primer escalón.'}</p>`;
+    }
+  }
+  if(tipo==='fin'){
+    chip='¡Listo!'; bub='Pensarlo entre adultos ya es un buen primer paso. ¡Gracias por pasar!'; voz=bub;
+    cuerpo=`<div class="fila"><button type="button" class="btn btn-zona" data-act="habLista">Volver a la lista ${ico('flecha')}</button></div>`;
+  }
+  HAB.voz=voz; HAB.pj=habVozId(k);
+  st.innerHTML=`<div class="hab-dots" aria-label="Paso ${HAB.paso+1} de ${pasos.length}">${pasos.map((_,i)=>`<span class="${i<=HAB.paso?'on':''}"></span>`).join('')}</div>
+   <div class="hab-escenario">${habPj(k,'grande','hab-pj',HAB_POSE[tipo])}<div class="hab-globo"><span class="hab-chip">${chip}</span><p class="${tipo==='elegir'?'hab-qq':''}">${bub}</p><button type="button" class="btn btn-sm" data-act="habRepetir">${ico('parlante')}Escuchar otra vez</button></div></div>
+   ${cuerpo?`<div class="hab-cuerpo">${cuerpo}</div>`:''}
+   ${tipo==='fin'?'':`<div class="fila hab-nav no-print">${HAB.paso>0?`<button type="button" class="btn" data-act="habIr" data-d="-1">${ico('volver')}Volver</button>`:''}<button type="button" class="btn btn-zona" data-act="habIr" data-d="1" ${tipo==='elegir'&&!HAB.vistas.length?'disabled':''}>Seguir ${ico('flecha')}</button></div>`}`;
+  if(hablar) speak(voz,{personaje:habVozId(k)});
+  hablaPor(habVozId(k),voz);
 }
-function vHabitarItem(topic,id){
-  const g=HABITAR[topic]; const item=g&&g.items.find(i=>i.id===id); if(!item) return null;
-  return `${topnav('acompanar')}<main class="amain" id="main" tabindex="-1">${crumbs([['Acompañar','#/acompanar'],['Habitar lo digital','#/acompanar/habitar'],[g.title,'#/acompanar/habitar/'+topic],[item.title,null]])}
-   <article class="res-body"><span class="fila"><span class="chip dato">${g.title}</span>${chipDato('reloj','Lectura de '+item.min+' min')}</span><h1 class="ph1">${item.title}</h1>
-    ${item.body.map(p=>`<p>${p}</p>`).join('')}<div class="tipbox"><h2>Ideas para probar</h2>${li(item.tips)}</div>
-    <div class="fila no-print"><button class="btn" data-act="say" data-text="${esc(item.title+'. '+item.body.join(' '))}">${ico('parlante')}Escuchar</button><a class="btn btn-zona" href="#/acompanar/estar-cerca">Ver ideas para estar cerca</a><a class="enlace" href="#/acompanar/habitar/${topic}">Volver a ${g.title}</a></div></article></main>${pie()}`;
-}
+const habSalto = () => { const p=$('#hab-pj'); if(!p||SIN_MOVIMIENTO) return; p.classList.remove('salta'); void p.offsetWidth; p.classList.add('salta'); };
 /* Preguntas que nos hacemos (P34, P35, D7). "Para resolver" responde en
    el lugar; las otras tres derivan a una sección. Se ven distinto. */
 function vPreguntas(cat){
@@ -526,24 +709,4 @@ function vPreguntas(cat){
    <nav class="subtabs" aria-label="Tipo de pregunta">${Object.entries(FAQ).map(([k,f])=>`<a href="#/acompanar/preguntas/${k}" ${k===c?'aria-current="page"':''}>${f.label}</a>`).join('')}</nav>
    <p class="ayuda">${directas?'La respuesta está acá mismo: tocá una pregunta para abrirla.':'Cada pregunta te lleva a la sección que la responde.'}</p>
    <div class="faq">${FAQ[c].items.map(item).join('')}</div></main>${pie()}`;
-}
-function vTarjeta(id){
-  const m=MODS[id]; if(!m) return null; const c=m.card;
-  const sibl=modsOfGrade(m.grade).filter(x=>x.id!==id);
-  return `${topnav('acompanar')}<main class="amain" id="main" tabindex="-1">${membrete('Estar cerca · idea para hacer en casa')}${crumbs([['Acompañar','#/acompanar'],['Estar cerca','#/acompanar/estar-cerca'],[m.title,null]])}
-   <article class="tarj">
-    <div class="rel"><span class="rel-ico" aria-hidden="true">${glifo(m.icon)}</span><span>Idea para estar cerca, a partir de <b>${m.title}</b></span>${chipArea(m.area,m.grade)}</div>
-    <h1 class="consigna">${c.consigna}</h1>
-    <div class="facts"><div class="fact">${ico('reloj')}<div><b>Tiempo aproximado</b>${c.tiempo}</div></div><div class="fact">${ico('personas')}<div><b>Con quién</b>${c.con}</div></div><div class="fact">${ico('materiales')}<div><b>Materiales</b>${c.materiales}</div></div></div>
-    <section><h2>Algunas preguntas para conversar</h2><ul class="qs">${c.preguntas.map(p=>`<li>${ico('chat')}<span>“${p}”</span></li>`).join('')}</ul></section>
-    <section class="forwho"><h2>Para quien acompaña</h2><p>${c.orientacion}</p></section>
-    <div class="mas">
-     <details><summary>Si quieren seguir</summary><p>${c.mas}</p></details>
-     <details><summary>Para llevar a la escuela <span class="opt">(opcional)</span></summary><p>${c.aula}</p></details>
-     <details><summary>Otras formas de hacerlo</summary>${li(c.adapt)}</details>
-    </div>
-    <p class="aviso">Esta propuesta es opcional y no se evalúa. Si no pueden hacerla, no pasa nada: el niño puede seguir jugando y aprendiendo igual.</p>
-    <div class="fila no-print"><button class="btn" data-act="say" data-text="${esc(c.consigna)}">${ico('parlante')}Escuchar</button><button class="btn" data-act="print">${ico('imprimir')}Imprimir</button><button class="btn" data-act="toast" data-msg="Demostración: acá se compartiría por mensaje.">${ico('compartir')}Compartir</button><a class="btn btn-zona" href="#/descubrir/${m.grade}/modulo/${m.id}">${ico('jugar')}Ver la actividad del módulo</a></div>
-   </article>
-   ${sibl.length?`<h2 class="h2 no-print">Otras ideas para estar cerca</h2><div class="cards3 no-print">${sibl.map(x=>`<a class="tcard" href="#/acompanar/tarjeta/${x.id}"><span class="from">${glifo(x.icon)}${chipArea(x.area)}</span><h3>${x.title}</h3><span class="fila">${chipDato('reloj',x.card.tiempo)}</span></a>`).join('')}</div>`:''}</main>${pie()}`;
 }

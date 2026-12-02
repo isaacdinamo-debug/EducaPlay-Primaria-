@@ -1,0 +1,50 @@
+{
+ "medidas": {
+  "parada": {
+   "celda": [
+    271,
+    240
+   ],
+   "ave_alto": 240,
+   "ave_abajo": 0
+  },
+  "vuelo": {
+   "celda": [
+    256,
+    240
+   ],
+   "arriba_ancho": 253
+  },
+  "vmapa": {
+   "celda": [
+    312,
+    240
+   ]
+  },
+  "mapa": {
+   "celda": [
+    273,
+    240
+   ],
+   "ave_alto": 240
+  },
+  "escala_lamina": {
+   "parada_ave": 653,
+   "mapa_ave": 653,
+   "vuelo_arriba": 777,
+   "vmapa_celda": 885
+  }
+ },
+ "pesos": {
+  "tata-c-parada": 54844,
+  "tata-c-habla": 23160,
+  "tata-c-saluda": 16272,
+  "tata-c-cara": 4082,
+  "tata-c-vuelo": 63864,
+  "tata-c-vmapa": 36762,
+  "tata-c-mapa": 13606,
+  "guacamayo-reposo.webm": 44298,
+  "guacamayo-saluda.webm": 53214,
+  "guacamayo-festeja.webm": 66092
+ }
+}

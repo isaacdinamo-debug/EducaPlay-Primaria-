@@ -130,6 +130,7 @@ main:focus{outline:none}
 .respira{animation:respira 3.8s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes respira{50%{transform:scale(1.012,1.028)}}
 .marca{display:inline-flex;align-items:center;gap:10px;line-height:1}
+.marca-logo{display:inline-block}
 .marca-img{height:26px;width:auto;display:block}
 .marca-s{font-family:var(--fuente-titulo);font-weight:800;font-size:.95rem;color:var(--tinta);background:var(--lapacho);border:2px solid var(--trazo);border-radius:999px;padding:.2em .7em .15em}
 .marca.grande{flex-direction:column;gap:10px}
@@ -236,6 +237,7 @@ main:focus{outline:none}
 .door.descubrir .door-d{font-size:1.2rem;margin-bottom:8px;max-width:36ch}
 .descubrir-grupo{position:relative;display:block;align-self:stretch;aspect-ratio:1122/660;overflow:hidden;margin:auto -14px;flex-shrink:0;
   -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.descubrir-grupo picture{display:contents}
 .descubrir-grupo img{display:block;width:100%;height:auto;transform:translateY(-31%)}
 .door.descubrir .door-go{align-self:flex-start;margin-top:0}
 @media(max-width:560px){.door.descubrir{padding:22px}.door.descubrir .door-d{font-size:1.05rem}.descubrir-grupo{margin:4px -12px 14px}}
@@ -304,6 +306,7 @@ main:focus{outline:none}
 .gname{font-weight:800;font-size:1.7rem;line-height:1.1;margin-top:4px}
 .gsub{font-family:var(--fuente-texto);font-size:1rem;color:var(--tinta-suave)}
 .gfoto{position:absolute;inset:0;background:var(--mapa) 70% 40%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 62%);mask-image:linear-gradient(90deg,transparent 22%,#000 62%)}
+@supports (background-image:image-set(url(x.avif) type("image/avif"))){.gfoto{background-image:var(--mapa-set,var(--mapa))}}   /* tanda 2: el mapa en AVIF donde se puede */
 .gcard>:not(.gfoto):not(.gart){position:relative}
 .gart{position:absolute;right:5%;bottom:10px;width:min(34%,170px)}
 .gcard.g1 .gart .kapi-pose{scale:-1 1}
@@ -455,6 +458,15 @@ a.tcard:hover{border-color:var(--zona)}
 .panel.suave{background:var(--papel-sombra);display:grid;gap:8px}
 .panel h3,.fsec h3,.tpanel h3{font-size:1.15rem;margin:16px 0 6px}
 .panel h3:first-child,.fsec h3:first-child{margin-top:0}
+.mddi-aviso{padding:14px 18px;border-left:6px solid var(--lapacho);border-radius:var(--radio);background:var(--lapacho-suave)}
+.mddi-code,.mddi-moment{font-size:.85rem;font-weight:800;color:var(--estero-oscuro);letter-spacing:.025em}
+.mddi-summary{color:var(--tinta-suave)}
+.mddi-copy p{max-width:90ch;white-space:normal}
+.mddi-steps{display:grid;gap:14px;list-style:none;counter-reset:actividad;padding:0;margin:18px 0 0}
+.mddi-steps li{counter-increment:actividad;display:grid;grid-template-columns:42px 1fr;gap:12px;padding:16px;border:2px solid var(--marco);border-radius:var(--radio-tarjeta)}
+.mddi-steps li::before{content:counter(actividad);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--estero-suave);color:var(--estero-oscuro);font-weight:800}
+.mddi-steps h3{margin:4px 0 6px}
+.mddi-consigna{margin-top:10px;padding:10px 12px;background:var(--papel-sombra);border-radius:var(--radio)}
 
 /* pestañas de sección */
 .subtabs{display:flex;gap:8px;flex-wrap:wrap}
@@ -593,7 +605,8 @@ a.chip.verbo:active{transform:translateY(3px);box-shadow:none}
 /* ---------- pie institucional ---------- */
 .pie{border-top:3px solid var(--marco);background:var(--papel-sombra);margin-top:auto}
 .pie-in{max-width:1200px;margin:0 auto;padding:18px 20px;display:grid;gap:8px}
-.pie-inst{display:flex;flex-wrap:wrap;gap:8px 20px}
+.pie-inst{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.pie-gob{display:block;width:170px;height:auto}
 .pie p{font-size:.88rem;color:var(--tinta-suave)}
 
 /* ======================================================================
@@ -675,8 +688,9 @@ button.buddy:active{transform:scale(.95)}
 .node:hover .tecla{transform:scale(1.07)}
 .node:active .tecla{transform:translateY(6px) scale(.97)}
 .avatar .paso-kapi{transform-box:fill-box;transform-origin:50% 100%;animation:respira 3.8s ease-in-out 1.6s infinite}
-.avatar.camina .paso-kapi{animation:camina .35s ease-in-out 4,respira 3.8s ease-in-out 1.6s infinite}
-@keyframes camina{50%{transform:translateY(-12px) rotate(-5deg)}}
+/* 2-12 · Kapi del mapa: parpadea y mira a los costados (cuadros de la tira kapi-mapa); ya no salta al moverse */
+.avatar .km-tira{animation:km-mira 9.2s steps(1,end) infinite}
+@keyframes km-mira{0%,30%{transform:none}31%{transform:translateX(-176px)}32.5%{transform:translateX(-352px)}34%{transform:translateX(-176px)}35.5%,54%{transform:none}55%,64%{transform:translateX(-528px)}65%,79%{transform:none}80%,87%{transform:translateX(-704px)}88%,94%{transform:none}95%{transform:translateX(-176px)}96%{transform:translateX(-352px)}97.5%{transform:translateX(-176px)}99%,100%{transform:none}}
 .pop .pop-ico .glifo{animation:asoma var(--t-festejo) var(--empuje) .1s backwards}
 
 /* ---------- actividad: responde a lo que el chico toca ---------- */
@@ -850,7 +864,7 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .rizo,.respira,.node.actual .halo,.nube-mapa,.fog ellipse,.kb-voz.on .bico,.riel i.on,.buddy img,.avatar .paso-kapi,.gart .kapi-pose{animation:none!important}
+  .rizo,.respira,.node.actual .halo,.nube-mapa,.fog ellipse,.kb-voz.on .bico,.riel i.on,.buddy img,.avatar .paso-kapi,.avatar .km-tira,.gart .kapi-pose{animation:none!important}
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}
   .confeti{display:none}
 }
@@ -865,6 +879,7 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
   .pmain,.amain{padding:0;max-width:none;display:block}
   .pmain>*+*,.amain>*+*{margin-top:12pt}
   .membrete{border-bottom:2pt solid #000;padding-bottom:6pt;margin-bottom:10pt;font-size:9.5pt}
+  .membrete img{display:block;width:120pt;height:auto;margin-bottom:4pt}
   .membrete b{display:block;text-transform:uppercase;letter-spacing:.04em}
   .momento{font-size:15pt;border-bottom:1pt solid #999;padding:10pt 0 4pt;margin:0}
   .tpanel{border:0;padding:0;margin:0}
@@ -897,8 +912,231 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
  .intro-inst .voz-controles{position:static;max-width:none;justify-content:center;width:100%}
  .intro-ibera .bienvenida-cabecera{top:18%}
  .kbar .voz-controles{justify-content:flex-end}
+ /* T-4 · en pantallas angostas los controles de voz bajan a una segunda fila de la barra, que crece, y ya no tapan el texto */
+ .kbar:has(.voz-controles){height:auto;min-height:var(--alto-barra)}
+ .kbar .voz-controles{flex:1 1 100%}
 }
 /* El mapa comparte el alto disponible con la orientación y sus controles. */
 @media(min-width:1001px),(min-width:761px) and (orientation:landscape){
  .mapscreen .map{height:100%;width:auto;max-width:100%}
 }
+
+/* =========================================================
+   Devolución del prototipo v2 (18/11)
+   ========================================================= */
+/* Paleta validada del moodboard del Iberá (19/11): acento rojo de ceibo
+   sobre papel crudo. Los textos sólo usan colores habilitados. */
+:root{
+  --ceibo:#C8312D; --ceibo-maduro:#A3262A; --papel-crudo:#F5EEDC; --tinta-ibera:#2B2A26;
+}
+
+/* ---------- Ingreso: Descubrir al centro, todo en una pantalla ---------- */
+.inicio{min-height:100svh}
+.inicio .home{display:flex;flex-direction:column;max-width:1280px;padding:14px 20px 16px}
+.home-cabeza{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-bottom:12px}
+.home-cabeza .home-marca{margin:0}
+.home-cabeza h1{flex:1 1 auto;margin:0}
+.home-cabeza .guia-voz{flex:1 1 100%;margin:0;padding:6px 10px}
+.home-cabeza .guia-voz p:empty{display:none}
+.doors{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto;align-items:stretch}
+.door.descubrir{grid-row:auto;min-height:0;padding:22px}
+.door.descubrir .door-t{font-size:clamp(2.4rem,4.2vw,3.4rem)}
+.door.descubrir .descubrir-grupo{margin:0 -14px}
+.door.descubrir .door-go{align-self:center;margin-top:auto}
+.inicio .pie-in{padding:10px 20px}
+@media (min-width:901px){
+  .inicio{flex:0 0 auto;height:100svh;min-height:600px;overflow:hidden}
+  .inicio .home{flex:1;min-height:0}
+  .doors{flex:1;min-height:0}
+  .door{min-height:0}
+  .door-foto{min-height:clamp(90px,17vh,190px)}
+  .door.descubrir .descubrir-grupo{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  .door.descubrir .descubrir-grupo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:none}
+  .door.descubrir .descubrir-grupo{margin:0 -22px 10px}
+}
+@media (min-width:901px) and (max-height:700px){
+  .home-cabeza h1{font-size:1.7rem}
+  .door{padding:16px}
+  .door-d{font-size:.95rem}
+}
+@media (max-width:900px){
+  .doors{grid-template-columns:1fr}
+  .door.descubrir{order:-1;min-height:300px}
+}
+
+/* ---------- Familia «Entrar»: madera con brote (propuesta A, elegida por Isaac el 2/12) ----------
+   El «Entrar» de cada grado deja el rojo de ceibo y usa la misma madera oliva con brote que la
+   puerta Descubrir y el mapa (botones.css), con flecha. La tarjeta entera es el enlace: el botón
+   reacciona cuando se pasa, se aprieta o se enfoca la tarjeta. */
+#app .gcard .gir .ico{transition:transform 220ms var(--empuje)}
+@media (hover:hover){
+  #app .gcard:hover .gir{transform:translateY(-3px);filter:brightness(1.04)}
+  #app .gcard:hover .gir .ico{transform:translateX(5px)}
+}
+#app .gcard:active .gir{transform:translateY(var(--ficha-alto));filter:brightness(.98);
+  box-shadow:inset 0 2px 4px #00000018,inset 0 0 0 2px var(--ficha-borde),0 1px 0 var(--ficha-base),0 3px 0 var(--ficha-marco)}
+#app .gcard:focus-visible{outline:none}
+#app .gcard:focus-visible .gir{outline:3px solid var(--tinta);outline-offset:5px}
+/* Tarjetas de Proyectar y Acompañar: «Entrar →» y «Ver la propuesta →» pasan a botón chico de madera en el color de la zona */
+#app .tcard .tcard-ir{position:relative;align-self:start;justify-self:start;min-height:44px;padding:.3em .95em;
+  border:3px solid var(--ficha-marco);border-radius:14px 19px 15px 20px;background:var(--zona);color:var(--papel);
+  font-family:var(--fuente-titulo);box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 var(--ficha-base),0 6px 0 var(--ficha-marco);
+  margin:4px 0 6px;transition:transform 180ms var(--empuje),box-shadow 140ms}
+#app .tcard .tcard-ir .ico{transition:transform 220ms var(--empuje)}
+@media (hover:hover){
+  #app a.tcard:hover .tcard-ir{transform:translateY(-2px)}
+  #app a.tcard:hover .tcard-ir .ico{transform:translateX(4px)}
+}
+#app a.tcard:active .tcard-ir{transform:translateY(3px);box-shadow:inset 0 2px 4px #00000018,0 1px 0 var(--ficha-base),0 3px 0 var(--ficha-marco)}
+#app a.tcard:focus-visible .tcard-ir{outline:3px solid var(--tinta);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){#app :is(.gcard .gir,.tcard .tcard-ir),#app :is(.gcard .gir,.tcard .tcard-ir) .ico{transition:none;transform:none!important}}
+.gcard{background:var(--papel-crudo)}
+.gcard .gsub{color:var(--tinta-ibera)}
+
+/* ---------- Guías docentes con los módulos MDDI ---------- */
+.mc .ic.mddi-code{display:grid;place-items:center;min-width:64px;height:64px;padding:0 6px;border-radius:14px;background:var(--estero-suave);color:var(--estero-oscuro);font-size:.8rem;text-align:center}
+.mddi-mini{margin:6px 0 0;padding-left:1.3em;font-size:.92rem;color:var(--tinta-suave);columns:2 18rem;column-gap:24px}
+.mddi-mini li{break-inside:avoid;margin-bottom:2px}
+.mddi-summary{margin:6px 0 0}
+.indice{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0}
+.ir-a{background:none;border:0;padding:6px 0;cursor:pointer;font:inherit;font-weight:800;color:var(--zona);text-decoration:underline;text-underline-offset:3px}
+#g-propuesta,#g-actividades,#g-orientaciones,#g-verbos,#g-familias,.orient{scroll-margin-top:96px}
+.orient{border-top:2px solid var(--papel-sombra);padding:6px 0}
+.orient summary{cursor:pointer;font-family:var(--fuente-titulo);font-weight:800;font-size:1.1rem;padding:8px 0}
+.orient .dl{margin:4px 0 10px}
+.mddi-steps .fila{margin-top:10px}
+.sheethead .volver-guias,.sheethead>.btn-sm{flex:0 0 auto}
+.fam.area-mat{--f:#fbeecb}
+.fam.area-len{--f:#e9e2f4}
+.chip.area.otra i{background:var(--tinta-suave)}
+
+/* ======================================================================
+   Módulo 1 de 1.º grado (27/11/2026)
+   Componentes nuevos hechos con los mismos tokens: no cambia la estética.
+   ====================================================================== */
+
+/* Elegí tu mundo: un mundo en proceso se ve, pero no invita a jugar */
+.gcard.en-proceso{background:var(--papel-sombra)}
+.gcard.en-proceso .gfoto,.gcard.en-proceso .gart{filter:saturate(.55);opacity:.8}
+.gir-proceso{display:inline-flex;align-items:center;gap:.4em;min-height:48px;padding:0 16px;border-radius:999px;border:3px dashed var(--linea-fuerte);background:var(--papel);font-family:var(--fuente-titulo);font-weight:800;color:var(--tinta-suave)}
+
+/* el módulo producido como página propia ocupa toda la pantalla debajo de la barra */
+.kmod-html{height:100dvh;min-height:0}
+.modulo-html{flex:1;display:flex;min-height:0;background:#2f5d50}
+.modulo-html iframe{flex:1;width:100%;height:100%;border:0;display:block}
+/* T-1 · cuando el juego avisa que cargó, su barra (con Aventuras y Para casa) es la única */
+.kmod-html.una-barra>.kbar{display:none}
+
+/* guía docente: siete solapas en una fila (se desplaza en pantallas chicas) */
+.tablist.solapas{grid-template-columns:repeat(7,minmax(132px,1fr));overflow-x:auto;scrollbar-width:thin}
+.tablist.solapas button{padding:10px 12px}
+.tablist.solapas button[aria-selected="true"]{padding-top:5px}
+.tablist.solapas b{font-size:1.08rem;display:flex;align-items:center;gap:6px;line-height:1.15}
+.tab-num{display:inline-grid;place-items:center;flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--zona-suave);color:var(--zona);font-size:.85em;font-family:var(--fuente-texto)}
+[aria-selected="true"] .tab-num,[aria-current="page"] .tab-num{background:var(--zona);color:var(--papel)}
+.subtabs a[aria-current="page"] .tab-num{background:var(--papel);color:var(--zona)}
+.subtabs a .tab-num{margin-right:6px}
+.decir{border-left:6px solid var(--lapacho);background:var(--lapacho-suave);padding:10px 14px;border-radius:0 var(--radio) var(--radio) 0;margin:6px 0;max-width:80ch}
+.fsec h4{font-family:var(--fuente-titulo);font-size:1.05rem;margin:14px 0 4px}
+.frase-casa{display:block;font-family:var(--fuente-texto);font-weight:700;font-size:1.05rem;margin-top:6px}
+
+.ficha .sheethead>.grow,.pmain>.sheethead>.grow{min-width:min(100%,460px)}
+
+/* las cinco actividades: se elige una para verla y se marcan las de la clase */
+.acts5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:14px 0 6px}
+.act-card{position:relative;display:grid;gap:4px;align-content:start;text-align:left;background:var(--blanco);border:3px solid var(--marco);border-radius:var(--radio-tarjeta);padding:14px 14px 12px;box-shadow:0 var(--canto) 0 var(--marco);margin-bottom:var(--canto);transition:transform var(--t-toque) var(--empuje)}
+.act-card:hover{transform:translateY(-3px)}
+.act-card:active{transform:translateY(var(--canto));box-shadow:none}
+.act-card b{font-family:var(--fuente-titulo);font-size:1.08rem;line-height:1.2}
+.act-card[aria-pressed="true"]{border-color:var(--zona);box-shadow:0 var(--canto) 0 var(--zona-canto);background:var(--zona-suave)}
+.act-num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--zona);color:var(--papel);font-weight:800;font-size:1.05rem;flex:none}
+.act-mom{font-size:.82rem;font-weight:800;color:var(--estero-oscuro);letter-spacing:.02em}
+.act-marca{display:none;align-items:center;gap:.35em;font-size:.85rem;font-weight:800;color:var(--oliva)}
+.act-card.elegida .act-marca{display:inline-flex}
+.act-card.elegida{border-color:var(--oliva)}
+.act-card.elegida[aria-pressed="true"]{border-color:var(--zona)}
+.act-plan{font-weight:700;color:var(--tinta-suave);padding:8px 0 4px}
+.act-det{border:3px solid var(--marco);border-radius:var(--radio-tarjeta);padding:18px 20px;margin-top:12px;background:var(--blanco)}
+.act-det.elegida{border-color:var(--oliva)}
+.act-det-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.act-det-h h3{font-size:1.35rem;margin:2px 0 0}
+.act-det .dl{grid-template-columns:170px 1fr}
+.act-botones{margin-top:14px}
+.btn[aria-pressed="true"]{background:var(--oliva-suave);border-color:var(--oliva)}
+.solo-print-flex{display:none}
+
+/* probar el módulo: el juego se ve en 16:9, como en el aula */
+.visor-tabs a{gap:4px}
+.visor-marco{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 140px);border:3px solid var(--marco);border-radius:var(--radio-tarjeta);overflow:hidden;background:#2f5d50;box-shadow:0 var(--canto) 0 var(--marco)}
+.visor-marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.visor-marco:fullscreen{max-height:none;border:0;border-radius:0}
+.visor-info .dl{margin:0}
+
+/* aprendizajes en acción: buscador y vista por módulo */
+.vbuscar{display:grid;gap:6px;max-width:560px}
+.vbuscar label{font-weight:800}
+.vbuscar .psearch{max-width:none}
+.chip.verbo.apagado{opacity:.3}
+.verbo-res{align-items:start}
+.verbo-res .ic{align-self:start}
+.verbo-res h3{margin-top:4px}
+.verbo-res h3 small{font-family:var(--fuente-texto);font-size:.9rem;font-weight:700}
+.modulo-verbos{display:grid;gap:12px}
+.modulo-verbos h2{font-size:1.4rem}
+
+/* estar cerca */
+.tarj-idea{color:var(--tinta-suave);font-size:1.08rem;max-width:70ch}
+
+@media (max-width:700px){
+  .act-det .dl{grid-template-columns:1fr}
+  .act-det-h h3{font-size:1.2rem}
+}
+@media print{
+  .ficha .act-det[hidden]{display:block!important}
+  .ficha .fsec{break-inside:auto}
+  .ficha .momento,.ficha .fsec>h2,.ficha h3,.ficha dt{break-after:avoid}
+  .ficha .verbo-ficha,.ficha .errbox,.ficha tr{break-inside:avoid}
+  body.imprimir-solapa .ficha .tpanel[hidden]{display:none!important}
+  .act-det{break-inside:avoid;border:1pt solid #999;padding:10pt;margin-top:8pt}
+  .act-det.elegida .solo-print-flex{display:inline-flex}
+  .act-plan{color:#000}
+  .decir{border-left:3pt solid #999;background:none;padding:2pt 8pt}
+  .tab-num{display:none}
+  .visor-marco{display:none}
+}
+
+/* guía docente: las dos maneras de empezar y los materiales para imprimir */
+.opciones-inicio{align-items:stretch}
+.opcion{position:relative;display:grid;gap:8px;align-content:start;border:3px solid var(--marco);border-radius:var(--radio-tarjeta);padding:16px 18px 18px;background:var(--papel)}
+.opcion h3{margin:0 0 0 44px;font-size:1.2rem}
+.opcion>.ayuda{margin-left:44px;margin-top:-6px}
+.opcion-letra{position:absolute;left:16px;top:14px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--zona);color:var(--papel);font-family:var(--fuente-titulo);font-weight:800;font-size:1.15rem}
+.opcion .linkcard{grid-template-columns:auto 1fr;margin-top:4px}
+.opcion .linkcard .btn{grid-column:1/-1;justify-self:start}
+.imprimibles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:12px 0}
+.imprimibles figure{margin:0;display:grid;justify-items:center;gap:6px;text-align:center;border:3px solid var(--barro);border-radius:var(--radio-tarjeta);background:var(--papel);padding:14px 10px}
+.imprimibles img{height:72px;width:auto}
+.imprimibles figcaption{font-size:.9rem;color:var(--tinta-suave)}
+.imprimibles figcaption b{display:block;font-family:var(--fuente-titulo);font-size:1.05rem;color:var(--tinta)}
+.imp-num{display:grid;place-items:center;height:72px;font-family:var(--fuente-titulo);font-weight:800;font-size:3.2rem;line-height:1;color:var(--tinta)}
+
+/* =========================================================
+   Fase B (auditoría M1): en un celular apaisado (poca altura) la barra fija de
+   Proyectar y Acompañar ocupaba un tercio de la pantalla. Bajo 500 px de alto
+   queda en una sola fila compacta y deja de ser fija: se va con el desplazamiento.
+   Lo mismo para la barra de los chicos y el pie del narrador.
+   ========================================================= */
+@media (orientation:landscape) and (max-height:500px){
+  .znav{position:relative;flex-wrap:nowrap;gap:8px 10px;padding:6px 12px;padding-top:8px;box-shadow:inset 0 4px 0 var(--zona)}
+  .znav .marca{transform:scale(.8);transform-origin:left center}
+  .znav-zona{display:none}
+  .ztabs a{min-height:40px;padding:0 10px}
+  .psearch{min-width:160px}
+  .kbar:not(.kmod-html .kbar){position:relative}
+  .narr{position:relative}
+  .visor-marco{max-height:calc(100dvh - 24px)}
+}
+
+/* tanda 2 · R19: banner del módulo arriba de la guía docente y del visor */
+.banner-mod{display:block;margin:4px 0 14px}.banner-mod img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:18px}
+@media print{.banner-mod{display:none}}

@@ -128,7 +128,7 @@ STN['f-dado'] = (ctx, root) => {
     r=i; n=null; k=0; lastDrop=-1; pair=false; checked=false; rolling=false; extra=false;
     $('#roll',root).hidden=false; $('#roll',root).disabled=false; $('#go',root).hidden=true; $('#ok',root).hidden=true;
     $('#cesta',root).classList.remove('ok'); rounds(); drawAll();
-    ctx.say(i===0 ? 'Soy Tataendy. Tiro el dado y el árbol deja caer un fruto por cada puntito. ¡Mirá!' : 'Ahora te toca a vos. Tirá el dado y llená la cesta con tantos frutos como puntitos.');
+    ctx.say(i===0 ? 'Soy Tatarendy. Tiro el dado y el árbol deja caer un fruto por cada puntito. ¡Mirá!' : 'Ahora te toca a vos. Tirá el dado y llená la cesta con tantos frutos como puntitos.');
   }
   $('#roll',root).onclick = () => {
     if(rolling||n!==null) return;
@@ -178,21 +178,21 @@ STN['f-comparar'] = (ctx, root) => {
     <div class="duo" id="duo"></div>
     <div class="tools"><button class="btn btn-big" id="fila">Ponerlos en fila</button><button class="btn btn-primary btn-big" id="nr" hidden>Otra pregunta</button></div>
     <div class="answers">
-      <button class="ans" data-a="a">${AV_GUACA} Tataendy</button>
+      <button class="ans" data-a="a">${AV_GUACA} Tatarendy</button>
       <button class="ans" data-a="b">${AV_KAPI} Kapi</button>
       <button class="ans" data-a="i">Tienen igual</button></div>`;
   function draw(){
     const R=RS[r];
     $('#q',root).textContent = R.q;
     $('#duo',root).innerHTML = aligned
-      ? `<div style="grid-column:1/-1">${alignHTML(R.a,R.b)}<p style="text-align:center;margin-top:6px;font-weight:700;color:#0b3d38">Arriba: Tataendy · Abajo: Kapi</p></div>`
-      : `<div class="pile"><span class="lbl">Tataendy</span>${pileHTML(R.a, r*3+1)}</div><div class="pile"><span class="lbl">Kapi</span>${pileHTML(R.b, r*3+2)}</div>`;
+      ? `<div style="grid-column:1/-1">${alignHTML(R.a,R.b)}<p style="text-align:center;margin-top:6px;font-weight:700;color:#0b3d38">Arriba: Tatarendy · Abajo: Kapi</p></div>`
+      : `<div class="pile"><span class="lbl">Tatarendy</span>${pileHTML(R.a, r*3+1)}</div><div class="pile"><span class="lbl">Kapi</span>${pileHTML(R.b, r*3+2)}</div>`;
     $('#fila',root).textContent = aligned ? 'Volver a como estaban' : 'Ponerlos en fila';
   }
   function start(i){
     r=i; aligned=false; answered=false; $('#nr',root).hidden=true; $('#fila',root).hidden=false;
     $$('.ans',root).forEach(b=>b.classList.remove('good','bad')); draw();
-    ctx.say(i===0 ? 'Tataendy y Kapi juntaron frutos. Mirá bien cada cesta y contestá.' : 'Otra vez. Mirá bien y contestá.');
+    ctx.say(i===0 ? 'Tatarendy y Kapi juntaron frutos. Mirá bien cada cesta y contestá.' : 'Otra vez. Mirá bien y contestá.');
   }
   $('#fila',root).onclick = () => { aligned=!aligned; draw(); if(aligned) ctx.say('Uno debajo del otro se ve mejor. Fijate si a alguien le sobra un fruto.'); };
   $$('.ans',root).forEach(b=>b.onclick=()=>{
@@ -312,12 +312,12 @@ STN['f-cuaderno'] = (ctx, root) => {
       <button class="marker" data-t="p3" aria-pressed="false"><span class="mk p3" style="animation:none;margin:0"></span> Puntitos</button></div>
     <div class="tools"><button class="btn btn-sun btn-big" id="add">Anotar</button><button class="btn btn-big" id="undo">Borrar</button><button class="btn btn-primary btn-big" id="ok">¡Listo!</button><button class="btn btn-primary btn-big" id="nr" hidden>Otra vez</button></div></div>`;
   function draw(){
-    $('#pl',root).innerHTML = `<span class="lbl">Frutos de Tataendy</span>${pileHTML(TG[r], 40+r)}`;
+    $('#pl',root).innerHTML = `<span class="lbl">Frutos de Tatarendy</span>${pileHTML(TG[r], 40+r)}`;
     $('#book',root).innerHTML = marks.map(m=>`<span class="mk ${m}"></span>`).join('');
     $$('.marker',root).forEach(b=>b.setAttribute('aria-pressed', b.dataset.t===type));
   }
   function start(i){ r=i; marks=[]; won=false; $('#nr',root).hidden=true; $('#ok',root).hidden=false; draw();
-    ctx.say(i===0?'Tataendy quiere acordarse de cuántos frutos juntó. Anotá una marca por cada fruto. Elegí cómo anotar.':'Ahora hay otra cesta. Anotá de nuevo, como más te guste.'); }
+    ctx.say(i===0?'Tatarendy quiere acordarse de cuántos frutos juntó. Anotá una marca por cada fruto. Elegí cómo anotar.':'Ahora hay otra cesta. Anotá de nuevo, como más te guste.'); }
   $$('.marker',root).forEach(b=>b.onclick=()=>{ type=b.dataset.t; draw(); });
   $('#add',root).onclick = () => { if(won||marks.length>=12) return; marks.push(type==='p1'?'':type); draw(); };
   $('#undo',root).onclick = () => { if(won) return; marks.pop(); draw(); };

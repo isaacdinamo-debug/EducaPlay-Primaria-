@@ -1,0 +1,58 @@
+[
+ {
+  "archivo": "B-dia-h.avif",
+  "bytes": 8264,
+  "tope": 8624,
+  "calidad": 39,
+  "actual": "fondo-dia-h.avif"
+ },
+ {
+  "archivo": "B-dia-h.webp",
+  "bytes": 19060,
+  "tope": 20342,
+  "calidad": 78,
+  "actual": "fondo-dia-h.webp"
+ },
+ {
+  "archivo": "B-dia-v.avif",
+  "bytes": 7256,
+  "tope": 7481,
+  "calidad": 51,
+  "actual": "fondo-dia-v.avif"
+ },
+ {
+  "archivo": "B-dia-v.webp",
+  "bytes": 17076,
+  "tope": 20878,
+  "calidad": 87,
+  "actual": "fondo-dia-v.webp"
+ },
+ {
+  "archivo": "B-ocaso-h.avif",
+  "bytes": 10427,
+  "tope": 10463,
+  "calidad": 42,
+  "actual": "fondo-ocaso-h.avif"
+ },
+ {
+  "archivo": "B-ocaso-h.webp",
+  "bytes": 23590,
+  "tope": 26034,
+  "calidad": 81,
+  "actual": "fondo-ocaso-h.webp"
+ },
+ {
+  "archivo": "B-ocaso-v.avif",
+  "bytes": 8613,
+  "tope": 8852,
+  "calidad": 51,
+  "actual": "fondo-ocaso-v.avif"
+ },
+ {
+  "archivo": "B-ocaso-v.webp",
+  "bytes": 21746,
+  "tope": 24106,
+  "calidad": 87,
+  "actual": "fondo-ocaso-v.webp"
+ }
+]

@@ -75,5 +75,33 @@
     "variant": "elevenlabs",
     "voice_type": "preset",
     "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "narrador": {
+    "voice_name": "Isabella",
+    "voice_id": "80924413-1ea8-4e64-9719-e00b86796f05",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de referencia del enunciador; se reemplaza por grabación con voz regional"
+  },
+  "narrador-juego": {
+    "voice_name": "clon de la voz del juego 1G-M01 (Narrador)",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/narrador.wav",
+    "audio_reference": "c1d66fdc-9ee3-4905-b87c-46a934cbaf2e",
+    "estado_editorial": "voz provisoria elegida por Isaac el 2026-11-30: clona con Seed Audio 1.5 la voz del juego de los docentes (Fish Audio) a partir de sus propios audios; se reemplaza por grabación de locutor"
+  },
+  "kapi-juego": {
+    "voice_name": "clon de la voz del juego 1G-M01 (Kapi)",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "audio_reference": "ce433411-1e8a-4531-8cba-bc3ce0132347",
+    "estado_editorial": "voz provisoria elegida por Isaac el 2026-11-30: clona con Seed Audio 1.5 la voz del juego de los docentes (Fish Audio) a partir de sus propios audios; se reemplaza por grabación de locutor"
+  },
+  "guacamayo-juego": {
+    "voice_name": "clon de la voz del juego 1G-M01 (Tatarendy)",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/guacamayo.wav",
+    "audio_reference": "199a2279-566d-4656-a5cb-ff6cc0808444",
+    "estado_editorial": "voz provisoria elegida por Isaac el 2026-11-30: clona con Seed Audio 1.5 la voz del juego de los docentes (Fish Audio) a partir de sus propios audios; se reemplaza por grabación de locutor"
   }
 }

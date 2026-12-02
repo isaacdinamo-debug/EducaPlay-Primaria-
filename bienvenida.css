@@ -3,11 +3,14 @@
 .intro.intro-ibera{height:100svh;min-height:660px;background:#fcf4e1;isolation:isolate}
 .bienvenida-paisaje{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .bienvenida-paisaje img{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
-.intro-ibera .intro-inst{position:absolute;inset:0 0 auto;z-index:4;justify-content:center;padding:14px 20px;gap:8px 18px}
+.intro-ibera .intro-inst{position:absolute;inset:0 0 auto;z-index:4;justify-content:flex-start;padding:14px 20px;gap:8px 18px}
+.intro-gob{display:block;width:clamp(190px,19vw,270px);background:transparent}
+.intro-gob img{display:block;width:100%;height:auto}
 .intro-ibera .pie-logo{font-size:10px;letter-spacing:.055em;border:0;padding:0;color:#72513b}
 .intro-ibera .intro-c{display:block;flex:1;margin:0;padding:0;min-height:0;width:100%}
 .bienvenida-cabecera{position:absolute;top:7.5%;left:50%;transform:translateX(-50%);width:42%;max-width:560px;display:flex;flex-direction:column;align-items:center;z-index:3}
 .intro-ibera .intro-marca{display:flex;flex-direction:column;align-items:center;width:100%;margin:0}
+.intro-logo{display:block;width:100%}
 .intro-ibera .intro-wm{width:100%;height:auto;max-width:none;animation:none}
 .intro-ibera .intro-prim{width:50%;margin-top:14px}
 .intro-ibera .intro-primaria{width:100%;height:auto;rotate:-5deg;animation:none}
@@ -42,7 +45,8 @@
 @media(max-aspect-ratio:4/5){
  .intro.intro-ibera{height:100svh;min-height:800px}
  .bienvenida-paisaje img{object-fit:cover;object-position:center 35%}
- .intro-ibera .intro-inst{gap:4px;flex-direction:column;align-items:center;padding-top:10px}
+ .intro-ibera .intro-inst{gap:4px;align-items:flex-start;padding-top:10px}
+ .intro-gob{width:72px}
  .intro-ibera .pie-logo{font-size:8px}
  .bienvenida-cabecera{top:8%;width:78%;max-width:440px}
  .intro-ibera .intro-prim{width:53%;margin-top:12px}
@@ -80,6 +84,7 @@
 .bienvenida-voz:empty{display:none}
 /* En móvil los controles ocupan dos filas sobre la marca. */
 @media(max-width:700px){.intro-ibera .bienvenida-cabecera{top:18%}.bienvenida-voz{font-size:12px;max-width:30ch}}
+@media(max-width:700px){.intro-ibera .intro-inst .voz-controles{position:absolute;right:8px;top:8px;width:calc(100% - 96px);max-width:210px;justify-content:flex-end}}
 @media(max-width:700px) and (max-aspect-ratio:4/5){
  .intro-ibera .bienvenida-cabecera{top:114px;width:72%}
  .intro-ibera .intro-prim{width:40%;margin-top:6px}
@@ -87,3 +92,14 @@
  .intro-ibera .bienvenida-voz{font-size:12px;line-height:1.25;margin-top:8px;padding:6px;max-width:100%}
  .amigo-guacamayo{left:20%;bottom:43%;height:13%;width:30%}
 }
+
+/* Los personajes se presentan al tocarlos: el rótulo se resalta en rojo de
+   ceibo (moodboard validado) mientras dicen su nombre. */
+.amigo-toque{position:absolute;inset:0;pointer-events:auto;background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.amigo-toque:focus-visible{outline:4px solid #A3262A;outline-offset:4px}
+.bienvenida-amigo figcaption{transition:transform .25s var(--empuje),background-color .2s,color .2s;border-radius:99px;padding:0 .5em}
+.bienvenida-amigo.presenta figcaption{background:#A3262A;color:#F5EEDC;transform:scale(1.22)}
+.bienvenida-amigo.presenta .bienvenida-figura{animation:amigo-saluda .7s var(--empuje)}
+.amigo-guacamayo.presenta .bienvenida-figura{animation:amigo-saluda .7s var(--empuje),tataendy-planea 9s ease-in-out infinite}
+@keyframes amigo-saluda{0%,100%{transform:translateY(0)}40%{transform:translateY(-8%) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.bienvenida-amigo.presenta .bienvenida-figura{animation:none}.bienvenida-amigo figcaption{transition:none}}

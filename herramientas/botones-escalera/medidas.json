@@ -1,0 +1,74 @@
+{
+ "antes 390x844": {
+  "kapiAireSobreEscalon": 0,
+  "rotulosCortados": [],
+  "anchoEscalones": [
+   58,
+   58,
+   58,
+   58,
+   58
+  ],
+  "desborde": false
+ },
+ "antes 844x390": {
+  "kapiAireSobreEscalon": 0,
+  "rotulosCortados": [],
+  "anchoEscalones": [
+   134,
+   134,
+   134,
+   134,
+   134
+  ],
+  "desborde": false
+ },
+ "E1 390x844": {
+  "kapiAireSobreEscalon": -3,
+  "rotulosCortados": [],
+  "anchoEscalones": [
+   61,
+   61,
+   61,
+   61,
+   61
+  ],
+  "desborde": false
+ },
+ "E1 844x390": {
+  "kapiAireSobreEscalon": -3,
+  "rotulosCortados": [],
+  "anchoEscalones": [
+   136,
+   136,
+   136,
+   136,
+   136
+  ],
+  "desborde": false
+ },
+ "E2 390x844": {
+  "kapiAireSobreEscalon": -3,
+  "rotulosCortados": [],
+  "anchoEscalones": [
+   61,
+   61,
+   61,
+   61,
+   61
+  ],
+  "desborde": false
+ },
+ "E2 844x390": {
+  "kapiAireSobreEscalon": -3,
+  "rotulosCortados": [],
+  "anchoEscalones": [
+   136,
+   136,
+   136,
+   136,
+   136
+  ],
+  "desborde": false
+ }
+}

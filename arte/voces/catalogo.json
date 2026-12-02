@@ -12,16 +12,9 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "00f1b0664a1c7994",
+    "id": "c5c8871dd97059cf",
     "personaje": "guacamayo",
-    "texto": "Soy Tataendy. Tiro el dado y el árbol deja caer un fruto por cada puntito. ¡Mirá!",
-    "job_id": "91561eac-df43-4510-9889-436acbc68495",
-    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/00f1b0664a1c7994.mp3",
-    "duration": 5.68,
-    "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "texto": "Soy Tatarendy. Tiro el dado y el árbol deja caer un fruto por cada puntito. ¡Mirá!"
   },
   {
     "id": "a6b16d5009fad375",
@@ -108,16 +101,9 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "00cdd4b1ee034ca1",
+    "id": "4a04a6b968874a94",
     "personaje": "guacamayo",
-    "texto": "Tataendy y Kapi juntaron frutos. Mirá bien cada cesta y contestá.",
-    "job_id": "c7e9d11b-2c76-4a67-a818-298987914290",
-    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/00cdd4b1ee034ca1.mp3",
-    "duration": 4.72,
-    "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "texto": "Tatarendy y Kapi juntaron frutos. Mirá bien cada cesta y contestá."
   },
   {
     "id": "6d48fbdb5091388f",
@@ -336,16 +322,9 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "8767f71780175b0f",
+    "id": "1f53cb17682ecb42",
     "personaje": "guacamayo",
-    "texto": "Tataendy quiere acordarse de cuántos frutos juntó. Anotá una marca por cada fruto. Elegí cómo anotar.",
-    "job_id": "f6dd73dc-3d78-46b5-94a7-92109a4b63b5",
-    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/8767f71780175b0f.mp3",
-    "duration": 7.84,
-    "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "texto": "Tatarendy quiere acordarse de cuántos frutos juntó. Anotá una marca por cada fruto. Elegí cómo anotar."
   },
   {
     "id": "51bea726f4ee4c26",
@@ -1200,28 +1179,14 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "5cbb147701636d3f",
+    "id": "7e691560ae0e388a",
     "personaje": "guacamayo",
-    "texto": "Un abrazo, Tataendy.",
-    "job_id": "83c5cc1a-ff4b-42db-ba17-49e70b460b77",
-    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/5cbb147701636d3f.mp3",
-    "duration": 1.2,
-    "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "texto": "Un abrazo, Tatarendy."
   },
   {
-    "id": "3aa0d1d204d42def",
+    "id": "c2e6ab2a641f3a60",
     "personaje": "guacamayo",
-    "texto": "Un abrazo, Tataendy. … ¿Y después?",
-    "job_id": "3049721e-7622-4dfe-8d11-9692c0efa957",
-    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/3aa0d1d204d42def.mp3",
-    "duration": 3.68,
-    "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "texto": "Un abrazo, Tatarendy. … ¿Y después?"
   },
   {
     "id": "5a67ded7d07d7d69",
@@ -1632,16 +1597,16 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "6d9e26d611898da7",
+    "id": "6c46d34f02ea26bf",
     "personaje": "garza",
-    "texto": "Soy Yrupé. ¡Vamos a explorar juntos!",
-    "job_id": "f9bdb28d-f887-43e1-ad34-903bf01f454d",
-    "voice_id": "023ebf5e-1970-40d8-825c-a5ef6a1dd4ff",
-    "variant": "elevenlabs",
+    "texto": "Soy Yrupe. ¡Vamos a explorar juntos!",
     "src": "arte/voces/6d9e26d611898da7.mp3",
     "duration": 4.56,
-    "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "status": "reused",
+    "zona": "portada",
+    "reusado_de": "6d9e26d611898da7",
+    "texto_locucion": "Soy Yrupé. ¡Vamos a explorar juntos!",
+    "qa": "Reusa la grabación del demo de los docentes («Soy Yrupé.»): misma voz y mismo texto, con tilde."
   },
   {
     "id": "4cd122aca3ea93e5",
@@ -1689,7 +1654,8 @@
     "src": "arte/voces/d419929559a70edd.mp3",
     "duration": 2.56,
     "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación",
+    "zona": "portada"
   },
   {
     "id": "14e1d2f064921e77",
@@ -1740,7 +1706,8 @@
     "src": "arte/voces/2a7a1987d79880ff.mp3",
     "duration": 3.6,
     "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación",
+    "zona": "portada"
   },
   {
     "id": "ff1f720d025fd255",
@@ -1788,15 +1755,18 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "8f5fd6dc67e55fbc",
+    "id": "d8231608b67172b7",
     "personaje": "guacamayo",
-    "texto": "Soy Tataendy. ¡Vamos a explorar juntos!",
-    "job_id": "7da0da26-6ef7-40cd-aef0-253f57aeaa52",
-    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/8f5fd6dc67e55fbc.mp3",
-    "duration": 2.96,
+    "texto": "Soy Tatarendy. ¡Vamos a explorar juntos!",
+    "zona": "portada",
+    "voz": "guacamayo-juego",
+    "job_id": "56d3e132-50cf-46f4-ac3e-bbec1c61c766",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/guacamayo.wav",
+    "src": "arte/voces/d8231608b67172b7.mp3",
+    "duration": 2.889,
     "status": "generated",
+    "generado_en": "2026-11-30",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
@@ -1845,7 +1815,8 @@
     "src": "arte/voces/94af1de3f8614a65.mp3",
     "duration": 3.12,
     "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación",
+    "zona": "portada"
   },
   {
     "id": "e45217507bb5787c",
@@ -1893,7 +1864,8 @@
     "src": "arte/voces/469b0f7dbdc9ce99.mp3",
     "duration": 3.28,
     "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación",
+    "zona": "portada"
   },
   {
     "id": "c3dfb76838f30160",
@@ -2007,48 +1979,50 @@
     "id": "e3b042f338cb9ac6",
     "personaje": "kapi",
     "texto": "¡Hola! Soy Kapi. Tocá Comenzar para entrar a Educa Primaria. Podés silenciar la voz cuando quieras.",
-    "job_id": "828841f1-5e03-4d1c-bed0-0a4310162742",
-    "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
-    "variant": "elevenlabs",
+    "zona": "portada",
+    "voz": "kapi-juego",
+    "descartado": {
+      "archivo": "herramientas/voces/descartadas/e3b042f338cb9ac6.mp3",
+      "voz": "Leo (elenco Higgsfield)",
+      "motivo": "Kapi pasa a la voz del juego (decisión de Isaac, 2026-11-30)"
+    },
+    "job_id": "fe20062d-70a8-41ea-9dc6-13b695b9f1b0",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
     "src": "arte/voces/e3b042f338cb9ac6.mp3",
-    "duration": 6.64,
+    "duration": 8.681,
     "status": "generated",
+    "generado_en": "2026-11-30",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "197f6784e8eac45e",
+    "id": "6fe08e3bb69d55ba",
     "personaje": "kapi",
-    "texto": "Para jugar, elegí Descubrir. Proyectar es para docentes y Acompañar es para las familias.",
-    "job_id": "36155fd1-f987-4f9d-8218-4a2606d219d8",
-    "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/197f6784e8eac45e.mp3",
-    "duration": 6.4,
+    "texto": "¿Cómo querés entrar hoy? Si venís a jugar, tocá Descubrir.",
+    "zona": "inicio",
+    "voz": "kapi-juego",
+    "job_id": "3e480a56-3182-4fc9-ba77-e84eb1c4418d",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/6fe08e3bb69d55ba.mp3",
+    "duration": 4.336,
     "status": "generated",
+    "generado_en": "2026-11-30",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "8ba7445af7e0340a",
+    "id": "c79038219ab550cc",
     "personaje": "kapi",
-    "texto": "¿Quién sos hoy? Elegí un compañero para tu cuaderno. Podés cambiarlo después.",
-    "job_id": "e1c7a0f9-61d8-45ae-b7ea-7dd14b1f70c5",
-    "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/8ba7445af7e0340a.mp3",
-    "duration": 5.2,
+    "texto": "¿Quién sos hoy? Elegí un compañero para explorar. Podés cambiarlo después.",
+    "zona": "descubrir",
+    "voz": "kapi-juego",
+    "job_id": "29353d32-f5ac-4955-9470-b5786c1d96cc",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/c79038219ab550cc.mp3",
+    "duration": 5.677,
     "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
-  },
-  {
-    "id": "81b83360a5cd7544",
-    "personaje": "kapi",
-    "texto": "Elegí tu mundo. Podés entrar al Mundo de Kapi o al Río de Tataendy.",
-    "job_id": "77bcf9e3-cab3-4c11-a8d6-e6b1bfcebfb3",
-    "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/81b83360a5cd7544.mp3",
-    "duration": 4.64,
-    "status": "generated",
+    "generado_en": "2026-11-30",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
@@ -2064,15 +2038,18 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "69dfd2b5f3fe0044",
+    "id": "edfabbe4a8ec9aa8",
     "personaje": "kapi",
-    "texto": "¿Quién sos hoy? Tocá un dibujo para tu cuaderno de campo.",
-    "job_id": "2161f1a1-f8d2-42df-9f35-7b5559ec8a6a",
-    "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/69dfd2b5f3fe0044.mp3",
-    "duration": 3.52,
+    "texto": "¿Quién sos hoy? Tocá un dibujo para elegir a tu compañero.",
+    "zona": "descubrir",
+    "voz": "kapi-juego",
+    "job_id": "cf5731c6-1d92-4ce9-9082-9bf4217fc44e",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/edfabbe4a8ec9aa8.mp3",
+    "duration": 4.111,
     "status": "generated",
+    "generado_en": "2026-11-30",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
@@ -2220,28 +2197,14 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "73f4216a6711f5f2",
+    "id": "87f6b1e9320d6ba8",
     "personaje": "guacamayo",
-    "texto": "Tataendy necesita llevar una carta hasta la feria. Hay dos caminos para llegar: ¡podés elegir por dónde ir!",
-    "job_id": "478bc500-0822-4284-b8f9-e9c95ea4e5f8",
-    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/73f4216a6711f5f2.mp3",
-    "duration": 7.04,
-    "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "texto": "Tatarendy necesita llevar una carta hasta la feria. Hay dos caminos para llegar: ¡podés elegir por dónde ir!"
   },
   {
-    "id": "182c4b8f2057ef1a",
+    "id": "97707b9e575994fe",
     "personaje": "guacamayo",
-    "texto": "Tataendy necesita llevar una carta hasta la feria. Hay dos caminos para llegar: ¡podés elegir por dónde ir! Tocá un lugar del mapa para conocer su aventura.",
-    "job_id": "520d78d9-f667-481d-8bdb-3858b8baf7d4",
-    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
-    "variant": "elevenlabs",
-    "src": "arte/voces/182c4b8f2057ef1a.mp3",
-    "duration": 9.68,
-    "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "texto": "Tatarendy necesita llevar una carta hasta la feria. Hay dos caminos para llegar: ¡podés elegir por dónde ir! Tocá un lugar del mapa para conocer su aventura."
   },
   {
     "id": "cc32cb2826bbb7a1",
@@ -2352,6 +2315,1101 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
+    "id": "fd90000abcf25b74",
+    "personaje": "arandu",
+    "texto": "Soy Arandu. ¡Vamos a explorar juntos!",
+    "zona": "portada",
+    "job_id": "270615e7-a090-4a7c-9f00-02f79adcff79",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "variant": "elevenlabs",
+    "src": "arte/voces/fd90000abcf25b74.mp3",
+    "duration": 2.88,
+    "status": "generated",
+    "generado_en": "2026-11-30",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "12e0413c0b68576f",
+    "personaje": "kapi",
+    "texto": "Soy Kapi. ¡Vamos a explorar juntos!",
+    "zona": "portada",
+    "voz": "kapi-juego",
+    "job_id": "aa12b907-2779-4d02-a469-b644602b956a",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/12e0413c0b68576f.mp3",
+    "duration": 2.61,
+    "status": "generated",
+    "generado_en": "2026-11-30",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "b102a7fe0ce1ae0a",
+    "personaje": "narrador",
+    "texto": "Kapi sale a pasear por los Esteros del Iberá; a él le encanta explorar nuevos lugares, pero a veces se distrae y se pierde, por eso siempre lleva en su morral un mapa que lo ayuda a regresar a casa."
+  },
+  {
+    "id": "aeb1c88c95fcca54",
+    "personaje": "narrador",
+    "texto": "Una mañana, Kapi camina tranquilamente con su morral al hombro. Lleva todo lo necesario para su aventura y, sobre todo, algo muy importante: ¡su mapa para volver a casa! De pronto…"
+  },
+  {
+    "id": "7ff274df51248bd4",
+    "personaje": "kapi",
+    "texto": "¿Eh? ¿Qué es eso?"
+  },
+  {
+    "id": "6e4c43b6403bebf9",
+    "personaje": "narrador",
+    "texto": "Algo brillante llama su atención entre los arbustos. Kapi deja su morral colgado en una rama y se acerca para mirar mejor. Pero mientras Kapi investiga aquel misterioso brillo, el viento comienza a soplar cada vez más fuerte. ¡El viento desprende el morral de la rama y se lo lleva!"
+  },
+  {
+    "id": "53622f2e26a663a0",
+    "personaje": "kapi",
+    "texto": "¡¿Y mi morral?!"
+  },
+  {
+    "id": "6ff724c66a1e1d1d",
+    "personaje": "narrador",
+    "texto": "El morral desaparece entre los juncos. En ese momento, Tatarendy, el guacamayo rojo, que vuela por encima de los esteros, escucha el grito de Kapi y baja rápidamente para ayudarlo."
+  },
+  {
+    "id": "b0a22b9eb9aeeda2",
+    "personaje": "guacamayo",
+    "texto": "¿Qué pasó, Kapi?"
+  },
+  {
+    "id": "2fe506e370715845",
+    "personaje": "kapi",
+    "texto": "¡El viento se llevó mi morral! Y adentro está mi mapa. ¡Necesito encontrarlo para no perderme!"
+  },
+  {
+    "id": "594e06e63dc4d980",
+    "personaje": "guacamayo",
+    "texto": "Tranquilo, Kapi. Desde acá arriba puedo ver mucho mejor. Vamos a buscarlo juntos."
+  },
+  {
+    "id": "cb04d5c68b0643ec",
+    "personaje": "guacamayo",
+    "texto": "¡Kapi! ¡Desde acá arriba veo varias cosas que pueden confundirse con tu morral!"
+  },
+  {
+    "id": "344dbeb041ee0da1",
+    "personaje": "narrador",
+    "texto": "Escuchá muy bien las pistas y observá las diferentes opciones para descubrir dónde está el morral de Kapi."
+  },
+  {
+    "id": "c4b676aad6b0bb5a",
+    "personaje": "kapi",
+    "texto": "¡Lo encontramos! Seguiste muy bien las pistas y nos ayudaste con el morral."
+  },
+  {
+    "id": "865288c64a4ae613",
+    "personaje": "narrador",
+    "texto": "Pero al abrirlo, Kapi descubre que adentro ¡ya no está el mapa!"
+  },
+  {
+    "id": "86871c013b7b330f",
+    "personaje": "kapi",
+    "texto": "Pero… el mapa no está."
+  },
+  {
+    "id": "9088670fb86ce862",
+    "personaje": "guacamayo",
+    "texto": "Esperá, Kapi… hay una huella cerca del morral."
+  },
+  {
+    "id": "425fbaf676d1b6e2",
+    "personaje": "narrador",
+    "texto": "Una nueva pista espera."
+  },
+  {
+    "id": "64a3cb787891d1c0",
+    "personaje": "guacamayo",
+    "texto": "Esperá, Kapi… hay algo más. ¡Mirá! Hay una huella cerca del morral."
+  },
+  {
+    "id": "c273a5e7c0765179",
+    "personaje": "narrador",
+    "texto": "Tenemos que descubrir de qué animal es. Observemos con atención."
+  },
+  {
+    "id": "b3ee474a392e1c4d",
+    "personaje": "kapi",
+    "texto": "Es una huella más grande que la mía y tiene uñas o pezuñas."
+  },
+  {
+    "id": "194cfab14142ba06",
+    "personaje": "guacamayo",
+    "texto": "Veo dos marcas grandes, como dos gotas grandes de agua que se juntan un poco en las puntas."
+  },
+  {
+    "id": "ca7575d923894554",
+    "personaje": "guacamayo",
+    "texto": "Vamos a comparar sus huellas con las que encontramos al lado del morral, ¿te acordás cómo eran, Kapi?"
+  },
+  {
+    "id": "ee7bd092d57d1404",
+    "personaje": "narrador",
+    "texto": "Observá la huella que encontraron. Comparala con las cinco opciones. ¿Cuál coincide?"
+  },
+  {
+    "id": "090dcddcb763add7",
+    "personaje": "arandu",
+    "texto": "Observen bien. Miren la forma, el tamaño y la profundidad de la huella."
+  },
+  {
+    "id": "0aa92b3e945215fa",
+    "personaje": "guacamayo",
+    "texto": "¡Coincide! La forma y el tamaño nos dieron una pista."
+  },
+  {
+    "id": "e66cdc16ff3ce006",
+    "personaje": "narrador",
+    "texto": "Las huellas nos llevaron hasta acá."
+  },
+  {
+    "id": "1fcbe1dd4ab30205",
+    "personaje": "yvoty",
+    "texto": "Yo no vi ningún mapa, pero puedo ayudarlos a seguir buscando."
+  },
+  {
+    "id": "099465eea1ea769d",
+    "personaje": "kapi",
+    "texto": "Las huellas nos trajeron hasta acá. ¡Son tus huellas, Yvoty!"
+  },
+  {
+    "id": "803c9baf1b6ac819",
+    "personaje": "yvoty",
+    "texto": "Sí, son mis huellas, pero yo no vi ningún mapa."
+  },
+  {
+    "id": "a12dbea08b675308",
+    "personaje": "yvoty",
+    "texto": "Cuando el viento lleva un papel puede terminar en el agua, pero lo más seguro es que quede enganchado en alguna rama de un árbol muy alto."
+  },
+  {
+    "id": "d3e8f3b73e1dc6e3",
+    "personaje": "yvoty",
+    "texto": "Ahora les voy a dar otras pistas. Si descubren cuál es la más completa, podrán continuar la búsqueda del mapa."
+  },
+  {
+    "id": "5cb7aaef17749d8a",
+    "personaje": "narrador",
+    "texto": "Escuchá las tres pistas. ¿Cuál nos da más información para encontrar el mapa?"
+  },
+  {
+    "id": "958624a7e19c24aa",
+    "personaje": "narrador",
+    "texto": "Pensá: ¿qué pista nos ayuda a imaginar mejor el lugar?"
+  },
+  {
+    "id": "e6a45d0f3e738cc3",
+    "personaje": "yvoty",
+    "texto": "Miren qué información nos da cada pista. Recuerden que buscamos un lugar con ramas altas."
+  },
+  {
+    "id": "cd663226ce0a1c8a",
+    "personaje": "narrador",
+    "texto": "Elegí la pista que creés que nos acerca más al mapa."
+  },
+  {
+    "id": "9cb8bd0adc55e14a",
+    "personaje": "narrador",
+    "texto": "¡Llegamos a la isla de palmeras! Pero hay tantas hojas que no podemos ver bien."
+  },
+  {
+    "id": "f58c4c68366fd078",
+    "personaje": "kapi",
+    "texto": "¡Llegamos! Pero hay tantas hojas que no puedo ver dónde está el mapa."
+  },
+  {
+    "id": "9c83afcbe2443d09",
+    "personaje": "narrador",
+    "texto": "Necesitamos pensar en las pistas que nos ayudaron a describir: esta aventura todavía no termina y las van a necesitar."
+  },
+  {
+    "id": "eba4f1d0917d826b",
+    "personaje": "guacamayo",
+    "texto": "Kapi, hagamos un descanso y pensemos. Ya seguimos muchas pistas, ¿te parece si las recordamos? Creo que las vamos a necesitar."
+  },
+  {
+    "id": "d4e097ecbf231b33",
+    "personaje": "narrador",
+    "texto": "Hagamos un alto en el camino. ¡Ya seguimos muchas pistas! Vamos a recordar qué preguntas nos ayudaron a descubrir dónde estaba el morral y qué camino seguir para encontrar el mapa."
+  },
+  {
+    "id": "728bd88b03e01164",
+    "personaje": "narrador",
+    "texto": "Tocá cada tarjeta para escuchar la pista y guardala en el morral."
+  },
+  {
+    "id": "b49384c5c3863af6",
+    "personaje": "guacamayo",
+    "texto": "Cuando describimos algo, podemos contar: cómo es, de qué color es, qué tamaño tiene, qué forma tiene, dónde está y qué partes tiene. Cuantas más pistas damos, más fácil es reconocerlo."
+  },
+  {
+    "id": "d7a955536e26a975",
+    "personaje": "guacamayo",
+    "texto": "¡Ya tenemos todo lo necesario! Ahora sí, vamos a recuperar el mapa."
+  },
+  {
+    "id": "72054b7876aa3768",
+    "personaje": "kapi",
+    "texto": "¡Todavía tenemos que encontrar el mapa que me lleve de nuevo a casa!"
+  },
+  {
+    "id": "357c66d8ef1d5724",
+    "personaje": "guacamayo",
+    "texto": "Necesitamos la ayuda de alguien experto. Yo puedo volar hasta ahí, pero mis garras y mi pico pueden romper el papel. Buscamos a alguien que pueda subir, sea rápido, se mueva por las ramas, tenga buena vista y agarre con cuidado."
+  },
+  {
+    "id": "3fc4acf8113049a0",
+    "personaje": "narrador",
+    "texto": "Necesitamos elegir quién ayuda a recuperar el mapa. Mirá bien a cada personaje. Leé las pistas y elegí el que mejor puede subir, llegar con cuidado y traer el mapa sin romperlo."
+  },
+  {
+    "id": "45b267913b818e7f",
+    "personaje": "kapi",
+    "texto": "Mirá bien a cada uno, pensá con atención y elegí al que nos puede ayudar más. ¿A quién elegís?"
+  },
+  {
+    "id": "8c44a1f32cd87be6",
+    "personaje": "kapi",
+    "texto": "¡Exacto! Yvytu es la indicada. Sube veloz, se mueve entre las ramas con destreza y puede tomar el papel con mucho cuidado. ¡Ella nos va a ayudar!"
+  },
+  {
+    "id": "8dca1f6810e85fbf",
+    "personaje": "narrador",
+    "texto": "Yvytu trepa rapidísimo, llega arriba enseguida, se mueve inquieta y por fin lo encuentra. Lo logró… pero es solo un trozo del mapa."
+  },
+  {
+    "id": "ec8cf6c1087de01f",
+    "personaje": "guacamayo",
+    "texto": "¡Yvytu llegó rapidísimo! Le costó quedarse quieta, pero lo logró. Fijate… solo es un trozo. Falta el resto."
+  },
+  {
+    "id": "616bea01a7237c0a",
+    "personaje": "caraya",
+    "texto": "¡Lo tengo! Pero… mirá, Kapi, el mapa está incompleto, solo recuperamos una parte."
+  },
+  {
+    "id": "b7edd377685ef958",
+    "personaje": "kapi",
+    "texto": "Con ayuda de Yvytu y todo lo que aprendimos a describir, recuperamos una parte. Todavía faltan otras… ¡La aventura continúa!"
+  },
+  {
+    "id": "7997aed44ea8205d",
+    "personaje": "narrador",
+    "texto": "¡Gracias por ayudarnos! Elegiste bien y eso nos permitió avanzar. Ahora sabemos: describir nos ayuda a conocer, a elegir y a cuidar. Falta encontrar el resto del mapa… y vamos a hacerlo juntos. ¡Nos vemos en la próxima aventura!"
+  },
+  {
+    "id": "fefbad99d715c9b9",
+    "personaje": "narrador",
+    "texto": "Kapi, el carpincho, está tomando sol a la orilla de la laguna con su amigo Itá, el yacaré. ¡Qué lindo día! Kapi abre su morral y saca los pedacitos de mapa que encontró. Uno por aquí… otro por allá… Los acomoda, los junta y los mira con atención. Pero… ¡oh, oh! ¡Faltan piezas!"
+  },
+  {
+    "id": "f0ca847177e3c9d0",
+    "personaje": "kapi",
+    "texto": "¡Uy! ¡Mi mapa aún está incompleto! ¿Y ahora cómo voy a encontrar el camino a casa?"
+  },
+  {
+    "id": "3f2150e5188014b1",
+    "personaje": "narrador",
+    "texto": "Kapi mira a un lado. Mira al otro. De pronto… ¡Fuuu, fuuu! Se escucha un alegre aleteo. ¡Es Tatarendy, el guacamayo rojo!"
+  },
+  {
+    "id": "ded9ebe487818df0",
+    "personaje": "guacamayo",
+    "texto": "¡Hola, Kapi! ¡Hola, Itá! ¿Qué les pasa?"
+  },
+  {
+    "id": "8e4fa1a4647b0024",
+    "personaje": "kapi",
+    "texto": "¡Es mi mapa, todavía está incompleto!"
+  },
+  {
+    "id": "a33e2f0fda922358",
+    "personaje": "narrador",
+    "texto": "Tatarendy observa los pedacitos de mapa y se queda pensando. De pronto, recuerda algo que vio desde el cielo."
+  },
+  {
+    "id": "32ebc7d7a94a55b0",
+    "personaje": "guacamayo",
+    "texto": "¡Tengo una pista! Mientras volaba sobre la laguna, vi unos brillitos cerca de la otra orilla. ¡Creo que podrían llevarnos hasta otro pedacito del mapa!"
+  },
+  {
+    "id": "9483ee19b070d114",
+    "personaje": "kapi",
+    "texto": "¿Un pedacito del mapa? ¡Quiero encontrarlo!"
+  },
+  {
+    "id": "53ef2d83368b3ca8",
+    "personaje": "narrador",
+    "texto": "Tatarendy les cuenta que, del otro lado de la laguna, hay una botella con un papel misterioso en su interior. Para llegar hasta ella, tienen que recorrer un camino de camalotes."
+  },
+  {
+    "id": "f3a336a2d31cbdea",
+    "personaje": "guacamayo",
+    "texto": "¡Entonces, tenemos una misión! ¡Vamos a descubrir qué esconde esa botella!"
+  },
+  {
+    "id": "b055ea8d8b00b10a",
+    "personaje": "narrador",
+    "texto": "Tatarendy abre sus alas con entusiasmo. Pero, antes de comenzar, observa el camino y descubre un pequeño problema."
+  },
+  {
+    "id": "1fecfe970579e07a",
+    "personaje": "guacamayo",
+    "texto": "¡Oh, oh! Para llegar hasta la otra orilla tendremos que superar algunos desafíos. ¡Necesitaremos estar muy atentos!"
+  },
+  {
+    "id": "6f17bf98ff5ca837",
+    "personaje": "narrador",
+    "texto": "Kapi mira el agua. Después mira los camalotes. Y vuelve a mirar el agua."
+  },
+  {
+    "id": "649fcef39c2a13b7",
+    "personaje": "kapi",
+    "texto": "Mmm… Yo todavía no nado muy bien. ¿Cómo vamos a llegar hasta allí?"
+  },
+  {
+    "id": "a003a467559d2741",
+    "personaje": "ita",
+    "texto": "¡Yo puedo ayudarte a cruzar, si te subís a mi lomo! Conozco muy bien esta laguna. Pero tendremos que observar las pistas y contar con mucho cuidado para encontrar el camino correcto."
+  },
+  {
+    "id": "a219adca557f3f2b",
+    "personaje": "narrador",
+    "texto": "Kapi sonríe. ¡Ya no está solo! Tatarendy puede volar y observar desde el cielo. Itá conoce muy bien la laguna. Y Kapi… ¡tiene muchas ganas de descubrir qué esconde aquella botella!"
+  },
+  {
+    "id": "b6b4a9762b2086b9",
+    "personaje": "guacamayo",
+    "texto": "¡Vamos! ¿Nos ayudan a recorrer juntos el camino de los camalotes?"
+  },
+  {
+    "id": "349ebba616305657",
+    "personaje": "narrador",
+    "texto": "¡La aventura está por comenzar! Tatarendy guiará el recorrido y, en cada parada, encontrará un nuevo desafío para resolver junto con Kapi e Itá. Y con tu ayuda, avanzarán paso a paso hacia la botella misteriosa."
+  },
+  {
+    "id": "0b867e8e6c4b0c8b",
+    "personaje": "guacamayo",
+    "texto": "¡Vamos, vamos! ¡Cada desafío resuelto nos acerca un poquito más a nuestra meta!"
+  },
+  {
+    "id": "401952c494f2898b",
+    "personaje": "narrador",
+    "texto": "¿Están listos para acompañar a Tatarendy en esta aventura por los Esteros del Iberá? ¡Observen las pistas, cuenten con atención y ayuden a nuestros amigos a cruzar la laguna! ¡A volar, Tatarendy! ¡La aventura nos espera!"
+  },
+  {
+    "id": "fbe2f1c77c61dd3c",
+    "personaje": "narrador",
+    "texto": "¡Miren! ¡Hemos llegado al primer camalote! ¿Qué pasa por aquí? Cerca de un gran camalotal hay cinco peces nadando tranquilamente. Desde otro sector de la laguna se acercan cuatro peces más, nadando juntos."
+  },
+  {
+    "id": "7275f7f9abe037d6",
+    "personaje": "kapi",
+    "texto": "Si se reúnen en un mismo lugar… ¿Cuántos peces habrá en total? Si lo averiguamos, podemos avanzar. ¿Nos ayudás a averiguarlo?"
+  },
+  {
+    "id": "a9ddf65a7bc82d8e",
+    "personaje": "guacamayo",
+    "texto": "¡Lo logramos! Mirá esa luz… es una señal, no es el pedacito del mapa, pero nos indica hacia dónde ir. ¡Seguimos la pista!"
+  },
+  {
+    "id": "b9b3110bd506fbf0",
+    "personaje": "kapi",
+    "texto": "¡Bien hecho! Cada vez estamos más cerca. Vamos, que el camino continúa."
+  },
+  {
+    "id": "335ff092d825b0c2",
+    "personaje": "guacamayo",
+    "texto": "¡Miren! Hay algo que se mueve entre las hojas. Son ranitas. Antes de que nos acerquemos, había muchas descansando aquí. Algunas se asustaron y se sumergieron. ¿Cuántas ranitas había en el camalote antes de que se asusten y salten al agua?"
+  },
+  {
+    "id": "330a189ceec7bd79",
+    "personaje": "kapi",
+    "texto": "Yo las vi descansando antes… Eran más que las que se ven ahora. Si las contamos todas, podemos saber cuántas son."
+  },
+  {
+    "id": "df873c4cae1fe541",
+    "personaje": "guacamayo",
+    "texto": "¡Muy bien! ¡Las partes juntas forman el total! Todas las ranitas están de vuelta y nos muestran el camino. ¡Seguimos avanzando!"
+  },
+  {
+    "id": "b5ff798b3a0e7dca",
+    "personaje": "narrador",
+    "texto": "Después de atravesar el camino de los camalotes, Kapi, Tatarendy e Itá continúan avanzando por la laguna. De repente, escuchan: ¡Cuac, cuac, cuac!"
+  },
+  {
+    "id": "097845f693ba8f0e",
+    "personaje": "kapi",
+    "texto": "¡Esperen! ¡Quiero saber cuántos patitos había antes de que se fueran esos siete!"
+  },
+  {
+    "id": "1f4abb1c0b601f59",
+    "personaje": "ita",
+    "texto": "Ahora solo vemos los que quedaron, pero estoy seguro de que se fueron siete patitos."
+  },
+  {
+    "id": "db3e7db6262898c5",
+    "personaje": "guacamayo",
+    "texto": "Entonces tenemos que pensar cómo averiguar cuántos había al principio."
+  },
+  {
+    "id": "f0eda1388bb92915",
+    "personaje": "kapi",
+    "texto": "Yo pensé en los siete patitos que se fueron y seguí contando los cuatro que quedaron: ocho, nueve, diez y once."
+  },
+  {
+    "id": "61b14e5eafcb75bd",
+    "personaje": "guacamayo",
+    "texto": "Si se fueron siete y quedaron cuatro, había siete patitos en total."
+  },
+  {
+    "id": "89ab609850393869",
+    "personaje": "ita",
+    "texto": "Yo lo pienso de otra manera: junto los cuatro patitos que quedaron con los siete que se fueron y los cuento de a uno. ¡Son once!"
+  },
+  {
+    "id": "b55446125d5e6864",
+    "personaje": "narrador",
+    "texto": "¡Ahora sabemos cómo averiguar cuántos había al principio! Los siete patitos que se fueron y los cuatro que quedaron forman un total de once."
+  },
+  {
+    "id": "dd23c4fe6799a04a",
+    "personaje": "kapi",
+    "texto": "¡Ahora entendimos cómo descubrir cuántos había al principio!"
+  },
+  {
+    "id": "21316907bfe6525b",
+    "personaje": "guacamayo",
+    "texto": "¡Miren! ¡Allá hay otra señal brillante!"
+  },
+  {
+    "id": "08c02ed66094ecfc",
+    "personaje": "ita",
+    "texto": "Debe estar cerca del lugar donde encontraremos nuestra próxima pista."
+  },
+  {
+    "id": "5a140d11ae7d4d47",
+    "personaje": "kapi",
+    "texto": "¡Sigamos! El pedacito del mapa todavía nos está esperando."
+  },
+  {
+    "id": "9e5cbed6b157250e",
+    "personaje": "guacamayo",
+    "texto": "¡Miren todo lo que descubrimos en el camino! Cada escena tiene un mensaje de números que cuenta lo que pasó. Uní cada escena con su mensaje."
+  },
+  {
+    "id": "7ad1b20acbef1054",
+    "personaje": "guacamayo",
+    "texto": "Cuando juntamos grupos para saber cuántos hay en total, hacemos una suma. El signo + se lee «más». Por ejemplo: cuatro más siete es igual a once. Ahora te toca a vos. Llegaron mariposas al camalote. ¡Armá el mensaje!"
+  },
+  {
+    "id": "1b8b12a9fcbe737f",
+    "personaje": "guacamayo",
+    "texto": "¡Lo escribiste! Seis más tres es igual a nueve. Cuando juntamos grupos, podemos contar lo que pasó con un mensaje de números y el +."
+  },
+  {
+    "id": "ddf25454fe9f8b85",
+    "personaje": "ita",
+    "texto": "¡Mirá! Si cambiamos de lugar los grupos, el total sigue siendo nueve. Podemos empezar a contar por cualquiera de los dos."
+  },
+  {
+    "id": "1e8886bfc487311e",
+    "personaje": "kapi",
+    "texto": "Con estos mensajes ya podemos contar todo lo que pasó en el camino: con los peces, las ranitas y los patitos."
+  },
+  {
+    "id": "db0816c6e4a879f7",
+    "personaje": "guacamayo",
+    "texto": "¡Miren! ¡Ya casi llegamos a la botella! ¡Vamos a la misión final!"
+  },
+  {
+    "id": "cb2bde083cc0ff8d",
+    "personaje": "narrador",
+    "texto": "Kapi, Tatarendy e Itá llegan al último tramo de la laguna. Pero, de pronto... ¡una niebla espesa cubre el agua!"
+  },
+  {
+    "id": "e941749b178d5dea",
+    "personaje": "guacamayo",
+    "texto": "¡Voy a mirar desde arriba!"
+  },
+  {
+    "id": "885b62502d368867",
+    "personaje": "guacamayo",
+    "texto": "¡Encontré la botella! Está sobre un camalote, al final del camino. Para llegar hay que cruzar 15 camalotes."
+  },
+  {
+    "id": "c107158112311991",
+    "personaje": "kapi",
+    "texto": "¡Quince! ¡Qué largo! Menos mal que Itá me lleva."
+  },
+  {
+    "id": "afd094473e8dbe83",
+    "personaje": "ita",
+    "texto": "Vamos de a poco. Primero, 5 camalotes… y ahora, 4 más."
+  },
+  {
+    "id": "0377715004252dbb",
+    "personaje": "guacamayo",
+    "texto": "Escribamos en un mensaje lo que descubrimos: en qué camalote estábamos y cuántos faltaban."
+  },
+  {
+    "id": "0f694c150efeabf7",
+    "personaje": "guacamayo",
+    "texto": "¡Lo lograron!"
+  },
+  {
+    "id": "1a8b10bb4328dc5f",
+    "personaje": "kapi",
+    "texto": "¡Con los mensajes supimos justo cuántos camalotes faltaban! No solo descubrimos el camino... aprendimos a pensar juntos."
+  },
+  {
+    "id": "7ef7c730aadda77e",
+    "personaje": "ita",
+    "texto": "Y eso vale más que cualquier mapa."
+  },
+  {
+    "id": "6816d6646a8c71e8",
+    "personaje": "guacamayo",
+    "texto": "Gracias por acompañarnos. ¡Hasta la próxima aventura!"
+  },
+  {
+    "id": "2f2182b616000804",
+    "personaje": "guacamayo",
+    "texto": "Veo algo en la orilla. Es grande, marrón y se parece a una caja. ¿Será este el morral?"
+  },
+  {
+    "id": "f46cb4505fafb318",
+    "personaje": "guacamayo",
+    "texto": "Más allá hay algo ancho, alargado y marrón. Está cerca de unas flores pequeñas y amarillas. ¿Será este el morral?"
+  },
+  {
+    "id": "4fad419d819939d8",
+    "personaje": "guacamayo",
+    "texto": "Debajo de unas matas veo algo marrón, con rayas que se parece a una pelota. ¿Será este el morral?"
+  },
+  {
+    "id": "380ca4277e2ed4d5",
+    "personaje": "guacamayo",
+    "texto": "Y junto a una piedra veo algo redondo, con una cola larga, de color marrón. ¿Será este el morral?"
+  },
+  {
+    "id": "474bfce1eb4f025a",
+    "personaje": "narrador",
+    "texto": "Apretá SÍ, si creés que este elemento es el morral."
+  },
+  {
+    "id": "07031509c476dcc6",
+    "personaje": "narrador",
+    "texto": "Seguí mirando… hay algo más que descubrir. ¿Querés escuchar de nuevo?"
+  },
+  {
+    "id": "6c09f33ac84f1098",
+    "personaje": "guacamayo",
+    "texto": "Mirá nuevamente su forma y su tamaño. ¿Se parece realmente a la huella encontrada?"
+  },
+  {
+    "id": "1bed080ab551ebd4",
+    "personaje": "yvoty",
+    "texto": "Por el sendero de la derecha van a la isla de palmeras. Allí hay una palmera pindó, con un tronco largo y muchas palmas en la parte de arriba."
+  },
+  {
+    "id": "d6b85e1b29f2eab6",
+    "personaje": "yvoty",
+    "texto": "El sendero del medio los lleva a la orilla de la laguna."
+  },
+  {
+    "id": "607fb91a12dd9310",
+    "personaje": "yvoty",
+    "texto": "El sendero de la izquierda va a los pastizales. Ahí hay pocos árboles."
+  },
+  {
+    "id": "17ec6d54ecfc428c",
+    "personaje": "yvoty",
+    "texto": "Esta pista nos da más información: habla de una palmera pindó, de su tronco largo y de las palmas que están arriba."
+  },
+  {
+    "id": "d4ffd0f5430fdc2e",
+    "personaje": "yvoty",
+    "texto": "¿Esta pista nos cuenta dónde podría estar un árbol alto? Volvé a escuchar las tres pistas. ¿Cuál nos cuenta más sobre el lugar donde podría estar el mapa?"
+  },
+  {
+    "id": "728aef7dafc4b9b4",
+    "personaje": "yvoty",
+    "texto": "¿Esta pista nos ayuda a encontrar un árbol alto? Volvé a escuchar las tres pistas. ¿Cuál nos cuenta más sobre el lugar donde podría estar el mapa?"
+  },
+  {
+    "id": "e1f0093303e28e7f",
+    "personaje": "narrador",
+    "texto": "¿A qué se parece?"
+  },
+  {
+    "id": "108dfc1b514ff4c4",
+    "personaje": "guacamayo",
+    "texto": "¡Muy bien! Elegiste: ¿A qué se parece?"
+  },
+  {
+    "id": "2fb423d9f37df2ce",
+    "personaje": "narrador",
+    "texto": "¿Qué tamaño tiene?"
+  },
+  {
+    "id": "3e7246019a80d5b2",
+    "personaje": "guacamayo",
+    "texto": "¡Muy bien! Elegiste: ¿Qué tamaño tiene?"
+  },
+  {
+    "id": "230c55352e9493c7",
+    "personaje": "narrador",
+    "texto": "¿Qué forma tiene?"
+  },
+  {
+    "id": "e5daa3470d84e798",
+    "personaje": "guacamayo",
+    "texto": "¡Muy bien! Elegiste: ¿Qué forma tiene?"
+  },
+  {
+    "id": "697dc1dc9f43a1e5",
+    "personaje": "narrador",
+    "texto": "¿Qué partes tiene?"
+  },
+  {
+    "id": "9a41f7ab6ede0953",
+    "personaje": "guacamayo",
+    "texto": "¡Muy bien! Elegiste: ¿Qué partes tiene?"
+  },
+  {
+    "id": "92907546def8aad4",
+    "personaje": "narrador",
+    "texto": "¿Dónde está?"
+  },
+  {
+    "id": "963e47da1d50ec0e",
+    "personaje": "guacamayo",
+    "texto": "¡Muy bien! Elegiste: ¿Dónde está?"
+  },
+  {
+    "id": "7462d493c24325d0",
+    "personaje": "narrador",
+    "texto": "¿De qué color es?"
+  },
+  {
+    "id": "04ab909ec906b4cc",
+    "personaje": "guacamayo",
+    "texto": "¡Muy bien! Elegiste: ¿De qué color es?"
+  },
+  {
+    "id": "836d4b1726a9a892",
+    "personaje": "guacamayo",
+    "texto": "¡Excelente! Esa es una pista muy clara."
+  },
+  {
+    "id": "b98973dcf9cfa697",
+    "personaje": "kapi",
+    "texto": "Claro, elegí el que te parezca mejor. Mirá bien las pistas y tocá al que quieras que nos ayude."
+  },
+  {
+    "id": "81cdbb385dd72eda",
+    "personaje": "kapi",
+    "texto": "Mirá nuevamente con atención. ¿Tiene todas las cualidades que necesitamos? Fijate si puede subir ágilmente y agarrar con cuidado."
+  },
+  {
+    "id": "7c14d745ff5b2cd1",
+    "personaje": "kapi",
+    "texto": "¿Ahí? Mirá bien la escena y tocá lo que creas que es el morral de Kapi."
+  },
+  {
+    "id": "2e183fa854e8f375",
+    "personaje": "kapi",
+    "texto": "¿Seguimos buscando? Escuchá nuevamente las pistas."
+  },
+  {
+    "id": "41fea99db6e4baf1",
+    "personaje": "kapi",
+    "texto": "¿Viste las tarjetas? Tocá la que te guste más."
+  },
+  {
+    "id": "4af5c40b2db7144a",
+    "personaje": "kapi",
+    "texto": "Recordá: buscamos a quien pueda subir, moverse por las ramas y agarrar con cuidado. ¿Seguimos eligiendo?"
+  },
+  {
+    "id": "526a2632c14cadc2",
+    "personaje": "narrador",
+    "texto": "Seleccioná el número que corresponde a la cantidad total de peces."
+  },
+  {
+    "id": "eeb5e80420b9b2bb",
+    "personaje": "narrador",
+    "texto": "¿Cuántas ranitas había en el camalote antes de que se asusten y salten al agua?"
+  },
+  {
+    "id": "fc276b30e786ebff",
+    "personaje": "narrador",
+    "texto": "¿Cuántos patitos había en total antes de que se fueran los 7?"
+  },
+  {
+    "id": "b5f82b3a7246449e",
+    "personaje": "narrador",
+    "texto": "¿Con cuál de los personajes estás de acuerdo? Elegí a Kapi, a Itá o a los dos."
+  },
+  {
+    "id": "10552e7dc61e2ba2",
+    "personaje": "narrador",
+    "texto": "Uní cada escena con el mensaje que cuenta lo que pasó."
+  },
+  {
+    "id": "c31867b1b53c615c",
+    "personaje": "narrador",
+    "texto": "Armá el mensaje que cuenta lo que pasó con las mariposas."
+  },
+  {
+    "id": "eda06e22adc4e68b",
+    "personaje": "narrador",
+    "texto": "Avanzamos 5 camalotes y después 4 más. ¿En qué camalote estamos?"
+  },
+  {
+    "id": "484a1ebfcce9b611",
+    "personaje": "narrador",
+    "texto": "Estamos en el camalote 9 y la botella está en el 15. ¿Cuántos camalotes faltan para llegar?"
+  },
+  {
+    "id": "bcc1115bd3fd5ae7",
+    "personaje": "narrador",
+    "texto": "Armá el mensaje que cuenta el viaje hasta la botella."
+  },
+  {
+    "id": "ed75822d2ac847a4",
+    "personaje": "ita",
+    "texto": "¡Casi! Estás muy cerca. Contemos de nuevo con cuidado, de a un pez. ¿Querés intentarlo otra vez?"
+  },
+  {
+    "id": "28e3362f8ab43f66",
+    "personaje": "ita",
+    "texto": "Probemos de a poquito. Tocá los peces y contá de a uno."
+  },
+  {
+    "id": "eb173dbd76300cc2",
+    "personaje": "ita",
+    "texto": "¿Seguimos investigando? Si querés, tocá ESCUCHAR DE NUEVO para volver a oír la pregunta."
+  },
+  {
+    "id": "8c9356ccec7ec4a3",
+    "personaje": "ita",
+    "texto": "¡Mirá! Cuatro más siete y siete más cuatro nos permiten averiguar cuántos patitos había al principio. ¡Las dos cuentas dan once!"
+  },
+  {
+    "id": "a96d33c06e6b962d",
+    "personaje": "ita",
+    "texto": "Mirá bien: primero avanzamos 5 camalotes. ¿Cuántos más avanzamos después?"
+  },
+  {
+    "id": "b45eda6aa34011a3",
+    "personaje": "ita",
+    "texto": "¡Seis camalotes! Justo los que faltaban."
+  },
+  {
+    "id": "f18765b3bdccaa5c",
+    "personaje": "guacamayo",
+    "texto": "Mirá bien: hay peces de este lado y peces del otro lado. ¿Cuántos hay si los contamos a todos juntos?"
+  },
+  {
+    "id": "fd83d378f079be5c",
+    "personaje": "guacamayo",
+    "texto": "¿Qué podemos hacer para saber cuántos peces hay en total? ¿Cómo lo averiguamos?"
+  },
+  {
+    "id": "a61ce383bec4e099",
+    "personaje": "guacamayo",
+    "texto": "Mirá las burbujas que suben desde abajo. Cada una nos recuerda una ranita que se sumergió. Podés contar las ranitas que están en el camalote y las burbujas."
+  },
+  {
+    "id": "b79aaee08427adbd",
+    "personaje": "guacamayo",
+    "texto": "Casi… Contá despacio las ranitas que están en el camalote y las burbujas. Cada burbuja indica dónde está una ranita bajo el agua. ¿Cuántas ranitas hay en total?"
+  },
+  {
+    "id": "4fbc38975d92d051",
+    "personaje": "guacamayo",
+    "texto": "Agregá los patitos que necesites y después contalos. ¡Volvé a intentarlo!"
+  },
+  {
+    "id": "a4f0720db183e5a1",
+    "personaje": "guacamayo",
+    "texto": "Agregá los patitos que necesites y después contalos para averiguar cuántos había al principio."
+  },
+  {
+    "id": "e06eea2a8b3f6e4b",
+    "personaje": "guacamayo",
+    "texto": "¡Encontraste el total! Había once patitos antes de que siete se fueran."
+  },
+  {
+    "id": "6579090485e4c0f8",
+    "personaje": "guacamayo",
+    "texto": "Ya elegiste una manera de resolverlo. Cuando estés listo, tocá CONFIRMAR."
+  },
+  {
+    "id": "89c15e07eed7a599",
+    "personaje": "guacamayo",
+    "texto": "Se fueron siete y quedaron cuatro. ¿Están incluidos los cuatro que quedaron en tu cuenta? Volvé a comparar las estrategias."
+  },
+  {
+    "id": "0ae9459d373796b3",
+    "personaje": "guacamayo",
+    "texto": "Mirá cómo pensó cada personaje. Elegí a Kapi, a Itá o a los dos y después tocá CONFIRMAR."
+  },
+  {
+    "id": "53da1f41fb20a298",
+    "personaje": "guacamayo",
+    "texto": "Observá lo que pasó en esta escena. ¿Qué cantidades aparecen?"
+  },
+  {
+    "id": "6abf23f63bff2101",
+    "personaje": "guacamayo",
+    "texto": "Mirá bien los números de esta escena. ¿Cuántos había en cada grupo?"
+  },
+  {
+    "id": "b879eaa60eeb81bf",
+    "personaje": "guacamayo",
+    "texto": "Revisá el orden: la cantidad de un grupo, el signo más, la cantidad del otro grupo, el signo igual y el total. Probá de nuevo."
+  },
+  {
+    "id": "befacc1a5dc42edd",
+    "personaje": "guacamayo",
+    "texto": "Cinco más cuatro es igual a nueve."
+  },
+  {
+    "id": "a11f21090eae2ff3",
+    "personaje": "guacamayo",
+    "texto": "Casi... Contemos juntos desde el 9."
+  },
+  {
+    "id": "48b2595f71bdf892",
+    "personaje": "guacamayo",
+    "texto": "Casi... Un número, el signo que junta, el otro número, el signo igual y el total. Probá de nuevo."
+  },
+  {
+    "id": "94b570faf128649b",
+    "personaje": "kapi",
+    "texto": "Contemos juntos. Acá hay uno, dos, tres, cuatro, cinco… Y ahora sigo contando con los que van llegando: seis, siete, ocho, nueve. ¿Cuántos peces hay en total? ¡Seleccioná el número correcto!"
+  },
+  {
+    "id": "017925223da1bc09",
+    "personaje": "kapi",
+    "texto": "¡Eso, contando de a uno! Cuando termines, elegí el número que dice cuántos peces hay en total."
+  },
+  {
+    "id": "98c6ea4cd7460af9",
+    "personaje": "kapi",
+    "texto": "Para juntar usamos este signo."
+  },
+  {
+    "id": "43e47ee70277a46d",
+    "personaje": "kapi",
+    "texto": "Podés empezar en el 9 y seguir contando hasta el 15, como hicimos con los patitos."
+  },
+  {
+    "id": "e08e4ae5e03b715d",
+    "personaje": "guacamayo",
+    "texto": "Nueve más tres es igual a doce."
+  },
+  {
+    "id": "1a7974e45d9b6a52",
+    "personaje": "guacamayo",
+    "texto": "Cuatro más siete es igual a once."
+  },
+  {
+    "id": "5fe42d471bcc7082",
+    "personaje": "guacamayo",
+    "texto": "Siete más cuatro es igual a once."
+  },
+  {
+    "id": "78735ea204d8058c",
+    "personaje": "guacamayo",
+    "texto": "Cinco más cinco es igual a diez."
+  },
+  {
+    "id": "3d42abaac0b4a51d",
+    "personaje": "guacamayo",
+    "texto": "Seis más tres es igual a nueve."
+  },
+  {
+    "id": "6daa2b9133db2c62",
+    "personaje": "guacamayo",
+    "texto": "Tres más seis es igual a nueve."
+  },
+  {
+    "id": "63a6f17af369ed63",
+    "personaje": "guacamayo",
+    "texto": "Nueve más seis es igual a quince."
+  },
+  {
+    "id": "602ead38144b70f5",
+    "personaje": "guacamayo",
+    "texto": "Seis más nueve es igual a quince."
+  },
+  {
+    "id": "81b83360a5cd7544",
+    "personaje": "kapi",
+    "texto": "Elegí tu mundo. Podés entrar al Mundo de Kapi o al Río de Tataendy.",
+    "job_id": "77bcf9e3-cab3-4c11-a8d6-e6b1bfcebfb3",
+    "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/81b83360a5cd7544.mp3",
+    "duration": 4.64,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "00f1b0664a1c7994",
+    "personaje": "guacamayo",
+    "texto": "Soy Tataendy. Tiro el dado y el árbol deja caer un fruto por cada puntito. ¡Mirá!",
+    "job_id": "91561eac-df43-4510-9889-436acbc68495",
+    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/00f1b0664a1c7994.mp3",
+    "duration": 5.68,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "00cdd4b1ee034ca1",
+    "personaje": "guacamayo",
+    "texto": "Tataendy y Kapi juntaron frutos. Mirá bien cada cesta y contestá.",
+    "job_id": "c7e9d11b-2c76-4a67-a818-298987914290",
+    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/00cdd4b1ee034ca1.mp3",
+    "duration": 4.72,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "8767f71780175b0f",
+    "personaje": "guacamayo",
+    "texto": "Tataendy quiere acordarse de cuántos frutos juntó. Anotá una marca por cada fruto. Elegí cómo anotar.",
+    "job_id": "f6dd73dc-3d78-46b5-94a7-92109a4b63b5",
+    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/8767f71780175b0f.mp3",
+    "duration": 7.84,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "5cbb147701636d3f",
+    "personaje": "guacamayo",
+    "texto": "Un abrazo, Tataendy.",
+    "job_id": "83c5cc1a-ff4b-42db-ba17-49e70b460b77",
+    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/5cbb147701636d3f.mp3",
+    "duration": 1.2,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "3aa0d1d204d42def",
+    "personaje": "guacamayo",
+    "texto": "Un abrazo, Tataendy. … ¿Y después?",
+    "job_id": "3049721e-7622-4dfe-8d11-9692c0efa957",
+    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/3aa0d1d204d42def.mp3",
+    "duration": 3.68,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "6d9e26d611898da7",
+    "personaje": "garza",
+    "texto": "Soy Yrupé. ¡Vamos a explorar juntos!",
+    "job_id": "f9bdb28d-f887-43e1-ad34-903bf01f454d",
+    "voice_id": "023ebf5e-1970-40d8-825c-a5ef6a1dd4ff",
+    "variant": "elevenlabs",
+    "src": "arte/voces/6d9e26d611898da7.mp3",
+    "duration": 4.56,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "8f5fd6dc67e55fbc",
+    "personaje": "guacamayo",
+    "texto": "Soy Tataendy. ¡Vamos a explorar juntos!",
+    "job_id": "7da0da26-6ef7-40cd-aef0-253f57aeaa52",
+    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/8f5fd6dc67e55fbc.mp3",
+    "duration": 2.96,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "197f6784e8eac45e",
+    "personaje": "kapi",
+    "texto": "Para jugar, elegí Descubrir. Proyectar es para docentes y Acompañar es para las familias.",
+    "job_id": "36155fd1-f987-4f9d-8218-4a2606d219d8",
+    "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/197f6784e8eac45e.mp3",
+    "duration": 6.4,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "8ba7445af7e0340a",
+    "personaje": "kapi",
+    "texto": "¿Quién sos hoy? Elegí un compañero para tu cuaderno. Podés cambiarlo después.",
+    "job_id": "e1c7a0f9-61d8-45ae-b7ea-7dd14b1f70c5",
+    "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/8ba7445af7e0340a.mp3",
+    "duration": 5.2,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "69dfd2b5f3fe0044",
+    "personaje": "kapi",
+    "texto": "¿Quién sos hoy? Tocá un dibujo para tu cuaderno de campo.",
+    "job_id": "2161f1a1-f8d2-42df-9f35-7b5559ec8a6a",
+    "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/69dfd2b5f3fe0044.mp3",
+    "duration": 3.52,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "73f4216a6711f5f2",
+    "personaje": "guacamayo",
+    "texto": "Tataendy necesita llevar una carta hasta la feria. Hay dos caminos para llegar: ¡podés elegir por dónde ir!",
+    "job_id": "478bc500-0822-4284-b8f9-e9c95ea4e5f8",
+    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/73f4216a6711f5f2.mp3",
+    "duration": 7.04,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "182c4b8f2057ef1a",
+    "personaje": "guacamayo",
+    "texto": "Tataendy necesita llevar una carta hasta la feria. Hay dos caminos para llegar: ¡podés elegir por dónde ir! Tocá un lugar del mapa para conocer su aventura.",
+    "job_id": "520d78d9-f667-481d-8bdb-3858b8baf7d4",
+    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+    "variant": "elevenlabs",
+    "src": "arte/voces/182c4b8f2057ef1a.mp3",
+    "duration": 9.68,
+    "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
     "id": "9b146f9dbfc7898a",
     "personaje": "kapi",
     "texto": "Tu cuaderno tiene 0 hallazgos. Cada aventura completada deja un hallazgo nuevo.",
@@ -2457,6 +3515,1789 @@
     "src": "arte/voces/edece121b5b3a01d.mp3",
     "duration": 5.52,
     "status": "generated",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "e3982ca93d4a66a5",
+    "personaje": "narrador",
+    "texto": "Mmm… Es una hermosa mañana soleada en los Esteros del Iberá. ¡Ahí está Kapi! Es un carpincho muy curioso.",
+    "modulo": "1g-01",
+    "clave": "a1_1",
+    "error": "Error: {\"data\":{\"modal_data\":{\"elapsed_days\":1},\"type\":\"unlock_full_access_notice\"},\"error_type\":\"grace_daily_limit_reached\"}\n"
+  },
+  {
+    "id": "2d41497e19e3547a",
+    "personaje": "narrador",
+    "texto": "¿Ven eso? Kapi está preocupado. Está buscando el camino de regreso a su laguna.",
+    "modulo": "1g-01",
+    "clave": "a1_2"
+  },
+  {
+    "id": "8f9986b64b65f724",
+    "personaje": "kapi",
+    "texto": "¿Y ahora cómo vuelvo a casa?",
+    "modulo": "1g-01",
+    "clave": "a1_3"
+  },
+  {
+    "id": "5dbb0b24f9d2c42c",
+    "personaje": "narrador",
+    "texto": "Pero esperen… ¿Qué es eso que se acerca volando? ¡Es Tatarendy! Una guacamaya de hermosos colores. Tatarendy vuela muy alto y, desde el cielo, puede observar todo lo que sucede en los esteros. Tal vez pueda ayudar a Kapi…",
+    "modulo": "1g-01",
+    "clave": "a1_4"
+  },
+  {
+    "id": "c9ed713ce6e33945",
+    "personaje": "guacamayo",
+    "texto": "¡Hola, Kapi! ¿Qué pasó?... ¿Estás buscando algo?",
+    "modulo": "1g-01",
+    "clave": "a1_5"
+  },
+  {
+    "id": "40154db3e14b447a",
+    "personaje": "kapi",
+    "texto": "Sí... perdí mi mapa y no sé cómo volver a mi laguna.",
+    "modulo": "1g-01",
+    "clave": "a1_6"
+  },
+  {
+    "id": "b1edf0242ed66da7",
+    "personaje": "narrador",
+    "texto": "Tatarendy piensa un momento. Entonces, se le ocurre una idea.",
+    "modulo": "1g-01",
+    "clave": "a1_7"
+  },
+  {
+    "id": "89c3b6a90aa057b2",
+    "personaje": "guacamayo",
+    "texto": "Yo puedo ayudarte. Desde el cielo puedo ver una parte del camino.",
+    "modulo": "1g-01",
+    "clave": "a1_8"
+  },
+  {
+    "id": "dcd729779420db31",
+    "personaje": "kapi",
+    "texto": "¿De verdad? ¡Qué bueno! ¡Gracias, Tatarendy!",
+    "modulo": "1g-01",
+    "clave": "a1_9"
+  },
+  {
+    "id": "e48836dc0ba03c29",
+    "personaje": "guacamayo",
+    "texto": "Pero antes necesito tu ayuda. Mis pichones tienen hambre. ¿Me ayudás a buscar algunos frutos para ellos?",
+    "modulo": "1g-01",
+    "clave": "a1_10"
+  },
+  {
+    "id": "03b73e9f95bc88db",
+    "personaje": "kapi",
+    "texto": "¡Claro que sí! ¡Vamos a buscarlos juntos!",
+    "modulo": "1g-01",
+    "clave": "a1_11"
+  },
+  {
+    "id": "b0c41dc5033f1969",
+    "personaje": "narrador",
+    "texto": "Y así, Kapi y Tatarendy comienzan a recorrer los esteros en busca de frutos… y también de una pista que ayude a Kapi a encontrar el camino a casa. ¿Los ayudamos?",
+    "modulo": "1g-01",
+    "clave": "a1_12"
+  },
+  {
+    "id": "bb031311093dccf7",
+    "personaje": "narrador",
+    "texto": "¡Miren! Tatarendy y Kapi llegaron hasta una palmera de pindó. Tiene frutos muy dulces. Pero… parece que algunos están escondidos entre las hojas, detrás de los troncos y cerca de los arbustos.",
+    "modulo": "1g-01",
+    "clave": "a1_13"
+  },
+  {
+    "id": "8157744f84d3b6cd",
+    "personaje": "guacamayo",
+    "texto": "¿Encontraremos suficientes frutos para que cada uno de mis pichones tenga uno?",
+    "modulo": "1g-01",
+    "clave": "a1_14"
+  },
+  {
+    "id": "ca06d6435866ca64",
+    "personaje": "kapi",
+    "texto": "Mmm… Tenemos que averiguarlo.",
+    "modulo": "1g-01",
+    "clave": "a1_15"
+  },
+  {
+    "id": "c97d38776d333d41",
+    "personaje": "narrador",
+    "texto": "¿Podrán encontrar la cantidad de frutos que necesitan?",
+    "modulo": "1g-01",
+    "clave": "a1_16"
+  },
+  {
+    "id": "60f95ab528693821",
+    "personaje": "narrador",
+    "texto": "Reuní los frutos necesarios para que cada pichón reciba uno, sin que sobre ni falte ninguno.",
+    "modulo": "1g-01",
+    "clave": "a1_consigna"
+  },
+  {
+    "id": "8447d106ca4385e3",
+    "personaje": "kapi",
+    "texto": "¡Parece que vi un fruto detrás del tronco!",
+    "modulo": "1g-01",
+    "clave": "a1_pista"
+  },
+  {
+    "id": "8417e2195f264ec9",
+    "personaje": "kapi",
+    "texto": "Mmm… Parece que todavía falta algún fruto. Podés volver a mirar y seguir recolectando.",
+    "modulo": "1g-01",
+    "clave": "a1_faltan"
+  },
+  {
+    "id": "7b0ef413c4389bbf",
+    "personaje": "kapi",
+    "texto": "Parece que juntamos algunos frutos de más. Recordá que cada pichón puede comer un solo fruto.",
+    "modulo": "1g-01",
+    "clave": "a1_sobran"
+  },
+  {
+    "id": "40cdae86ab788b7d",
+    "personaje": "kapi",
+    "texto": "¡Lo hicimos!",
+    "modulo": "1g-01",
+    "clave": "a1_ok1"
+  },
+  {
+    "id": "47e148ab030a2926",
+    "personaje": "guacamayo",
+    "texto": "¡Gracias, Kapi! Ahora cada uno de mis pichones tiene su fruto y no sobró ninguno.",
+    "modulo": "1g-01",
+    "clave": "a1_ok2"
+  },
+  {
+    "id": "baa9c7e0a00325a0",
+    "personaje": "narrador",
+    "texto": "Kapi y Tatarendy continúan su recorrido por los esteros. Tal vez, en el camino, encuentren una nueva pista para recuperar el mapa.",
+    "modulo": "1g-01",
+    "clave": "a1_ok3"
+  },
+  {
+    "id": "98aa1c4702ac4159",
+    "personaje": "narrador",
+    "texto": "Kapi y Tatarendy continúan recorriendo los esteros, pero… un momento. ¡Tatarendy, mirá hacia aquel árbol! Hay algunos nidos con pichones.",
+    "modulo": "1g-01",
+    "clave": "a2_1"
+  },
+  {
+    "id": "609ff275e64309aa",
+    "personaje": "guacamayo",
+    "texto": "¡Uy! A estos pichones también les falta comida.",
+    "modulo": "1g-01",
+    "clave": "a2_2"
+  },
+  {
+    "id": "eb849c0bdd49152e",
+    "personaje": "kapi",
+    "texto": "Esta vez tenemos que estar muy atentos. ¿Podremos recordar cuántos frutos necesitamos?",
+    "modulo": "1g-01",
+    "clave": "a2_3"
+  },
+  {
+    "id": "7c36dee9fe891519",
+    "personaje": "narrador",
+    "texto": "Tatarendy va a volar hasta la palmera para buscar los frutos. Pero hay algo importante: cuando llegue a la palmera, ya no podrá ver los nidos. Entonces, ¿cómo podrá saber cuántos frutos necesita? ¡Claro! Primero tendremos que recordar cuántos pichones había.",
+    "modulo": "1g-01",
+    "clave": "a2_4"
+  },
+  {
+    "id": "213aa646e806c3f4",
+    "personaje": "kapi",
+    "texto": "Tenemos que recordar bien cuántos son.",
+    "modulo": "1g-01",
+    "clave": "a2_5"
+  },
+  {
+    "id": "2228e347edb03a76",
+    "personaje": "narrador",
+    "texto": "Ayudá a Tatarendy a recoger la cantidad de frutos necesaria para que cada pichón reciba uno.",
+    "modulo": "1g-01",
+    "clave": "a2_consigna"
+  },
+  {
+    "id": "da2d5596f3f0fb6f",
+    "personaje": "kapi",
+    "texto": "¿Te acordás de cuántos pichones eran? Buscá esa misma cantidad de frutos.",
+    "modulo": "1g-01",
+    "clave": "a2_espera"
+  },
+  {
+    "id": "b19d2160426cee18",
+    "personaje": "kapi",
+    "texto": "Creo que elegimos algunos frutos de más. Recordá que necesitamos un fruto para cada pichón. Volvé al árbol para contarlos y probá de nuevo.",
+    "modulo": "1g-01",
+    "clave": "a2_sobran"
+  },
+  {
+    "id": "6a8f689d2f8d04a4",
+    "personaje": "kapi",
+    "texto": "Mmm… Parece que faltan frutos. Volvamos al árbol para contar los pichones y probá de nuevo.",
+    "modulo": "1g-01",
+    "clave": "a2_faltan"
+  },
+  {
+    "id": "0e9c0c29a322f5fd",
+    "personaje": "kapi",
+    "texto": "Contemos.",
+    "modulo": "1g-01",
+    "clave": "a2_contemos"
+  },
+  {
+    "id": "46fe954835780bb8",
+    "personaje": "kapi",
+    "texto": "Ahora sí, buscá los frutos.",
+    "modulo": "1g-01",
+    "clave": "a2_ahora"
+  },
+  {
+    "id": "c2ab1e6037f79cee",
+    "personaje": "narrador",
+    "texto": "¡Tatarendy vuelve volando, feliz! Los pichones ya van a comer.",
+    "modulo": "1g-01",
+    "clave": "a2_ok1"
+  },
+  {
+    "id": "4bd3fd604005e1b1",
+    "personaje": "guacamayo",
+    "texto": "¡Lo logramos Kapi! ¡Cada pichón tiene su fruto!",
+    "modulo": "1g-01",
+    "clave": "a2_ok2"
+  },
+  {
+    "id": "239a3cec0e3c7df9",
+    "personaje": "guacamayo",
+    "texto": "¡Esta vez sí! ¡Lo hiciste solito!",
+    "modulo": "1g-01",
+    "clave": "a2_ok2b"
+  },
+  {
+    "id": "d64386a6b060c084",
+    "personaje": "kapi",
+    "texto": "¡Sí! ¡Qué bueno que pudimos ayudarlos!",
+    "modulo": "1g-01",
+    "clave": "a2_ok3"
+  },
+  {
+    "id": "82a0e9baff575c89",
+    "personaje": "narrador",
+    "texto": "Tatarendy y Kapi se preparan para continuar su camino, pero de repente Kapi mira hacia otros árboles.",
+    "modulo": "1g-01",
+    "clave": "a2_ok4"
+  },
+  {
+    "id": "186d3aa39da073aa",
+    "personaje": "kapi",
+    "texto": "Pero, Tatarendy… ¡mirá! ¡Hay más pichones que están esperando su comida!",
+    "modulo": "1g-01",
+    "clave": "a2_ok5"
+  },
+  {
+    "id": "146aab6a200ecccb",
+    "personaje": "narrador",
+    "texto": "¡Kapi! Parece que algunos pichones todavía necesitan frutos. ¿Qué podemos hacer?",
+    "modulo": "1g-01",
+    "clave": "a3_1"
+  },
+  {
+    "id": "d58fface6c8eb0a1",
+    "personaje": "kapi",
+    "texto": "¡Ya sé! Podemos dejarle un mensaje a Tatarendy. Así podrá saber cuántos frutos necesitamos, aunque los pichones estén lejos.",
+    "modulo": "1g-01",
+    "clave": "a3_2"
+  },
+  {
+    "id": "a516c5a34ba4ee9d",
+    "personaje": "narrador",
+    "texto": "Kapi prepara varios mensajes. Algunos tienen números, otros tienen dibujos y otros muestran puntos.",
+    "modulo": "1g-01",
+    "clave": "a3_3"
+  },
+  {
+    "id": "7d5952eff477783f",
+    "personaje": "kapi",
+    "texto": "Pero… ¡un momento! Hay varios mensajes y no sé cuáles representan la misma cantidad. ¿Me ayudás a descubrirlo?",
+    "modulo": "1g-01",
+    "clave": "a3_4"
+  },
+  {
+    "id": "0d78d75ef7da28d8",
+    "personaje": "narrador",
+    "texto": "Observá los mensajes y seleccioná los que representan la misma cantidad.",
+    "modulo": "1g-01",
+    "clave": "a3_consigna"
+  },
+  {
+    "id": "20aa10344e88496f",
+    "personaje": "guacamayo",
+    "texto": "¡Entendido! Estas tarjetas representan la misma cantidad.",
+    "modulo": "1g-01",
+    "clave": "a3_ok"
+  },
+  {
+    "id": "1f5998ced7577057",
+    "personaje": "kapi",
+    "texto": "¡Buenísimo! Ya descubrimos los mensajes del 6. ¡Ahora miremos estas nuevas tarjetas!",
+    "modulo": "1g-01",
+    "clave": "a3_mazo2",
+    "texto_locucion": "¡Buenísimo! Ya descubrimos los mensajes del seis. ¡Ahora miremos estas nuevas tarjetas!"
+  },
+  {
+    "id": "81633ac37bd31a9e",
+    "personaje": "kapi",
+    "texto": "Mmm… Parece que no todas representan la misma cantidad. Revisá tus elecciones y quitá la que no corresponde.",
+    "modulo": "1g-01",
+    "clave": "a3_mal"
+  },
+  {
+    "id": "260a2c384884a21c",
+    "personaje": "kapi",
+    "texto": "Mmm... ese número parece estar mirando hacia el otro lado. ¿Probamos con el 7 escrito correctamente?",
+    "modulo": "1g-01",
+    "clave": "a3_espejo",
+    "texto_locucion": "Mmm... ese número parece estar mirando hacia el otro lado. ¿Probamos con el siete escrito correctamente?"
+  },
+  {
+    "id": "3a21d018ad5c363e",
+    "personaje": "kapi",
+    "texto": "Todavía podés encontrar otro mensaje que represente la misma cantidad. Volvé a observar las tarjetas.",
+    "modulo": "1g-01",
+    "clave": "a3_incompleta"
+  },
+  {
+    "id": "a2f9661ed2dbfca0",
+    "personaje": "narrador",
+    "texto": "Recordá que podés contar los puntos y frutos de las tarjetas para encontrar las que son iguales.",
+    "modulo": "1g-01",
+    "clave": "a3_espera"
+  },
+  {
+    "id": "2df356d50a8e50ec",
+    "personaje": "guacamayo",
+    "texto": "Kapi, ya juntamos los frutos y elegimos los mensajes correctos. ¿Qué aprendimos durante esta aventura?",
+    "modulo": "1g-01",
+    "clave": "a4_1"
+  },
+  {
+    "id": "b3159c1556fdc72e",
+    "personaje": "kapi",
+    "texto": "Aprendimos varias cosas. ¡Vamos a guardarlas en mi bolsito para no olvidarlas!",
+    "modulo": "1g-01",
+    "clave": "a4_2"
+  },
+  {
+    "id": "45bf985c3fa1cdf4",
+    "personaje": "narrador",
+    "texto": "Contar nos ayuda a saber cuántos objetos hay. También podemos usar el conteo cuando los objetos están separados o cuando ya no podemos verlos juntos.",
+    "modulo": "1g-01",
+    "clave": "a4_p1"
+  },
+  {
+    "id": "b5d4a36edde39bbb",
+    "personaje": "narrador",
+    "texto": "6 dibujos, el número 6 y 6 puntitos como en el dado representan la misma cantidad, aunque se vean diferentes.",
+    "modulo": "1g-01",
+    "clave": "a4_p2",
+    "texto_locucion": "seis dibujos, el número seis y seis puntitos como en el dado representan la misma cantidad, aunque se vean diferentes."
+  },
+  {
+    "id": "b549a0a598e92b35",
+    "personaje": "guacamayo",
+    "texto": "¡Ahora sí! Ya sabemos cómo podemos averiguar cuántos frutos necesitamos.",
+    "modulo": "1g-01",
+    "clave": "a4_3"
+  },
+  {
+    "id": "939690ab7ed6cd57",
+    "personaje": "kapi",
+    "texto": "Y también aprendimos que una misma cantidad puede representarse de distintas maneras.",
+    "modulo": "1g-01",
+    "clave": "a4_4"
+  },
+  {
+    "id": "71f3f9f20b094817",
+    "personaje": "guacamayo",
+    "texto": "¡Todo esto nos va a servir para nuestra próxima misión!",
+    "modulo": "1g-01",
+    "clave": "a4_5"
+  },
+  {
+    "id": "ddc77b3182886950",
+    "personaje": "kapi",
+    "texto": "¡Genial! Ahora con lo que ya sabemos podemos ayudar a buscar frutos para otros pichones.",
+    "modulo": "1g-01",
+    "clave": "a5_1"
+  },
+  {
+    "id": "0fe8537c9d5b738a",
+    "personaje": "guacamayo",
+    "texto": "¡Sí! Y puedo llevar el mensaje en mi pico para acordarme cuántos traer.",
+    "modulo": "1g-01",
+    "clave": "a5_2"
+  },
+  {
+    "id": "059a5e778eefeec1",
+    "personaje": "narrador",
+    "texto": "Formá un grupo de pichones.",
+    "modulo": "1g-01",
+    "clave": "a5_c1"
+  },
+  {
+    "id": "68b7187dd984b7f7",
+    "personaje": "narrador",
+    "texto": "Seleccioná el número que representa la cantidad de pichones del grupo.",
+    "modulo": "1g-01",
+    "clave": "a5_c2"
+  },
+  {
+    "id": "2eced51c291a1a50",
+    "personaje": "narrador",
+    "texto": "Armá tu grupo de pichones y elegí el mensaje.",
+    "modulo": "1g-01",
+    "clave": "a5_incompleto"
+  },
+  {
+    "id": "ba5f328dfbd34eab",
+    "personaje": "kapi",
+    "texto": "¡Misión cumplida! Ya estamos listos para nuestra próxima aventura.",
+    "modulo": "1g-01",
+    "clave": "a5_ok"
+  },
+  {
+    "id": "b673c8bea077aded",
+    "personaje": "kapi",
+    "texto": "Contemos para estar seguros.",
+    "modulo": "1g-01",
+    "clave": "a5_mal"
+  },
+  {
+    "id": "0f1343e389db2879",
+    "personaje": "guacamayo",
+    "texto": "¡Gracias! Ya junté frutos para otros pichones de la laguna.",
+    "modulo": "1g-01",
+    "clave": "a5_f5"
+  },
+  {
+    "id": "38e2689649bb271a",
+    "personaje": "kapi",
+    "texto": "¡Qué bueno!",
+    "modulo": "1g-01",
+    "clave": "a5_f6"
+  },
+  {
+    "id": "e8965915429bb4d7",
+    "personaje": "narrador",
+    "texto": "Es hora de que Kapi vuelva a buscar el camino a casa. Aguarden… ¿Qué tiene Tatarendy en su pico? Parece un papel.",
+    "modulo": "1g-01",
+    "clave": "a5_f7"
+  },
+  {
+    "id": "d71e3de2bfa7848d",
+    "personaje": "guacamayo",
+    "texto": "Desde las copas de los árboles veo el estero... Encontré este pedacito de mapa; a lo mejor te sirve. Es solo un pedacito. Dicen que el resto anda disperso, que cada amigo del estero tiene guardado el suyo.",
+    "modulo": "1g-01",
+    "clave": "a5_f8"
+  },
+  {
+    "id": "f979bd5306e46bc3",
+    "personaje": "kapi",
+    "texto": "¡Genial, ya tengo una pista! Gracias, Tatarendy. Creo que me va a llevar un tiempo juntar todos los pedazos, pero por algo se empieza.",
+    "modulo": "1g-01",
+    "clave": "a5_f9"
+  },
+  {
+    "id": "e485d357fd9dbcc1",
+    "personaje": "kapi",
+    "texto": "Uno.",
+    "modulo": "1g-01",
+    "clave": "n1"
+  },
+  {
+    "id": "de0e2cefc886aa6a",
+    "personaje": "kapi",
+    "texto": "Hay uno pichón.",
+    "modulo": "1g-01",
+    "clave": "hay1"
+  },
+  {
+    "id": "432dbc7cd72488ff",
+    "personaje": "kapi",
+    "texto": "Dos.",
+    "modulo": "1g-01",
+    "clave": "n2"
+  },
+  {
+    "id": "993bf84a67a83ccc",
+    "personaje": "kapi",
+    "texto": "Hay dos pichones.",
+    "modulo": "1g-01",
+    "clave": "hay2"
+  },
+  {
+    "id": "608b834d80a8993a",
+    "personaje": "kapi",
+    "texto": "Tres.",
+    "modulo": "1g-01",
+    "clave": "n3"
+  },
+  {
+    "id": "743bb642d56bf180",
+    "personaje": "kapi",
+    "texto": "Hay tres pichones.",
+    "modulo": "1g-01",
+    "clave": "hay3"
+  },
+  {
+    "id": "4f8f09991f77b038",
+    "personaje": "kapi",
+    "texto": "Cuatro.",
+    "modulo": "1g-01",
+    "clave": "n4"
+  },
+  {
+    "id": "ba811ea4f23cf405",
+    "personaje": "kapi",
+    "texto": "Hay cuatro pichones.",
+    "modulo": "1g-01",
+    "clave": "hay4"
+  },
+  {
+    "id": "26331d855e8f02d3",
+    "personaje": "kapi",
+    "texto": "Cinco.",
+    "modulo": "1g-01",
+    "clave": "n5"
+  },
+  {
+    "id": "066e2aaa6e06fc1c",
+    "personaje": "kapi",
+    "texto": "Hay cinco pichones.",
+    "modulo": "1g-01",
+    "clave": "hay5"
+  },
+  {
+    "id": "f7cbf024febc7a6f",
+    "personaje": "kapi",
+    "texto": "Seis.",
+    "modulo": "1g-01",
+    "clave": "n6"
+  },
+  {
+    "id": "375c39fbd0d4a231",
+    "personaje": "kapi",
+    "texto": "Hay seis pichones.",
+    "modulo": "1g-01",
+    "clave": "hay6"
+  },
+  {
+    "id": "6828f579183893ac",
+    "personaje": "kapi",
+    "texto": "Siete.",
+    "modulo": "1g-01",
+    "clave": "n7"
+  },
+  {
+    "id": "6800fa18ade9f3f3",
+    "personaje": "kapi",
+    "texto": "Hay siete pichones.",
+    "modulo": "1g-01",
+    "clave": "hay7"
+  },
+  {
+    "id": "f325bcabefa90170",
+    "personaje": "kapi",
+    "texto": "Ocho.",
+    "modulo": "1g-01",
+    "clave": "n8"
+  },
+  {
+    "id": "5eb119e2027337d4",
+    "personaje": "kapi",
+    "texto": "Hay ocho pichones.",
+    "modulo": "1g-01",
+    "clave": "hay8"
+  },
+  {
+    "id": "bb8117f6c6067482",
+    "personaje": "kapi",
+    "texto": "Nueve.",
+    "modulo": "1g-01",
+    "clave": "n9"
+  },
+  {
+    "id": "8909941b51458a5e",
+    "personaje": "kapi",
+    "texto": "Hay nueve pichones.",
+    "modulo": "1g-01",
+    "clave": "hay9"
+  },
+  {
+    "id": "1ff117516d821c98",
+    "personaje": "kapi",
+    "texto": "Diez.",
+    "modulo": "1g-01",
+    "clave": "n10"
+  },
+  {
+    "id": "df9f9ef0c6404d9f",
+    "personaje": "kapi",
+    "texto": "Hay diez pichones.",
+    "modulo": "1g-01",
+    "clave": "hay10"
+  },
+  {
+    "id": "04acfd0ab2cc3f05",
+    "personaje": "narrador",
+    "texto": "Pero esperen… ¿Qué es eso que se acerca volando? ¡Es Tatarendy! Un guacamayo rojo de hermosos colores. Tatarendy vuela muy alto y, desde el cielo, puede observar todo lo que sucede en los esteros. Tal vez pueda ayudar a Kapi…",
+    "modulo": "1g-01",
+    "clave": "a1_4"
+  },
+  {
+    "id": "2debb65f6bdd53bf",
+    "personaje": "kapi",
+    "texto": "Elegí tu grado para conocer las aventuras del Iberá.",
+    "zona": "descubrir",
+    "voz": "kapi-juego",
+    "job_id": "e4606243-6bcb-43a5-a5e3-89f3a716d6e8",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/2debb65f6bdd53bf.mp3",
+    "duration": 3.478,
+    "status": "generated",
+    "generado_en": "2026-11-30",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "60931625d4a9fdf5",
+    "personaje": "kapi",
+    "texto": "Kapi perdió su mapa. Ayudalo a encontrar el camino a casa: en cada aventura un amigo del estero le da un pedacito.",
+    "zona": "descubrir-1",
+    "voz": "kapi-juego",
+    "job_id": "9317ecd1-5e64-4742-be49-0e549239feb8",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/60931625d4a9fdf5.mp3",
+    "duration": 9.501,
+    "status": "generated",
+    "generado_en": "2026-11-30",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "7cb1669268666386",
+    "personaje": "kapi",
+    "texto": "Kapi perdió su mapa. Ayudalo a encontrar el camino a casa: en cada aventura un amigo del estero le da un pedacito. Tocá un lugar del mapa para conocer su aventura.",
+    "zona": "descubrir-1",
+    "voz": "kapi-juego",
+    "job_id": "c8e95f28-712b-4f53-8256-4d94427e2011",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/7cb1669268666386.mp3",
+    "duration": 12.961,
+    "status": "generated",
+    "generado_en": "2026-11-30",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "c5174e1a3f127c37",
+    "personaje": "guacamayo",
+    "texto": "Tesoros en el Iberá. Kapi y Tatarendy juntan frutos de pindó para los pichones, sin que sobre ni falte ninguno.",
+    "zona": "descubrir-1",
+    "voz": "guacamayo-juego",
+    "job_id": "a88d6525-57ce-4add-a069-d91cac32a6e6",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/guacamayo.wav",
+    "src": "arte/voces/c5174e1a3f127c37.mp3",
+    "duration": 8.905,
+    "status": "generated",
+    "generado_en": "2026-11-30",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "2730e406190bc593",
+    "personaje": "guacamayo",
+    "texto": "Tesoros en el Iberá. Kapi y Tatarendy juntan frutos de pindó para los pichones, sin que sobre ni falte ninguno. Tocá Entrar para jugar.",
+    "zona": "descubrir-1",
+    "voz": "guacamayo-juego",
+    "job_id": "a542d437-24b9-4d93-a936-5e11d66b734a",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/guacamayo.wav",
+    "src": "arte/voces/2730e406190bc593.mp3",
+    "duration": 10.248,
+    "status": "generated",
+    "generado_en": "2026-11-30",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "8c703fdca48ba49c",
+    "personaje": "kapi",
+    "texto": "Una pantalla en la mesa, un rato de juego, una pausa a tiempo. Acá encontrás situaciones para pensar entre adultos y juegos para hacer juntos. Elegí un tema y tocá una situación o un juego.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "4ac7a2bc-9473-4f50-8b73-d79f328a25e9",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/8c703fdca48ba49c.mp3",
+    "duration": 13.995,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "47b59076343fb919",
+    "personaje": "kapi",
+    "texto": "Aprender con autonomía. Ayudar sin resolver por ellos. Elegí una situación o un juego.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "07db2e48-0526-4574-ade5-2e2784e50483",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/47b59076343fb919.mp3",
+    "duration": 6.336,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "dbfc8be8d984bd2e",
+    "personaje": "htortuga",
+    "texto": "Disfrutar y cuidarse. Bienestar, emociones, acuerdos y cuidados. Estas propuestas se están preparando. ¡Volvé pronto!",
+    "zona": "habitar",
+    "voz": "tortuga",
+    "job_id": "857c2715-2fc9-4bfe-9111-c7e4ded34ea7",
+    "voice_id": "f878bf3f-115b-5842-8934-c789c7947733",
+    "variant": "elevenlabs",
+    "src": "arte/voces/dbfc8be8d984bd2e.mp3",
+    "duration": 11.2,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "cb74aa2cee4a64a3",
+    "personaje": "hyabiru",
+    "texto": "Compartir experiencias. Conversaciones, juegos y momentos en común. Estas propuestas se están preparando. ¡Volvé pronto!",
+    "zona": "habitar",
+    "voz": "yabiru",
+    "job_id": "32d4e9ac-d6b8-49cc-98f8-911262e36784",
+    "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+    "variant": "elevenlabs",
+    "src": "arte/voces/cb74aa2cee4a64a3.mp3",
+    "duration": 8.56,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "84406e105ba55345",
+    "personaje": "kapi",
+    "texto": "Martina está jugando una actividad de Kapi en el celular. A los pocos segundos de empezar, se frena y le dice a la persona adulta que la acompaña: «No me sale, hacelo vos».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "texto_locucion": "Martina está jugando una actividad de Kapi en el celular. A los pocos segundos de empezar, se frena y le dice a la persona adulta que la acompaña, No me sale, hacelo vos.",
+    "descartado": {
+      "job_id": "c9cdc51d-dcc7-4371-99eb-afc717bf76f5",
+      "motivo": "Seed Audio leyó solo lo que iba entre comillas"
+    },
+    "descartado_2": {
+      "job_id": "e616e632-7065-4b7b-9049-f296eb2d6260",
+      "motivo": "Segunda toma también recortada (solo dice la cita)"
+    },
+    "src": "arte/voces/84406e105ba55345.mp3",
+    "duration": 8.293,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "partes": [
+      "84406e105ba55345-1",
+      "84406e105ba55345-2"
+    ],
+    "qa": "Unida de partes generadas por separado; pendiente de escucha editorial"
+  },
+  {
+    "id": "25c58596982cc626",
+    "personaje": "kapi",
+    "texto": "¿Qué harías vos? Elegí la respuesta que más se parezca a lo que harías.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "5b5b9e9e-903e-4b11-976f-a5573f74a65a",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/25c58596982cc626.mp3",
+    "duration": 5.238,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "43119da9c1ec85a9",
+    "personaje": "kapi",
+    "texto": "Para llevarse. Frustrarse es parte de aprender. Preguntar «¿qué probaste?» ayuda a pensar. Hacerlo por ella o dejarla sola tienen su razón de ser, pero se pueden combinar con presencia.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "b57423ba-f6ae-4d2f-9fc5-b2a03b0ba937",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/43119da9c1ec85a9.mp3",
+    "duration": 12.777,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "9544bc77248898c9",
+    "personaje": "kapi",
+    "texto": "Una idea para probar esta semana. La escalera de ayudas. Antes de dar la respuesta, subí un escalón por vez:",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "4245a514-9580-4647-8afe-7a8b124c22c7",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/9544bc77248898c9.mp3",
+    "duration": 8.472,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "02f5d226fefc4751",
+    "personaje": "kapi",
+    "texto": "Pensarlo entre adultos ya es un buen primer paso. ¡Gracias por pasar!",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "303f6a6c-0bbe-47c4-929c-ba894be68c3a",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/02f5d226fefc4751.mp3",
+    "duration": 5.483,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "4cbb9b75b020cd6b",
+    "personaje": "kapi",
+    "texto": "Si lo hacemos nosotros, la actividad avanza y el momento sigue tranquilo.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "c669d2bf-95f9-4685-8cb7-44e9ce10a0c1",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/4cbb9b75b020cd6b.mp3",
+    "duration": 5.396,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "5786192f091ca62e",
+    "personaje": "kapi",
+    "texto": "Preguntar «¿qué probaste?» la ayuda a pensar y a encontrar el paso siguiente con una ayuda a su medida.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "18bfcda8-7f55-4b82-b345-41f4b356664d",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/5786192f091ca62e.mp3",
+    "duration": 7.295,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "fd77172711fca9ea",
+    "personaje": "kapi",
+    "texto": "Así tiene espacio para probar a su manera y siente que confían en ella.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "538019ca-499b-4c98-b521-d79c27496347",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/fd77172711fca9ea.mp3",
+    "duration": 4.621,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "a50f3a9bbc0834fc",
+    "personaje": "kapi",
+    "texto": "Esperar unos segundos.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "fe004186-0754-4d91-a62e-54c466523db3",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/a50f3a9bbc0834fc.mp3",
+    "duration": 1.423,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "b5aeb0aa3f2ad123",
+    "personaje": "kapi",
+    "texto": "Poner en palabras lo que siente: «Veo que te frustraste, es parte de aprender».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "texto_locucion": "Poner en palabras lo que siente, Veo que te frustraste, es parte de aprender.",
+    "descartado": {
+      "job_id": "bb8022f9-f2e5-4117-b57b-3f5867638cd9",
+      "motivo": "Seed Audio leyó solo lo que iba entre comillas"
+    },
+    "job_id": "23fbc92a-aea2-45bb-92c8-e4693573029c",
+    "src": "arte/voces/b5aeb0aa3f2ad123.mp3",
+    "duration": 5.692,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "8370721ffe31fb67",
+    "personaje": "kapi",
+    "texto": "Preguntar: «¿Qué probaste? ¿Qué te pide la actividad?».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "texto_locucion": "Preguntar, ¿Qué probaste? ¿Qué te pide la actividad?",
+    "descartado": {
+      "job_id": "618eeb7d-b45c-46f0-8a0f-15e3c2739221",
+      "motivo": "Seed Audio leyó solo lo que iba entre comillas"
+    },
+    "job_id": "74586379-37c2-4dbe-9d1d-db63fbaf603e",
+    "src": "arte/voces/8370721ffe31fb67.mp3",
+    "duration": 2.575,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "535836f2e824d888",
+    "personaje": "kapi",
+    "texto": "Dar una pista: «Mirá otra vez el dibujo de arriba».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "texto_locucion": "Dar una pista, Mirá otra vez el dibujo de arriba.",
+    "descartado": {
+      "job_id": "34fd59ac-8e66-495c-a958-d90f89d2b1bb",
+      "motivo": "Seed Audio leyó solo lo que iba entre comillas"
+    },
+    "job_id": "63167587-c641-4ff7-9056-0cb71e4b52c1",
+    "src": "arte/voces/535836f2e824d888.mp3",
+    "duration": 3.602,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "df0899c3d3bd79d7",
+    "personaje": "kapi",
+    "texto": "Hacer juntos: «Vos tocás, yo te acompaño».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "texto_locucion": "Hacer juntos, Vos tocás, yo te acompaño.",
+    "descartado": {
+      "job_id": "4494eebf-2f6f-4e8e-ae88-e544366023f0",
+      "motivo": "Seed Audio leyó solo lo que iba entre comillas"
+    },
+    "job_id": "f7f968c7-91f1-404e-b07c-481704f609a9",
+    "src": "arte/voces/df0899c3d3bd79d7.mp3",
+    "duration": 2.776,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "e31e28e791bd335c",
+    "personaje": "kapi",
+    "texto": "Benjamín tiene 7 años y está jugando en la tablet. La persona adulta que lo acompaña se sienta a su lado para ayudarlo. Benjamín tapa la pantalla con la mano y dice: «Dejame solo, quiero hacerlo yo».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "bc48dafd-c8bf-46a4-bf45-e8d5f3bd8c79",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/e31e28e791bd335c.mp3",
+    "duration": 11.216,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "7ea5b487c5eb8b4a",
+    "personaje": "kapi",
+    "texto": "Para llevarse. La autonomía crece con confianza y con un «estoy cerca si me necesitás».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "f8e9fcc5-06db-4bf4-ad03-bafeb03db316",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/7ea5b487c5eb8b4a.mp3",
+    "duration": 6.261,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "c9902e3c80d042ef",
+    "personaje": "kapi",
+    "texto": "Una idea para probar esta semana. Estoy cerca si me necesitás. Cuando pida jugar solo, decile esa frase antes de alejarte y quedate a la vista. Al terminar, pedile que te muestre algo que hizo solo, contale qué te gustó y preguntale: «¿Cómo te sentiste haciéndolo vos?».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "intento_fallido": "09a11d3f-c934-47cb-8eae-33a1e88a9ffa",
+    "job_id": "282eb3b6-abf3-44d6-b91d-abda2c34d8e3",
+    "src": "arte/voces/c9902e3c80d042ef.mp3",
+    "duration": 19.517,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "92c7f4ce7a1a051b",
+    "personaje": "kapi",
+    "texto": "Estás atento por si se traba y ves cómo resuelve.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "bd887ef2-3180-4377-a465-379ba44ce7bd",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/92c7f4ce7a1a051b.mp3",
+    "duration": 4.557,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "90d93b735ac924b3",
+    "personaje": "kapi",
+    "texto": "Tiene espacio y confianza, y sabe que hay alguien cerca si lo necesita.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "3c12c760-5c8c-4315-923c-66052e6d2579",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/90d93b735ac924b3.mp3",
+    "duration": 4.66,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "29d83f17ab6ad3e0",
+    "personaje": "kapi",
+    "texto": "Se siente protagonista y tiene ganas de contar lo que logró.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "intento_fallido": "f993c994-c282-4580-9704-62458ecd49fa",
+    "intentos_fallidos": [
+      "0acb05e6-77d1-45b1-82ec-9ca043dad36b",
+      "a5c353ca-7993-4c13-ad24-1e771e2b4a66",
+      "4de5552d-e123-4508-a5cb-8a2d5902d13a"
+    ],
+    "texto_locucion": "Se siente protagonista, y tiene ganas de contar lo que logró.",
+    "error": "Falló 4 veces en Higgsfield («failed»), dos el 01/12 y dos al reintentar. Pendiente; por ahora suena la voz del dispositivo."
+  },
+  {
+    "id": "d51cdb171b204dae",
+    "personaje": "kapi",
+    "texto": "Valentina tiene 8 años y está haciendo una tarea en la tablet. Buscó en internet cuántos años vive un carpincho y le apareció una respuesta. Te la muestra y te pregunta: «Yo ya busqué y dice esto. ¿Está bien?».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "texto_locucion": "Valentina tiene 8 años y está haciendo una tarea en la tablet. Buscó en internet cuántos años vive un carpincho y le apareció una respuesta. Te la muestra y te pregunta, Yo ya busqué y dice esto. ¿Está bien?",
+    "descartado": {
+      "job_id": "7000f7b1-3d32-4ed4-8537-b91a21e38054",
+      "motivo": "Seed Audio leyó solo lo que iba entre comillas"
+    },
+    "descartado_2": {
+      "job_id": "399adf76-fbf1-4f6b-b1e3-48a289826d94",
+      "motivo": "Segunda toma también recortada (solo dice la cita)"
+    },
+    "src": "arte/voces/d51cdb171b204dae.mp3",
+    "duration": 17.887,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "partes": [
+      "d51cdb171b204dae-1",
+      "d51cdb171b204dae-2"
+    ],
+    "qa": "Unida de partes generadas por separado; pendiente de escucha editorial"
+  },
+  {
+    "id": "284704ba63b21256",
+    "personaje": "kapi",
+    "texto": "Para llevarse. Acompañar a chequear la información es enseñarles a buscar, algo que no necesita ser experto en tecnología.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "51b14001-c086-4496-a18f-401bafb6a585",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/284704ba63b21256.mp3",
+    "duration": 7.927,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "331cf934f11d2105",
+    "personaje": "kapi",
+    "texto": "Una idea para probar esta semana. Buscamos dos veces. Cuando te muestre algo que encontró, felicitala por haber buscado y preguntale: «¿De dónde lo sacaste?». Después buscá con ella otra página o un libro y fíjense si dicen lo mismo. Si no coinciden, pregúntenle a otra persona.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "a97bfca6-1f78-4147-ad0d-78acf3c281ea",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/331cf934f11d2105.mp3",
+    "duration": 20.455,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "d11b7fe87810d3f3",
+    "personaje": "kapi",
+    "texto": "Se siente acompañada y el momento sigue tranquilo.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "88ed0206-ba7a-4fa7-915e-65b3ea622d53",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/d11b7fe87810d3f3.mp3",
+    "duration": 3.209,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "f458a7eeb8ccb707",
+    "personaje": "kapi",
+    "texto": "Aprende a mirar de dónde viene lo que lee y a comparar, y no hace falta saber del tema ni ser experto en tecnología.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "8c32b817-591c-4d80-8f17-42ba056f4c4c",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/f458a7eeb8ccb707.mp3",
+    "duration": 9.125,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "146c1db016d3e2f7",
+    "personaje": "kapi",
+    "texto": "Así se cuida de lo que no es confiable.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "a7e40e1a-c6a1-4fab-94be-8faa31ded91b",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/146c1db016d3e2f7.mp3",
+    "duration": 2.829,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "5d88817c068be886",
+    "personaje": "kapi",
+    "texto": "Mateo tiene 7 años y está jugando en la tablet. Apenas aparece una actividad nueva, te llama: «¿Cuál va acá? ¿Me decís?». Todavía no probó. ¿Qué harías si te dice esto?",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "texto_locucion": "Mateo tiene 7 años y está jugando en la tablet. Apenas aparece una actividad nueva, te llama, ¿Cuál va acá? ¿Me decís?. Todavía no probó. ¿Qué harías si te dice esto?",
+    "descartado": {
+      "job_id": "b596aec6-c4b9-47d3-82bb-c8c5ad18552f",
+      "motivo": "Seed Audio leyó solo lo que iba entre comillas"
+    },
+    "descartado_2": {
+      "job_id": "41c0aba3-48ab-43e0-837b-3ff2c36032eb",
+      "motivo": "Segunda toma también recortada (solo dice la cita)"
+    },
+    "src": "arte/voces/5d88817c068be886.mp3",
+    "duration": 13.269,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "partes": [
+      "5d88817c068be886-1",
+      "5d88817c068be886-2",
+      "5d88817c068be886-3"
+    ],
+    "qa": "Unida de partes generadas por separado; pendiente de escucha editorial"
+  },
+  {
+    "id": "b501d133bb9ce1a4",
+    "personaje": "kapi",
+    "texto": "Para llevarse. Una buena pregunta ayuda a pensar más que una respuesta, y se puede combinar con presencia.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "a9e4ddec-86ba-4550-909e-6552d170f1b4",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/b501d133bb9ce1a4.mp3",
+    "duration": 8.097,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "086eaffcf30894bd",
+    "personaje": "kapi",
+    "texto": "Una idea para probar esta semana. Cambiar la frase por una pregunta. La próxima vez que quieras decirle la respuesta, probá darle vuelta la tarjeta:",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "af07ce52-bfc1-4459-a269-64316ae64f01",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/086eaffcf30894bd.mp3",
+    "duration": 9.564,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "1390f53117a9e058",
+    "personaje": "kapi",
+    "texto": "La actividad avanza y no se frustra.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "d590ef77-cf38-4b33-8729-b4eade9be3b6",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/1390f53117a9e058.mp3",
+    "duration": 2.476,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "c5c2e17c25cafa8d",
+    "personaje": "kapi",
+    "texto": "Una pregunta como «¿qué tienen en común estos dos?» lo ayuda a mirar mejor y a encontrar la respuesta por su cuenta.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "intento_fallido": "b9ff3f81-825c-4c87-803c-84b73f9f0cf8",
+    "job_id": "e413eb2e-a552-4a2f-960c-7351e0489164",
+    "src": "arte/voces/c5c2e17c25cafa8d.mp3",
+    "duration": 7.793,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "6b18cbb2125c957c",
+    "personaje": "kapi",
+    "texto": "Lo anima a intentar antes de pedir ayuda.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "e18fb760-1297-4d91-ac6f-997199e21839",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/6b18cbb2125c957c.mp3",
+    "duration": 3.008,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "ff358095bb7fc80d",
+    "personaje": "kapi",
+    "texto": "En vez de «Es el tercero», preguntá: «¿Qué tienen en común estos dos?».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "7d9d40b5-ff6d-4fe7-840e-a6b57a3032e1",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/ff358095bb7fc80d.mp3",
+    "duration": 5.991,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "f3a2cadb91929dd9",
+    "personaje": "kapi",
+    "texto": "En vez de «Tocá ahí», preguntá: «¿Qué te pide la actividad?».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "f17235a5-c4aa-46ac-80ff-376d017c5eec",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/f3a2cadb91929dd9.mp3",
+    "duration": 4.79,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "c7b98e7374afded9",
+    "personaje": "kapi",
+    "texto": "En vez de «Está mal», preguntá: «¿Cómo te diste cuenta?».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "5e568891-ea86-4eae-b487-e1c552aafe33",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/c7b98e7374afded9.mp3",
+    "duration": 3.638,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "0c7c4944b36846fe",
+    "personaje": "kapi",
+    "texto": "En vez de «Hacelo así», preguntá: «¿Qué probaste hasta ahora?».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "5ce19ec1-7025-4509-93e0-98e8fc120f0a",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/0c7c4944b36846fe.mp3",
+    "duration": 5.294,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "348a980421bb1445",
+    "personaje": "kapi",
+    "texto": "Si se traba mucho, dale una pista: «Mirá otra vez el dibujo de arriba».",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "56272448-ee03-4942-beb1-45fffe87ddf1",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/348a980421bb1445.mp3",
+    "duration": 5.244,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "d917cdc50c5fbccf",
+    "personaje": "kapi",
+    "texto": "¡Quiero ese fruto, pero está muy alto! Cada escalón es una ayuda. ¿Me ayudás a subir?",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "d3011ff3-e580-4c73-a668-c8dc8ff18ab6",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/d917cdc50c5fbccf.mp3",
+    "duration": 7.134,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "b380995221020b5f",
+    "personaje": "kapi",
+    "texto": "Espero un poquito y respiro hondo. ¿Lo intentamos de nuevo?",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "6aeecafc-9f22-44c7-84db-27b4ecd2fb27",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/b380995221020b5f.mp3",
+    "duration": 4.016,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "6c4a11d1a8fd9762",
+    "personaje": "kapi",
+    "texto": "Mmm, todavía no llego. ¿Qué otro escalón probamos?",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "e21ae5f7-b92e-44ce-952c-ac1a5a413ebc",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/6c4a11d1a8fd9762.mp3",
+    "duration": 3.812,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "ec9787d7c1c2f186",
+    "personaje": "kapi",
+    "texto": "¿Qué me pide el árbol? Ah, había que trepar por la rama, no saltar.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "e97dccc6-378f-4130-9c67-d2f1d59bba73",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/ec9787d7c1c2f186.mp3",
+    "duration": 5.843,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "68064ef6f87cff26",
+    "personaje": "guacamayo",
+    "texto": "Mirá esa rama baja.",
+    "zona": "habitar",
+    "voz": "guacamayo-juego",
+    "job_id": "63dfdb17-b9ac-453b-a5d9-f11e128cec69",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/guacamayo.wav",
+    "src": "arte/voces/68064ef6f87cff26.mp3",
+    "duration": 1.483,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "8a2348d1d359506e",
+    "personaje": "kapi",
+    "texto": "¡Ahí está! Gracias, ahora sigo yo.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "9a2eace1-dbe3-44c2-b770-37365e837bd6",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/8a2348d1d359506e.mp3",
+    "duration": 2.815,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "084ecf81a7cae9fc",
+    "personaje": "guacamayo",
+    "texto": "Te muestro el primer tramo. El resto lo hacés vos.",
+    "zona": "habitar",
+    "voz": "guacamayo-juego",
+    "job_id": "fadc6429-f0d2-48cd-93d4-c7fb55fd8c6a",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/guacamayo.wav",
+    "src": "arte/voces/084ecf81a7cae9fc.mp3",
+    "duration": 3.819,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "1b02106fb6d3eeb5",
+    "personaje": "kapi",
+    "texto": "¡Gracias! Ahora subo yo.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "35ad891f-5558-4a11-8b8d-13d7e2162676",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/1b02106fb6d3eeb5.mp3",
+    "duration": 1.752,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "02371a239b192ec6",
+    "personaje": "kapi",
+    "texto": "Tatarendy sostiene la rama y yo trepo. Juntos llegamos. ¡Qué lindo!",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "57f4ed06-1ada-44d5-a4da-594e30ebebbb",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/02371a239b192ec6.mp3",
+    "duration": 5.493,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "a0ec1fa74230db8f",
+    "personaje": "kapi",
+    "texto": "¡Lo logré! Me costó, pero subí escalón por escalón.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "e8da8e1a-264c-4bd6-9939-4b0c16bd1e64",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/a0ec1fa74230db8f.mp3",
+    "duration": 4.501,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "f9b9a00f42ff5172",
+    "personaje": "kapi",
+    "texto": "¿Y vos? ¿En qué escalón estás cuando algo te cuesta? Contáselo a la persona que te acompaña.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "b91ca081-b862-47a2-8a61-1ca4c9ff4780",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/f9b9a00f42ff5172.mp3",
+    "duration": 7.978,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "bd131297931025cc",
+    "personaje": "kapi",
+    "texto": "Hoy quiero hacerlo yo solo. Tatarendy está cerca. Si la necesito, toco la campanita.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "f838134e-1027-497c-ad7c-f3ef9e2cb440",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/bd131297931025cc.mp3",
+    "duration": 6.821,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "de3eefda779771b6",
+    "personaje": "guacamayo",
+    "texto": "Te veo bien. ¿Querés probar un poquito más?",
+    "zona": "habitar",
+    "voz": "guacamayo-juego",
+    "job_id": "18443c0b-7d6c-4ee0-973b-83faef4b5290",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/guacamayo.wav",
+    "src": "arte/voces/de3eefda779771b6.mp3",
+    "duration": 3.238,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "4f0ceaabcf43659a",
+    "personaje": "kapi",
+    "texto": "¡Puedo! Voy saltando de a uno.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "088c0f32-2f18-4b96-a5ae-df5403ff374c",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/4f0ceaabcf43659a.mp3",
+    "duration": 2.138,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "9835c577af3defcf",
+    "personaje": "kapi",
+    "texto": "Me da un poco de miedo, pero voy despacito.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "64e906b8-e74f-413e-9993-80d69677ea8c",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/9835c577af3defcf.mp3",
+    "duration": 4.076,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "a85aeba56e6ea8ac",
+    "personaje": "kapi",
+    "texto": "Ya probé un montón… ¿será momento de llamar a Tatarendy?",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "286e7fd3-ff57-4b83-860f-bacbf686d1ca",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/a85aeba56e6ea8ac.mp3",
+    "duration": 4.796,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "2774b4a5a06ce9e9",
+    "personaje": "guacamayo",
+    "texto": "Acá estoy. Mirá las flores amarillas: marcan el camino.",
+    "zona": "habitar",
+    "voz": "guacamayo-juego",
+    "job_id": "8f3f8dd9-64cb-484a-8981-7221bf17aeb4",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/guacamayo.wav",
+    "src": "arte/voces/2774b4a5a06ce9e9.mp3",
+    "duration": 4.345,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "125e0433758dd479",
+    "personaje": "kapi",
+    "texto": "¡Gracias! Ahora sigo yo.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "2a805167-8823-47ab-af28-e75c2c7f87b9",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/125e0433758dd479.mp3",
+    "duration": 1.637,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "28e0007bc5f0b977",
+    "personaje": "kapi",
+    "texto": "¡Llegué! Hice casi todo solo, y pedí ayuda cuando la necesité.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "bfd3c3f5-0b41-4101-98cf-2527440a11aa",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/28e0007bc5f0b977.mp3",
+    "duration": 5.308,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "386476129d838019",
+    "personaje": "kapi",
+    "texto": "¿Y vos? ¿Cuándo te animás a hacerlo solo y cuándo pedís una pista? Contáselo a la persona que te acompaña.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "29b22647-c91a-4331-8f0d-3297e7794be1",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/386476129d838019.mp3",
+    "duration": 8.312,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "2767f1d026da7fef",
+    "personaje": "kapi",
+    "texto": "¡Uy, no me sale! A mí me pasa a veces. ¿Y a vos? ¿Cómo te sentís cuando algo no te sale? Elegí tu carita.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "5d8856d7-80e0-4929-aa89-535e9f070af8",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/2767f1d026da7fef.mp3",
+    "duration": 9.434,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "68ebbd98d36a729e",
+    "personaje": "kapi",
+    "texto": "Eso que sentís está bien. ¿Probamos un truco y lo intentamos de nuevo?",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "04efa0a1-843f-4276-9443-5d3afb4e59e2",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/68ebbd98d36a729e.mp3",
+    "duration": 6.036,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "07ecff0e45893e91",
+    "personaje": "kapi",
+    "texto": "Ahora que estoy tranquilo, pruebo otra vez… ¡Me salió!",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "0cf11f8e-559f-438a-802a-ce2f44c1ff76",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/07ecff0e45893e91.mp3",
+    "duration": 3.502,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "1cf77af18da170ec",
+    "personaje": "kapi",
+    "texto": "¿Y vos? ¿Cuál fue tu truco favorito? Contáselo a la persona que te acompaña.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "76c9bde3-4e75-42e6-8502-4d4dae65954f",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/1cf77af18da170ec.mp3",
+    "duration": 6.577,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "eb6780e523002b0d",
+    "personaje": "kapi",
+    "texto": "Me estiro bien alto… y bajo despacio. ¡Qué bien se siente!",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "3ca949c5-c9db-4b34-bf1d-4f27cf12fd78",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/eb6780e523002b0d.mp3",
+    "duration": 5.134,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "391d054f422cebdb",
+    "personaje": "kapi",
+    "texto": "Me quedo quietito y cuento hasta cinco: uno, dos, tres, cuatro, cinco.",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "intento_fallido": "def9dfec-2ea3-4ec6-947e-019102d5e4db",
+    "job_id": "8ae60343-54a1-44b8-b2be-8e4d4bdbf666",
+    "src": "arte/voces/391d054f422cebdb.mp3",
+    "duration": 5.888,
+    "status": "generated",
+    "generado_en": "2026-12-01",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+  },
+  {
+    "id": "6210518b9172543c",
+    "personaje": "kapi",
+    "texto": "Inflo la barriga como un globo… y suelto despacito. Otra vez. ¡Ya estoy mejor!",
+    "zona": "habitar",
+    "voz": "kapi-juego",
+    "job_id": "b46bbe55-eb49-4c3b-9d2f-1a48670618bd",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "src": "arte/voces/6210518b9172543c.mp3",
+    "duration": 7.06,
+    "status": "generated",
+    "generado_en": "2026-12-01",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   }
 ]

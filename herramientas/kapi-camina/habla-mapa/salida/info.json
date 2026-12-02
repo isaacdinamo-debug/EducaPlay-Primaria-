@@ -1,0 +1,52 @@
+{
+ "kapi-habla": {
+  "w": 218,
+  "h": 250,
+  "n": 24,
+  "kb": {
+   "avif": 161,
+   "webp": 227
+  }
+ },
+ "alternativas/kapi-habla-b": {
+  "w": 214,
+  "h": 250,
+  "n": 24,
+  "kb": {
+   "avif": 155,
+   "webp": 215
+  }
+ },
+ "kapi-mapa": {
+  "w": 176,
+  "h": 250,
+  "n": 5,
+  "kb": {
+   "avif": 32,
+   "webp": 48
+  },
+  "cuadros": [
+   0,
+   12,
+   18,
+   30,
+   36
+  ]
+ },
+ "alternativas/kapi-mapa-b": {
+  "w": 174,
+  "h": 250,
+  "n": 5,
+  "kb": {
+   "avif": 32,
+   "webp": 48
+  },
+  "cuadros": [
+   0,
+   6,
+   12,
+   39,
+   81
+  ]
+ }
+}

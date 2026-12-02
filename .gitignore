@@ -4,3 +4,17 @@ arte/originales/
 .netlify/
 .DS_Store
 *.parcial
+__pycache__/
+
+# No se publican en GitHub (repo público): devoluciones del Ministerio y documentos
+# internos de la raíz. En main local pueden estar versionados; herramientas/publicar_main.sh
+# los saca del commit que sube a origin/main.
+recomendaciones se susan /
+/1G-M01_documento_desarrollo.md
+/AUDITORIA_*.md
+/COTEJO_DESCUBRIR_MDDI.md
+/ERRORES_MDDI_PARA_DOCENTES.docx
+/INFORME_ETAPA*.md
+/MDDI_AUDITORIA_ACTIVIDADES.md
+/PLAN_DESARROLLO_JUEGOS_MDDI.md
+/REVISION_CONTENIDO_MDDI_*.md

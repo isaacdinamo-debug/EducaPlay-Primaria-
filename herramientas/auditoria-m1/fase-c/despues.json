@@ -1,0 +1,541 @@
+{
+ "sitioHastaJugar": {
+  "segundos": 20.518,
+  "desdeElMapa": 16.889,
+  "pedidos": 92,
+  "bytes": 3763260,
+  "porTipo": {
+   "html": 191935,
+   "css": 156377,
+   "js": 605299,
+   "woff2": 112179,
+   "avif": 235341,
+   "webp": 1578800,
+   "png": 12453,
+   "mp3": 290128,
+   "webm": 580748
+  },
+  "mayores": [
+   [
+    "js/mddi.js?v=20261124-mddi",
+    252152
+   ],
+   [
+    "modulos/recursos-1g-m01/img/tata-khabla.webp",
+    224072
+   ],
+   [
+    "modulos/1G-M01-tesoros-en-el-ibera.html?marco=descubrir",
+    190046
+   ],
+   [
+    "modulos/recursos-1g-m01/img/tata-tparada.webp",
+    134128
+   ],
+   [
+    "arte/companeros-video/garza-saluda.webm",
+    127668
+   ],
+   [
+    "modulos/recursos-1g-m01/img/tata-kcamina.webp",
+    125278
+   ],
+   [
+    "arte/companeros-video/caraya-reposo.webm",
+    112502
+   ],
+   [
+    "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+    97891
+   ],
+   [
+    "js/datos.js?v=20261201-hab3",
+    94022
+   ],
+   [
+    "arte/companeros-video/guacamayo-reposo.webm",
+    93787
+   ],
+   [
+    "arte/bienvenida/estero-horizontal-v2.avif",
+    91496
+   ],
+   [
+    "arte/companeros-video/yarara-reposo.webm",
+    86336
+   ],
+   [
+    "arte/companeros-video/yabiru-reposo.webm",
+    82847
+   ],
+   [
+    "arte/mapa-kapi.webp",
+    80987
+   ],
+   [
+    "arte/voces/7cb1669268666386.mp3",
+    78618
+   ],
+   [
+    "estilos.css?v=20261130-m01",
+    77785
+   ],
+   [
+    "arte/companeros-video/tortuga-reposo.webm",
+    77608
+   ],
+   [
+    "modulos/recursos-1g-m01/img/nido.webp",
+    72851
+   ],
+   [
+    "arte/mapa-aguara.webp",
+    72127
+   ],
+   [
+    "js/vistas.js?v=20261201-hab3",
+    71051
+   ],
+   [
+    "arte/cuerpo/guacamayo.webp",
+    65023
+   ],
+   [
+    "arte/galeria.avif",
+    63440
+   ],
+   [
+    "arte/voces/e3b042f338cb9ac6.mp3",
+    52842
+   ],
+   [
+    "arte/kapi/reposo.webp",
+    50647
+   ],
+   [
+    "modulos/recursos-1g-m01/img/8a37641112c2754b.webp",
+    48335
+   ],
+   [
+    "arte/descubrir-grupo.avif",
+    47536
+   ],
+   [
+    "arte/kapi/senala.webp",
+    41849
+   ],
+   [
+    "modulos/recursos-1g-m01/img/445a18a002b16c01.webp",
+    41599
+   ],
+   [
+    "arte/bienvenida/tataendy-vuelo-v2.webp",
+    36947
+   ],
+   [
+    "arte/voces/c79038219ab550cc.mp3",
+    34842
+   ],
+   [
+    "arte/aula.avif",
+    32869
+   ],
+   [
+    "arte/voces/audios.js?v=20261201-hab3",
+    32390
+   ],
+   [
+    "modulos/recursos-1g-m01/img/57456d51b3831423.webp",
+    31805
+   ],
+   [
+    "modulos/recursos-1g-m01/img/87fdf0c24dafa5cf.webp",
+    29431
+   ],
+   [
+    "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+    29033
+   ],
+   [
+    "js/modulo-1g-m01.js?v=20261127-m01c",
+    28081
+   ],
+   [
+    "arte/voces/6d9e26d611898da7.mp3",
+    28074
+   ],
+   [
+    "js/actividades.js?v=20261016-sonido-3",
+    27882
+   ],
+   [
+    "arte/voces/6fe08e3bb69d55ba.mp3",
+    26778
+   ],
+   [
+    "js/guia_docentes_1g01.js?v=20261130-m01",
+    24995
+   ],
+   [
+    "arte/marca/corrientes-horizontal.webp",
+    24365
+   ],
+   [
+    "js/app.js?v=20261201-hab3",
+    24308
+   ],
+   [
+    "arte/bienvenida/arandu.webp",
+    24293
+   ],
+   [
+    "arte/bienvenida/kapi.webp",
+    22565
+   ],
+   [
+    "js/mddi_ninos.js?v=20261130-m01",
+    22314
+   ],
+   [
+    "arte/bienvenida/caraya.webp",
+    21543
+   ],
+   [
+    "modulos/recursos-1g-m01/img/dc17488f02afd894.webp",
+    21353
+   ],
+   [
+    "arte/bienvenida/garza.webp",
+    21205
+   ],
+   [
+    "arte/bienvenida/yarara.webp",
+    20183
+   ],
+   [
+    "modulos/recursos-1g-m01/img/b266735948a73030.webp",
+    19389
+   ],
+   [
+    "modulos/recursos-1g-m01/voces/7f05668e700b5ab0.mp3",
+    18366
+   ],
+   [
+    "fuentes/baloo-2-latin-700-normal.woff2",
+    18205
+   ],
+   [
+    "modulos/recursos-1g-m01/fuentes/andika-edu-700.woff2",
+    17781
+   ],
+   [
+    "arte/bienvenida/tortuga.webp",
+    17591
+   ],
+   [
+    "arte/marca/primaria.webp",
+    17579
+   ],
+   [
+    "modulos/recursos-1g-m01/fuentes/andika-edu-400.woff2",
+    17561
+   ],
+   [
+    "habitar.css?v=20261201-hab3",
+    17540
+   ],
+   [
+    "mddi-ninos.css?v=20261117",
+    17382
+   ],
+   [
+    "fuentes/baloo-2-latin-800-normal.woff2",
+    17341
+   ],
+   [
+    "arte/lugares/brote.webp",
+    17265
+   ],
+   [
+    "js/arte.js?v=20261130-mapa",
+    17137
+   ],
+   [
+    "juego-1g01.css?v=20261119",
+    16910
+   ],
+   [
+    "arte/bienvenida/yabiru.webp",
+    16447
+   ],
+   [
+    "arte/companeros-video/poster/caraya.webp",
+    15959
+   ],
+   [
+    "arte/companeros-video/poster/garza.webp",
+    15795
+   ],
+   [
+    "arte/companeros-video/poster/guacamayo.webp",
+    14693
+   ],
+   [
+    "fuentes/nunito-latin-600-normal.woff2",
+    13857
+   ],
+   [
+    "arte/companeros-video/poster/yarara.webp",
+    13857
+   ],
+   [
+    "fuentes/nunito-latin-800-normal.woff2",
+    13809
+   ],
+   [
+    "fuentes/nunito-latin-700-normal.woff2",
+    13625
+   ],
+   [
+    "modulos/recursos-1g-m01/voces/0d007d71bd869952.mp3",
+    13446
+   ],
+   [
+    "modulos/recursos-1g-m01/voces/cf163e8ed1b97f11.mp3",
+    13086
+   ],
+   [
+    "arte/companeros-video/poster/yabiru.webp",
+    12711
+   ],
+   [
+    "arte/companeros-video/poster/tortuga.webp",
+    12501
+   ],
+   [
+    "arte/lugares/yacare.webp",
+    12201
+   ],
+   [
+    "arte/lugares/guacamayo.webp",
+    12133
+   ],
+   [
+    "arte/lugares/hoja.webp",
+    12101
+   ],
+   [
+    "arte/lugares/casa.webp",
+    11827
+   ],
+   [
+    "actividades.css?v=202610051010",
+    10696
+   ],
+   [
+    "modulos/recursos-1g-m01/img/cria.webp",
+    10509
+   ],
+   [
+    "modulos/recursos-1g-m01/voces/2a3c2b7b83b2d75a.mp3",
+    10326
+   ],
+   [
+    "arte/marca/educaplay-negro.png",
+    9924
+   ],
+   [
+    "modulos/recursos-1g-m01/voces/02193227d92f574d.mp3",
+    9305
+   ],
+   [
+    "modulos/recursos-1g-m01/img/kapi-cara.webp",
+    8732
+   ],
+   [
+    "botones.css?v=20261103-responsive",
+    8506
+   ],
+   [
+    "js/sonido.js?v=20261201-hab3",
+    7648
+   ],
+   [
+    "bienvenida.css?v=20261120-devolucion",
+    7558
+   ],
+   [
+    "modulos/recursos-1g-m01/voces/fc35921629e654ff.mp3",
+    4445
+   ],
+   [
+    "modulos/recursos-1g-m01/voces/audios.js",
+    2947
+   ],
+   [
+    "arte/marca/icono.png",
+    2529
+   ],
+   [
+    "index.html",
+    1889
+   ],
+   [
+    "modulos/arte/voces/audios.js",
+    372
+   ]
+  ]
+ },
+ "p103": {
+  "pedidos": 17,
+  "bytes": 625231,
+  "porTipo": {
+   "html": 190046,
+   "webp": 385929,
+   "js": 3319,
+   "woff2": 35342,
+   "mp3": 9305,
+   "ico": 1290
+  },
+  "mayores": [
+   [
+    "modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-03",
+    190046
+   ],
+   [
+    "modulos/recursos-1g-m01/img/tata-tparada.webp",
+    134128
+   ],
+   [
+    "modulos/recursos-1g-m01/img/nido.webp",
+    72851
+   ],
+   [
+    "modulos/recursos-1g-m01/img/8a37641112c2754b.webp",
+    48335
+   ],
+   [
+    "modulos/recursos-1g-m01/img/445a18a002b16c01.webp",
+    41599
+   ],
+   [
+    "modulos/recursos-1g-m01/img/tata-kquieta.webp",
+    29033
+   ],
+   [
+    "modulos/recursos-1g-m01/img/dc17488f02afd894.webp",
+    21353
+   ],
+   [
+    "modulos/recursos-1g-m01/img/b266735948a73030.webp",
+    19389
+   ],
+   [
+    "modulos/recursos-1g-m01/fuentes/andika-edu-700.woff2",
+    17781
+   ],
+   [
+    "modulos/recursos-1g-m01/fuentes/andika-edu-400.woff2",
+    17561
+   ],
+   [
+    "modulos/recursos-1g-m01/img/cria.webp",
+    10509
+   ],
+   [
+    "modulos/recursos-1g-m01/voces/02193227d92f574d.mp3",
+    9305
+   ],
+   [
+    "modulos/recursos-1g-m01/img/kapi-cara.webp",
+    8732
+   ],
+   [
+    "modulos/recursos-1g-m01/voces/audios.js",
+    2947
+   ],
+   [
+    "favicon.ico",
+    645
+   ],
+   [
+    "favicon.ico",
+    645
+   ],
+   [
+    "modulos/arte/voces/audios.js",
+    372
+   ]
+  ]
+ },
+ "portada": {
+  "pedidos": 8,
+  "bytes": 368819,
+  "porTipo": {
+   "html": 190046,
+   "webp": 140112,
+   "js": 3319,
+   "woff2": 35342
+  },
+  "mayores": [
+   [
+    "modulos/1G-M01-tesoros-en-el-ibera.html",
+    190046
+   ],
+   [
+    "modulos/recursos-1g-m01/img/tata-vuelo.webp",
+    97891
+   ],
+   [
+    "modulos/recursos-1g-m01/img/32a655261c8e7b4d.webp",
+    33489
+   ],
+   [
+    "modulos/recursos-1g-m01/fuentes/andika-edu-700.woff2",
+    17781
+   ],
+   [
+    "modulos/recursos-1g-m01/fuentes/andika-edu-400.woff2",
+    17561
+   ],
+   [
+    "modulos/recursos-1g-m01/img/kapi-cara.webp",
+    8732
+   ],
+   [
+    "modulos/recursos-1g-m01/voces/audios.js",
+    2947
+   ],
+   [
+    "modulos/arte/voces/audios.js",
+    372
+   ]
+  ]
+ },
+ "red-4g-lenta": {
+  "segundos": 33.38,
+  "desdeElMapa": 25.45,
+  "bytes": 3653250
+ },
+ "red-3g": {
+  "segundos": 51.77,
+  "desdeElMapa": 39.016,
+  "bytes": 3668416
+ },
+ "sinRed": {
+  "precargaCompleta": true,
+  "segundosPrecarga": 20.015,
+  "bytesPrimeraVisita": 1131925,
+  "sitioMapa": true,
+  "juegoEnElSitio": true,
+  "juegoP103": true,
+  "juegoP302": true,
+  "juegoP501": true,
+  "vozSinRed": true
+ },
+ "dobleClic": {
+  "muestra": 3,
+  "serviceWorker": false,
+  "errores": []
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "F": 0.6,
+ "tata-vuela": {
+  "celda": [
+   332,
+   326
+  ],
+  "n": 8,
+  "primero": {
+   "centro": [
+    185.5,
+    125.0
+   ],
+   "patas": 238.5,
+   "pies": 248,
+   "alto": 246
+  },
+  "kb": {
+   "webm": 40.8,
+   "avif": 56.5,
+   "webp": 71.8
+  }
+ },
+ "tata-vmapa": {
+  "celda": [
+   360,
+   318
+  ],
+  "n": 8,
+  "primero": {
+   "centro": [
+    195.0,
+    125.0
+   ],
+   "patas": 296.0,
+   "pies": 246,
+   "alto": 242
+  },
+  "kb": {
+   "webm": 43.0,
+   "avif": 60.7,
+   "webp": 78.5
+  }
+ },
+ "tata-posa": {
+  "celda": [
+   382,
+   364
+  ],
+  "n": 14,
+  "primero": {
+   "centro": [
+    226.5,
+    147.5
+   ],
+   "patas": 182.0,
+   "pies": 293,
+   "alto": 291
+  },
+  "ultimo": {
+   "centro": [
+    178.0,
+    248.5
+   ],
+   "patas": 148.0,
+   "pies": 362,
+   "alto": 227
+  },
+  "kb": {
+   "webm": 46.0,
+   "avif": 82.1,
+   "webp": 129.8
+  }
+ },
+ "tata-posa-mapa": {
+  "celda": [
+   388,
+   324
+  ],
+  "n": 14,
+  "primero": {
+   "centro": [
+    210.0,
+    154.0
+   ],
+   "patas": 184.5,
+   "pies": 286,
+   "alto": 264
+  },
+  "ultimo": {
+   "centro": [
+    178.0,
+    209.0
+   ],
+   "patas": 166.0,
+   "pies": 322,
+   "alto": 226
+  },
+  "kb": {
+   "webm": 47.6,
+   "avif": 95.0,
+   "webp": 154.7
+  }
+ }
+}

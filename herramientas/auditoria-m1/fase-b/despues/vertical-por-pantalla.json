@@ -1,0 +1,226 @@
+{
+ "390x844 portada": {
+  "jugable": true,
+  "pantalla": "portada",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P1-01": {
+  "jugable": true,
+  "pantalla": "P1-03",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P1-03": {
+  "jugable": true,
+  "pantalla": "P1-03",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P2-01": {
+  "jugable": true,
+  "pantalla": "P2-01",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P2-02": {
+  "jugable": true,
+  "pantalla": "P2-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P2-03": {
+  "jugable": true,
+  "pantalla": "P2-03",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P2-04": {
+  "jugable": true,
+  "pantalla": "P2-04",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P3-01": {
+  "jugable": true,
+  "pantalla": "P3-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P3-02": {
+  "jugable": true,
+  "pantalla": "P3-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P4-01": {
+  "jugable": true,
+  "pantalla": "P4-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P4-02": {
+  "jugable": true,
+  "pantalla": "P4-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P4-03": {
+  "jugable": true,
+  "pantalla": "P4-03",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P4-04": {
+  "jugable": true,
+  "pantalla": "P4-04",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P5-01": {
+  "jugable": true,
+  "pantalla": "P5-01",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 P5-02": {
+  "jugable": true,
+  "pantalla": "P5-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "390x844 fin": {
+  "jugable": true,
+  "pantalla": "fin",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 portada": {
+  "jugable": true,
+  "pantalla": "portada",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P1-01": {
+  "jugable": true,
+  "pantalla": "P1-03",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P1-03": {
+  "jugable": true,
+  "pantalla": "P1-03",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P2-01": {
+  "jugable": true,
+  "pantalla": "P2-01",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P2-02": {
+  "jugable": true,
+  "pantalla": "P2-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P2-03": {
+  "jugable": true,
+  "pantalla": "P2-03",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P2-04": {
+  "jugable": true,
+  "pantalla": "P2-04",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P3-01": {
+  "jugable": true,
+  "pantalla": "P3-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P3-02": {
+  "jugable": true,
+  "pantalla": "P3-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P4-01": {
+  "jugable": true,
+  "pantalla": "P4-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P4-02": {
+  "jugable": true,
+  "pantalla": "P4-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P4-03": {
+  "jugable": true,
+  "pantalla": "P4-03",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P4-04": {
+  "jugable": true,
+  "pantalla": "P4-04",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P5-01": {
+  "jugable": true,
+  "pantalla": "P5-01",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 P5-02": {
+  "jugable": true,
+  "pantalla": "P5-02",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ },
+ "768x1024 fin": {
+  "jugable": true,
+  "pantalla": "fin",
+  "retrato": true,
+  "problemas": [],
+  "errs": []
+ }
+}

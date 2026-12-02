@@ -1,0 +1,270 @@
+{
+ "tamaños": {
+  "390x844": {
+   "segundos": 66.221,
+   "hechas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "giro": {
+    "antes": {
+     "n": 3,
+     "id": "P1-03"
+    },
+    "despues": {
+     "n": 3,
+     "id": "P1-03",
+     "retrato": false,
+     "pausa": false
+    },
+    "ok": true
+   },
+   "pantallas": {
+    "P1-03": [],
+    "P1-03 · al empezar": [],
+    "P1-03 · faltan": [],
+    "P1-03 · girado": [],
+    "P1-03 · sobran": [],
+    "P2-01 · justo": [],
+    "P2-01": [],
+    "P2-02": [],
+    "P2-04": [],
+    "P3-02": [],
+    "P3-02 · segundo mazo": [],
+    "P4-02": [],
+    "P4-03": [],
+    "P4-04": [],
+    "P5-01 · grupo": [],
+    "P5-01 · números": [],
+    "P5-02": [],
+    "fin": []
+   },
+   "pasos": [
+    "[2.1 s] P1-03 jugable",
+    "[11.0 s] actividad 1 terminada",
+    "[18.9 s] P2: faltó un fruto, va a contar de nuevo",
+    "[32.1 s] actividad 2 terminada",
+    "[47.6 s] actividad 3 terminada",
+    "[55.4 s] actividad 4 terminada",
+    "[66.2 s] módulo terminado"
+   ],
+   "errores": []
+  },
+  "844x390": {
+   "segundos": 66.322,
+   "hechas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "giro": {
+    "antes": {
+     "n": 3,
+     "id": "P1-03"
+    },
+    "despues": {
+     "n": 3,
+     "id": "P1-03",
+     "retrato": true,
+     "pausa": false
+    },
+    "ok": true
+   },
+   "pantallas": {
+    "P1-03": [],
+    "P1-03 · al empezar": [],
+    "P1-03 · faltan": [],
+    "P1-03 · girado": [],
+    "P1-03 · sobran": [],
+    "P2-01 · justo": [],
+    "P2-01": [],
+    "P2-02": [],
+    "P2-04": [],
+    "P3-02": [],
+    "P3-02 · segundo mazo": [],
+    "P4-02": [],
+    "P4-03": [],
+    "P4-04": [],
+    "P5-01 · grupo": [],
+    "P5-01 · números": [],
+    "P5-02": [],
+    "fin": []
+   },
+   "pasos": [
+    "[2.1 s] P1-03 jugable",
+    "[11.0 s] actividad 1 terminada",
+    "[18.9 s] P2: faltó un fruto, va a contar de nuevo",
+    "[32.2 s] actividad 2 terminada",
+    "[47.8 s] actividad 3 terminada",
+    "[55.5 s] actividad 4 terminada",
+    "[66.3 s] módulo terminado"
+   ],
+   "errores": []
+  },
+  "768x1024": {
+   "segundos": 66.339,
+   "hechas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "giro": {
+    "antes": {
+     "n": 3,
+     "id": "P1-03"
+    },
+    "despues": {
+     "n": 3,
+     "id": "P1-03",
+     "retrato": false,
+     "pausa": false
+    },
+    "ok": true
+   },
+   "pantallas": {
+    "P1-03": [],
+    "P1-03 · al empezar": [],
+    "P1-03 · faltan": [],
+    "P1-03 · girado": [],
+    "P1-03 · sobran": [],
+    "P2-01 · justo": [],
+    "P2-01": [],
+    "P2-02": [],
+    "P2-04": [],
+    "P3-02": [],
+    "P3-02 · segundo mazo": [],
+    "P4-02": [],
+    "P4-03": [],
+    "P4-04": [],
+    "P5-01 · grupo": [],
+    "P5-01 · números": [],
+    "P5-02": [],
+    "fin": []
+   },
+   "pasos": [
+    "[2.1 s] P1-03 jugable",
+    "[11.2 s] actividad 1 terminada",
+    "[19.0 s] P2: faltó un fruto, va a contar de nuevo",
+    "[32.0 s] actividad 2 terminada",
+    "[47.5 s] actividad 3 terminada",
+    "[55.5 s] actividad 4 terminada",
+    "[66.3 s] módulo terminado"
+   ],
+   "errores": []
+  },
+  "1024x768": {
+   "segundos": 66.22,
+   "hechas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "giro": {
+    "antes": {
+     "n": 3,
+     "id": "P1-03"
+    },
+    "despues": {
+     "n": 3,
+     "id": "P1-03",
+     "retrato": true,
+     "pausa": false
+    },
+    "ok": true
+   },
+   "pantallas": {
+    "P1-03": [],
+    "P1-03 · al empezar": [],
+    "P1-03 · faltan": [],
+    "P1-03 · girado": [],
+    "P1-03 · sobran": [],
+    "P2-01 · justo": [],
+    "P2-01": [],
+    "P2-02": [],
+    "P2-04": [],
+    "P3-02": [],
+    "P3-02 · segundo mazo": [],
+    "P4-02": [],
+    "P4-03": [],
+    "P4-04": [],
+    "P5-01 · grupo": [],
+    "P5-01 · números": [],
+    "P5-02": [],
+    "fin": []
+   },
+   "pasos": [
+    "[2.1 s] P1-03 jugable",
+    "[11.1 s] actividad 1 terminada",
+    "[18.9 s] P2: faltó un fruto, va a contar de nuevo",
+    "[31.8 s] actividad 2 terminada",
+    "[47.4 s] actividad 3 terminada",
+    "[55.3 s] actividad 4 terminada",
+    "[66.2 s] módulo terminado"
+   ],
+   "errores": []
+  },
+  "1366x768": {
+   "segundos": 67.544,
+   "hechas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "giro": {
+    "antes": {
+     "n": 3,
+     "id": "P1-03"
+    },
+    "despues": {
+     "n": 3,
+     "id": "P1-03",
+     "retrato": true,
+     "pausa": false
+    },
+    "ok": true
+   },
+   "pantallas": {
+    "P1-03": [],
+    "P1-03 · al empezar": [],
+    "P1-03 · faltan": [],
+    "P1-03 · girado": [],
+    "P1-03 · sobran": [],
+    "P2-01 · justo": [],
+    "P2-01": [],
+    "P2-02": [],
+    "P2-04": [],
+    "P3-02": [],
+    "P3-02 · segundo mazo": [],
+    "P4-02": [],
+    "P4-03": [],
+    "P4-04": [],
+    "P5-01 · grupo": [],
+    "P5-01 · números": [],
+    "P5-02": [],
+    "fin": []
+   },
+   "pasos": [
+    "[2.1 s] P1-03 jugable",
+    "[11.2 s] actividad 1 terminada",
+    "[19.4 s] P2: faltó un fruto, va a contar de nuevo",
+    "[33.3 s] actividad 2 terminada",
+    "[48.8 s] actividad 3 terminada",
+    "[56.7 s] actividad 4 terminada",
+    "[67.5 s] módulo terminado"
+   ],
+   "errores": []
+  }
+ },
+ "errores": []
+}

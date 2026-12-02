@@ -1,0 +1,151 @@
+[
+ {
+  "pieza": "R10-v1-tronco",
+  "destino": "modulos/recursos-1g-m01/img/esc-tronco",
+  "webp": 13652,
+  "avif": 7383,
+  "avif_q": 64,
+  "tam": "308×200"
+ },
+ {
+  "pieza": "R10-v1-helecho",
+  "destino": "modulos/recursos-1g-m01/img/esc-helecho",
+  "webp": 15096,
+  "avif": 11733,
+  "avif_q": 64,
+  "tam": "235×200"
+ },
+ {
+  "pieza": "R10-v1-paja",
+  "destino": "modulos/recursos-1g-m01/img/esc-paja",
+  "webp": 15316,
+  "avif": 10498,
+  "avif_q": 64,
+  "tam": "214×200"
+ },
+ {
+  "pieza": "R10-v1-arbusto",
+  "destino": "modulos/recursos-1g-m01/img/esc-arbusto",
+  "webp": 11252,
+  "avif": 7368,
+  "avif_q": 64,
+  "tam": "246×200"
+ },
+ {
+  "pieza": "R11-v2",
+  "destino": "modulos/recursos-1g-m01/img/mapa-pedacito",
+  "webp": 11316,
+  "avif": 6125,
+  "avif_q": 64,
+  "tam": "300×240"
+ },
+ {
+  "pieza": "R12-v1",
+  "destino": "modulos/recursos-1g-m01/img/medalla",
+  "webp": 25420,
+  "avif": 17568,
+  "avif_q": 64,
+  "tam": "460×580"
+ },
+ {
+  "pieza": "R13-v1",
+  "destino": "modulos/recursos-1g-m01/img/hoja-repaso",
+  "webp": 16664,
+  "avif": 9522,
+  "avif_q": 62,
+  "tam": "760×420"
+ },
+ {
+  "pieza": "R16-v2-tira",
+  "destino": "modulos/recursos-1g-m01/img/kapi-busca",
+  "webp": 114922,
+  "avif": 57135,
+  "avif_q": 44,
+  "tam": "2232×250"
+ },
+ {
+  "pieza": "R17-v2",
+  "destino": "arte/mapa-kapi",
+  "webp": 72302,
+  "avif": 40022,
+  "avif_q": 58,
+  "tam": "1400×934"
+ },
+ {
+  "pieza": "R19-v1",
+  "destino": "arte/guias/1g01-banner",
+  "webp": 22838,
+  "avif": 14044,
+  "avif_q": 60,
+  "tam": "1200×400"
+ },
+ {
+  "pieza": "R22-v1",
+  "destino": "arte/habitar/arbol",
+  "webp": 20220,
+  "avif": 10721,
+  "avif_q": 62,
+  "tam": "402×290"
+ },
+ {
+  "pieza": "R23-v2",
+  "destino": "arte/habitar/estero",
+  "webp": 14656,
+  "avif": 9264,
+  "avif_q": 58,
+  "tam": "1600×400"
+ },
+ {
+  "pieza": "R24-v1-camalote",
+  "destino": "arte/habitar/camalote",
+  "webp": 5894,
+  "avif": 3962,
+  "avif_q": 64,
+  "tam": "200×120"
+ },
+ {
+  "pieza": "R24-v1-piedra",
+  "destino": "arte/habitar/piedra",
+  "webp": 4052,
+  "avif": 2181,
+  "avif_q": 64,
+  "tam": "200×120"
+ },
+ {
+  "pieza": "R24-v1-flor",
+  "destino": "arte/habitar/flor",
+  "webp": 4222,
+  "avif": 2648,
+  "avif_q": 64,
+  "tam": "100×160"
+ },
+ {
+  "pieza": "R25-v1-kapi",
+  "destino": "arte/habitar/truco-kapi",
+  "webp": 6744,
+  "avif": 4047,
+  "avif_q": 64,
+  "tam": "160×160"
+ },
+ {
+  "pieza": "R25-v1-yabiru",
+  "destino": "arte/habitar/truco-yabiru",
+  "webp": 4732,
+  "avif": 3099,
+  "avif_q": 64,
+  "tam": "160×160"
+ },
+ {
+  "pieza": "R25-v1-yacare",
+  "destino": "arte/habitar/truco-yacare",
+  "webp": 3626,
+  "avif": 2596,
+  "avif_q": 64,
+  "tam": "160×160"
+ },
+ {
+  "pieza": "R14-v2 + R15",
+  "destino": "modulos/recursos-1g-m01/img/botones-semilla.svg (y en línea en el juego)",
+  "svg": 4413
+ }
+]

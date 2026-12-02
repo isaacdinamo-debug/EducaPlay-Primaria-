@@ -1,0 +1,593 @@
+[
+  {
+    "id": "portada",
+    "width": 844,
+    "height": 390,
+    "loadMs": 1421,
+    "observationMs": 7000,
+    "data": {
+      "navigation": {
+        "name": "http://127.0.0.1:54957/modulos/1G-M01-tesoros-en-el-ibera.html?p=portada",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1418.199999999255,
+        "navigationId": 6327,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.4000000022351742,
+        "domainLookupStart": 0.4000000022351742,
+        "domainLookupEnd": 0.4000000022351742,
+        "connectStart": 0.4000000022351742,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.4000000022351742,
+        "requestStart": 0.9000000022351742,
+        "responseStart": 151,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 151,
+        "responseEnd": 1391,
+        "transferSize": 243908,
+        "encodedBodySize": 243608,
+        "decodedBodySize": 243608,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 1400.1000000014901,
+        "domContentLoadedEventStart": 1400.199999999255,
+        "domContentLoadedEventEnd": 1400.199999999255,
+        "domComplete": 1400.199999999255,
+        "loadEventStart": 1400.199999999255,
+        "loadEventEnd": 1418.199999999255,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "resources": [
+        {
+          "name": "audios.js",
+          "type": "script",
+          "duration": 162.80000000074506,
+          "encoded": 180,
+          "decoded": 180
+        },
+        {
+          "name": "audios.js",
+          "type": "script",
+          "duration": 183.59999999776483,
+          "encoded": 2754,
+          "decoded": 2754
+        },
+        {
+          "name": "9038b62b73eb9f04.webp",
+          "type": "css",
+          "duration": 1183.2000000029802,
+          "encoded": 39180,
+          "decoded": 39180
+        },
+        {
+          "name": "tata-kcamina.webp",
+          "type": "css",
+          "duration": 2134.2000000029802,
+          "encoded": 125088,
+          "decoded": 125088
+        },
+        {
+          "name": "tata-vuelo.webp",
+          "type": "css",
+          "duration": 1991.2000000029802,
+          "encoded": 97702,
+          "decoded": 97702
+        },
+        {
+          "name": "fe8448435c07cced.webp",
+          "type": "img",
+          "duration": 355.19999999925494,
+          "encoded": 5832,
+          "decoded": 5832
+        },
+        {
+          "name": "fondo-dia.webp",
+          "type": "image",
+          "duration": 1826.5,
+          "encoded": 81188,
+          "decoded": 81188
+        },
+        {
+          "name": "e9eb273aa294ad73.webp",
+          "type": "img",
+          "duration": 835.5999999977648,
+          "encoded": 3310,
+          "decoded": 3310
+        },
+        {
+          "name": "32a655261c8e7b4d.webp",
+          "type": "img",
+          "duration": 1067.5,
+          "encoded": 33300,
+          "decoded": 33300
+        },
+        {
+          "name": "favicon.ico",
+          "type": "other",
+          "duration": 540,
+          "encoded": 0,
+          "decoded": 0
+        }
+      ],
+      "longTasks": [],
+      "overlay": false,
+      "actionVisible": true,
+      "sceneChildren": 5
+    },
+    "metrics": {
+      "LayoutCount": 10,
+      "RecalcStyleCount": 422,
+      "LayoutDuration": 0.031396,
+      "ScriptDuration": 0.011491,
+      "TaskDuration": 0.254409,
+      "JSHeapUsedSize": 1792940
+    }
+  },
+  {
+    "id": "P1-03",
+    "width": 844,
+    "height": 390,
+    "loadMs": 1422,
+    "observationMs": 7000,
+    "data": {
+      "navigation": {
+        "name": "http://127.0.0.1:54957/modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-03",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1419.5,
+        "navigationId": 6649,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.30000000074505806,
+        "domainLookupStart": 0.30000000074505806,
+        "domainLookupEnd": 0.30000000074505806,
+        "connectStart": 0.30000000074505806,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.30000000074505806,
+        "requestStart": 0.7000000029802322,
+        "responseStart": 150.80000000074506,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 150.80000000074506,
+        "responseEnd": 1397.5,
+        "transferSize": 243908,
+        "encodedBodySize": 243608,
+        "decodedBodySize": 243608,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 1406,
+        "domContentLoadedEventStart": 1406.1000000014901,
+        "domContentLoadedEventEnd": 1406.300000000745,
+        "domComplete": 1406.4000000022352,
+        "loadEventStart": 1406.5,
+        "loadEventEnd": 1419.5,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "resources": [
+        {
+          "name": "audios.js",
+          "type": "script",
+          "duration": 162.19999999925494,
+          "encoded": 180,
+          "decoded": 180
+        },
+        {
+          "name": "audios.js",
+          "type": "script",
+          "duration": 183.10000000149012,
+          "encoded": 2754,
+          "decoded": 2754
+        },
+        {
+          "name": "9038b62b73eb9f04.webp",
+          "type": "img",
+          "duration": 1236.0999999977648,
+          "encoded": 39180,
+          "decoded": 39180
+        },
+        {
+          "name": "fe8448435c07cced.webp",
+          "type": "img",
+          "duration": 343.20000000298023,
+          "encoded": 5832,
+          "decoded": 5832
+        },
+        {
+          "name": "nido.webp",
+          "type": "img",
+          "duration": 2150.7000000029802,
+          "encoded": 72662,
+          "decoded": 72662
+        },
+        {
+          "name": "fondo-dia.webp",
+          "type": "image",
+          "duration": 2382.5,
+          "encoded": 81188,
+          "decoded": 81188
+        },
+        {
+          "name": "palmera-sin.webp",
+          "type": "image",
+          "duration": 4684.900000002235,
+          "encoded": 163974,
+          "decoded": 163974
+        },
+        {
+          "name": "cria.webp",
+          "type": "image",
+          "duration": 431.6000000014901,
+          "encoded": 10320,
+          "decoded": 10320
+        },
+        {
+          "name": "b266735948a73030.webp",
+          "type": "img",
+          "duration": 1055,
+          "encoded": 19200,
+          "decoded": 19200
+        },
+        {
+          "name": "445a18a002b16c01.webp",
+          "type": "img",
+          "duration": 1775.199999999255,
+          "encoded": 41410,
+          "decoded": 41410
+        },
+        {
+          "name": "dc17488f02afd894.webp",
+          "type": "img",
+          "duration": 1842.5,
+          "encoded": 21164,
+          "decoded": 21164
+        },
+        {
+          "name": "8a37641112c2754b.webp",
+          "type": "img",
+          "duration": 2734.2999999970198,
+          "encoded": 48146,
+          "decoded": 48146
+        },
+        {
+          "name": "tata-kquieta.webp",
+          "type": "css",
+          "duration": 2743.39999999851,
+          "encoded": 28844,
+          "decoded": 28844
+        },
+        {
+          "name": "tata-khabla.webp",
+          "type": "css",
+          "duration": 6111.400000002235,
+          "encoded": 223882,
+          "decoded": 223882
+        },
+        {
+          "name": "tata-kcamina.webp",
+          "type": "css",
+          "duration": 5578,
+          "encoded": 125088,
+          "decoded": 125088
+        },
+        {
+          "name": "tata-vuelo.webp",
+          "type": "css",
+          "duration": 5510.5,
+          "encoded": 97702,
+          "decoded": 97702
+        },
+        {
+          "name": "tata-tparada.webp",
+          "type": "css",
+          "duration": 5756.89999999851,
+          "encoded": 133938,
+          "decoded": 133938
+        },
+        {
+          "name": "02193227d92f574d.mp3",
+          "type": "audio",
+          "duration": 3187,
+          "encoded": 9117,
+          "decoded": 9117
+        },
+        {
+          "name": "cbf20fb7323cae32.mp3",
+          "type": "audio",
+          "duration": 1930.4000000022352,
+          "encoded": 8037,
+          "decoded": 8037
+        },
+        {
+          "name": "58645b0f4bd3ff3b.mp3",
+          "type": "audio",
+          "duration": 2387.800000000745,
+          "encoded": 9597,
+          "decoded": 9597
+        },
+        {
+          "name": "3bba6551ba7425dc.mp3",
+          "type": "audio",
+          "duration": 2880.900000002235,
+          "encoded": 12837,
+          "decoded": 12837
+        },
+        {
+          "name": "227821e7ed54adad.mp3",
+          "type": "audio",
+          "duration": 3271.800000000745,
+          "encoded": 8997,
+          "decoded": 8997
+        },
+        {
+          "name": "88092053adf91c8e.mp3",
+          "type": "audio",
+          "duration": 3293.400000002235,
+          "encoded": 10557,
+          "decoded": 10557
+        }
+      ],
+      "longTasks": [],
+      "overlay": false,
+      "actionVisible": true,
+      "sceneChildren": 22
+    },
+    "metrics": {
+      "LayoutCount": 12,
+      "RecalcStyleCount": 428,
+      "LayoutDuration": 0.028457,
+      "ScriptDuration": 0.01283,
+      "TaskDuration": 0.411808,
+      "JSHeapUsedSize": 2041104
+    }
+  },
+  {
+    "id": "P1-03",
+    "width": 390,
+    "height": 844,
+    "loadMs": 1434,
+    "observationMs": 7000,
+    "data": {
+      "navigation": {
+        "name": "http://127.0.0.1:54957/modulos/1G-M01-tesoros-en-el-ibera.html?p=P1-03",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1431.7999999970198,
+        "navigationId": 4318,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.19999999925494194,
+        "domainLookupStart": 0.19999999925494194,
+        "domainLookupEnd": 0.19999999925494194,
+        "connectStart": 0.19999999925494194,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.19999999925494194,
+        "requestStart": 0.6999999992549419,
+        "responseStart": 150.69999999925494,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 150.69999999925494,
+        "responseEnd": 1399.699999999255,
+        "transferSize": 243908,
+        "encodedBodySize": 243608,
+        "decodedBodySize": 243608,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 1408.5,
+        "domContentLoadedEventStart": 1408.5,
+        "domContentLoadedEventEnd": 1408.5999999977648,
+        "domComplete": 1409.0999999977648,
+        "loadEventStart": 1409.0999999977648,
+        "loadEventEnd": 1431.7999999970198,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "resources": [
+        {
+          "name": "audios.js",
+          "type": "script",
+          "duration": 165.10000000149012,
+          "encoded": 180,
+          "decoded": 180
+        },
+        {
+          "name": "audios.js",
+          "type": "script",
+          "duration": 185,
+          "encoded": 2754,
+          "decoded": 2754
+        },
+        {
+          "name": "9038b62b73eb9f04.webp",
+          "type": "css",
+          "duration": 1299.5999999977648,
+          "encoded": 39180,
+          "decoded": 39180
+        },
+        {
+          "name": "tata-kquieta.webp",
+          "type": "css",
+          "duration": 1022.6999999992549,
+          "encoded": 28844,
+          "decoded": 28844
+        },
+        {
+          "name": "tata-khabla.webp",
+          "type": "css",
+          "duration": 5844.300000000745,
+          "encoded": 223882,
+          "decoded": 223882
+        },
+        {
+          "name": "tata-kcamina.webp",
+          "type": "css",
+          "duration": 3795.39999999851,
+          "encoded": 125088,
+          "decoded": 125088
+        },
+        {
+          "name": "tata-tparada.webp",
+          "type": "css",
+          "duration": 4006.300000000745,
+          "encoded": 133938,
+          "decoded": 133938
+        },
+        {
+          "name": "tata-vuelo.webp",
+          "type": "css",
+          "duration": 3031.099999997765,
+          "encoded": 97702,
+          "decoded": 97702
+        },
+        {
+          "name": "fe8448435c07cced.webp",
+          "type": "img",
+          "duration": 1372.8999999985099,
+          "encoded": 5832,
+          "decoded": 5832
+        },
+        {
+          "name": "fondo-dia.webp",
+          "type": "image",
+          "duration": 3848.699999999255,
+          "encoded": 81188,
+          "decoded": 81188
+        },
+        {
+          "name": "palmera-sin.webp",
+          "type": "image",
+          "duration": 5784,
+          "encoded": 163974,
+          "decoded": 163974
+        },
+        {
+          "name": "cria.webp",
+          "type": "image",
+          "duration": 4208.20000000298,
+          "encoded": 10320,
+          "decoded": 10320
+        },
+        {
+          "name": "nido.webp",
+          "type": "img",
+          "duration": 5198.300000000745,
+          "encoded": 72662,
+          "decoded": 72662
+        },
+        {
+          "name": "b266735948a73030.webp",
+          "type": "img",
+          "duration": 4514.89999999851,
+          "encoded": 19200,
+          "decoded": 19200
+        },
+        {
+          "name": "dc17488f02afd894.webp",
+          "type": "img",
+          "duration": 4995.800000000745,
+          "encoded": 21164,
+          "decoded": 21164
+        },
+        {
+          "name": "445a18a002b16c01.webp",
+          "type": "img",
+          "duration": 5311.199999999255,
+          "encoded": 41410,
+          "decoded": 41410
+        },
+        {
+          "name": "8a37641112c2754b.webp",
+          "type": "img",
+          "duration": 5738.39999999851,
+          "encoded": 48146,
+          "decoded": 48146
+        },
+        {
+          "name": "02193227d92f574d.mp3",
+          "type": "audio",
+          "duration": 5383.89999999851,
+          "encoded": 9117,
+          "decoded": 9117
+        }
+      ],
+      "longTasks": [],
+      "overlay": true,
+      "actionVisible": false,
+      "sceneChildren": 22
+    },
+    "metrics": {
+      "LayoutCount": 14,
+      "RecalcStyleCount": 74,
+      "LayoutDuration": 0.023072,
+      "ScriptDuration": 0.012935,
+      "TaskDuration": 0.134241,
+      "JSHeapUsedSize": 1927488
+    }
+  }
+]
