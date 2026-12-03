@@ -52,6 +52,16 @@ El juego del módulo 1 usa el estero dibujado en la línea de los personajes (`m
 
 En el juego del módulo 1: los 4 escondites de una misma lámina (`esc-*`), los botones semilla dibujados (sprite en línea al principio del `<body>`, 4,4 KB, con la huella de carpincho de las huellas de avance), Kapi «¡uy!» que busca el mapa en el piso en P1-01 (tira `kapi-busca`), la hoja de papel de los repasos de P4 (`hoja-repaso`, como `border-image` para que no se deforme parado), el pedacito de mapa y la medalla con la cría en su nido. En el sitio: el mapa plano de 1.º (`arte/mapa-kapi.avif` + `.webp`, nodos en el centro de cada claro), el banner del módulo en la guía docente y el visor (`arte/guias/1g01-banner`) y, en Habitar, el árbol de la escalera, la laguna, camalotes, piedras y flores de «La señal secreta» y los tres trucos dibujados. Todo en AVIF con WebP de respaldo. Antes y después, peso y pruebas: `herramientas/relevamiento-higgsfield/TANDA2_INTEGRADA.html`.
 
+## Tipografía · 02/12/2026
+
+Isaac eligió la dirección **D · «Cuaderno de Tatarendy»** de `herramientas/tipografia/PROPUESTAS.html`.
+
+- **Letra**: Playpen Sans (letra de mano escolar, SIL OFL), en `fuentes/playpen-sans-500.woff2` y `-700.woff2` (subconjunto del español, 25 KB cada una; `herramientas/tipografia/armar_fuentes.py`). El sitio y el juego usan los mismos archivos, así se bajan una sola vez y entran en la precarga para jugar sin internet.
+- **Sitio**: títulos, botones, nombres del mapa y la barra en Playpen Sans (`--fuente-titulo` en `estilos.css`); el texto corrido sigue en Nunito.
+- **Juego del módulo 1**: la consigna es una hoja de cuaderno con margen rojo y cinta, en Playpen; la palabra clave (cada, tantos, iguales, grupo, número) va encerrada en un círculo rojo, como lo haría la maestra; el parlante va pegado a la consigna y la vuelve a decir; títulos en rojo ceibo con subrayado ondulado; nombres de los botones en etiquetas de papel. Los números siguen en Andika Edu (la grafía escolar acordada). Va en el bloque «Tipografía elegida por Isaac» del HTML del juego (`<html data-tipo="D">`).
+- **Materiales docentes**: las tarjetas para imprimir (`materiales/tarjetas-tesoros-en-el-ibera.html` y su PDF, regenerado) tienen los títulos en Playpen y los números grandes en Andika Edu; la guía docente toma la letra del sitio.
+- **Lugar en pantalla**: con Playpen (más ancha) se reacomodaron los nombres de los botones, la consigna (en vertical empieza debajo de la botonera; acostado y bajo, un poco más chica y nunca debajo de PAUSAR y SONIDO), la mesa de tarjetas de la actividad 3 y la rama con el nido de la actividad 1 en vertical. `herramientas/auditoria-m1/fase-b/probar_fase_b.js` da 0 superposiciones en 390×844, 844×390, 768×1024, 1024×768, 1366×768, 375×667 y 360×640.
+
 ## Animación
 
 - `arte/esteros.mp4`: la bienvenida en bucle (Seedance 2.5).

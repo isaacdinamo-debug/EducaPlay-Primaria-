@@ -12,6 +12,10 @@
    Sólo modo claro: la marca y las ilustraciones de Kapi están pensadas
    sobre crema.                                                          */
 
+/* 2/12: Isaac elige Playpen Sans (dirección D, «Cuaderno de Tatarendy»): letra de mano escolar para títulos y botones;
+   Nunito sigue para el texto. Subconjunto del español (herramientas/tipografia/armar_fuentes.py), SIL OFL. */
+@font-face{font-family:"Playpen Sans";font-weight:400 600;font-display:swap;src:url(fuentes/playpen-sans-500.woff2) format("woff2")}
+@font-face{font-family:"Playpen Sans";font-weight:700 900;font-display:swap;src:url(fuentes/playpen-sans-700.woff2) format("woff2")}
 @font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(fuentes/baloo-2-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fuentes/baloo-2-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:"Nunito";font-weight:400;font-display:swap;src:url(fuentes/nunito-latin-400-normal.woff2) format("woff2")}
@@ -81,7 +85,7 @@
   --t-toque:140ms; --t-entrada:320ms; --t-festejo:520ms;
 
   /* ---- tipografía ---- */
-  --fuente-titulo:"Baloo 2",ui-rounded,system-ui,sans-serif;
+  --fuente-titulo:"Playpen Sans","Baloo 2",ui-rounded,system-ui,sans-serif;
   --fuente-texto:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
 
   /* ---- medidas de las pantallas de chicos ---- */
@@ -342,7 +346,7 @@ main:focus{outline:none}
 .node.pronto .base{stroke-dasharray:10 8;stroke:var(--linea-fuerte)}
 .node.pronto .canto{display:none}
 .node.pronto .dibujo{opacity:.45}
-.node .lab{font:800 31px "Baloo 2",ui-rounded,sans-serif;fill:var(--tinta);stroke:var(--papel);stroke-width:9px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.node .lab{font:700 31px "Playpen Sans","Baloo 2",ui-rounded,sans-serif;fill:var(--tinta);stroke:var(--papel);stroke-width:9px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
 @keyframes latir{0%,100%{transform:scale(.94);opacity:.35}50%{transform:scale(1.1);opacity:.65}}
 .fog{fill:var(--papel);opacity:.78}
 .fog.lift{animation:lift 1.6s .3s var(--calma) forwards}
