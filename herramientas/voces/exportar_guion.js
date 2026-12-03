@@ -15,6 +15,10 @@ const existe=r=>!!r && fs.existsSync(path.join(raiz,r));
 const nuevas=JSON.parse(fs.readFileSync(path.join(raiz,'modulos/recursos-1g-m01/voces/catalogo.json'),'utf8'));
 const juego=[]; const vistos=new Set();
 for(const t of todos){
+  // Si la frase partida en tramos tiene grabación entera, el juego toca esa: se graba la frase entera (una toma).
+  const entera=t.texto!==t.frase && nuevas.find(x=>x.personaje===t.personaje&&x.texto===t.frase&&x.src&&fs.existsSync(path.join(raiz,'modulos',x.src)));
+  if(entera){ const k=t.personaje+'|'+t.frase; if(vistos.has(k)) continue; vistos.add(k);
+    juego.push({ambito:'juego 1G-M01',personaje:t.personaje,texto:t.frase,id:entera.id,archivo:'modulos/'+entera.src,nueva:true,entera:true}); continue; }
   const k=t.personaje+'|'+t.texto; vistos.add(k);
   const n=nuevas.find(x=>x.personaje===t.personaje&&x.texto===t.texto);
   const src=t.src || (n&&n.src);

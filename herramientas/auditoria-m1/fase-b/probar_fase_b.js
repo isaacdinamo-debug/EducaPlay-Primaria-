@@ -151,9 +151,9 @@ function capasSobrePersonajes() {
     // ---- Actividad 3 ----
     await pant('P3-01'); await ms(800); await mide(); await foto('P3-01');
     await pant('P3-02'); await page.waitForFunction(() => document.querySelectorAll('.tarjeta:not(.suelta)').length === 5 && !Voz.hablando, { timeout: 60000, polling: 100 });
-    await ms(600); await toca('.tarjeta:not(.suelta)', 1); await ms(300); await mide(); await foto('P3-02');   // la de 5 frutos (no es igual)
+    await ms(600); await toca('.tarjeta:not(.suelta)', 1); await ms(300); await mide(); await foto('P3-02');   // la de 5 frutos (no tiene la misma cantidad)
     await boton('LISTO'); await ms(800); await quieto(); await ms(800);
-    await toca('.tarjeta:not(.suelta)', 1); for (const i of [0, 2, 3, 4]) { await toca('.tarjeta:not(.suelta)', i); await ms(250); }
+    await toca('.tarjeta:not(.suelta)', 1); for (const i of [0, 2, 3]) { await toca('.tarjeta:not(.suelta)', i); await ms(250); }
     await boton('LISTO');
     await page.waitForFunction(() => document.querySelectorAll('.tarjeta:not(.suelta):not(.sel)').length === 4 && !Voz.hablando && document.querySelector('#acciones [data-boton="LISTO"]'), { timeout: 90000, polling: 200 }); await ms(800);
     for (const i of [1, 2, 3]) { await toca('.tarjeta:not(.suelta)', i); await ms(250); }

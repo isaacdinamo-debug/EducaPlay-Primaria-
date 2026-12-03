@@ -115,7 +115,7 @@ async function jugar(page, f, nota) {
   await boton('LISTO'); await ms(800); await quieto(); await ms(800);
   await ev(() => document.getElementById('ayuda').click()); await ms(300);   // pide ayuda: «Contá los puntos… dicen la misma cantidad» (frase unida)
   await quieto();
-  await toca('.tarjeta:not(.suelta)', 1); for (const i of [0, 2, 3, 4]) { await toca('.tarjeta:not(.suelta)', i); await ms(250); }
+  await toca('.tarjeta:not(.suelta)', 1); for (const i of [0, 2, 3]) { await toca('.tarjeta:not(.suelta)', i); await ms(250); }
   await boton('LISTO');
   await f.waitForFunction(() => document.querySelectorAll('.tarjeta:not(.suelta):not(.sel)').length === 4 && !Voz.hablando && document.querySelector('#acciones [data-boton="LISTO"]'), { timeout: T, polling: 200 }); await ms(800);
   for (const i of [1, 2, 3]) { await toca('.tarjeta:not(.suelta)', i); await ms(250); }

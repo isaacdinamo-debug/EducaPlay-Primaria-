@@ -4,11 +4,11 @@ Español rioplatense. Una línea por audio: el juego reproduce cada tramo por se
 
 Nombres: se escriben como en el demo de los docentes. Tatarendy (guacamayo rojo), Yrupe (garza; la grabación provisoria, reusada del demo, dice «Yrupé», aguda), Arandu, Kapi, Mbyja, Yvytu, Yvy, Ñasaindy. La pronunciación con acento guaraní (agudas: Tatarendý, Yrupé, Arandú) queda para la decisión de grafías pendiente.
 
-Total: 194 audios (17 de portada y Descubrir, 110 del juego, 67 de Habitar lo digital).
+Total: 193 audios (17 de portada y Descubrir, 109 del juego, 67 de Habitar lo digital).
 
 En Habitar lo digital, Kapi guía a las personas adultas por las situaciones y juega con los chicos; la tortuga (Disfrutar y cuidarse) y el yabirú (Compartir experiencias) son otros personajes, distintos de Yvy y Ñasaindy. Una frase marcada «sin archivo» todavía suena con la voz del dispositivo.
 
-## Narrador · 49 audios
+## Narrador · 48 audios
 
 | # | Dónde | Texto | Archivo |
 |---|---|---|---|
@@ -52,15 +52,14 @@ En Habitar lo digital, Kapi guía a las personas adultas por las situaciones y j
 | 38 | juego 1G-M01 | ¿Te acordás de cuántos pichones eran? Buscá esa misma cantidad de frutos. | `modulos/recursos-1g-m01/voces/7fe48be491d47cd9.mp3` |
 | 39 | juego 1G-M01 | Podés contar los pichones. Después, tocá VOLVER. | `modulos/recursos-1g-m01/voces/36d88a34f6a515c9.mp3` |
 | 40 | juego 1G-M01 | Escuchá a Kapi. Los mensajes aparecen enseguida. | `modulos/recursos-1g-m01/voces/5cba4a1057e4bc78.mp3` |
-| 41 | juego 1G-M01 | Elegí las tarjetas iguales. | `modulos/recursos-1g-m01/voces/b55f27e43a752cc4.mp3` |
-| 42 | juego 1G-M01 | Contá los puntos y los frutos de las tarjetas para encontrar las que son | `modulos/recursos-1g-m01/voces/a291f29a44831c16.mp3` |
-| 43 | juego 1G-M01 | iguales. | `modulos/recursos-1g-m01/voces/69aeed5783b46a12.mp3` |
-| 44 | juego 1G-M01 | Escuchá a Kapi y a Tatarendy. Después seguimos. | `modulos/recursos-1g-m01/voces/6bfbd6101822586d.mp3` |
-| 45 | juego 1G-M01 | Escuchá y mirá. Después, tocá CONTINUAR. | `modulos/recursos-1g-m01/voces/fa2a35ac1bed07ba.mp3` |
-| 46 | juego 1G-M01 | Tocá los pichones para llevarlos al nido. Cuando termines, tocá LISTO. | `modulos/recursos-1g-m01/voces/2bdf2faca815699c.mp3` |
-| 47 | juego 1G-M01 | Elegí el número que dice cuántos pichones hay en el nido. | `modulos/recursos-1g-m01/voces/6a32456ac0e9d132.mp3` |
-| 48 | juego 1G-M01 | Después, tocá LISTO. | `modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3` |
-| 49 | juego 1G-M01 | Si querés jugar otra vez, tocá REINICIAR. | `modulos/recursos-1g-m01/voces/2ad37432e35ffecd.mp3` |
+| 41 | juego 1G-M01 | Elegí las tarjetas que tienen la misma cantidad. | `modulos/recursos-1g-m01/voces/024bdc6fabf3c36a.mp3` |
+| 42 | juego 1G-M01 | Contá los puntos y los frutos de las tarjetas para encontrar las que tienen la misma cantidad. | `modulos/recursos-1g-m01/voces/b884c75cda0092ae.mp3` |
+| 43 | juego 1G-M01 | Escuchá a Kapi y a Tatarendy. Después seguimos. | `modulos/recursos-1g-m01/voces/6bfbd6101822586d.mp3` |
+| 44 | juego 1G-M01 | Escuchá y mirá. Después, tocá CONTINUAR. | `modulos/recursos-1g-m01/voces/fa2a35ac1bed07ba.mp3` |
+| 45 | juego 1G-M01 | Tocá los pichones para llevarlos al nido. Cuando termines, tocá LISTO. | `modulos/recursos-1g-m01/voces/2bdf2faca815699c.mp3` |
+| 46 | juego 1G-M01 | Elegí el número que dice cuántos pichones hay en el nido. | `modulos/recursos-1g-m01/voces/6a32456ac0e9d132.mp3` |
+| 47 | juego 1G-M01 | Después, tocá LISTO. | `modulos/recursos-1g-m01/voces/cbf20fb7323cae32.mp3` |
+| 48 | juego 1G-M01 | Si querés jugar otra vez, tocá REINICIAR. | `modulos/recursos-1g-m01/voces/2ad37432e35ffecd.mp3` |
 
 ## Kapi · 115 audios
 
@@ -86,8 +85,8 @@ En Habitar lo digital, Kapi guía a las personas adultas por las situaciones y j
 | 18 | juego 1G-M01 | Contemos juntos. | `modulos/recursos-1g-m01/voces/8cb81cb2a8d6095b.mp3` |
 | 19 | juego 1G-M01 | ¡Mirá! ¡Hay más pichones esperando! | `modulos/recursos-1g-m01/voces/e6dbdefa02b0035b.mp3` |
 | 20 | juego 1G-M01 | ¡Uy! ¡Se me mezclaron los mensajes! | `modulos/recursos-1g-m01/voces/8cc7f676832aff9f.mp3` |
-| 21 | juego 1G-M01 | Todavía hay otra tarjeta igual. ¡Mirá de nuevo! | `modulos/recursos-1g-m01/voces/0c5f0a78f870004a.mp3` |
-| 22 | juego 1G-M01 | Contá los puntos y los frutos para encontrar las tarjetas iguales. | `modulos/recursos-1g-m01/voces/deff426bb43ee648.mp3` |
+| 21 | juego 1G-M01 | Todavía hay otra tarjeta con la misma cantidad. ¡Mirá de nuevo! | `modulos/recursos-1g-m01/voces/0a3c00e6806cbabb.mp3` |
+| 22 | juego 1G-M01 | Contá los puntos y los frutos para encontrar las tarjetas que tienen la misma cantidad. | `modulos/recursos-1g-m01/voces/dc873107626d815f.mp3` |
 | 23 | juego 1G-M01 | ¡Lo guardo en mi bolsito para no olvidarlo! | `modulos/recursos-1g-m01/voces/33e8a63ec34c6cbc.mp3` |
 | 24 | juego 1G-M01 | ¡Y nos va a servir en la próxima misión! | `modulos/recursos-1g-m01/voces/6cd70663a0ab7fb3.mp3` |
 | 25 | juego 1G-M01 | Contemos para estar seguros. | `modulos/recursos-1g-m01/voces/f03fefcbfcfc16ee.mp3` |
@@ -97,7 +96,7 @@ En Habitar lo digital, Kapi guía a las personas adultas por las situaciones y j
 | 29 | juego 1G-M01 | Mmm… faltan frutos. ¡Volvamos a contar los pichones! | `modulos/recursos-1g-m01/voces/5cf54edf48872de5.mp3` |
 | 30 | juego 1G-M01 | Mmm… son demasiados. ¡Volvamos a contar los pichones! | `modulos/recursos-1g-m01/voces/988eb6b438e39b52.mp3` |
 | 31 | juego 1G-M01 | Mmm… ese número mira para el otro lado. ¡Buscá el 7 bien escrito! | `modulos/recursos-1g-m01/voces/5b78d3dccd509ac6.mp3` |
-| 32 | juego 1G-M01 | Mmm… no todas son iguales. Revisá y sacá la que no corresponde. | `modulos/recursos-1g-m01/voces/6c495897ef5e87c9.mp3` |
+| 32 | juego 1G-M01 | Mmm… no todas tienen la misma cantidad. Revisá y sacá la que no corresponde. | `modulos/recursos-1g-m01/voces/3fd92016699e0734.mp3` |
 | 33 | juego 1G-M01 | ¡Claro que sí! ¡Vamos! | `modulos/recursos-1g-m01/voces/2a3c2b7b83b2d75a.mp3` |
 | 34 | juego 1G-M01 | ¡Lo hicimos! | `modulos/recursos-1g-m01/voces/28619a3bd5845345.mp3` |
 | 35 | juego 1G-M01 | ¡Ahora los mensajes del otro nido! | `modulos/recursos-1g-m01/voces/b613783fdbce4366.mp3` |

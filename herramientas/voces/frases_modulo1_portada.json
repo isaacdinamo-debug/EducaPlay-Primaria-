@@ -324,19 +324,20 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "kapi",
-  "texto": "Todavía hay otra tarjeta igual. ¡Mirá de nuevo!",
-  "id": "0c5f0a78f870004a",
-  "archivo": "modulos/recursos-1g-m01/voces/0c5f0a78f870004a.mp3",
-  "nueva": false,
+  "texto": "Todavía hay otra tarjeta con la misma cantidad. ¡Mirá de nuevo!",
+  "id": "0a3c00e6806cbabb",
+  "archivo": "modulos/recursos-1g-m01/voces/0a3c00e6806cbabb.mp3",
+  "nueva": true,
   "existe": true
  },
  {
   "ambito": "juego 1G-M01",
   "personaje": "kapi",
-  "texto": "Contá los puntos y los frutos para encontrar las tarjetas iguales.",
-  "id": "deff426bb43ee648",
-  "archivo": "modulos/recursos-1g-m01/voces/deff426bb43ee648.mp3",
-  "nueva": false,
+  "texto": "Contá los puntos y los frutos para encontrar las tarjetas que tienen la misma cantidad.",
+  "id": "dc873107626d815f",
+  "archivo": "modulos/recursos-1g-m01/voces/dc873107626d815f.mp3",
+  "nueva": true,
+  "entera": true,
   "existe": true
  },
  {
@@ -468,10 +469,11 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "kapi",
-  "texto": "Mmm… no todas son iguales. Revisá y sacá la que no corresponde.",
-  "id": "6c495897ef5e87c9",
-  "archivo": "modulos/recursos-1g-m01/voces/6c495897ef5e87c9.mp3",
-  "nueva": false,
+  "texto": "Mmm… no todas tienen la misma cantidad. Revisá y sacá la que no corresponde.",
+  "id": "3fd92016699e0734",
+  "archivo": "modulos/recursos-1g-m01/voces/3fd92016699e0734.mp3",
+  "nueva": true,
+  "entera": true,
   "existe": true
  },
  {
@@ -972,28 +974,20 @@
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
-  "texto": "Elegí las tarjetas iguales.",
-  "id": "b55f27e43a752cc4",
-  "archivo": "modulos/recursos-1g-m01/voces/b55f27e43a752cc4.mp3",
-  "nueva": false,
+  "texto": "Elegí las tarjetas que tienen la misma cantidad.",
+  "id": "024bdc6fabf3c36a",
+  "archivo": "modulos/recursos-1g-m01/voces/024bdc6fabf3c36a.mp3",
+  "nueva": true,
   "existe": true
  },
  {
   "ambito": "juego 1G-M01",
   "personaje": "narrador",
-  "texto": "Contá los puntos y los frutos de las tarjetas para encontrar las que son",
-  "id": "a291f29a44831c16",
-  "archivo": "modulos/recursos-1g-m01/voces/a291f29a44831c16.mp3",
-  "nueva": false,
-  "existe": true
- },
- {
-  "ambito": "juego 1G-M01",
-  "personaje": "narrador",
-  "texto": "iguales.",
-  "id": "69aeed5783b46a12",
-  "archivo": "modulos/recursos-1g-m01/voces/69aeed5783b46a12.mp3",
-  "nueva": false,
+  "texto": "Contá los puntos y los frutos de las tarjetas para encontrar las que tienen la misma cantidad.",
+  "id": "b884c75cda0092ae",
+  "archivo": "modulos/recursos-1g-m01/voces/b884c75cda0092ae.mp3",
+  "nueva": true,
+  "entera": true,
   "existe": true
  },
  {

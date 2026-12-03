@@ -29,5 +29,15 @@ const AUDIOS_VOZ_EXTRA = {
   "narrador|Contá los puntos y los frutos de las tarjetas para encontrar los mensajes que dicen la misma cantidad.": "recursos-1g-m01/voces/453838460d4fdf66.mp3",
   "narrador|La vuelta a casa": "recursos-1g-m01/voces/439953c3b87c90a3.mp3",
   "narrador|Cuando termines, tocá LISTO.": "recursos-1g-m01/voces/4e798bb2e7b9db0c.mp3",
-  "narrador|Para volver a elegir los frutos, tocá VOLVER.": "recursos-1g-m01/voces/5ece663d01c09156.mp3"
+  "narrador|Para volver a elegir los frutos, tocá VOLVER.": "recursos-1g-m01/voces/5ece663d01c09156.mp3",
+  "kapi|Todavía hay otra tarjeta con la misma cantidad. ¡Mirá de nuevo!": "recursos-1g-m01/voces/0a3c00e6806cbabb.mp3",
+  "kapi|Contá los puntos y los frutos para encontrar las tarjetas que tienen la": "recursos-1g-m01/voces/39cd0d1231c80ceb.mp3",
+  "kapi|Mmm… no todas tienen la misma cantidad.": "recursos-1g-m01/voces/5666a65a424542d6.mp3",
+  "kapi|Revisá y sacá la que no corresponde.": "recursos-1g-m01/voces/d032f0d6712aa675.mp3",
+  "narrador|Elegí las tarjetas que tienen la misma cantidad.": "recursos-1g-m01/voces/024bdc6fabf3c36a.mp3",
+  "narrador|Contá los puntos y los frutos de las tarjetas para encontrar las que tienen": "recursos-1g-m01/voces/49f5d3debacc8a24.mp3",
+  "narrador|la misma cantidad.": "recursos-1g-m01/voces/94903dab9f9b1bf4.mp3",
+  "kapi|Mmm… no todas tienen la misma cantidad. Revisá y sacá la que no corresponde.": "recursos-1g-m01/voces/3fd92016699e0734.mp3",
+  "kapi|Contá los puntos y los frutos para encontrar las tarjetas que tienen la misma cantidad.": "recursos-1g-m01/voces/dc873107626d815f.mp3",
+  "narrador|Contá los puntos y los frutos de las tarjetas para encontrar las que tienen la misma cantidad.": "recursos-1g-m01/voces/b884c75cda0092ae.mp3"
 };

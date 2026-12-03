@@ -1,7 +1,7 @@
 {
  "tamaños": {
   "390x844": {
-   "segundos": 67.941,
+   "segundos": 64.623,
    "hechas": [
     1,
     2,
@@ -23,7 +23,8 @@
     "ok": true
    },
    "pantallas": {
-    "P1-03": [],
+    "P1-01": [],
+    "P1-02": [],
     "P1-03 · al empezar": [],
     "P1-03 · faltan": [],
     "P1-03 · girado": [],
@@ -31,6 +32,7 @@
     "P2-01 · justo": [],
     "P2-01": [],
     "P2-02": [],
+    "P2-03 · contado": [],
     "P2-04": [],
     "P3-02": [],
     "P3-02 · segundo mazo": [],
@@ -42,19 +44,20 @@
     "P5-02": [],
     "fin": []
    },
+   "capas": {},
    "pasos": [
-    "[2.1 s] P1-03 jugable",
-    "[11.1 s] actividad 1 terminada",
-    "[19.5 s] P2: faltó un fruto, va a contar de nuevo",
-    "[33.6 s] actividad 2 terminada",
-    "[49.2 s] actividad 3 terminada",
-    "[57.1 s] actividad 4 terminada",
-    "[67.9 s] módulo terminado"
+    "[6.9 s] P1-03 jugable",
+    "[16.2 s] actividad 1 terminada",
+    "[24.3 s] P2: faltó un fruto, va a contar de nuevo",
+    "[38.2 s] actividad 2 terminada",
+    "[45.5 s] actividad 3 terminada",
+    "[53.6 s] actividad 4 terminada",
+    "[64.6 s] módulo terminado"
    ],
    "errores": []
   },
   "844x390": {
-   "segundos": 67.465,
+   "segundos": 63.42,
    "hechas": [
     1,
     2,
@@ -76,7 +79,8 @@
     "ok": true
    },
    "pantallas": {
-    "P1-03": [],
+    "P1-01": [],
+    "P1-02": [],
     "P1-03 · al empezar": [],
     "P1-03 · faltan": [],
     "P1-03 · girado": [],
@@ -84,6 +88,7 @@
     "P2-01 · justo": [],
     "P2-01": [],
     "P2-02": [],
+    "P2-03 · contado": [],
     "P2-04": [],
     "P3-02": [],
     "P3-02 · segundo mazo": [],
@@ -95,19 +100,35 @@
     "P5-02": [],
     "fin": []
    },
+   "capas": {
+    "P1-01: b tapa a Tatarendy (en movimiento)": 5,
+    "P1-01: b tapa a Kapi (en movimiento)": 3,
+    "P1-02: b tapa a Tatarendy (en movimiento)": 2,
+    "P1-02: b tapa a Kapi (en movimiento)": 7,
+    "P2-01: b tapa a Tatarendy (en movimiento)": 1,
+    "P2-01: b tapa a Kapi (en movimiento)": 7,
+    "P2-02: b tapa a Tatarendy (en movimiento)": 2,
+    "P2-02: b tapa a Kapi (en movimiento)": 13,
+    "P2-04: b tapa a Tatarendy (en movimiento)": 5,
+    "P2-04: b tapa a Kapi (en movimiento)": 4,
+    "P4-01: b tapa a Tatarendy (en movimiento)": 1,
+    "P4-01: b tapa a Kapi (en movimiento)": 4,
+    "P5-01: b tapa a Tatarendy (en movimiento)": 1,
+    "P5-01: b tapa a Kapi (en movimiento)": 7
+   },
    "pasos": [
-    "[2.1 s] P1-03 jugable",
-    "[11.0 s] actividad 1 terminada",
-    "[19.3 s] P2: faltó un fruto, va a contar de nuevo",
-    "[33.3 s] actividad 2 terminada",
-    "[48.8 s] actividad 3 terminada",
-    "[56.6 s] actividad 4 terminada",
-    "[67.5 s] módulo terminado"
+    "[6.4 s] P1-03 jugable",
+    "[15.6 s] actividad 1 terminada",
+    "[23.7 s] P2: faltó un fruto, va a contar de nuevo",
+    "[37.3 s] actividad 2 terminada",
+    "[44.6 s] actividad 3 terminada",
+    "[52.5 s] actividad 4 terminada",
+    "[63.4 s] módulo terminado"
    ],
    "errores": []
   },
   "768x1024": {
-   "segundos": 67.194,
+   "segundos": 63.448,
    "hechas": [
     1,
     2,
@@ -129,7 +150,8 @@
     "ok": true
    },
    "pantallas": {
-    "P1-03": [],
+    "P1-01": [],
+    "P1-02": [],
     "P1-03 · al empezar": [],
     "P1-03 · faltan": [],
     "P1-03 · girado": [],
@@ -137,6 +159,7 @@
     "P2-01 · justo": [],
     "P2-01": [],
     "P2-02": [],
+    "P2-03 · contado": [],
     "P2-04": [],
     "P3-02": [],
     "P3-02 · segundo mazo": [],
@@ -148,19 +171,20 @@
     "P5-02": [],
     "fin": []
    },
+   "capas": {},
    "pasos": [
-    "[2.1 s] P1-03 jugable",
-    "[11.2 s] actividad 1 terminada",
-    "[19.3 s] P2: faltó un fruto, va a contar de nuevo",
-    "[32.7 s] actividad 2 terminada",
-    "[48.3 s] actividad 3 terminada",
-    "[56.3 s] actividad 4 terminada",
-    "[67.2 s] módulo terminado"
+    "[6.5 s] P1-03 jugable",
+    "[15.8 s] actividad 1 terminada",
+    "[23.8 s] P2: faltó un fruto, va a contar de nuevo",
+    "[37.3 s] actividad 2 terminada",
+    "[44.6 s] actividad 3 terminada",
+    "[52.5 s] actividad 4 terminada",
+    "[63.4 s] módulo terminado"
    ],
    "errores": []
   },
   "1024x768": {
-   "segundos": 66.831,
+   "segundos": 63.795,
    "hechas": [
     1,
     2,
@@ -182,7 +206,8 @@
     "ok": true
    },
    "pantallas": {
-    "P1-03": [],
+    "P1-01": [],
+    "P1-02": [],
     "P1-03 · al empezar": [],
     "P1-03 · faltan": [],
     "P1-03 · girado": [],
@@ -190,6 +215,7 @@
     "P2-01 · justo": [],
     "P2-01": [],
     "P2-02": [],
+    "P2-03 · contado": [],
     "P2-04": [],
     "P3-02": [],
     "P3-02 · segundo mazo": [],
@@ -201,19 +227,20 @@
     "P5-02": [],
     "fin": []
    },
+   "capas": {},
    "pasos": [
-    "[2.1 s] P1-03 jugable",
-    "[11.1 s] actividad 1 terminada",
-    "[19.2 s] P2: faltó un fruto, va a contar de nuevo",
-    "[32.6 s] actividad 2 terminada",
-    "[48.1 s] actividad 3 terminada",
-    "[56.0 s] actividad 4 terminada",
-    "[66.8 s] módulo terminado"
+    "[6.4 s] P1-03 jugable",
+    "[15.7 s] actividad 1 terminada",
+    "[23.8 s] P2: faltó un fruto, va a contar de nuevo",
+    "[37.6 s] actividad 2 terminada",
+    "[45.0 s] actividad 3 terminada",
+    "[52.9 s] actividad 4 terminada",
+    "[63.8 s] módulo terminado"
    ],
    "errores": []
   },
   "1366x768": {
-   "segundos": 67.829,
+   "segundos": 63.849,
    "hechas": [
     1,
     2,
@@ -235,7 +262,8 @@
     "ok": true
    },
    "pantallas": {
-    "P1-03": [],
+    "P1-01": [],
+    "P1-02": [],
     "P1-03 · al empezar": [],
     "P1-03 · faltan": [],
     "P1-03 · girado": [],
@@ -243,6 +271,7 @@
     "P2-01 · justo": [],
     "P2-01": [],
     "P2-02": [],
+    "P2-03 · contado": [],
     "P2-04": [],
     "P3-02": [],
     "P3-02 · segundo mazo": [],
@@ -254,14 +283,127 @@
     "P5-02": [],
     "fin": []
    },
+   "capas": {},
    "pasos": [
-    "[2.1 s] P1-03 jugable",
-    "[11.2 s] actividad 1 terminada",
-    "[19.5 s] P2: faltó un fruto, va a contar de nuevo",
-    "[33.5 s] actividad 2 terminada",
-    "[49.0 s] actividad 3 terminada",
-    "[56.9 s] actividad 4 terminada",
-    "[67.8 s] módulo terminado"
+    "[6.5 s] P1-03 jugable",
+    "[16.0 s] actividad 1 terminada",
+    "[24.0 s] P2: faltó un fruto, va a contar de nuevo",
+    "[37.5 s] actividad 2 terminada",
+    "[44.8 s] actividad 3 terminada",
+    "[52.8 s] actividad 4 terminada",
+    "[63.8 s] módulo terminado"
+   ],
+   "errores": []
+  },
+  "375x667": {
+   "segundos": 62.667,
+   "hechas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "giro": {
+    "antes": {
+     "n": 3,
+     "id": "P1-03"
+    },
+    "despues": {
+     "n": 3,
+     "id": "P1-03",
+     "retrato": false,
+     "pausa": false
+    },
+    "ok": true
+   },
+   "pantallas": {
+    "P1-01": [],
+    "P1-02": [],
+    "P1-03 · al empezar": [],
+    "P1-03 · faltan": [],
+    "P1-03 · girado": [],
+    "P1-03 · sobran": [],
+    "P2-01 · justo": [],
+    "P2-01": [],
+    "P2-02": [],
+    "P2-03 · contado": [],
+    "P2-04": [],
+    "P3-02": [],
+    "P3-02 · segundo mazo": [],
+    "P4-02": [],
+    "P4-03": [],
+    "P4-04": [],
+    "P5-01 · grupo": [],
+    "P5-01 · números": [],
+    "P5-02": [],
+    "fin": []
+   },
+   "capas": {},
+   "pasos": [
+    "[6.4 s] P1-03 jugable",
+    "[15.6 s] actividad 1 terminada",
+    "[23.3 s] P2: faltó un fruto, va a contar de nuevo",
+    "[36.6 s] actividad 2 terminada",
+    "[43.9 s] actividad 3 terminada",
+    "[51.7 s] actividad 4 terminada",
+    "[62.7 s] módulo terminado"
+   ],
+   "errores": []
+  },
+  "360x640": {
+   "segundos": 63.088,
+   "hechas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "giro": {
+    "antes": {
+     "n": 3,
+     "id": "P1-03"
+    },
+    "despues": {
+     "n": 3,
+     "id": "P1-03",
+     "retrato": false,
+     "pausa": false
+    },
+    "ok": true
+   },
+   "pantallas": {
+    "P1-01": [],
+    "P1-02": [],
+    "P1-03 · al empezar": [],
+    "P1-03 · faltan": [],
+    "P1-03 · girado": [],
+    "P1-03 · sobran": [],
+    "P2-01 · justo": [],
+    "P2-01": [],
+    "P2-02": [],
+    "P2-03 · contado": [],
+    "P2-04": [],
+    "P3-02": [],
+    "P3-02 · segundo mazo": [],
+    "P4-02": [],
+    "P4-03": [],
+    "P4-04": [],
+    "P5-01 · grupo": [],
+    "P5-01 · números": [],
+    "P5-02": [],
+    "fin": []
+   },
+   "capas": {},
+   "pasos": [
+    "[6.4 s] P1-03 jugable",
+    "[15.6 s] actividad 1 terminada",
+    "[23.5 s] P2: faltó un fruto, va a contar de nuevo",
+    "[37.0 s] actividad 2 terminada",
+    "[44.3 s] actividad 3 terminada",
+    "[52.2 s] actividad 4 terminada",
+    "[63.1 s] módulo terminado"
    ],
    "errores": []
   }
