@@ -551,9 +551,11 @@ html[data-tipo][data-tipo].barra-encima:not(.retrato) .consigna{font-size:30px;m
 /* ===== 2/12 · Tipografía elegida por Isaac: dirección D, «Cuaderno de Tatarendy» (herramientas/tipografia/PROPUESTAS.html).
    Playpen Sans (letra de mano escolar, SIL OFL) para consigna, títulos y nombres de botones; Andika Edu sigue en los números.
    La consigna es una hoja de cuaderno con margen rojo y cinta; la palabra clave va encerrada en un círculo rojo, como lo haría
-   la maestra; el parlante va pegado a la consigna. Las fuentes son las del sitio (../fuentes/), así se bajan una sola vez. ===== */
-@font-face{font-family:"Playpen";font-weight:400 600;font-display:swap;src:url(../fuentes/playpen-sans-500.woff2) format("woff2")}
-@font-face{font-family:"Playpen";font-weight:700 900;font-display:swap;src:url(../fuentes/playpen-sans-700.woff2) format("woff2")}
+   la maestra; el parlante va pegado a la consigna. Las fuentes son las del sitio (../fuentes/), así se bajan una sola vez.
+   3/12: abierto con doble clic (file://), Chrome no deja usar letras de una carpeta de arriba; por eso hay copia de respaldo
+   en recursos-1g-m01/fuentes/ (sólo se baja si falla la del sitio). ===== */
+@font-face{font-family:"Playpen";font-weight:400 600;font-display:swap;src:url(../fuentes/playpen-sans-500.woff2) format("woff2"),url(recursos-1g-m01/fuentes/playpen-sans-500.woff2) format("woff2")}
+@font-face{font-family:"Playpen";font-weight:700 900;font-display:swap;src:url(../fuentes/playpen-sans-700.woff2) format("woff2"),url(recursos-1g-m01/fuentes/playpen-sans-700.woff2) format("woff2")}
 html[data-tipo][data-tipo] .consigna{font-size:34px;line-height:1.25;gap:14px;padding:10px 26px 10px 12px;max-width:1060px}
 html[data-tipo][data-tipo].retrato .consigna{font-size:46px;max-width:640px;top:150px;padding:12px 24px 12px 12px;text-wrap:balance}
 html[data-tipo][data-tipo] .consigna>span{text-wrap:balance}
