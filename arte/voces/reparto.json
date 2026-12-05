@@ -1,0 +1,107 @@
+{
+  "kapi": {
+    "voice_name": "Leo",
+    "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "guacamayo": {
+    "voice_name": "Benji",
+    "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "ita": {
+    "voice_name": "Arthur",
+    "voice_id": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "garza": {
+    "voice_name": "Ines",
+    "voice_id": "023ebf5e-1970-40d8-825c-a5ef6a1dd4ff",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "yarara": {
+    "voice_name": "Marisol",
+    "voice_id": "75e72cd5-011b-4130-a474-e8b1ab341f04",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "caraya": {
+    "voice_name": "Archie",
+    "voice_id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "tortuga": {
+    "voice_name": "Willow",
+    "voice_id": "f878bf3f-115b-5842-8934-c789c7947733",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "yabiru": {
+    "voice_name": "Elena",
+    "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "arandu": {
+    "voice_name": "Bram",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "yvoty": {
+    "voice_name": "Bella",
+    "voice_id": "eba85120-4ed5-5202-a6f6-696e2c6fe2b6",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "jasy": {
+    "voice_name": "Cora",
+    "voice_id": "8c4760aa-b4d2-5313-90a9-01f2d3eecd20",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+  },
+  "narrador": {
+    "voice_name": "Isabella",
+    "voice_id": "80924413-1ea8-4e64-9719-e00b86796f05",
+    "variant": "elevenlabs",
+    "voice_type": "preset",
+    "estado_editorial": "voz de referencia del enunciador; se reemplaza por grabación con voz regional"
+  },
+  "narrador-juego": {
+    "voice_name": "clon de la voz del juego 1G-M01 (Narrador)",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/narrador.wav",
+    "audio_reference": "c1d66fdc-9ee3-4905-b87c-46a934cbaf2e",
+    "estado_editorial": "voz provisoria elegida por Isaac el 2026-11-30: clona con Seed Audio 1.5 la voz del juego de los docentes (Fish Audio) a partir de sus propios audios; se reemplaza por grabación de locutor"
+  },
+  "kapi-juego": {
+    "voice_name": "clon de la voz del juego 1G-M01 (Kapi)",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/kapi.wav",
+    "audio_reference": "ce433411-1e8a-4531-8cba-bc3ce0132347",
+    "estado_editorial": "voz provisoria elegida por Isaac el 2026-11-30: clona con Seed Audio 1.5 la voz del juego de los docentes (Fish Audio) a partir de sus propios audios; se reemplaza por grabación de locutor"
+  },
+  "guacamayo-juego": {
+    "voice_name": "clon de la voz del juego 1G-M01 (Tatarendy)",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/guacamayo.wav",
+    "audio_reference": "199a2279-566d-4656-a5cb-ff6cc0808444",
+    "estado_editorial": "voz provisoria elegida por Isaac el 2026-11-30: clona con Seed Audio 1.5 la voz del juego de los docentes (Fish Audio) a partir de sus propios audios; se reemplaza por grabación de locutor"
+  }
+}

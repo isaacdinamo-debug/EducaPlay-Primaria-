@@ -1,0 +1,93 @@
+/* tokens.css · D-10 (auditoría 12/2026): los valores compartidos del sitio y el juego, en un solo lugar.
+   Lo cargan index.html (antes que los demás estilos) y el juego. Los colores propios del juego llevan
+   el prefijo --ibera-* en el juego; acá no se repite ningún nombre con otro valor. */
+:root{
+  color-scheme:light;
+
+  /* ---- paleta de Kapi ---- */
+  --papel:#fffaf0;
+  --papel-sombra:#f2e6d1;
+  --mesa:#f6ead4;            /* el papel de los videos de Kapi: no tocar */
+  --blanco:#ffffff;
+  --tinta:#3b2a22;
+  --tinta-suave:#6f5b50;
+  --trazo:#2b1607;
+  --marco:#d9c7a7;
+  --linea-fuerte:#cbbbad;
+  --oliva:#52633b;
+  --oliva-canto:#3f4c2d;
+  --oliva-suave:#e4edcf;
+  --estero:#2f8c98;
+  --estero-oscuro:#246e78;   /* el que lleva texto blanco encima (5,9:1) */
+  --estero-canto:#1b545c;
+  --estero-suave:#d9f0ed;
+  --lapacho:#efbb3f;
+  --lapacho-canto:#c88a1d;
+  --lapacho-suave:#fbeecb;
+  --pelaje:#d9904b;
+  --barro:#8a5a34;
+  --barro-canto:#6b4426;
+  --barro-suave:#f7e3c8;
+
+  /* ---- semánticos: verde = acción y "ya está"; azul = "tocaste esto" ---- */
+  --accion:var(--oliva);
+  --accion-canto:var(--oliva-canto);
+  --seleccion:var(--estero-oscuro);
+  --seleccion-fondo:var(--estero-suave);
+
+  /* ---- acento de zona (lo pisa cada zona más abajo) ---- */
+  --zona:var(--oliva);
+  --zona-canto:var(--oliva-canto);
+  --zona-suave:var(--oliva-suave);
+
+  /* ---- áreas curriculares: nunca coinciden con un color de zona ---- */
+  --area-mat:#c88a1d;
+  --area-len:#7a5fb0;
+  --area-cn:#5f8546;
+  --area-cs:#b8473a;
+  --area-ed:#4a5a78;
+
+  /* ---- forma ---- */
+  --radio:12px;
+  --radio-tarjeta:16px;
+  --radio-mesa:28px;
+  --canto:4px;
+  --canto-alto:6px;
+
+  /* ---- espaciado ---- */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px; --e7:48px;
+
+  /* ---- movimiento ---- */
+  --empuje:cubic-bezier(.34,1.56,.64,1);
+  --calma:cubic-bezier(.22,.61,.36,1);
+  --t-toque:140ms; --t-entrada:320ms; --t-festejo:520ms;
+
+  /* ---- tipografía ---- */
+  --fuente-titulo:"Playpen Sans",ui-rounded,system-ui,sans-serif;
+  --fuente-texto:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* ---- medidas de las pantallas de chicos ---- */
+  --toque:64px;              /* mínimo de todo lo que toca un chico */
+  --alto-barra:92px;
+  --alto-pie-mapa:96px;
+
+  /* alias que usan las actividades heredadas */
+  --surface:var(--blanco); --surface2:var(--papel-sombra); --line:var(--marco);
+  --accent:var(--lapacho); --ok:var(--oliva); --ink:var(--tinta); --muted:var(--tinta-suave);
+  --brand:var(--zona); --f-kid:var(--fuente-titulo); --f-body:var(--fuente-texto);
+
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* Paleta validada del moodboard del Iberá (19/11) */
+:root{
+  --ceibo:#C8312D; --ceibo-maduro:#A3262A; --papel-crudo:#F5EEDC; --tinta-ibera:#2B2A26;
+}
+
+/* Madera del estero (botones) */
+:root{
+  --ficha-marco:#513322;
+  --ficha-base:#986139;
+  --ficha-sombra:#49332330;
+}
