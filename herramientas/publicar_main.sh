@@ -17,19 +17,12 @@ PUSH=1
 if [[ "${1:-}" == "--sin-push" ]]; then PUSH=0; shift; fi
 MENSAJE="${1:-Actualiza el prototipo desde main $(git rev-parse --short HEAD)}"
 
-# Rutas (pathspecs de git) que nunca van al repo público. Mantener en sincronía con .gitignore.
-EXCLUIR=(
-  "recomendaciones se susan "
-  ":(glob)*.docx"
-  "1G-M01_documento_desarrollo.md"
-  ":(glob)AUDITORIA_*.md"
-  "COTEJO_DESCUBRIR_MDDI.md"
-  "ERRORES_MDDI_PARA_DOCENTES.docx"
-  ":(glob)INFORME_ETAPA*.md"
-  "MDDI_AUDITORIA_ACTIVIDADES.md"
-  "PLAN_DESARROLLO_JUEGOS_MDDI.md"
-  ":(glob)REVISION_CONTENIDO_MDDI_*.md"
-)
+# Rutas (pathspecs de git) que nunca van al repo público: herramientas/publicacion.txt,
+# secciones [repo-excluir], [repo-herramientas] y [repo-herramientas-excluir] (C-07, R-04).
+source herramientas/lista_publicacion.sh
+leer_lista repo-excluir EXCLUIR
+leer_lista repo-herramientas EXT_HERR
+leer_lista repo-herramientas-excluir EXCLUIR_HERR
 # En la raíz solo se aceptan estos .md; cualquier otro .md/.docx nuevo frena todo para decidirlo.
 MD_RAIZ_OK=" README.md LEEME.md "
 LIMITE=$((100*1024*1024))
@@ -40,7 +33,10 @@ BASE="$(git rev-parse origin/main)"
 IDX="$(mktemp)"; trap 'rm -f "$IDX"' EXIT
 export GIT_INDEX_FILE="$IDX"
 git read-tree HEAD
-for x in "${EXCLUIR[@]}"; do git rm -r -q --cached --ignore-unmatch -- "$x"; done
+for x in "${EXCLUIR[@]}" "${EXCLUIR_HERR[@]}"; do git rm -r -q --cached --ignore-unmatch -- "$x"; done
+# R-04: de herramientas/ sólo van los scripts (informes, capturas y datos internos quedan en main local).
+EXT_RE="\\.($(IFS='|'; echo "${EXT_HERR[*]}"))\$"
+git ls-files -z -- herramientas | tr '\0' '\n' | grep -vE "$EXT_RE" | tr '\n' '\0' | xargs -0 git --literal-pathspecs rm -q --cached --ignore-unmatch -- 2>/dev/null || true
 ARBOL="$(git write-tree)"
 unset GIT_INDEX_FILE
 
@@ -50,6 +46,8 @@ for f in $(git ls-tree --name-only "$ARBOL" | grep -E '\.(md|docx)$' || true); d
   [[ "$MD_RAIZ_OK" == *" $f "* ]] || falla "documento en la raíz sin decidir: $f (sumalo a EXCLUIR o a MD_RAIZ_OK)"
 done
 git ls-tree -r --name-only "$ARBOL" | grep -q '^recomendaciones' && falla "quedó «recomendaciones se susan /»"
+git ls-tree -r --name-only "$ARBOL" -- herramientas | grep -qE '\.(html|md)$' && falla "quedaron informes (.html/.md) en herramientas/"
+for x in "${EXCLUIR_HERR[@]}"; do [[ -z "$(git ls-tree --name-only "$ARBOL" -- "$x")" ]] || falla "quedó $x"; done
 GRANDES="$(git ls-tree -r -l "$ARBOL" | awk -v L=$LIMITE '$4>L {print $5}')"
 [[ -z "$GRANDES" ]] || falla "archivos de más de 100 MB: $GRANDES"
 SECRETOS="$(git grep -l -I -E '(BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY|hf_[A-Za-z0-9]{30}|sk-[A-Za-z0-9_-]{30}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30}|xox[bp]-|AIza[0-9A-Za-z_-]{30})' "$ARBOL" || true)"
@@ -62,7 +60,7 @@ fi
 
 COMMIT="$(printf '%s\n' "$MENSAJE" | git commit-tree "$ARBOL" -p "$BASE")"
 # La historia nueva es un solo commit; igual se revisa que no traiga ningún excluido.
-for x in "${EXCLUIR[@]}"; do
+for x in "${EXCLUIR[@]}"; do   # los de herramientas/ se revisan en el árbol: en la historia figuran como borrados
   [[ -z "$(git log --format=%h "$BASE..$COMMIT" -- "$x")" ]] || falla "$x aparece en la historia nueva"
 done
 git update-ref refs/heads/publicado "$COMMIT"

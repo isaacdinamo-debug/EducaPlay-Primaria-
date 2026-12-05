@@ -15,7 +15,7 @@ const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
 const RAIZ = path.dirname(__dirname);
 const PUERTO = 8797, BASE = process.env.PROBAR_BASE || `http://127.0.0.1:${PUERTO}/`;   // PROBAR_BASE=https://…/ prueba la versión publicada
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const OUT = path.join(__dirname, 'voces', 'prueba-voces'); fs.mkdirSync(OUT, { recursive: true });
 const pedidos = process.argv.slice(2).filter(a => /^(normal|4g|3g|sinred|sitio)$/.test(a));
 const CORRER = pedidos.length ? pedidos : ['normal', '4g', '3g', 'sinred', 'sitio'];
@@ -142,7 +142,7 @@ async function jugar(page, f, nota) {
   const srv = process.env.PROBAR_BASE ? { kill() {} } : spawn(process.execPath, [path.join(__dirname, 'auditoria-m1', 'fase-c', 'servidor.js'), String(PUERTO)], { env: { ...process.env, RAIZ }, stdio: 'ignore' });
   await dormir(600);
   // sin --autoplay-policy: el primer audio necesita un toque de verdad, como en un celular
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--mute-audio'] });
+  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--mute-audio', '--disable-audio-output'] });
   const resumen = {}; let fallas = 0;
   const correr = async (nombre, fn) => {
     const ctx = await browser.createBrowserContext(); const page = await ctx.newPage();

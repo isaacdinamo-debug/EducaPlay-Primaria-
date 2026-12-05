@@ -7,15 +7,13 @@ const el=()=>({classList:{add(){},remove(){},toggle(){},contains(){return false}
 global.window={matchMedia:q=>({matches:q.includes('min-width: 900px')}),addEventListener(){},scrollTo(){}};
 global.document={querySelector:()=>el(),querySelectorAll:()=>[],addEventListener(){},createElement:el,body:el(),title:''};
 global.location={hash:'',replace(h){location.redirigido=h;}};global.localStorage={getItem:()=>null,setItem(){}};global.requestAnimationFrame=()=>{};
-let src=['arte','datos','modulo-1g-m01','mddi','actividades','sonido','vistas','habjuegos','juego_1g01','mddi_ninos','mddi_ninos_02','mddi_ninos_03','guia_docentes_1g01','app'].map(f=>fs.readFileSync(path.join(raiz,'js',f+'.js'),'utf8')).join('\n').replace(/'use strict';/g,'');
+let src=['arte','datos','habitar-datos','modulo-1g-m01','mddi','mddi-fichas/1g-01','voz-comun','sonido','vistas','habjuegos','guia_docentes_1g01','app'].map(f=>fs.readFileSync(path.join(raiz,'js',f+'.js'),'utf8')).join('\n').replace(/'use strict';/g,'');
 src+=`
 state.me='garza';
 const vistas={intro:()=>vIntro(),inicio:()=>vInicio(),equipo:()=>vEquipo(),elegir:()=>vElegir(),explorar:()=>vExplorar(),w1:()=>vWorld(1),w2:()=>vWorld(2),w3:()=>vWorld(3),
- ...Object.fromEntries(Object.values(MODS).map(m=>['mod-'+m.id,()=>vModule(m.grade,m.id)])),
  hub:()=>vProyectarHub(),guias:()=>vGuias({}),guias1:()=>vGuias({g:'1'}),guias1mat:()=>vGuias({g:'1',a:'mat'}),guias2len:()=>vGuias({g:'2',a:'len'}),guias3:()=>vGuias({g:'3'}),
  buscar:()=>vSearch({q:'conteo',g:'1',a:'mat'}),buscar0:()=>vSearch({q:'zzzz'}),buscarVacio:()=>vSearch({}),
- ...Object.fromEntries(MDDI_MODULES.flatMap(m=>[['guia-'+m.id,()=>vGuiaMddi(m.id,{g:String(m.grade)})],['mddi-familia-'+m.id,()=>vMddiFamily(m.id)]])),
- mddiNinos1:()=>vMddiCatalogo(1),mddiNinos2:()=>vMddiCatalogo(2),mddiNinoPiloto:()=>vJuego1g01(),mddiNinoPistas:()=>vMddiNino('1g-02'),mddiNinoCamalotal:()=>vMddiNino('1g-03'),
+ ...Object.fromEntries(modulosAbiertos().flatMap(m=>[['guia-'+m.id,()=>vGuiaMddi(m.id,{g:String(m.grade)})],['mddi-familia-'+m.id,()=>vMddiFamily(m.id)]])),
  sinp:()=>vSinPantallasList({}),rec:()=>vRecursosAula({g:'1'}),cuad:()=>vCuadernoList({a:'len'}),qps:()=>vQuePasaSi(),verbosP:()=>vVerbos('proyectar'),verboP:()=>vVerbos('proyectar','comparar'),verbosA:()=>vVerbos('acompanar'),verboA:()=>vVerbos('acompanar','contar'),verboX:()=>vVerbos('proyectar','observar'),
  acomp:()=>vAcomp(),conocer:()=>vConocer(),cerca:()=>vEstarCerca(),habitar:()=>vHabitar(),
  ...Object.fromEntries(Object.keys(HABITAR).map(k=>['hab-'+k,()=>vHabitar(k)])),
@@ -60,15 +58,14 @@ const falla=(m)=>{__r.mal++;console.log('ERROR:',m);};
 const ini=vInicio();
 if(!(ini.indexOf('door proyectar')<ini.indexOf('door descubrir') && ini.indexOf('door descubrir')<ini.indexOf('door acompanar'))) falla('Descubrir no está al centro del ingreso');
 if(/Un mismo territorio/.test(ini)) falla('sigue el texto introductorio del ingreso');
-if(/data-act="cuaderno"|Cuaderno<\\/span>/.test(vExplorar()+vElegir()+vWorld(1)+vMddiCatalogo(1)+vMddiNino('1g-02'))) falla('Descubrir todavía ofrece Cuaderno');
+if(/data-act="cuaderno"|Cuaderno<\\/span>/.test(vExplorar()+vElegir()+vWorld(1))) falla('Descubrir todavía ofrece Cuaderno');
 if(/cuaderno de campo|para tu cuaderno/i.test(vElegir()+sonidoInicio())) falla('quedan menciones al cuaderno de campo');
 if((vIntro().match(/data-act="presentar"/g)||[]).length!==8) falla('los personajes de la portada no son interactivos');
 const areasMddi=new Set(MDDI_MODULES.map(mddiArea));
 const g1=vGuias({});
 for(const k of Object.keys(AREAS)) if(!areasMddi.has(k) && g1.includes('>'+AREAS[k]+'<')) falla('Guías ofrece un área que MDDI no aborda: '+AREAS[k]);
 if(/Módulos diseñados en MDDI|proyectar\\/mddi/.test(vProyectarHub()+g1)) falla('sigue el apartado independiente de MDDI');
-for(const m of MDDI_MODULES){ const h=vGuiaMddi(m.id,{}); const n=docentesDe(m.id)?(h.match(/class="act-card/g)||[]).length:(h.match(/class="mddi-moment"/g)||[]).length; if(n!==5) falla('la guía '+m.id+' no muestra cinco actividades'); }
-if(!/Mediación docente que habilita/.test(vGuiaMddi('1g-02',{}))) falla('la guía no trae las orientaciones de MDDI');
+for(const m of modulosAbiertos()){ const h=vGuiaMddi(m.id,{}); const n=(h.match(/class="act-card/g)||[]).length; if(n!==5) falla('la guía '+m.id+' no muestra cinco actividades'); }
 // Módulo 1 (1G-M01): la versión de los docentes en los tres universos.
 {
   const d=MODS.tesoros, gd=vGuiaMddi('1g-01',{g:'1',a:'mat',tab:'actividades'});
@@ -99,7 +96,7 @@ if(!/Mediación docente que habilita/.test(vGuiaMddi('1g-02',{}))) falla('la gu�
   const ls=global.localStorage.getItem; state.done={};
   global.localStorage.getItem=k=>k===d.claveEstado?JSON.stringify({hechas:[1,2,3,4,5]}):null;
   sincronizarModulosHTML(); global.localStorage.getItem=ls;
-  if(!state.done['mddi-1g-01'] || !vMddiCatalogo(1).includes('Misión completada') || !/Ya lo jugó/.test(vMddiFamily('1g-01'))) falla('el avance del juego de los docentes no llega a Descubrir y a Estar cerca');
+  if(!state.done['mddi-1g-01'] || !/Ya lo jugó/.test(vMddiFamily('1g-01'))) falla('el avance del juego de los docentes no llega a Descubrir y a Estar cerca');
   state.done={};
   // Mundo de 1.º: el mapa de los docentes; 2 y 3 abren los pilotos, 4 y 5 en proceso.
   const w1=WORLDS[1], mapa=vWorld(1);
@@ -115,11 +112,11 @@ if(!/Mediación docente que habilita/.test(vGuiaMddi('1g-02',{}))) falla('la gu�
   state.done={'mddi-1g-01':true};
   if(nodeStatus(w1,w1.nodes[0])!=='hecho' || nodeStatus(w1,w1.nodes[1])!=='pronto') falla('el mapa no refleja el avance de las aventuras');
   state.done={};
-  if(!route.toString().includes('if(g===1){ html=vWorld(g)')) falla('#/descubrir/1 no muestra el mapa');
+  if(!ZONAS.descubrir.reglas.some(([,v])=>v.toString().includes('{html:vWorld(g)'))) falla('#/descubrir/1 no muestra el mapa');   // C-09: router en tabla
 }
-const verbosMddi=new Set(MDDI_MODULES.flatMap(m=>m.verbs.map(v=>v.verb)).filter(Boolean));
+const verbosMddi=new Set(modulosAbiertos().flatMap(m=>verbosDe(m).map(v=>v.verb)).filter(Boolean));
 for(const m of vVerbos('proyectar').matchAll(/aprendizajes\\/([^"]+)"/g)) if(![...verbosMddi].some(v=>norm(v)===decodeURIComponent(m[1]))) falla('verbo ajeno a MDDI: '+m[1]);
-if(verbosMddi.size<10) falla('el mapa de verbos de MDDI llegó incompleto');
+if(verbosMddi.size<3) falla('el mapa de verbos del módulo abierto llegó incompleto');
 const cerca=vEstarCerca();
 if(/Ideas de los módulos MDDI|acompanar\\/tarjeta/.test(cerca) || (cerca.match(/acompanar\\/mddi\\//g)||[]).length!==1 || !/En proceso/.test(cerca)) falla('Estar cerca no quedó sólo con el módulo 1 y lo demás en proceso');
 // cambios 2/12 (12): Guías docentes y Aprendizajes en acción, sólo el módulo 1
@@ -153,91 +150,10 @@ __r.html+=FRUIT+['pichon','pasajero','lancha'].map(objeto).join('')+Object.value
  +Object.values(MODS).flatMap(m=>m.stations).flatMap(st=>[...(st.items||[]).map(i=>dib(i.em)),...(st.bins||[]).map(b=>dib(b.em)),...(st.pairs||[]).map(p=>dib(p.a)),st.media?dib(st.media):'']).join('')
  +['reposo','saluda','senala','celebra','piensa','anima'].map(p=>kapiPose(p)).join('')
  +['volver','mapa','casa','voz','seguir','jugar','cerrar'].map(b=>boton(b)).join('')
- +['reposo','saluda','senala','celebra','piensa','anima'].map(p=>kapiVivo(p)).join('')
  +COMPANEROS_VIVOS.flatMap(n=>['reposo','saluda','festeja'].map(g=>companeroVivo(n,g))).join('');
 __r.emoDatos=(JSON.stringify(MODS).match(new RegExp(emo.source,'gu'))||[]);
-// Recorre el piloto MDDI completo para detectar bloqueos en las transiciones.
-const mddiAccion=(a,i=0)=>eventoMddiNino({target:{closest:()=>({dataset:{mddi:a,i:String(i)},disabled:false})}});
-MDDI_NINO={paso:0,fase:0,cantidad:0,seleccion:[],contados:[],hallados:[],modoAjuste:'',pichones:7,mazo:0,mensaje:'',terminado:false};
-mddiAccion('empezar');mddiAccion('continuar');
-mddiAccion('fruto',10);
-if(MDDI_NINO.hallados.length!==0){__r.mal++;console.log('ERROR: una zona vacía agregó fruto');}
-for(let i=0;i<7;i++)mddiAccion('fruto',i);
-mddiAccion('fruto',0);
-if(MDDI_NINO.hallados.length!==7){__r.mal++;console.log('ERROR: un fruto repetido se agregó dos veces');}
-mddiAccion('quitar-fruto',6);mddiAccion('listo');
-if(MDDI_NINO.paso!==0||!MDDI_NINO.modoAjuste){__r.mal++;console.log('ERROR: frutos insuficientes avanzaron');}
-mddiAccion('fruto',6);
-mddiAccion('fruto',7);mddiAccion('listo');
-if(MDDI_NINO.paso!==0||MDDI_NINO.hallados.length!==8){__r.mal++;console.log('ERROR: frutos sobrantes avanzaron');}
-mddiAccion('quitar-fruto',7);
-mddiAccion('listo');mddiAccion('volar');
-for(let i=0;i<8;i++)mddiAccion('alternar-fruto',i);
-mddiAccion('recoger');
-for(const i of [0,2,3])mddiAccion('tarjeta',i);
-mddiAccion('enviar');
-for(const i of [0,2,3])mddiAccion('tarjeta',i);
-mddiAccion('enviar');
-for(let i=0;i<4;i++)mddiAccion('continuar');
-for(const i of [0,1,2])mddiAccion('pichon',i);
-mddiAccion('continuar');mddiAccion('numero',2);mddiAccion('enviar');
-if(MDDI_NINO.modoAjuste==='correcto'){__r.mal++;console.log('ERROR: mensaje numérico incorrecto fue aprobado');}
-mddiAccion('numero',3);mddiAccion('enviar');
-mddiAccion('finalizar-mision');
-if(MDDI_NINO.fase!==2||MDDI_NINO.terminado){__r.mal++;console.log('ERROR: el cierre del mapa se omitió');}
-mddiAccion('finalizar');
-if(!MDDI_NINO.terminado||!state.done['mddi-1g-01']){__r.mal++;console.log('ERROR: el piloto MDDI no llega al cierre');}
-const accion02=(a,clave='',i=0)=>eventoMddi02({target:{closest:()=>({dataset:{mddi02:a,clave,i:String(i)},disabled:false})}});
-const exige=(cond,msg)=>{ if(!cond){__r.mal++;console.log('ERROR: '+msg);} };
-exige(mddiModule('1g-02').title==='Una pista, una aventura','el título del módulo 1G-M02 no es el de MDDI');
-exige(!/al-arbol/.test(J1P['p2-02'].entrar.toString()),'1G-M01 A2: «Volver al árbol» sigue siempre visible');
-exige(!/Tataendy|Yrupé|Yvyty|Arandú|jabirú|guacamaya|el carayá/.test(JSON.stringify(MDDI_MODULES)+vElegir()+vIntro()),'quedan nombres de personajes no oficiales');
-exige(!/MDDI/.test(vExplorar()+vMddiCatalogo(1)+vMddiCatalogo(2)),'la pantalla infantil de Descubrir menciona MDDI');
-for(const m of MDDI_MODULES){ const h=vMddiFamily(m.id); exige(/Si no pueden hacerla, no pasa nada/.test(h)&&/Para llevar a la escuela/.test(h)&&/Si hay poco tiempo/.test(h),'Estar cerca '+m.id+' incompleto'); }
-exige(!/AUD-|Pantalla \\d \\(P|pausa de/.test(MDDI_MODULES.flatMap(m=>m.activities.map(a=>a.instruction)).join(' ')),'quedan códigos de producción en las consignas');
-MDDI_NINO_ACTUAL='1g-02';MDDI_02={...MDDI_02_INICIAL,escuchados:[],seleccion:[]};
-accion02('continuar');accion02('continuar');accion02('continuar');
-exige(MDDI_02.paso===0&&MDDI_02.fase===3,'1G-M02 A1 no llega a la vista aérea');
-exige(!/junto a una piedra/.test(m02Pantalla().lineas.map(l=>l.t).join(' ')),'1G-M02 A1 regala la pista del morral antes de tocar');
-accion02('elemento','A');
-exige(/se parece a una caja/.test(m02Pantalla().lineas.map(l=>l.t).join(' ')),'1G-M02 A1: tocar un elemento no da su pista');
-accion02('si');
-exige(MDDI_02.fase===3&&/Seguí mirando/.test(MDDI_02.mensaje),'1G-M02: un elemento que no es el morral avanzó');
-accion02('elemento','D');accion02('si');
-exige(MDDI_02.fase===4,'1G-M02: el morral no avanza');
-accion02('continuar');accion02('continuar');accion02('continuar');
-accion02('huella','aguara');exige(MDDI_02.fase===2,'1G-M02: huella incorrecta avanzó');
-accion02('huella','ciervo');accion02('continuar');accion02('continuar');
-accion02('continuar');for(const k of ['A','B','C'])accion02('escuchar',k);accion02('continuar');accion02('continuar');
-accion02('camino','B');exige(MDDI_02.fase===3,'1G-M02: camino incorrecto avanzó');
-accion02('camino','A');accion02('continuar');
-accion02('continuar');accion02('tarjeta','0');accion02('guardar');
-exige(MDDI_02.seleccion.length===1&&/pista muy clara/.test(MDDI_02.mensaje),'1G-M02 A4: guardar una tarjeta no confirma');
-accion02('continuar');accion02('continuar');accion02('continuar');
-accion02('continuar');
-exige(/pero es muy grande/.test(m02Pantalla().body)&&/le cuesta quedarse quieta/.test(m02Pantalla().body)&&/se distrae/.test(m02Pantalla().body),'1G-M02 A5 sin las debilidades de los personajes');
-accion02('personaje','garza');accion02('confirmar-personaje');
-exige(MDDI_02.fase===1,'1G-M02 A5: Yrupe no recibe la devolución de revisión');
-accion02('personaje','caraya');accion02('confirmar-personaje');accion02('continuar');accion02('terminar');
-if(!MDDI_02.terminado||!state.done['mddi-1g-02']){__r.mal++;console.log('ERROR: la aventura 1G-M02 no llega al cierre');}
-const accion03=(a,valor='')=>eventoMddi03({target:{closest:()=>({dataset:{mddi03:a,valor},disabled:false})}});
-MDDI_NINO_ACTUAL='1g-03';MDDI_03=nuevoMddi03();
-accion03('seguir');accion03('seguir');
-accion03('contar','a-0');accion03('contar','a-1');
-exige(MDDI_03.contados.length===2,'1G-M03: tocar los peces no los cuenta sin pedir pista');
-accion03('numero','8');
-exige(MDDI_03.fase===2,'1G-M03: peces incorrectos avanzaron');
-accion03('numero','9');accion03('siguiente');accion03('numero','12');accion03('siguiente');
-accion03('seguir');accion03('numero','7');accion03('agregar');accion03('numero','11');
-accion03('estrategia','tata');accion03('confirmar-estrategia');exige(MDDI_03.fase===2,'1G-M03: la estrategia de Tatarendy se aceptó');
-accion03('estrategia','tata');accion03('estrategia','kapi');accion03('estrategia','ita');accion03('confirmar-estrategia');accion03('siguiente');
-for(const [escena,tarjeta] of [['peces','5+4=9'],['ranas','9+3=12'],['patos','7+4=11']]){accion03('escena',escena);accion03('pareja',tarjeta);}
-exige(MDDI_03.fase===1,'1G-M03 A4: con una suma de los patitos no alcanza');
-for(const ficha of ['6','+','3','=','9'])accion03('ficha',ficha);
-accion03('validar-fichas');accion03('siguiente');accion03('seguir');accion03('numero','9');accion03('numero','6');
-for(const ficha of ['9','+','6','=','15'])accion03('ficha',ficha);
-accion03('validar-fichas');accion03('terminar');
-if(!MDDI_03.terminado||!state.done['mddi-1g-03']){__r.mal++;console.log('ERROR: la aventura 1G-M03 no llega al cierre');}
+// Los pilotos archivados se verifican en archivo/herramientas/probar_vistas_legacy.js.
+
 `;
 eval(src);
 const r=globalThis.__r;

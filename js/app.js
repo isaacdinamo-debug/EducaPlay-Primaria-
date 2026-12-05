@@ -16,77 +16,6 @@ function cargar(){
   }catch(e){}
 }
 
-/* ============ módulo infantil: ciclo de vida ============ */
-function makeCtx(st){
-  return {
-    st, mod:P.mod,
-    say(t, opciones={}){ const n=$('#narr-t'); if(n) n.textContent=t; P.last=t; if(!P.consigna) P.consigna=t; speak(t,opciones); },
-    buddy(mood){ const b=$('#buddy'); if(!b) return; b.classList.remove('happy','think'); void b.offsetWidth; b.classList.add(mood);
-      if(mood==='happy') gestoCompanero($('video',b),'festeja'); },
-    done(){
-      const d=$$('#dots i')[P.i]; if(d){ d.classList.remove('on'); d.classList.add('ok'); }
-      const nx=$('#next'); if(!nx) return;
-      nx.hidden=false; nx.textContent = P.i>=P.mod.stations.length-1 ? '¡Terminar!' : 'Seguir';
-      nx.onclick = nextStation;
-      kapiEstado('anima');
-      festejarVoz();
-    }
-  };
-}
-function openStation(){
-  clearTimers();
-  const m=P.mod, st=m.stations[P.i]; if(!st) return;
-  const stage=$('#stage'); stage.innerHTML='';
-  const nx=$('#next'); nx.hidden=true;
-  $$('#dots i').forEach((d,i)=>{ d.classList.toggle('on', i===P.i); if(i>=P.i) d.classList.remove('ok'); });
-  $('#stage-wrap').classList.remove('paper');
-  P.consigna=null; P.last=null; P.ayudas=0;
-  kapiEstado('reposo'); reiniciarQuieto();
-  STN[st.type](makeCtx(st), stage);
-}
-function nextStation(){
-  if(P.i<P.mod.stations.length-1){ P.i++; openStation(); } else finishModule();
-}
-function finishModule(){
-  clearTimers(); clearTimeout(relojQuieto); P.finished=true;
-  const m=P.mod, w=WORLDS[m.grade];
-  const yaEstaba = !!state.done[m.id];
-  state.done[m.id]=true; if(!state.col.includes(m.id)){ state.col.push(m.id); state.nuevoHallazgo=true; }
-  guardar();
-  const lugar = w.nodes.find(n=>n.mod===m.id);
-  $$('#dots i').forEach(d=>{ d.classList.remove('on'); d.classList.add('ok'); });
-  $('#next').hidden=true;
-  $('#stage').innerHTML = `<div class="finish">${state.me?`<div class="finish-yo">${companeroVivo(state.me,'festeja')}</div>`:''}<h2>¡Aventura completada!</h2>
-    <div class="rew"><span class="rew-ico">${hallazgo(m.reward.icon)}</span><div><b>Encontraste: ${m.reward.name}</b></div></div>
-    ${!yaEstaba && lugar?`<p class="unlock">${ico('mapa')}Se despejó la niebla de ${lugar.zone}.</p>`:''}
-    <div class="fila centro">
-      <a class="btn btn-accion btn-big" href="#/descubrir/${m.grade}">${ico('mapa')}Volver al mapa</a>
-      <button class="btn btn-big" data-act="share">${ico('casa')}Para casa</button>
-      <button class="btn btn-big" data-act="replay">${ico('otro')}Jugar de nuevo</button></div></div>`;
-  /* festejo: llueven pétalos de lapacho, una sola vez */
-  const colores=['#f3a6c0','#f7c6d6','#efbb3f','#f3a6c0'];
-  for(let i=0;i<22;i++){ const s=document.createElement('span'); s.className='confeti'; s.style.left=(6+Math.random()*88)+'%'; s.style.background=colores[i%4]; s.style.animationDelay=(Math.random()*.7)+'s'; $('#stage').appendChild(s); }
-  const b=$('#buddy'); if(b){ b.classList.remove('think'); b.classList.add('happy'); }
-  kapiEstado('celebra'); gestoCompanero($('#buddy video'),'festeja');
-  const yo=$('.finish-yo video'); if(yo) yo.onended=()=>{ yo.onended=null; yo.loop=true; yo.src=`arte/companeros-video/${yo.dataset.quien}-reposo.webm`; yo.play().catch(()=>{}); };
-  const msg='¡Aventura completada! Encontraste '+m.reward.name+'.';
-  $('#narr-t').textContent=msg; P.last=msg; P.consigna=msg; speak(msg); festejarVoz(true);
-}
-
-/* ============ Kapi por estados ============
-   Cuando Kapi es el compañero del módulo, cambia de pose según lo que
-   pasa: piensa si el chico se queda quieto un rato, anima cuando avanza
-   y celebra al terminar. Son cuadros de sus videos, no dibujos nuevos. */
-function kapiEstado(pose){ const k=$('#buddy .kapi-pose'); if(k) k.src='arte/kapi/'+pose+'.webp'; }
-let relojQuieto=null;
-function reiniciarQuieto(){
-  clearTimeout(relojQuieto);
-  if(!document.body.classList.contains('in-module') || P.finished) return;
-  if($('#buddy .kapi-pose') && $('#buddy .kapi-pose').src.includes('piensa')) kapiEstado('reposo');
-  relojQuieto=setTimeout(()=>kapiEstado('piensa'), 12000);
-}
-document.addEventListener('pointerdown', reiniciarQuieto);
-
 /* ============ ventanas ============ */
 function closeModal(){ const v=$('#veil'); if(v){ detenerVoz(); v.remove(); } }
 function openModal(html){
@@ -106,44 +35,94 @@ function openShare(id){
     <div class="fila"><a class="btn btn-accion btn-big" href="${m.html&&mddiDe(m.id)?'#/acompanar/mddi/'+mddiDe(m.id):'#/acompanar/estar-cerca'}">Ver la propuesta</a><button class="btn btn-big" data-act="closeModal">Seguir jugando</button></div></div>`);
   speak(m.card.voz);
 }
-/* Desde Proyectar, cada actividad de un piloto se abre directamente
-   (?act=1…5) y la barra del juego vuelve a la guía docente (?desde=). */
-function abrirActividad(id, n){
-  if(!(n>=1 && n<=5)) return;
-  if(id==='1g-01'){ const k=J1_ORDEN.find(x=>J1P[x].act===n); if(k){ J1.s.hecho=false; j1Ir(k); } return; }
-  if(id==='1g-02'){ MDDI_02={...MDDI_02_INICIAL, escuchados:[], seleccion:[], paso:n-1}; guardarMddi02(); }
-  if(id==='1g-03'){ MDDI_03={...nuevoMddi03(), paso:n-1}; guardarMddi03(); }
-}
 /* El módulo MDDI que corresponde a un módulo de los docentes (tesoros → 1g-01). */
 const mddiDe = modId => Object.keys(MODULO_DOCENTES).find(k=>MODULO_DOCENTES[k]===modId);
 const desdeValido = d => typeof d==='string' && /^#\/(proyectar|acompanar)\//.test(d) ? d : null;
 
-/* ============ carga diferida (Fase C, auditoría M1) ============
-   Lo que sólo usa una pantalla se pide cuando se entra a esa pantalla: el juego anterior del módulo 1
-   (?version=educaplay), los juegos de los módulos 1G-02 y 1G-03 y los juegos de Habitar lo digital.
-   Así el camino de un chico hasta su juego baja ≈ 140 KB menos de código. */
+/* Sólo Habitar necesita cargar código al entrar a su pantalla. */
 const DIFERIDOS = {
-  juego1g01: ['arte/1g01/manifiesto.js?v=20261119', 'js/juego_1g01.js?v=20261202-voces'],
-  ninos02: ['js/mddi_ninos_02.js?v=20261117'],
-  ninos03: ['js/mddi_ninos_03.js?v=20261117'],
-  habitar: ['js/habjuegos.js?v=20261201-tanda2']
+  mddi: ['js/mddi-fichas/1g-01.js?v=d4267736'],
+  habitar: ['js/habitar-datos.js?v=021e9125', 'js/habjuegos.js?v=1e2387be']
 };
 const cargados = new Set(Array.from(document.scripts||[]).map(s=>s.getAttribute("src")).filter(Boolean));
 function cargarScript(src){ return new Promise((ok,mal)=>{ const s=document.createElement('script'); s.src=src; s.async=false; s.onload=()=>{ cargados.add(src); ok(); }; s.onerror=()=>mal(new Error('No se pudo cargar '+src)); document.head.appendChild(s); }); }
 const cargando = {};
-const PRESENTE = { juego1g01:()=>typeof vJuego1g01==='function', ninos02:()=>typeof renderMddiNino02==='function', ninos03:()=>typeof renderMddiNino03==='function', habitar:()=>typeof hjIniciar==='function' };
+const PRESENTE = { mddi:()=>Array.isArray(mddiModule('1g-01')?.activities), habitar:()=>typeof hjIniciar==='function' };
 function necesita(...claves){
   const faltan=claves.filter(k=>!(PRESENTE[k] && PRESENTE[k]())).flatMap(k=>DIFERIDOS[k]||[]).filter(src=>!cargados.has(src));
   if(!faltan.length) return null;
-  const k=faltan.join('|'); return cargando[k] || (cargando[k]=Promise.all(faltan.map(cargarScript)).finally(()=>delete cargando[k]));
+  const k=faltan.join('|'); return cargando[k] || (cargando[k]=faltan.reduce((p,src)=>p.then(()=>cargarScript(src)),Promise.resolve()).finally(()=>delete cargando[k]));
 }
-function diferidosDeRuta(parts, q){
-  const [a,b,c,d]=parts;
-  if(a==='descubrir' && c==='mddi' && !moduloAbierto(d)) return [];
-  if(a==='descubrir' && c==='mddi'){ if(d==='1g-01') return q.version==='educaplay' ? ['juego1g01'] : []; if(d==='1g-02') return ['ninos02']; if(d==='1g-03') return ['ninos03']; }
+function diferidosDeRuta(parts){
+  const [a,b,c]=parts;
+  if(c==='1g-01' && ((a==='proyectar' && ['guias','actividad'].includes(b)) || (a==='acompanar' && b==='mddi'))) return ['mddi'];
   if(a==='acompanar' && b==='habitar') return ['habitar'];
   return [];
 }
+
+/* F-04: aviso mientras se baja una pantalla diferida (Kapi quieto, sin animación) y «Reintentar» si falla. */
+function avisoCarga(fallo){
+  let a=$('#cargando');
+  if(fallo===null){ if(a) a.remove(); return; }
+  if(!a){ a=document.createElement('div'); a.id='cargando'; a.className='cargando'; a.setAttribute('role','status'); document.body.appendChild(a); }
+  a.innerHTML=`<div class="cargando-caja">${kapiPose(fallo?'piensa':'reposo','cargando-kapi')}<p>${fallo?'No se pudo abrir esta pantalla. Revisá la conexión.':'Cargando…'}</p>${fallo?`<button type="button" class="btn btn-accion" data-act="reintentar">${ico('otro')}Reintentar</button>`:''}</div>`;
+  if(fallo){ const b=a.querySelector('button'); if(b) b.focus(); }
+}
+
+/* ============ C-09: tabla de rutas ============
+   Para cada zona (primera parte del hash), las reglas en orden: [condición(r), vista(r)], con r={a,b,c,d,q,parts}.
+   La vista devuelve {html, after?, mod?} o una redirección {reemplazar:'#/…'} (sin dejar historia) o {hash:'#/…'}. */
+const aprendizajes = (zona,{c,q}) => ({html:vVerbos(zona,c,q), after: !c && q.q ? ()=>{ const i=$('[data-filtro="verbos"]'); if(i) filtrarVerbos(i); } : null});
+const ZONAS = {
+  '': {zona:'home', reglas:[[()=>true, ()=>({html:vIntro(), after:iniciarBienvenida})]]},
+  inicio: {zona:'home', reglas:[[()=>true, ()=>({html:vInicio()})]]},
+  equipo: {zona:'home', reglas:[[()=>true, ()=>({html:vEquipo()})]]},
+  descubrir: {zona:'descubrir', reglas:[
+    [({b})=>!b, ()=>({html:vExplorar()})],
+    [()=>!state.me && !state.volverA, ()=>({html:vElegir()})],
+    /* cambios 2/12: lo que no es el módulo 1 de 1.º se ve «En proceso» y no se abre */
+    [({b})=>!gradoAbierto(+b) && WORLDS[+b], ({b})=>({html:vSoonWorld(+b)})],
+    [({c,d})=>c==='mddi' && !moduloAbierto(d), ({b,d})=>({html:vEnProceso('descubrir', (mddiModule(d)||{}).title||'Esta aventura', '#/descubrir/'+(+b||1), 'Volver al mapa')})],
+    [({c,d})=>c==='modulo' && MODS[d] && !(MODS[d].html && mddiDe(d) && moduloAbierto(mddiDe(d))), ({b,d})=>({html:vEnProceso('descubrir', MODS[d].title, '#/descubrir/'+(+b||1), 'Volver al mapa')})],
+    /* 1.º: el mapa de los docentes; 2.º: el catálogo de aventuras de MDDI. */
+    [({c})=>!c, ({b})=>{ const g=+b; if(!WORLDS[g]) return {hash:'#/descubrir'}; return g===1 ? {html:vWorld(g), after:()=>mountMap(g)} : {html:vSoonWorld(g)}; }],
+    [({b,c,d})=>c==='mddi' && docentesDe(d) && docentesDe(d).grade===+b, ({b,d,q})=>{ const dm=docentesDe(d); return {html:vModuloHTML(+b,dm,+q.act), mod:dm}; }],
+    [({c,d})=>c==='modulo' && MODS[d] && MODS[d].html && mddiDe(d), ({b,d})=>({reemplazar:'#/descubrir/'+b+'/mddi/'+mddiDe(d)})],
+    [({c})=>c==='modulo', ({b})=>({html:vEnProceso('descubrir', 'Esta aventura', '#/descubrir/'+(+b||1), 'Volver al mapa')})],
+    [()=>true, ({b})=>({hash:'#/descubrir/'+(+b||'')})]
+  ]},
+  proyectar: {zona:'proyectar', porDefecto:'#/proyectar', reglas:[
+    /* Rutas viejas: el apartado «Módulos diseñados en MDDI» y las fichas de demostración se integraron en Guías docentes. */
+    [({b})=>b==='mddi', ({c,q})=>({reemplazar: c?'#/proyectar/guias/'+encodeURIComponent(c):'#/proyectar/guias'+qs({g:q.g})})],
+    [({b})=>b==='modulo', ({c,q})=>({reemplazar: MODS[c] && mddiDe(c) ? '#/proyectar/guias/'+mddiDe(c)+qs({tab:q.tab}) : '#/proyectar/guias'})],
+    [({b,c})=>b==='actividad' && MODS[c] && mddiDe(c), ({c,d})=>({reemplazar:'#/proyectar/actividad/'+mddiDe(c)+(d?'/'+d:'')})],
+    [({b,c})=>b==='sin-pantallas' && c, ({c})=>({reemplazar: mddiModule(c)?'#/proyectar/guias/'+c+'?sec=g-desconectada':'#/proyectar/sin-pantallas'})],
+    [({b})=>!b, ()=>({html:vProyectarHub()})],
+    [({b,c})=>(b==='guias'||b==='actividad') && c && mddiModule(c) && !moduloAbierto(c), ({c})=>({html:vEnProceso('proyectar', 'La guía de «'+mddiModule(c).title+'»', '#/proyectar/guias', 'Volver a Guías docentes')})],
+    [({b,c})=>b==='guias' && c, ({c,q})=>{ const h=vGuiaMddi(c,q); return h ? {html:h} : {reemplazar:'#/proyectar/guias'+qs({g:q.g,a:q.a})}; }],
+    [({b})=>b==='guias', ({q})=>({html:vGuias(q)})],
+    [({b,c})=>b==='actividad' && c, ({c,d,q})=>{ const h=vVisor(c,d,q); return h ? {html:h} : {reemplazar:'#/proyectar/guias'}; }],
+    [({b})=>b==='buscar', ({q})=>({html:vSearch(q)})],
+    [({b})=>b==='aprendizajes', r=>aprendizajes('proyectar',r)],
+    [({b})=>b==='sin-pantallas', ({q})=>({html:vSinPantallasList(q)})],
+    [({b})=>b==='recursos', ({q})=>({html:vRecursosAula(q)})],
+    [({b})=>b==='cuaderno', ({q})=>({html:vCuadernoList(q)})],
+    [({b})=>b==='que-pasa-si', ()=>({html:vQuePasaSi()})]
+  ], despues:({q},after)=> q.sec ? ()=>{ const s=document.getElementById(q.sec); if(s){ if(s.tagName==='DETAILS') s.open=true; s.scrollIntoView({block:'start'}); } } : after},
+  acompanar: {zona:'acompanar', porDefecto:'#/acompanar', reglas:[
+    [({b})=>!b, ()=>({html:vAcomp()})],
+    [({b,c})=>b==='mddi' && c && mddiModule(c) && !moduloAbierto(c), ({c})=>({html:vEnProceso('acompanar', 'La propuesta de «'+mddiModule(c).title+'»', '#/acompanar/estar-cerca', 'Volver a Estar cerca')})],
+    [({b,c})=>b==='mddi' && c, ({c})=>{ const h=vMddiFamily(c); return h ? {html:h} : {reemplazar:'#/acompanar/estar-cerca'}; }],
+    [({b})=>b==='tarjeta', ({c})=>({reemplazar: MODS[c] && mddiDe(c) ? '#/acompanar/mddi/'+mddiDe(c) : '#/acompanar/estar-cerca'})],
+    [({b})=>b==='conocer', ()=>({html:vConocer()})],
+    [({b})=>b==='estar-cerca', ()=>({html:vEstarCerca()})],
+    [({b})=>b==='aprendizajes', r=>aprendizajes('acompanar',r)],
+    /* Habitar lo digital es una sola pantalla. Las rutas viejas (tema desconocido o ficha por eje) van al tema. */
+    [({b,c,d})=>b==='habitar' && (d || (c && !HABITAR[c])), ({c})=>({reemplazar:'#/acompanar/habitar'+(HABITAR[c]?'/'+c:'')})],
+    [({b})=>b==='habitar', ({c})=>({html:vHabitar(c), after:()=>habMontar(false)})],
+    [({b})=>b==='preguntas', ({c})=>({html:vPreguntas(c)})]
+  ]}
+};
 
 /* ============ router ============ */
 function parseHash(){
@@ -153,85 +132,36 @@ function parseHash(){
 }
 function route(){
   { const {parts,q}=parseHash(); const p=necesita(...diferidosDeRuta(parts,q));
-    if(p){ p.then(route, e=>{ console.error(e); if(typeof toast==='function') toast('No se pudo abrir esta pantalla. Revisá la conexión.'); }); return; } }
+    if(p){ const reloj=setTimeout(()=>avisoCarga(false),300);   // F-04: si tarda, Kapi quieto con «Cargando…»
+      p.then(()=>{ clearTimeout(reloj); route(); }, e=>{ clearTimeout(reloj); console.error(e); avisoCarga(true); }); return; } }
+  avisoCarga(null);
   clearTimers(); closeModal();
 
   P.mod=null; P.last=null; P.consigna=null;
   const {parts,q}=parseHash(); const [a,b,c,d]=parts;
   sincronizarModulosHTML();
-  let html='', zone='home', after=null;
+  /* C-09: el router es una tabla (ZONAS, más abajo): cada zona tiene reglas [condición, vista] en orden. */
+  const zona=ZONAS[a||'']; if(!zona){ location.hash='#/inicio'; return; }
+  const zone=zona.zona;
   state.volverA = a==='descubrir' ? desdeValido(q.desde) : null;
-  if(!a){ html=vIntro(); after=iniciarBienvenida; }
-  else if(a==='inicio'){ html=vInicio(); }
-  else if(a==='equipo'){ html=vEquipo(); }
-  else if(a==='descubrir'){
-    zone='descubrir';
-    if(!b) html=vExplorar();
-    else if(!state.me && !state.volverA){ html=vElegir(); }
-    /* cambios 2/12: lo que no es el módulo 1 de 1.º se ve «En proceso» y no se abre */
-    else if(!gradoAbierto(+b) && WORLDS[+b]){ html=vSoonWorld(+b); }
-    else if(c==='mddi' && !moduloAbierto(d)){ html=vEnProceso('descubrir', (mddiModule(d)||{}).title||'Esta aventura', '#/descubrir/'+(+b||1), 'Volver al mapa'); }
-    else if(c==='modulo' && MODS[d] && !(MODS[d].html && mddiDe(d) && moduloAbierto(mddiDe(d)))){ html=vEnProceso('descubrir', MODS[d].title, '#/descubrir/'+(+b||1), 'Volver al mapa'); }
-    else if(!c){ const g=+b; if(!WORLDS[g]){ location.hash='#/descubrir'; return; } /* 1.º: el mapa de los docentes; 2.º: el catálogo de aventuras de MDDI. */
-      if(g===1){ html=vWorld(g); after=()=>mountMap(g); } else html=WORLDS[g].ready?vMddiCatalogo(g):vSoonWorld(g); }
-    /* 1G-M01: el juego de los docentes. La versión anterior de EducaPlay queda para comparar (?version=educaplay). */
-    else if(c==='mddi' && docentesDe(d) && docentesDe(d).grade===+b && q.version!=='educaplay'){ const dm=docentesDe(d); html=vModuloHTML(+b,dm,+q.act); P.mod=dm; }
-    else if(c==='modulo' && MODS[d] && MODS[d].html && mddiDe(d)){ location.replace('#/descubrir/'+b+'/mddi/'+mddiDe(d)); return; }
-    else if(c==='mddi' && d==='1g-01' && +b===1){ html=vJuego1g01(); after=()=>{ j1Iniciar(); abrirActividad(d,+q.act); }; }
-    else if(c==='mddi' && ['1g-02','1g-03'].includes(d) && +b===1){ html=vMddiNino(d); after=()=>{ abrirActividad(d,+q.act); renderMddiNino(); }; }
-    else if(c==='modulo' && MODS[d] && MODS[d].grade===+b){
-      html=vModule(+b,d); P.mod=MODS[d]; P.i=Math.max(0,Math.min(+q.est||0,MODS[d].stations.length-1)); P.finished=false;
-      after=()=>{ openStation(); };
-    } else { location.hash='#/descubrir/'+(+b||''); return; }
-  }
-  else if(a==='proyectar'){
-    zone='proyectar';
-    const ir = h => { location.replace(h); };
-    /* Rutas viejas: el apartado «Módulos diseñados en MDDI» y las fichas de
-       demostración se integraron en Guías docentes. Redirigen sin romper enlaces. */
-    if(b==='mddi'){ ir(c?'#/proyectar/guias/'+encodeURIComponent(c):'#/proyectar/guias'+qs({g:q.g})); return; }
-    if(b==='modulo'){ ir(MODS[c] && mddiDe(c) ? '#/proyectar/guias/'+mddiDe(c)+qs({tab:q.tab}) : '#/proyectar/guias'); return; }
-    if(b==='actividad' && MODS[c] && mddiDe(c)){ ir('#/proyectar/actividad/'+mddiDe(c)+(d?'/'+d:'')); return; }
-    if(b==='sin-pantallas' && c){ ir(mddiModule(c)?'#/proyectar/guias/'+c+'?sec=g-desconectada':'#/proyectar/sin-pantallas'); return; }
-    if(!b) html=vProyectarHub();
-    else if((b==='guias'||b==='actividad') && c && mddiModule(c) && !moduloAbierto(c)){ html=vEnProceso('proyectar', 'La guía de «'+mddiModule(c).title+'»', '#/proyectar/guias', 'Volver a Guías docentes'); }
-    else if(b==='guias' && c){ html=vGuiaMddi(c,q); if(!html){ ir('#/proyectar/guias'+qs({g:q.g,a:q.a})); return; } }
-    else if(b==='guias') html=vGuias(q);
-    else if(b==='actividad' && c){ html=vVisor(c,d,q); if(!html){ ir('#/proyectar/guias'); return; } }
-    else if(b==='buscar') html=vSearch(q);
-    else if(b==='aprendizajes'){ html=vVerbos('proyectar',c,q); if(!c && q.q) after=()=>{ const i=$('[data-filtro="verbos"]'); if(i) filtrarVerbos(i); }; }
-    else if(b==='sin-pantallas') html=vSinPantallasList(q);
-    else if(b==='recursos') html=vRecursosAula(q);
-    else if(b==='cuaderno') html=vCuadernoList(q);
-    else if(b==='que-pasa-si') html=vQuePasaSi();
-    else { location.hash='#/proyectar'; return; }
-    if(q.sec) after=()=>{ const s=document.getElementById(q.sec); if(s){ if(s.tagName==='DETAILS') s.open=true; s.scrollIntoView({block:'start'}); } };
-  }
-  else if(a==='acompanar'){
-    zone='acompanar';
-    if(!b) html=vAcomp();
-    else if(b==='mddi' && c && mddiModule(c) && !moduloAbierto(c)){ html=vEnProceso('acompanar', 'La propuesta de «'+mddiModule(c).title+'»', '#/acompanar/estar-cerca', 'Volver a Estar cerca'); }
-    else if(b==='mddi' && c){ html=vMddiFamily(c); if(!html){ location.replace('#/acompanar/estar-cerca'); return; } }
-    else if(b==='tarjeta'){ location.replace(MODS[c] && mddiDe(c) ? '#/acompanar/mddi/'+mddiDe(c) : '#/acompanar/estar-cerca'); return; }
-    else if(b==='conocer') html=vConocer();
-    else if(b==='estar-cerca') html=vEstarCerca();
-    else if(b==='aprendizajes'){ html=vVerbos('acompanar',c,q); if(!c && q.q) after=()=>{ const i=$('[data-filtro="verbos"]'); if(i) filtrarVerbos(i); }; }
-    /* Habitar lo digital es una sola pantalla. Las rutas viejas (tema
-       desconocido o ficha por eje, p. ej. #/acompanar/habitar/autonomia/ha1)
-       se redirigen a la pantalla del tema. */
-    else if(b==='habitar' && (d || (c && !HABITAR[c]))){ location.replace('#/acompanar/habitar'+(HABITAR[c]?'/'+c:'')); return; }
-    else if(b==='habitar'){ html=vHabitar(c); after=()=>habMontar(false); }
-    else if(b==='preguntas') html=vPreguntas(c);
-    else { location.hash='#/acompanar'; return; }
-  }
-  else { location.hash='#/inicio'; return; }
+  const r={a,b,c,d,q,parts}, regla=zona.reglas.find(([si])=>si(r));
+  const res=regla ? regla[1](r) : {hash:zona.porDefecto};
+  if(res.reemplazar){ location.replace(res.reemplazar); return; }
+  if(res.hash){ location.hash=res.hash; return; }
+  if(res.mod) P.mod=res.mod;
+  const html=res.html; let after=res.after||null;
+  if(zona.despues) after=zona.despues(r, after);
   const pintar = () => {
     const app=$('#app');
     app.dataset.zone=zone; app.innerHTML=html;
     document.body.classList.toggle('in-module', a==='descubrir' && (c==='modulo' || !!P.mod));
-    document.title = 'Educaplay Primaria · '+({home:'Inicio',descubrir:'Descubrir',proyectar:'Proyectar',acompanar:'Acompañar'}[zone]);
+    /* F-05: «<h1 de la vista> · <zona> · Educaplay Primaria» y el foco en el h1 de la pantalla nueva */
+    const h1=$('#app h1'), nombre=h1 ? String((h1.dataset && h1.dataset.titulo) || h1.textContent || '').replace(/\s+/g,' ').trim() : '';
+    const zonaTxt={home:'Inicio',descubrir:'Descubrir',proyectar:'Proyectar',acompanar:'Acompañar'}[zone];
+    document.title = !nombre || /^Educaplay/.test(nombre) ? 'Educaplay Primaria'+(a?' · '+zonaTxt:'') : nombre+' · '+zonaTxt+' · Educaplay Primaria';
     window.scrollTo(0,0);
-    const mn=$('#main'); if(mn) mn.focus({preventScroll:true});
+    if(h1 && h1.focus){ if(h1.hasAttribute && !h1.hasAttribute('tabindex')) h1.setAttribute('tabindex','-1'); h1.focus({preventScroll:true}); }
+    else { const mn=$('#main'); if(mn) mn.focus({preventScroll:true}); }
     if(after) after();
     orientarVoz(parts);
     state.nuevoHallazgo=false;
@@ -245,11 +175,21 @@ let primeraPintada=false;
 window.addEventListener('hashchange', route);
 
 /* ============ eventos ============ */
+/* D-03: mantener apretado el botón de voz de los chicos (650 ms) la silencia o la prende */
+const VOZ_LARGA={reloj:null,hecha:false};
+if(document.addEventListener){
+  document.addEventListener('pointerdown',e=>{ const b=e.target.closest && e.target.closest('[data-act="vozNino"]'); if(!b) return;
+    VOZ_LARGA.hecha=false; clearTimeout(VOZ_LARGA.reloj); VOZ_LARGA.reloj=setTimeout(()=>{ VOZ_LARGA.hecha=true; ACT.voz(); },650); });
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,()=>clearTimeout(VOZ_LARGA.reloj)));
+}
 const ACT = {
   voz(){ state.voz=!state.voz; guardar();
     $$('[data-act="voz"]').forEach(b=>{ b.classList.toggle('on',state.voz); b.setAttribute('aria-pressed',state.voz); b.setAttribute('aria-label',state.voz?'Silenciar voz':'Activar voz'); });
+    $$('[data-act="vozNino"]').forEach(b=>{ b.classList.toggle('on',state.voz); b.setAttribute('aria-pressed',state.voz); b.setAttribute('aria-label',state.voz?'Repetir voz (mantené apretado para silenciar)':'Activar voz'); });
     toast(state.voz?'Voz activada':'Voz apagada');
     if(state.voz) repetirVoz(); else detenerVoz(); },
+  /* D-03: botón único de voz de Descubrir: tocar = repetir (o prender); mantener = silenciar/prender */
+  vozNino(){ if(VOZ_LARGA.hecha){ VOZ_LARGA.hecha=false; return; } if(!state.voz){ ACT.voz(); return; } repetirVoz(); },
   detenerVoz(){ detenerVoz(); },
   repetirVoz(){ repetirVoz(); },
   speak(){ const texto=P.consigna || P.last; if(texto) speak(texto,{manual:true}); },
@@ -275,17 +215,6 @@ const ACT = {
   hjSeguir(){ hjSiguiente(true); },
   hjOtra(){ hjIniciar(HJ.juego,true); },
   node(el){ openPop(el.dataset.node); },
-  /* El compañero es un botón: la primera vez repite la consigna; la
-     siguiente, si la actividad tiene pista, la da. Siempre en voz alta. */
-  ayuda(el){
-    const st=P.mod && P.mod.stations[P.i]; P.ayudas=(P.ayudas||0)+1;
-    const pista = st && st.hint && P.ayudas>1 ? 'Una pista: '+st.hint : (P.consigna||P.last);
-    if(!pista) return;
-    const n=$('#narr-t'); if(n) n.textContent=pista;
-    P.last=pista; speak(pista,{manual:true});
-    gestoCompanero($('video',el),'saluda'); kapiEstado('anima');
-  },
-  replay(){ P.i=0; P.finished=false; $$('#dots i').forEach(d=>d.className=''); openStation(); },
   toast(el){ toast(el.dataset.msg); },
   print(){ window.print(); },
   /* El elegido salta y los demás se apartan; después sigue el recorrido. */
@@ -299,9 +228,22 @@ const ACT = {
     setTimeout(route, v&&v.dataset.quien?800:650);   // Fase A · G-4: el saludo dura 0,8 s (antes 2,7)
 
   },
+  /* F-03: la tarjeta de un grado «En proceso» responde: Kapi lo dice con su voz grabada y aparece el aviso. */
+  gradoEnProceso(){ const texto='Este mundo se está preparando. Podés elegir otro mundo.';
+    const a=$('#aviso-grado'); if(a){ a.innerHTML=`<p>${ico('niebla')} <b>En proceso.</b> ${texto}</p>`; a.hidden=false; a.scrollIntoView({block:'nearest',behavior:SIN_MOVIMIENTO?'auto':'smooth'}); }
+    speak(texto,{manual:true,personaje:'kapi'}); },
+  /* R-03: la docente deja el juego guardado en este aparato antes de la clase (sin que nadie juegue antes) */
+  sinInternet(){ const e=$('#sin-internet-estado');
+    if(!('serviceWorker' in navigator)){ if(e) e.textContent='Este navegador no puede guardar el juego para usarlo sin internet.'; return; }
+    if(e) e.textContent='Preparando…';
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+    navigator.serviceWorker.ready.then(r=>{ (r.active||navigator.serviceWorker.controller).postMessage({tipo:'precargar', lista:'modulos/recursos-1g-m01/precarga.json'}); })
+      .catch(()=>{ if(e) e.textContent='No se pudo preparar. Revisá la conexión y probá otra vez.'; }); },
+  reintentar(){ avisoCarga(null); route(); },
   cambiarme(){ state.me=null; guardar(); location.hash='#/descubrir'; route(); },
-  reiniciar(){ state.done={}; state.col=[]; state.seenScenery={}; state.avatar={}; state.me=null; guardar();
-    Object.values(MODULO_DOCENTES).forEach(k=>{ const m=MODS[k]; if(m && m.claveEstado){ try{ localStorage.removeItem(m.claveEstado); }catch(e){} } });
+  /* F-02: reiniciar borra todo lo que guardó el sitio o un juego (toda clave que empieza con «educaplay»). */
+  reiniciar(){ state.done={}; state.col=[]; state.seenScenery={}; state.avatar={}; state.me=null;
+    try{ Object.keys(localStorage).filter(k=>k.startsWith('educaplay')).forEach(k=>localStorage.removeItem(k)); }catch(e){}
     toast('Avance reiniciado'); },
   saltar(el,e){ e.preventDefault(); const m=$('#main'); if(m){ m.focus(); m.scrollIntoView(); } },
   tab(el){
@@ -387,5 +329,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
 /* Fase C: service worker para volver a abrir el módulo 1 sin internet. Sólo servido por http(s):
    con doble clic en index.html (file://) no se registra y el sitio funciona como siempre. */
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  /* R-03: avance de la precarga que avisa el service worker */
+  navigator.serviceWorker.addEventListener('message', ev=>{ const m=ev.data; if(!m || m.educaplay!=='precarga') return; const e=$('#sin-internet-estado'); if(!e) return;
+    e.textContent = m.lista ? 'Listo: el juego y la guía ya se pueden usar sin internet en este aparato.' : (m.total ? `Guardando: ${m.hechos} de ${m.total}` : 'Faltan archivos: volvé a probar con conexión.'); });
   addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 }

@@ -125,12 +125,17 @@ function vEquipo(){
 }
 
 /* ---------- Barra de Descubrir ----------
-   Todo lo que toca un chico mide 64 px o más. */
-function kbar(title, back, backLabel){
+   Todo lo que toca un chico mide 64 px o más.
+   D-03: una sola fila y un solo botón de voz: tocarlo repite lo que dijo la pantalla (si estaba
+   apagada, la prende); mantenerlo apretado la silencia o la vuelve a prender. No hay «Detener voz»:
+   la voz se corta sola al cambiar de pantalla. */
+const botonVozNino = () => `<button class="kb-btn kb-voz ${state.voz?'on':''}" data-act="vozNino" aria-pressed="${state.voz}" aria-label="${state.voz?'Repetir voz (mantené apretado para silenciar)':'Activar voz'}">${boton('voz')}<span>Voz</span></button>`;
+function kbar(title, back, backLabel, conH1=false){
+  const t = conH1 ? 'h1' : 'div';   // F-05/D-03: en el mapa el título de la barra es el h1 (una sola vez en pantalla)
   return `<header class="kbar"><a class="kb-btn" href="${back}">${boton('volver')}<span>${backLabel}</span></a>
-   <div class="grow kb-title">${title}</div>
+   <${t} class="grow kb-title"><span>${title}</span></${t}>
    ${state.me?`<button class="kb-btn kb-yo" data-act="cambiarme" aria-label="Cambiar mi dibujo">${companeroVivo(state.me,'reposo')}</button>`:''}
-   ${controlesVoz()}</header>`;
+   ${botonVozNino()}</header>`;
 }
 /* Si la aventura se abrió desde una guía docente, la barra vuelve a ella. */
 const volverAventuras = () => state.volverA || '#/descubrir/1';
@@ -142,33 +147,35 @@ const panelVoz = () => `<section class="guia-voz" aria-label="Guía por voz">${c
 
 /* ---------- Elegir dibujo: sin cuentas y sin escribir ---------- */
 function vElegir(){
-  return `${kbar('Descubrir','#/inicio','Inicio')}<main class="pick elegir" id="main" tabindex="-1"><p class="guia-texto" id="voz-texto"></p>
-   <div class="titulo-oir"><h1>¿Quién sos hoy?</h1><button class="btn-oir" data-act="say" data-text="¿Quién sos hoy? Tocá un dibujo para elegir a tu compañero." aria-label="Escuchar">${ico('parlante')}</button></div>
+  return `${kbar('Descubrir','#/inicio','Inicio')}<main class="pick elegir" id="main" tabindex="-1">
+   <div class="titulo-oir"><h1>¿Quién sos hoy?</h1></div>
    <p class="sub">Tocá un dibujo para elegir a tu compañero.</p>
-   <div class="comp-grid">${COMPANEROS.map(([k,n,q])=>`<button class="comp" data-act="elegirme" data-me="${k}" aria-label="${n}, ${q}">${companeroVivo(k,'reposo')}<span>${n}</span><small>${q}</small></button>`).join('')}</div></main>`;
+   <div class="comp-grid">${COMPANEROS.map(([k,n,q])=>`<button class="comp" data-act="elegirme" data-me="${k}" aria-label="${n}, ${q}">${companeroVivo(k,'reposo','al-foco')}<span>${n}</span><small>${q}</small></button>`).join('')}</div></main>`;
 }
 
 /* ---------- Elegí tu mundo ---------- */
 function vExplorar(){
   if(!state.me) return vElegir();
-  /* cambios 2/12: sólo 1.º se abre; 2.º se ve, dice «En proceso» y no entra (como la referencia de los docentes) */
+  /* E-02: la tarjeta «En proceso» no baja la foto del mapa (sólo color y niebla).
+     cambios 2/12: sólo 1.º se abre; 2.º se ve, dice «En proceso» y no entra (como la referencia de los docentes) */
   const listos = GRADES.filter(g=>WORLDS[g].ready), faltan = GRADES.filter(g=>!WORLDS[g].ready);
   const card = g => {
     const w=WORLDS[g];
     const art = g===1 ? kapiPose('senala') : `<img class="kapi-pose" src="arte/cuerpo/${w.avatar}.webp" alt="" draggable="false">`;
-    if(!gradoAbierto(g)) return `<div class="gcard g${g} en-proceso" aria-label="${ordinal(g)} grado: en proceso" style="--mapa:${mapaURL(w)};--mapa-set:${mapaSet(w)}"><span class="gfoto" aria-hidden="true"></span><span class="gart" aria-hidden="true">${art}</span><span class="gnum">${ordinal(g)}</span><span class="gname">${esc(w.name)}</span><span class="gsub">Aventuras de ${ordinal(g)} grado</span><span class="gir gir-proceso">${ico('niebla')}En proceso</span></div>`;
+    if(!gradoAbierto(g)) return `<button type="button" class="gcard g${g} en-proceso" data-act="gradoEnProceso" aria-label="${ordinal(g)} grado: en proceso" aria-controls="aviso-grado"><span class="gart" aria-hidden="true">${art}</span><span class="gnum">${ordinal(g)}</span><span class="gname">${esc(w.name)}</span><span class="gsub">Aventuras de ${ordinal(g)} grado</span><span class="gir gir-proceso">${ico('niebla')}En proceso</span></button>`;
     return `<a class="gcard g${g}" href="#/descubrir/${g}" style="--mapa:${mapaURL(w)};--mapa-set:${mapaSet(w)}"><span class="gfoto" aria-hidden="true"></span><span class="gart" aria-hidden="true">${art}</span><span class="gnum">${ordinal(g)}</span><span class="gname">${esc(w.name)}</span><span class="gsub">Aventuras de ${ordinal(g)} grado</span><span class="btn btn-accion btn-big gir">Entrar ${ico('flecha')}</span></a>`;
   };
   return `${kbar('Descubrir','#/inicio','Inicio')}<main class="pick" id="main" tabindex="-1">
-   <p class="guia-texto" id="voz-texto"></p><div class="titulo-oir"><h1>Elegí tu grado</h1><button class="btn-oir" data-act="say" data-text="Elegí tu grado para conocer las aventuras del Iberá." aria-label="Escuchar">${ico('parlante')}</button></div>
+   <div class="titulo-oir"><h1>Elegí tu grado</h1></div>
    <p class="sub">Cada grado tiene cinco aventuras en el Iberá.</p>
    <div class="gradegrid">${listos.map(card).join('')}</div>
+   <div class="vacio en-proceso-aviso" id="aviso-grado" role="status" hidden></div>
    <div class="pronto-fila" aria-label="Mundos que se están preparando"><span class="pronto-t">${ico('niebla')}En proceso</span>${faltan.map(g=>`<span class="pronto">${ordinal(g)}</span>`).join('')}</div></main>`;
 }
 
 function vSoonWorld(g){
   return `${kbar(ordinal(g)+' grado','#/descubrir','Mundos')}<main class="pick" id="main" tabindex="-1">
-   <div class="vacio grande">${ico('niebla')}<h1>En proceso</h1><p>${WORLDS[g]&&WORLDS[g].ready?esc(WORLDS[g].name)+': este mundo está en proceso. ':''}Pronto va a tener su mapa, sus personajes y sus aventuras.</p>
+   <div class="vacio grande">${ico('niebla')}<h1 data-titulo="${ordinal(g)} grado (en proceso)">En proceso</h1><p>${WORLDS[g]&&WORLDS[g].ready?esc(WORLDS[g].name)+': este mundo está en proceso. ':''}Pronto va a tener su mapa, sus personajes y sus aventuras.</p>
    <a class="btn btn-accion btn-big" href="#/descubrir">Elegir otro mundo</a></div></main>`;
 }
 
@@ -212,9 +219,9 @@ function vWorld(g){
   CUR.g=g;
   const playable=w.nodes.filter(n=>!n.soon && nodoClave(n)), done=playable.filter(n=>state.done[nodoClave(n)]).length;
   const senda = w.nodes.map(n=>{ const st=nodeStatus(w,n); return `<li><button class="paso ${st}" data-node="${n.id}"><span class="paso-ico">${glifo(n.icon)}${st==='hecho'?`<span class="paso-tilde">${ico('tilde')}</span>`:''}</span><span class="paso-txt"><b>${n.zone}</b><small>${ESTADO_TXT[st]}</small></span></button></li>`; }).join('');
-  return `${kbar(w.name,'#/descubrir','Mundos')}<main class="mapscreen" id="main" tabindex="-1">
-   <p class="guia-texto" id="voz-texto"></p><div class="mapwrap"><div class="map" id="map">${mapSVG(w,mapView(w))}<ol class="senda" aria-label="Lugares de ${w.name}">${senda}</ol></div></div>
-   <div class="mapfoot"><button class="btn-oir" data-act="say" data-personaje="${w.avatar}" data-text="${esc(w.mission)}" aria-label="Escuchar la misión">${ico('parlante')}</button>
+  return `${kbar(w.name,'#/descubrir','Mundos',true)}<main class="mapscreen" id="main" tabindex="-1">
+   <div class="mapwrap"><div class="map" id="map">${mapSVG(w,mapView(w))}<ol class="senda" aria-label="Lugares de ${w.name}">${senda}</ol></div></div>
+   <div class="mapfoot">
     <p class="mission">${w.mission}</p>
     <div class="riel" role="progressbar" aria-label="Aventuras completadas" aria-valuemin="0" aria-valuemax="${playable.length}" aria-valuenow="${done}" aria-valuetext="${done} de ${playable.length}">${playable.map((n,i)=>`<i class="${i<done?'ok':''}">${ico('huella')}</i>`).join('')}</div></div></main>`;
 }
@@ -238,7 +245,7 @@ function openPop(id){
   if(st==='pronto'){
     inner=`<div class="pop-ico">${glifo(n.icon)}</div><h3>${n.title}</h3><p>${n.blurb} Volvé pronto: acá va a haber una nueva aventura.</p><div class="pop-btns"><button class="btn btn-big" data-act="popclose">Entendido</button></div>`;
   } else {
-    inner=`${n.guia?`<div class="pop-guia" title="${PERSONAJES_1[n.guia]}">${companeroVivo(n.guia,'reposo')}</div>`:''}<div class="pop-ico">${glifo(m.icon)}</div><h3>${m.title}</h3><p>${m.blurb}</p>
+    inner=`${n.guia?`<div class="pop-guia" title="${PERSONAJES_1[n.guia]}">${companeroVivo(n.guia,'reposo')}</div>`:`<div class="pop-ico">${glifo(m.icon)}</div>`}<h3>${m.title}</h3><p>${m.blurb}</p>
       <div class="pop-btns"><a class="btn btn-accion btn-big" href="${m.href}">${ico('jugar')}${st==='hecho'?'Jugar otra vez':'Entrar'}</a><button class="btn-oir" data-act="say" data-personaje="${n.guia || w.avatar}" data-text="${esc(m.title+'. '+m.blurb)}" aria-label="Escuchar">${ico('parlante')}</button></div>`;
   }
   const el=document.createElement('div');
@@ -252,22 +259,6 @@ function openPop(id){
   const focusEl=$('a.btn,button.btn',el); if(focusEl) focusEl.focus({preventScroll:true});
 }
 function closePop(){ const p=$('#pop'); if(p){ detenerVoz(); p.remove(); } }
-
-/* ---------- Módulo ----------
-   "Mapa" vuelve al mapa: no hay cruz, porque volver no es salir. */
-/* Tatarendy, el guacamayo, acompaña en vivo; Kapi usa sus poses. */
-const BUDDY = { guaca:companeroVivo('guacamayo','reposo'), kapi:kapiPose('reposo'), yaca:companeroVivo('ita','reposo') };
-function vModule(g,id){
-  const m=MODS[id];
-  if(m.html) return vModuloHTML(g,m);
-  return `<div class="kmod"><header class="kbar"><a class="kb-btn" href="#/descubrir/${g}" aria-label="Volver al mapa">${boton('mapa')}<span>Mapa</span></a>
-    <div class="grow kb-title">${glifo(m.icon)}<span>${m.title}</span></div>
-    <div class="riel" id="dots" aria-label="Actividades de esta aventura">${m.stations.map(()=>`<i>${ico('huella')}</i>`).join('')}</div>
-    ${controlesVoz()}
-    <button class="kb-btn" data-act="share" aria-label="Llevar esta misión a casa">${boton('casa')}<span>Para casa</span></button></header>
-   <main class="stage ${m.scene==='rio'?'riverside':''}" id="stage-wrap"><div id="stage"></div><button class="buddy" id="buddy" data-act="ayuda" aria-label="Tocá a tu compañero para escuchar la consigna o pedir una pista">${BUDDY[m.buddy]}<span class="buddy-globo" aria-hidden="true">${ico('chat')}</span></button></main>
-   <footer class="narr"><button class="btn-oir" data-act="speak" aria-label="Repetir la consigna">${ico('parlante')}</button><p class="narr-t" id="narr-t" aria-live="polite"></p><button class="btn btn-accion btn-big" id="next" hidden></button></footer></div>`;
-}
 
 /* =========================================================
    Barra de Proyectar y de Acompañar: misma estructura, otro acento
@@ -319,7 +310,7 @@ const modulosAbiertos = () => (typeof MDDI_MODULES!=='undefined'?MDDI_MODULES:[]
 const avisoEnProceso = (que='Los demás módulos') => `<div class="vacio en-proceso-aviso"><p>${ico('niebla')} <b>En proceso.</b> ${que} todavía se están preparando. Cuando estén listos van a aparecer acá.</p></div>`;
 function vEnProceso(zone, titulo, volver, volverTxt){
   return `${zone==='descubrir'?kbar(titulo, volver, volverTxt):topnav(zone)}<main class="${zone==='acompanar'?'amain':zone==='proyectar'?'pmain':'pick'}" id="main" tabindex="-1">
-   <div class="vacio grande">${ico('niebla')}<h1>En proceso</h1><p>${esc(titulo)} se está preparando. Por ahora está listo el módulo 1 de 1.º grado, «Tesoros en el Iberá».</p>
+   <div class="vacio grande">${ico('niebla')}<h1 data-titulo="${esc(String(titulo).replace(/^(La|El) (guía|propuesta) de /,''))} (en proceso)">En proceso</h1><p>${esc(titulo)} se está preparando. Por ahora está listo el módulo 1 de 1.º grado, «Tesoros en el Iberá».</p>
    <a class="btn btn-accion btn-big" href="${volver}">${volverTxt}</a></div></main>${zone==='descubrir'?'':pie()}`;
 }
 /* Módulos que los equipos docentes produjeron completos (juego, guía docente y
@@ -529,7 +520,7 @@ function vVerbos(zone, verbo, q={}){
   const porVerbo = `<p class="ayuda">Tocá un verbo para ver los módulos que lo ponen en juego. El número indica cuántos módulos de esa área lo usan.</p>
    <div class="verbos">${areas.map(familia).join('')}</div>
    <h2 class="h2">Cada verbo en sus módulos</h2>
-   <div class="mcards">${MDDI_VERBOS.map(v=>`<article class="mc verbo-res" data-texto="${esc(v.items.map(a=>textoVerbo(a,doc)).join(' '))}"><div class="ic" aria-hidden="true">${verboLink(zone,v.verb)}</div><div>
+   <div class="mcards">${MDDI_VERBOS.map(v=>`<article class="mc verbo-res" data-texto="${esc(v.items.map(a=>textoVerbo(a,doc)).join(' '))}"><div class="ic">${verboLink(zone,v.verb)}</div><div>
      ${v.items.map(a=>`<h3>${mddiText(a.m.title)} <small class="ayuda">· ${mddiText(a.m.code)} · ${ordinal(a.m.grade)} grado · ${mddiText(a.m.area)}</small></h3>${fichaVerbo(a)}`).join('')}</div>
      <div class="acts">${v.items.map(a=>irModulo(a.m)).join('')}</div></article>`).join('')}${avisoEnProceso('Los verbos de los demás módulos')}</div>`;
   const porModulo = `<div class="mcards">${modulosAbiertos().map(m=>{ const vs=verbosDe(m).filter(x=>x.verb); return `<article class="panel modulo-verbos" data-texto="${esc(vs.map(a=>textoVerbo({...a,m},doc)).join(' ')||norm(m.title))}">

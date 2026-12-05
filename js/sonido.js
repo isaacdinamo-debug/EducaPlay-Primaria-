@@ -15,7 +15,7 @@ const FESTEJOS_VOZ = {
   tortuga:'¡Qué bien! Cada paso nos ayuda a aprender.',
   yabiru:'¡Una aventura más! Mirá todo lo que descubriste.'
 };
-const normalizarVoz = texto => texto.normalize('NFC').replace(/\s+/g,' ').trim();
+const normalizarVoz = VozComun.normalizar;   // C-03: piezas comunes en js/voz-comun.js
 function personajeGuia(){ return GUIA_MODULO[P.mod && P.mod.buddy] || 'kapi'; }
 /* Los personajes se mueven un poco mientras "hablan" */
 const HABLA={t:null};
@@ -27,32 +27,12 @@ function hablaPor(pj,texto){ if(typeof SIN_MOVIMIENTO!=='undefined' && SIN_MOVIM
    medias. Por eso hay un solo elemento: se «desbloquea» en el primer toque del chico (el botón de entrada)
    y todas las voces pasan por él. El juego del módulo 1, dentro del sitio, usa este mismo elemento
    (window.EducaVoz), porque su marco todavía no recibió ningún toque cuando arranca el cuento. */
-const SILENCIO_WAV='data:audio/wav;base64,UklGRkYDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSID'+'A'.repeat(1072);
-const REPRO=(()=>{
-  let el=null, desbloqueado=false;
-  const crear=()=>{ if(el) return el; el=new Audio(); el.preload='auto'; el.setAttribute('playsinline',''); el.hidden=true; try{ document.body && document.body.appendChild(el); }catch(e){} return el; };
-  return {
-    get el(){ return crear(); },
-    get desbloqueado(){ return desbloqueado; },
-    desbloquear(){
-      const a=crear(); if(desbloqueado) return; desbloqueado=true;
-      if(a.src && !a.paused) return;
-      try{ a.src=SILENCIO_WAV; const p=a.play(); if(p && p.catch) p.catch(()=>{ desbloqueado=false; }); }catch(e){ desbloqueado=false; }
-    }
-  };
-})();
+const SILENCIO_WAV=VozComun.SILENCIO_WAV;
+const REPRO=VozComun.reproductor({adjuntar:true});
 /* PRECARGA. Cada voz se baja entera antes de sonar (y la de la pantalla siguiente, mientras suena la actual):
    así una red lenta atrasa el comienzo pero nunca deja una frase por la mitad. */
 const VOZ_CACHE=new Map();
-function cargarAudioVoz(url){
-  if(!url) return Promise.resolve(null);
-  if(VOZ_CACHE.has(url)) return VOZ_CACHE.get(url);
-  const p=(typeof fetch==='function' && typeof URL!=='undefined' && URL.createObjectURL && /^https?:$/.test(location.protocol||'')
-    ? fetch(url).then(r=>{ if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b=>URL.createObjectURL(b))
-    : Promise.resolve(url)).catch(()=>{ VOZ_CACHE.delete(url); return url; });
-  p.then(src=>{ p.listo=src; });
-  VOZ_CACHE.set(url,p); return p;
-}
+const cargarAudioVoz=VozComun.cargador(VOZ_CACHE);
 const registroVoz=(texto,personaje)=>typeof AUDIOS_VOZ!=='undefined' && AUDIOS_VOZ[personaje+'|'+normalizarVoz(texto)];
 function precargarVoz(texto,personaje){ const r=registroVoz(texto,personaje||personajeGuia()); if(r) cargarAudioVoz(r); }
 window.EducaVoz={get el(){ return REPRO.el; }, desbloquear:()=>REPRO.desbloquear(), cargar:cargarAudioVoz, detenerSitio:()=>detenerVoz()};
@@ -177,13 +157,19 @@ function festejarVoz(final=false){
   if(!texto) return;
   speak(texto,{personaje,sumar:true});
 }
+/* E-02: el saludo de cada compañero se baja recién cuando el chico lo toca o le llega el foco,
+   no los diez juntos al abrir «¿Quién sos hoy?». */
+if(typeof document!=='undefined' && document.addEventListener){
+  const saludoAlFoco=e=>{ const b=e.target && e.target.closest && e.target.closest('.comp[data-me]'); if(!b || typeof COMPANEROS==='undefined') return;
+    const c=COMPANEROS.find(x=>x[0]===b.dataset.me); if(c) precargarVoz('Soy '+c[1]+'. ¡Vamos a explorar juntos!',c[0]); };
+  document.addEventListener('focusin',saludoAlFoco); document.addEventListener('pointerover',saludoAlFoco);
+}
 /* Mientras suena la pantalla actual se bajan las voces de la que probablemente sigue. */
 function precargarSiguientes(a,b){
   const k=(t,pj='kapi')=>precargarVoz(t,pj);
   if(!a) k('¿Cómo querés entrar hoy? Si venís a jugar, tocá Descubrir.');
   else if(a==='inicio'){ k('¿Quién sos hoy? Elegí un compañero para explorar. Podés cambiarlo después.'); k('Elegí tu grado para conocer las aventuras del Iberá.'); }
   else if(a==='descubrir' && !b){
-    if(typeof COMPANEROS!=='undefined') COMPANEROS.forEach(c=>k('Soy '+c[1]+'. ¡Vamos a explorar juntos!',c[0]));
     k('Elegí tu grado para conocer las aventuras del Iberá.');
     Object.keys(typeof WORLDS!=='undefined'?WORLDS:{}).forEach(i=>{ const w=WORLDS[i]; if(w && w.ready && +i===1) k(w.mission+' Tocá un lugar del mapa para conocer su aventura.', w.avatar==='guacamayo'?'guacamayo':'kapi'); });
   }
@@ -200,7 +186,7 @@ function orientarVoz(parts){
     else texto='Este mundo se está preparando. Podés elegir otro mundo.';
   }
   else if(a==='acompanar' && b==='habitar'){ texto=HABITAR_INTRO+' Elegí un tema y tocá una situación o un juego.'; }
-  precargarSiguientes(a,b);
+  setTimeout(()=>precargarSiguientes(a,b),1500);   // E-04: después de la voz y la imagen de esta pantalla
   if(!texto) return;
   const panel=$('#voz-texto');if(panel) panel.textContent=texto;
   const saludo=state.saludoPendiente;

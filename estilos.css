@@ -13,94 +13,19 @@
    sobre crema.                                                          */
 
 /* 2/12: Isaac elige Playpen Sans (dirección D, «Cuaderno de Tatarendy»): letra de mano escolar para títulos y botones;
-   Nunito sigue para el texto. Subconjunto del español (herramientas/tipografia/armar_fuentes.py), SIL OFL. */
-@font-face{font-family:"Playpen Sans";font-weight:400 600;font-display:swap;src:url(fuentes/playpen-sans-500.woff2) format("woff2")}
-@font-face{font-family:"Playpen Sans";font-weight:700 900;font-display:swap;src:url(fuentes/playpen-sans-700.woff2) format("woff2")}
-@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(fuentes/baloo-2-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fuentes/baloo-2-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito";font-weight:400;font-display:swap;src:url(fuentes/nunito-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fuentes/nunito-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito";font-weight:700;font-display:swap;src:url(fuentes/nunito-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fuentes/nunito-latin-800-normal.woff2) format("woff2")}
+   Nunito sigue para el texto. Subconjunto del español (herramientas/tipografia/armar_fuentes.py), SIL OFL.
+   E-06: sin Baloo 2 (nunca se pedía) y con unicode-range del subconjunto latino. */
+@font-face{font-family:"Playpen Sans";font-weight:400 600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/playpen-sans-500.woff2) format("woff2")}
+@font-face{font-family:"Playpen Sans";font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/playpen-sans-700.woff2) format("woff2")}
+/* D-11: Andika Edu para las cantidades (la grafía escolar acordada: 4 abierto, 7 barrado, 9 de asta recta). Son los
+   mismos archivos del juego (ya están en su precarga): no se copian. */
+@font-face{font-family:"Andika Edu";font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(modulos/recursos-1g-m01/fuentes/andika-edu-400.woff2) format("woff2")}
+@font-face{font-family:"Andika Edu";font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(modulos/recursos-1g-m01/fuentes/andika-edu-700.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/nunito-latin-800-normal.woff2) format("woff2")}
 
-:root{
-  color-scheme:light;
-
-  /* ---- paleta de Kapi ---- */
-  --papel:#fffaf0;
-  --papel-sombra:#f2e6d1;
-  --mesa:#f6ead4;            /* el papel de los videos de Kapi: no tocar */
-  --blanco:#ffffff;
-  --tinta:#3b2a22;
-  --tinta-suave:#6f5b50;
-  --trazo:#2b1607;
-  --marco:#d9c7a7;
-  --linea-fuerte:#cbbbad;
-  --oliva:#52633b;
-  --oliva-canto:#3f4c2d;
-  --oliva-suave:#e4edcf;
-  --estero:#2f8c98;
-  --estero-oscuro:#246e78;   /* el que lleva texto blanco encima (5,9:1) */
-  --estero-canto:#1b545c;
-  --estero-suave:#d9f0ed;
-  --lapacho:#efbb3f;
-  --lapacho-canto:#c88a1d;
-  --lapacho-suave:#fbeecb;
-  --pelaje:#d9904b;
-  --barro:#8a5a34;
-  --barro-canto:#6b4426;
-  --barro-suave:#f7e3c8;
-
-  /* ---- semánticos: verde = acción y "ya está"; azul = "tocaste esto" ---- */
-  --accion:var(--oliva);
-  --accion-canto:var(--oliva-canto);
-  --seleccion:var(--estero-oscuro);
-  --seleccion-fondo:var(--estero-suave);
-
-  /* ---- acento de zona (lo pisa cada zona más abajo) ---- */
-  --zona:var(--oliva);
-  --zona-canto:var(--oliva-canto);
-  --zona-suave:var(--oliva-suave);
-
-  /* ---- áreas curriculares: nunca coinciden con un color de zona ---- */
-  --area-mat:#c88a1d;
-  --area-len:#7a5fb0;
-  --area-cn:#5f8546;
-  --area-cs:#b8473a;
-  --area-ed:#4a5a78;
-
-  /* ---- forma ---- */
-  --radio:12px;
-  --radio-tarjeta:16px;
-  --radio-mesa:28px;
-  --canto:4px;
-  --canto-alto:6px;
-
-  /* ---- espaciado ---- */
-  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px; --e7:48px;
-
-  /* ---- movimiento ---- */
-  --empuje:cubic-bezier(.34,1.56,.64,1);
-  --calma:cubic-bezier(.22,.61,.36,1);
-  --t-toque:140ms; --t-entrada:320ms; --t-festejo:520ms;
-
-  /* ---- tipografía ---- */
-  --fuente-titulo:"Playpen Sans","Baloo 2",ui-rounded,system-ui,sans-serif;
-  --fuente-texto:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
-
-  /* ---- medidas de las pantallas de chicos ---- */
-  --toque:64px;              /* mínimo de todo lo que toca un chico */
-  --alto-barra:92px;
-  --alto-pie-mapa:96px;
-
-  /* alias que usan las actividades heredadas */
-  --surface:var(--blanco); --surface2:var(--papel-sombra); --line:var(--marco);
-  --accent:var(--lapacho); --ok:var(--oliva); --ink:var(--tinta); --muted:var(--tinta-suave);
-  --brand:var(--zona); --f-kid:var(--fuente-titulo); --f-body:var(--fuente-texto);
-
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
 #app[data-zone="proyectar"]{--zona:var(--estero-oscuro);--zona-canto:var(--estero-canto);--zona-suave:var(--estero-suave)}
 #app[data-zone="acompanar"]{--zona:var(--barro);--zona-canto:var(--barro-canto);--zona-suave:var(--barro-suave)}
 
@@ -118,7 +43,7 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .solo-print{display:none}
 .grow{flex:1;min-width:0}
-main:focus{outline:none}
+main:focus,h1[tabindex="-1"]:focus{outline:none}   /* F-05: el foco va al título de cada pantalla */
 :focus-visible{outline:3px solid var(--trazo);outline-offset:3px;border-radius:6px}
 
 /* enlace para saltar al contenido: aparece al tabular */
@@ -215,7 +140,7 @@ main:focus{outline:none}
 .intro{position:relative;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#fbf3df url(arte/esteros.webp) center bottom/cover no-repeat}
 .intro-arte{position:absolute;left:0;right:0;bottom:0;height:40%}
 .intro-inst{position:relative;display:flex;flex-wrap:wrap;gap:8px 20px;padding:16px 22px}
-.pie-logo{font-size:.82rem;font-weight:800;color:var(--tinta-suave);text-transform:uppercase;letter-spacing:.05em;border-left:3px solid var(--marco);padding-left:10px}
+.pie-logo{font-size:.875rem;font-weight:800;color:var(--tinta-suave);text-transform:uppercase;letter-spacing:.05em;border-left:3px solid var(--marco);padding-left:10px}
 @keyframes llamar{0%,60%,100%{transform:none}30%{transform:scale(1.07)}}
 .intro-kapi{position:absolute;left:clamp(8px,7vw,130px);bottom:clamp(4px,2vh,26px);width:clamp(130px,17vw,250px);animation:llegar var(--t-festejo) var(--empuje) .3s both}
 @keyframes llegar{from{transform:translateY(30%);opacity:0}}
@@ -251,13 +176,13 @@ main:focus{outline:none}
 .door-foto{position:relative;display:block;align-self:stretch;flex:0 0 auto;min-height:clamp(120px,19vh,190px);margin:-22px -22px 14px;overflow:hidden;
   background-repeat:no-repeat;background-size:cover;background-position:75% 55%;border-bottom:3px solid var(--marco)}
 .door-foto::before{content:"";position:absolute;inset:0;background:inherit;background-repeat:no-repeat;background-size:cover;background-position:inherit;transition:transform .6s var(--calma)}
-.door:hover .door-foto::before{transform:scale(1.07)}
+@media (hover:hover){.door:hover .door-foto::before{transform:scale(1.07)}}
 .door.proyectar .door-w,.door.acompanar .door-w{background:var(--zona-suave);color:var(--zona);border-radius:999px;padding:.2em .8em .2em .6em}
 .door.proyectar .door-t,.door.acompanar .door-t{color:var(--zona);font-size:clamp(1.8rem,2.6vw,2.3rem)}
 .door.proyectar .door-d,.door.acompanar .door-d{color:var(--tinta-suave);max-width:none}
 .door.proyectar .door-go,.door.acompanar .door-go{position:relative;align-self:flex-end;margin:8px 0}
 .door-go .ico{transition:transform var(--t-toque) var(--empuje)}
-.door:hover .door-go .ico{transform:translateX(5px)}
+@media (hover:hover){.door:hover .door-go .ico{transform:translateX(5px)}}
 .door.proyectar{--zona:var(--estero-oscuro);--zona-canto:var(--estero-canto);--zona-suave:var(--estero-suave)}
 .door.acompanar{--zona:var(--barro);--zona-canto:var(--barro-canto);--zona-suave:var(--barro-suave)}
 .door.proyectar,.door.acompanar{padding-bottom:22px}
@@ -271,6 +196,7 @@ main:focus{outline:none}
 .kbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:12px;height:var(--alto-barra);flex:none;padding:10px 16px;background:var(--papel);border-bottom:3px solid var(--marco);font-family:var(--fuente-titulo)}
 .kb-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kb-title>span{overflow:hidden;text-overflow:ellipsis}
+h1.kb-title{font-size:1.5rem;line-height:normal;text-wrap:nowrap}
 .kb-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-width:var(--toque);min-height:var(--toque);padding:0 16px;border-radius:var(--radio-tarjeta);border:3px solid var(--marco);background:var(--blanco);font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--tinta);white-space:nowrap;box-shadow:0 var(--canto) 0 var(--marco);margin-bottom:var(--canto)}
 .kb-btn:active{transform:translateY(var(--canto));box-shadow:none}
 .kb-btn .ico{font-size:1.5rem}
@@ -285,9 +211,9 @@ main:focus{outline:none}
 .finish{gap:12px}
 .kbar .badge{background:var(--lapacho);border:2px solid var(--trazo);border-radius:999px;min-width:1.7em;padding:0 .35em;text-align:center}
 
-/* riel de huellas: el progreso, paso a paso (hecha / actual / pendiente) */
+/* riel de huellas: el progreso, paso a paso (hecha / actual / pendiente). D-02: pendientes en --tinta-suave (≥3:1) */
 .riel{display:flex;align-items:center;gap:8px;flex:none}
-.riel i{width:38px;height:38px;border-radius:50%;border:3px solid var(--linea-fuerte);background:var(--blanco);color:var(--linea-fuerte);display:grid;place-items:center;font-style:normal}
+.riel i{width:38px;height:38px;border-radius:50%;border:3px solid var(--tinta-suave);background:var(--blanco);color:var(--tinta-suave);display:grid;place-items:center;font-style:normal}
 .riel i .ico{font-size:1.05rem}
 .riel i.on{border-color:var(--seleccion);color:var(--seleccion);outline:3px solid var(--seleccion-fondo)}
 .riel i.ok{background:var(--seleccion);border-color:var(--seleccion);color:var(--papel)}
@@ -346,7 +272,7 @@ main:focus{outline:none}
 .node.pronto .base{stroke-dasharray:10 8;stroke:var(--linea-fuerte)}
 .node.pronto .canto{display:none}
 .node.pronto .dibujo{opacity:.45}
-.node .lab{font:700 31px "Playpen Sans","Baloo 2",ui-rounded,sans-serif;fill:var(--tinta);stroke:var(--papel);stroke-width:9px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.node .lab{font:700 31px "Playpen Sans",ui-rounded,sans-serif;fill:var(--tinta);stroke:var(--papel);stroke-width:9px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
 @keyframes latir{0%,100%{transform:scale(.94);opacity:.35}50%{transform:scale(1.1);opacity:.65}}
 .fog{fill:var(--papel);opacity:.78}
 .fog.lift{animation:lift 1.6s .3s var(--calma) forwards}
@@ -410,7 +336,6 @@ main:focus{outline:none}
 @keyframes festejo{from{transform:scale(.3) rotate(-20deg)}}
 .unlock{display:inline-flex;align-items:center;gap:.5em;background:var(--oliva-suave);border:3px solid var(--oliva);border-radius:var(--radio-tarjeta);padding:.4em 1em;font-weight:800}
 .confeti{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:caer 2.8s ease-in forwards;pointer-events:none}
-@keyframes caer{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
 
 /* =========================================================
    Proyectar y Acompañar: misma barra, mismo marco, otro acento
@@ -423,7 +348,7 @@ main:focus{outline:none}
 .ztabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--radio);text-decoration:none;font-weight:800;color:var(--tinta-suave)}
 .ztabs a[aria-current="page"]{background:var(--zona);color:var(--papel)}
 .psearch{display:flex;align-items:center;gap:8px;flex:1;min-width:240px;max-width:480px;position:relative}
-.psearch input{flex:1;min-width:0;min-height:44px;border:2px solid var(--linea-fuerte);border-radius:var(--radio);padding:0 12px 0 38px;background:var(--blanco);color:var(--tinta);font:inherit}
+.psearch input{flex:1;min-width:0;min-height:44px;border:2px solid var(--tinta-suave);border-radius:var(--radio);padding:0 12px 0 38px;background:var(--blanco);color:var(--tinta);font:inherit}
 .psearch-ico{position:absolute;left:12px;color:var(--tinta-suave);pointer-events:none}
 .pmain,.amain{flex:1;width:100%;margin:0 auto;padding:22px 20px 56px;display:grid;gap:18px;align-content:start}
 .pmain{max-width:1200px}
@@ -449,7 +374,7 @@ main:focus{outline:none}
 .tcard{display:grid;gap:8px;align-content:start;background:var(--blanco);border:3px solid var(--marco);border-radius:var(--radio-tarjeta);padding:18px;text-decoration:none;box-shadow:0 var(--canto) 0 var(--marco)}
 .tcard,.fam,.fact,.mc,.panel,.tarj{min-width:0}
 a.tcard:active{transform:translateY(var(--canto));box-shadow:none}
-a.tcard:hover{border-color:var(--zona)}
+@media (hover:hover){a.tcard:hover{border-color:var(--zona)}}
 .tcard h2,.tcard h3{font-size:1.3rem}
 .tcard-ico{width:52px;height:52px;border-radius:50%;background:var(--zona-suave);color:var(--zona);display:grid;place-items:center;font-size:1.5rem}
 .tcard-ir{display:inline-flex;align-items:center;gap:.4em;font-weight:800;color:var(--zona);margin-top:4px}
@@ -489,7 +414,7 @@ a.tcard:hover{border-color:var(--zona)}
 .seg span{color:var(--tinta-suave);border-style:dashed;background:var(--papel-sombra)}
 .flist{display:grid;gap:4px}
 .flist a{padding:9px 10px;border-radius:var(--radio);text-decoration:none;font-size:.97rem;border:2px solid transparent}
-.flist a:hover{background:var(--papel-sombra)}
+@media (hover:hover){.flist a:hover{background:var(--papel-sombra)}}
 .flist a[aria-current="true"]{border-color:var(--zona);background:var(--zona-suave);font-weight:800}
 .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
 .acard{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;text-decoration:none;background:var(--blanco);border:3px solid var(--marco);border-radius:var(--radio-tarjeta);padding:14px;box-shadow:0 var(--canto) 0 var(--marco)}
@@ -550,7 +475,7 @@ a.tcard:hover{border-color:var(--zona)}
 .deriva{display:grid;gap:2px;padding:14px 18px;border:3px dashed var(--linea-fuerte);border-radius:var(--radio-tarjeta);background:var(--papel);text-decoration:none}
 .deriva b{font-family:var(--fuente-titulo);font-size:1.15rem}
 .deriva span{display:inline-flex;align-items:center;gap:.4em;color:var(--zona);font-weight:800}
-.deriva:hover{border-color:var(--zona)}
+@media (hover:hover){.deriva:hover{border-color:var(--zona)}}
 
 /* mapa de verbos */
 .verbos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
@@ -603,7 +528,7 @@ a.chip.verbo:active{transform:translateY(3px);box-shadow:none}
 :is(.doors,.gradegrid,.comp-grid,.cards3,.mcards,.verbos,.senda)>:nth-child(5){animation-delay:280ms}
 :is(.doors,.gradegrid,.comp-grid,.cards3,.mcards,.verbos,.senda)>:nth-child(n+6){animation-delay:350ms}
 @keyframes entrar{from{opacity:0;transform:translateY(16px)}}
-.comp:hover,.gcard:hover,.door:hover{transform:translateY(-3px)}
+@media (hover:hover){.comp:hover,.gcard:hover,.door:hover{transform:translateY(-3px)}}
 .comp,.gcard,.door{transition:transform var(--t-toque) var(--empuje)}
 
 /* ---------- pie institucional ---------- */
@@ -631,30 +556,30 @@ a.chip.verbo:active{transform:translateY(3px);box-shadow:none}
 /* ---------- botonera ilustrada ---------- */
 .bico{width:46px;height:46px;object-fit:contain;flex:none;transition:transform var(--t-entrada) var(--empuje)}
 .kb-btn{transition:transform 80ms,box-shadow 80ms}
-.kb-btn:hover .bico{transform:rotate(-8deg) scale(1.12)}
+@media (hover:hover){.kb-btn:hover .bico{transform:rotate(-8deg) scale(1.12)}}
 .kb-btn:active{transform:translateY(var(--canto)) scale(1.05,.9);box-shadow:none}
 .kb-voz:not(.on) .bico{filter:grayscale(1);opacity:.5}
 .kb-voz.on .bico{animation:suena 1.3s ease-in-out infinite}
 @keyframes suena{50%{transform:scale(1.14) rotate(-4deg)}}
 .pop-x .bico,.sheet .x .bico{width:36px;height:36px}
-.pop-x:hover .bico,.sheet .x:hover .bico{transform:rotate(90deg)}
+@media (hover:hover){.pop-x:hover .bico,.sheet .x:hover .bico{transform:rotate(90deg)}}
 .badge.salta{animation:salta .7s var(--empuje) 3}
 @keyframes salta{40%{transform:translateY(-12px) scale(1.3)}}
 .btn{transition:transform 90ms,box-shadow 90ms}
-.btn:hover{transform:translateY(-2px)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px)}}
 .btn:active{transform:translateY(var(--canto)) scale(1.04,.92);box-shadow:none}
 .btn-big:active{transform:translateY(var(--canto-alto)) scale(1.04,.92)}
 .btn-big.btn-accion{animation:asoma var(--t-festejo) var(--empuje) .25s backwards}
 #next:not([hidden]){animation:asoma var(--t-festejo) var(--empuje) backwards,llamar 2.4s var(--empuje) 1.6s 2}
 .btn-oir{transition:transform var(--t-toque) var(--empuje)}
-.btn-oir:hover{transform:rotate(-10deg) scale(1.08)}
+@media (hover:hover){.btn-oir:hover{transform:rotate(-10deg) scale(1.08)}}
 
 /* ---------- bienvenida ---------- */
 .intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
 
 /* ---------- elegir compañero ---------- */
 .comp .glifo,.comp .comp-vivo{transition:transform var(--t-entrada) var(--empuje)}
-.comp:hover .glifo,.comp:hover .comp-vivo{transform:scale(1.08) rotate(-3deg)}
+@media (hover:hover){.comp:hover .glifo,.comp:hover .comp-vivo{transform:scale(1.08) rotate(-3deg)}}
 .comp.elegida{animation:elegida .65s var(--empuje) both;border-color:var(--lapacho-canto);box-shadow:0 var(--canto-alto) 0 var(--lapacho-canto);background:var(--lapacho-suave);z-index:2}
 @keyframes elegida{30%{transform:translateY(-26px) scale(1.08)}60%{transform:translateY(0) scale(1.04)}80%{transform:translateY(-8px) scale(1.05)}100%{transform:scale(1.05)}}
 .comp.aparta{animation:aparta .5s var(--calma) both}
@@ -665,14 +590,14 @@ a.chip.verbo:active{transform:translateY(3px);box-shadow:none}
 /* el compañero de la actividad es un botón: sin marco, parado en la escena */
 button.buddy{pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;z-index:5;width:auto;height:auto}
 button.buddy>.kapi-pose{width:clamp(180px,25vw,350px);max-height:60dvh;object-fit:contain}
-button.buddy:hover .comp-vivo,button.buddy:hover img{transform:translateY(-4px) rotate(-2deg)}
+@media (hover:hover){button.buddy:hover .comp-vivo,button.buddy:hover img{transform:translateY(-4px) rotate(-2deg)}}
 button.buddy:active{transform:scale(.95)}
 .buddy-globo{position:absolute;right:-10px;top:4px;width:42px;height:42px;border-radius:50% 50% 50% 8px;background:var(--papel);border:3px solid var(--trazo);display:grid;place-items:center;font-size:1.1rem;color:var(--estero-oscuro);animation:llamar 2.4s var(--empuje) 2s 3}
 
 /* ---------- elegir mundo ---------- */
-.gcard:hover{transform:translateY(-6px) rotate(-.6deg)}
+@media (hover:hover){.gcard:hover{transform:translateY(-6px) rotate(-.6deg)}}
 .gart{transition:transform var(--t-entrada) var(--empuje)}
-.gcard:hover .gart{transform:translateY(-8px) scale(1.05)}
+@media (hover:hover){.gcard:hover .gart{transform:translateY(-8px) scale(1.05)}}
 .gart .kapi-pose{animation:respira 3.8s ease-in-out infinite;transform-origin:50% 100%}
 
 /* ---------- mapa: nubes que pasan, niebla que flota, lugares que brotan ---------- */
@@ -689,7 +614,7 @@ button.buddy:active{transform:scale(.95)}
 @keyframes brota{from{transform:scale(0)}}
 .node .lab{animation:aparecer .4s both;animation-delay:calc(var(--i,0) * 110ms + 420ms)}
 @keyframes aparecer{from{opacity:0}}
-.node:hover .tecla{transform:scale(1.07)}
+@media (hover:hover){.node:hover .tecla{transform:scale(1.07)}}
 .node:active .tecla{transform:translateY(6px) scale(.97)}
 .avatar .paso-kapi{transform-box:fill-box;transform-origin:50% 100%;animation:respira 3.8s ease-in-out 1.6s infinite}
 /* 2-12 · Kapi del mapa: parpadea y mira a los costados (cuadros de la tira kapi-mapa); ya no salta al moverse */
@@ -699,12 +624,12 @@ button.buddy:active{transform:scale(.95)}
 
 /* ---------- actividad: responde a lo que el chico toca ---------- */
 .pcard{transition:transform var(--t-toque) var(--empuje)}
-button.pcard:hover{transform:translateY(-5px) rotate(-1.2deg)}
+@media (hover:hover){button.pcard:hover{transform:translateY(-5px) rotate(-1.2deg)}}
 button.pcard:active{transform:scale(.95)}
 .ans{transition:transform var(--t-toque) var(--empuje)}
 .ans:active{transform:scale(.95)}
 .fruit{transition:scale var(--t-toque) var(--empuje)}
-.fruit:hover{scale:1.14}
+@media (hover:hover){.fruit:hover{scale:1.14}}
 .riel i.ok .ico{animation:estampar .45s var(--empuje) both}
 @keyframes estampar{from{transform:scale(2.4) rotate(-25deg);opacity:0}}
 .riel i.on{animation:late 1.8s ease-in-out infinite}
@@ -725,9 +650,9 @@ button.pcard:active{transform:scale(.95)}
 /* ---------- Proyectar y Acompañar: ilustradas y cálidas ---------- */
 .sec-dib{width:92px;height:92px;border-radius:50%;display:block;flex:none;transition:transform var(--t-entrada) var(--empuje)}
 .tcard{transition:transform var(--t-entrada) var(--empuje),border-color var(--t-toque)}
-a.tcard:hover{transform:translateY(-6px)}
-a.tcard:hover .sec-dib{transform:rotate(-7deg) scale(1.1)}
-a.tcard:hover .tcard-ir .ico{transform:translateX(5px)}
+@media (hover:hover){a.tcard:hover{transform:translateY(-6px)}}
+@media (hover:hover){a.tcard:hover .sec-dib{transform:rotate(-7deg) scale(1.1)}}
+@media (hover:hover){a.tcard:hover .tcard-ir .ico{transform:translateX(5px)}}
 .tcard-ir .ico{transition:transform var(--t-toque) var(--empuje)}
 .zhero{animation:entrar var(--t-entrada) var(--calma) both}
 .zhero-dib{position:absolute;right:26px;top:50%;translate:0 -50%;width:124px;height:124px}
@@ -736,14 +661,14 @@ a.tcard:hover .tcard-ir .ico{transform:translateX(5px)}
 .ph1.con-dib{display:flex;align-items:center;gap:14px}
 .ph1.con-dib .sec-dib{width:66px;height:66px}
 .mc{transition:transform var(--t-toque) var(--calma),border-color var(--t-toque)}
-.mc:hover{transform:translateX(5px);border-color:var(--zona)}
+@media (hover:hover){.mc:hover{transform:translateX(5px);border-color:var(--zona)}}
 .acard{transition:transform var(--t-toque) var(--empuje)}
-.acard:hover{transform:translateY(-3px)}
+@media (hover:hover){.acard:hover{transform:translateY(-3px)}}
 a.chip.verbo{transition:transform var(--t-toque) var(--empuje)}
-a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
+@media (hover:hover){a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}}
 .faq details[open]>p{animation:entrar .3s var(--calma) both}
 .subtabs a,.ztabs a,.seg a{transition:transform var(--t-toque) var(--empuje),background var(--t-toque)}
-.subtabs a:hover,.seg a:hover{transform:translateY(-2px)}
+@media (hover:hover){.subtabs a:hover,.seg a:hover{transform:translateY(-2px)}}
 
 
 /* ---------- portada editorial ---------- */
@@ -764,7 +689,7 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
 .ip1{color:var(--estero-oscuro);animation-delay:1s}.ip1 img{animation-delay:1.15s}
 .ip2{color:var(--oliva);animation-delay:1.15s}.ip2 img{animation-delay:1.3s}
 .ip3{color:#b9651f;animation-delay:1.3s}.ip3 img{animation-delay:1.45s}
-.intro-tag:hover .ip{transform:translateY(-2px)}
+@media (hover:hover){.intro-tag:hover .ip{transform:translateY(-2px)}}
 .ip-par{white-space:nowrap}
 /* Botón de aventura: una ficha dorada con canto y luz propios. */
 .intro-go{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:16px;
@@ -780,10 +705,10 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
   transition:transform 180ms var(--empuje)}
 .intro-go-ico svg{width:27px;height:30px;margin-left:4px;fill:#658148;stroke:#41572e;stroke-width:2.5;stroke-linejoin:round}
 .intro-go-arrow{width:22px;height:22px;margin-left:4px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform 180ms var(--empuje)}
-.intro-go:hover{transform:translateY(-3px) rotate(-1deg);filter:brightness(1.04);
-  box-shadow:inset 0 3px 0 #fff2bd,inset 0 -3px 0 #eaa134,0 10px 0 #895027,0 15px 0 -2px #68401f,0 21px 28px -10px #52321e66}
-.intro-go:hover .intro-go-ico{transform:rotate(-7deg)}
-.intro-go:hover .intro-go-arrow{transform:translateX(4px)}
+@media (hover:hover){.intro-go:hover{transform:translateY(-3px) rotate(-1deg);filter:brightness(1.04);
+  box-shadow:inset 0 3px 0 #fff2bd,inset 0 -3px 0 #eaa134,0 10px 0 #895027,0 15px 0 -2px #68401f,0 21px 28px -10px #52321e66}}
+@media (hover:hover){.intro-go:hover .intro-go-ico{transform:rotate(-7deg)}}
+@media (hover:hover){.intro-go:hover .intro-go-arrow{transform:translateX(4px)}}
 .intro-go:focus-visible{outline:4px solid #fffaf0;outline-offset:5px}
 .intro-go:active{transform:translateY(7px);box-shadow:inset 0 2px 0 #fff2bd,0 2px 0 #68401f;filter:brightness(.98)}
 @media (prefers-reduced-motion:reduce){.intro-go{animation:none;transition:none}.intro-go-ico,.intro-go-arrow{transition:none}.intro-go:hover{transform:none}}
@@ -902,7 +827,7 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
 .voz-controles{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .voz-accion{min-height:44px;padding:6px 10px;border:2px solid var(--marco);border-radius:12px;background:var(--papel);color:var(--tinta);font:800 1rem/1.2 var(--fuente-titulo);cursor:pointer}
 .voz-accion:focus-visible{outline:3px solid var(--estero-oscuro);outline-offset:3px}
-.guia-voz{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0;padding:12px;border:2px solid var(--linea);border-radius:14px;background:var(--papel)}
+.guia-voz{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0;padding:12px;border-radius:14px;background:var(--papel)}
 .guia-voz p{flex:1;min-width:200px}
 .guia-texto{font-size:1rem;color:var(--tinta-suave);padding:8px 14px}
 .guia-texto:empty{display:none}
@@ -912,7 +837,7 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
 .intro-inst .voz-controles{position:absolute;right:18px;top:44px;max-width:190px;justify-content:flex-end}
 @media(max-width:700px){
  .voz-controles{gap:4px}
- .voz-accion{font-size:.85rem;padding:5px 7px}
+ .voz-accion{font-size:1rem;padding:5px 7px}   /* D-07: ≥ 16 px (los usan los chicos en la bienvenida) */
  .intro-inst .voz-controles{position:static;max-width:none;justify-content:center;width:100%}
  .intro-ibera .bienvenida-cabecera{top:18%}
  .kbar .voz-controles{justify-content:flex-end}
@@ -930,9 +855,7 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
    ========================================================= */
 /* Paleta validada del moodboard del Iberá (19/11): acento rojo de ceibo
    sobre papel crudo. Los textos sólo usan colores habilitados. */
-:root{
-  --ceibo:#C8312D; --ceibo-maduro:#A3262A; --papel-crudo:#F5EEDC; --tinta-ibera:#2B2A26;
-}
+/* (los tonos del moodboard del Iberá están en tokens.css) */
 
 /* ---------- Ingreso: Descubrir al centro, todo en una pantalla ---------- */
 .inicio{min-height:100svh}
@@ -1021,6 +944,9 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
 
 /* Elegí tu mundo: un mundo en proceso se ve, pero no invita a jugar */
 .gcard.en-proceso{background:var(--papel-sombra)}
+/* F-03: es un botón (responde al toque) pero no se levanta: no lleva a ningún lado */
+button.gcard{width:100%;text-align:left;color:inherit;font:inherit;font-family:var(--fuente-titulo);cursor:pointer}
+@media (hover:hover){.gcard.en-proceso:hover,.gcard.en-proceso:hover .gart,.gcard.en-proceso:active{transform:none;box-shadow:0 var(--canto-alto) 0 var(--marco)}}
 .gcard.en-proceso .gfoto,.gcard.en-proceso .gart{filter:saturate(.55);opacity:.8}
 .gir-proceso{display:inline-flex;align-items:center;gap:.4em;min-height:48px;padding:0 16px;border-radius:999px;border:3px dashed var(--linea-fuerte);background:var(--papel);font-family:var(--fuente-titulo);font-weight:800;color:var(--tinta-suave)}
 
@@ -1049,7 +975,7 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
 /* las cinco actividades: se elige una para verla y se marcan las de la clase */
 .acts5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:14px 0 6px}
 .act-card{position:relative;display:grid;gap:4px;align-content:start;text-align:left;background:var(--blanco);border:3px solid var(--marco);border-radius:var(--radio-tarjeta);padding:14px 14px 12px;box-shadow:0 var(--canto) 0 var(--marco);margin-bottom:var(--canto);transition:transform var(--t-toque) var(--empuje)}
-.act-card:hover{transform:translateY(-3px)}
+@media (hover:hover){.act-card:hover{transform:translateY(-3px)}}
 .act-card:active{transform:translateY(var(--canto));box-shadow:none}
 .act-card b{font-family:var(--fuente-titulo);font-size:1.08rem;line-height:1.2}
 .act-card[aria-pressed="true"]{border-color:var(--zona);box-shadow:0 var(--canto) 0 var(--zona-canto);background:var(--zona-suave)}
@@ -1139,6 +1065,10 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
   .kbar:not(.kmod-html .kbar){position:relative}
   .narr{position:relative}
   .visor-marco{max-height:calc(100dvh - 24px)}
+  /* D-04: con el juego abierto, la barra del sitio es una franja de 56 px y le deja la altura al juego */
+  #app .kmod-html .kbar{height:56px;min-height:0;padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-area-inset-left,0px));gap:10px}
+  #app .kmod-html .kbar .kb-btn{--ficha-alto:3px;min-height:44px;height:44px;padding:0 12px;margin-bottom:6px}
+  #app .kmod-html .kbar .kb-btn .bico{width:26px;height:26px}
 }
 
 /* tanda 2 · R19: banner del módulo arriba de la guía docente y del visor */
@@ -1158,3 +1088,43 @@ a.chip.verbo:hover{transform:translateY(-2px) rotate(-1.5deg)}
 }
 /* «En proceso» en Proyectar */
 .en-proceso-aviso p{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+
+/* F-04: aviso de carga de una pantalla diferida (Kapi quieto; sin animación) */
+.cargando{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:color-mix(in srgb,var(--papel) 88%,transparent);padding:16px}
+.cargando-caja{display:grid;justify-items:center;gap:12px;text-align:center;font-family:var(--fuente-titulo);font-size:1.3rem;font-weight:700;color:var(--tinta)}
+.cargando-kapi{width:120px;height:auto}
+
+/* F-06: impresión fiel a la pantalla: colores de tarjetas y cabeceras, sin botones de voz ni barras,
+   y ningún título suelto al pie de una página */
+@media print{
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kbar,.voz-controles,.btn-oir,[data-act="say"],[data-act="repetirVoz"],[data-act="detenerVoz"],[data-act="voz"],.cargando{display:none!important}
+  h1,h2,h3,h4,.momento,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+  h2+*,h3+*{break-before:avoid}
+  .opcion,.linkcard,.decir,.recuadro{break-inside:avoid}
+}
+
+/* D-09: en el visor docente la cabecera es compacta para que el juego empiece arriba de la mitad de la pantalla */
+.sheethead-visor{gap:12px;align-items:center}
+.sheethead-visor .sheet-ico{width:56px;height:56px;flex:none}
+.sheethead-visor .ph1{font-size:clamp(1.3rem,2vw,1.7rem)}
+.sheethead-visor .mddi-code{font-size:.875rem}
+.pmain:has(.sheethead-visor){gap:10px;padding-top:12px}
+.pmain:has(.sheethead-visor) .visor-tabs a{min-height:44px;padding-block:4px}
+
+/* D-12: todo :hover va dentro de @media (hover:hover): en una tablet nada queda levantado después de tocar */
+/* D-07: textos de adultos ≥ 14 px y toques ≥ 44 px (las migas y los enlaces de texto amplían su área con padding) */
+.mddi-code{font-size:max(.875rem,1em)}
+.mc .ic.mddi-code{font-size:.875rem}
+.home-marca,.znav-marca{display:inline-flex;align-items:center;min-height:44px}
+.crumbs a{display:inline-block;padding:11px 0;margin:-11px 0}
+.crumbs{row-gap:0}
+.enlace{min-height:44px}
+
+/* D-11: cantidades y grados en Andika Edu */
+.num,.gnum,.pronto{font-family:"Andika Edu",var(--fuente-titulo)}
+.gnum{font-weight:700}
+/* D-11: zona segura en los costados (muesca del iPhone acostado) */
+.kbar,.znav{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.modulo-html{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media (max-width:420px){.kbar{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}}

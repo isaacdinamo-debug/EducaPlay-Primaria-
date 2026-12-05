@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarjetas para imprimir · Tesoros en el Iberá</title>
+<link rel="icon" href="../arte/marca/icono.png">
 <style>
 /* Tarjetas del módulo 1G-M01 para la actividad sin pantalla.
    Mismo papel, contorno castaño y tipografía redonda que la plataforma;
@@ -41,7 +42,7 @@ h1,h2,h3{font-family:"Playpen Sans",system-ui,sans-serif;font-weight:700;margin:
 .indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(55mm,1fr));gap:3mm}
 .indice div{border:2px dashed var(--marco);border-radius:3mm;padding:3mm;font-size:10.5pt}
 .indice b{display:block;font-family:"Playpen Sans";font-weight:700;font-size:12pt}
-.pie-hoja{position:absolute;left:0;right:0;bottom:1mm;text-align:center;font-size:7.5pt;color:#9a8a7c}
+.pie-hoja{position:absolute;left:0;right:0;bottom:1mm;text-align:center;font-size:7.5pt;color:#6f5b50}   /* D-13: 4,5:1 o más sobre blanco */
 .titulo-hoja{display:flex;justify-content:space-between;align-items:baseline;padding:3mm 4mm 1mm;font-size:9pt;color:var(--suave)}
 .titulo-hoja b{font-family:"Playpen Sans";font-weight:700;font-size:12pt;color:var(--barro)}
 
@@ -64,6 +65,7 @@ h1,h2,h3{font-family:"Playpen Sans",system-ui,sans-serif;font-weight:700;margin:
 .ficha img{height:18mm}
 
 @media print{
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}   /* F-06: las cabeceras de las tarjetas con su color */
   body{background:#fff}
   .barra{display:none}
   .hoja{margin:0;box-shadow:none;width:auto}

@@ -20,13 +20,6 @@ const T = `stroke="${TRAZO}" stroke-width="2.5" stroke-linejoin="round" stroke-l
    Un solo Kapi por pantalla. */
 const kapiPose = (pose, cls='') => `<img class="kapi-pose ${cls}" src="arte/kapi/${pose}.webp" alt="" draggable="false">`;
 const SIN_MOVIMIENTO = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* El video se renderizó sobre un papel de color exacto (#f6ead4): el
-   contenedor .mesa-kapi lleva ese mismo fondo y funde los bordes. */
-function kapiVivo(estado){
-  if(SIN_MOVIMIENTO) return `<img class="kapi-vivo" src="kapi/kapi-reposo.jpg" alt="" width="540" height="720">`;
-  const clip = estado==='reposo' ? 'idle' : estado;
-  return `<video class="kapi-vivo" src="kapi/kapi-${clip}.mp4" poster="kapi/kapi-reposo.jpg" autoplay loop muted playsinline aria-hidden="true" width="540" height="720"></video>`;
-}
 
 /* ---------- Compañeros vivos ----------
    Igual que Kapi: un clip corto por gesto, sobre papel crema. Mientras un
@@ -37,7 +30,14 @@ const PERSONAJES_1 = {guacamayo:'Tatarendy, el guacamayo rojo', ita:'Itá, el ya
 /* Los clips no tienen fondo (WebM con transparencia): el personaje queda
    parado sobre la escena. Safari no reproduce esa transparencia; ahí se
    muestra la figura recortada, quieta. */
-const VIDEO_SIN_FONDO = !/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent||'');
+/* R-01: la misma detección que el juego (KVID.usar): Safari y todo iOS (también Chrome y Firefox de iPhone, que
+   usan WebKit) no muestran la transparencia del webm; ahí va el póster quieto y no se pide ningún .webm. */
+function webmConAlfa(){
+  try{ const ua=navigator.userAgent||'', v=document.createElement('video');
+    const apple=/AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|Android/.test(ua);
+    return !apple && !!v.canPlayType && v.canPlayType('video/webm; codecs="vp9"')!==''; }catch(e){ return false; }
+}
+const VIDEO_SIN_FONDO = webmConAlfa();
 function companeroVivo(n, gesto, cls=''){
   const quieto = `<span class="comp-vivo ${cls}"><img src="arte/cuerpo/${n}.webp" alt="" draggable="false"></span>`;
   if(SIN_MOVIMIENTO || !VIDEO_SIN_FONDO || !COMPANEROS_VIVOS.includes(n)) return quieto;
@@ -46,12 +46,19 @@ function companeroVivo(n, gesto, cls=''){
   if(gesto==='reposo') return `<span class="comp-vivo ${cls}"><video data-src="arte/companeros-video/${n}-reposo.webm" poster="arte/companeros-video/poster/${n}.webp" preload="none" loop muted playsinline aria-hidden="true" data-quien="${n}"></video></span>`;
   return `<span class="comp-vivo ${cls}"><video src="arte/companeros-video/${n}-${gesto}.webm" autoplay muted playsinline aria-hidden="true" data-quien="${n}"></video></span>`;
 }
+/* E-02: en «¿Quién sos hoy?» (clase al-foco) se ve el primer cuadro de cada compañero y sólo se anima
+   el que se toca o tiene el foco: así no se bajan diez videos que el chico no mira. */
+function animarVideo(v){ if(!v || v.getAttribute('src') || !v.isConnected) return; v.src=v.dataset.src; v.preload='auto'; v.play().catch(()=>{}); }
 function animarCompaneros(){
-  document.querySelectorAll('.comp-vivo video[data-src]:not([src])').forEach(v=>{ if(!v.isConnected) return; v.src=v.dataset.src; v.preload='auto'; v.play().catch(()=>{}); });
+  document.querySelectorAll('.comp-vivo:not(.al-foco) video[data-src]:not([src])').forEach(animarVideo);
+}
+if(typeof document!=='undefined' && document.addEventListener){
+  const alFoco = e => { const c = e.target && e.target.closest && e.target.closest('.comp, .comp-vivo'); if(c) animarVideo(c.querySelector('.comp-vivo.al-foco video[data-src]')); };
+  document.addEventListener('focusin', alFoco); document.addEventListener('pointerover', alFoco);
 }
 if(typeof MutationObserver!=='undefined' && typeof document!=='undefined' && document.documentElement){
   let reloj=null;
-  new MutationObserver(()=>{ if(!document.querySelector('.comp-vivo video[data-src]:not([src])')) return; clearTimeout(reloj); reloj=setTimeout(animarCompaneros, 1200); })
+  new MutationObserver(()=>{ if(!document.querySelector('.comp-vivo:not(.al-foco) video[data-src]:not([src])')) return; clearTimeout(reloj); reloj=setTimeout(animarCompaneros, 1200); })
     .observe(document.documentElement, {childList:true, subtree:true});
 }
 
@@ -199,8 +206,8 @@ function mapSVG(world, view){
   const w = world, r = R_NODO;
   // tanda 2 · R17: si el mapa tiene AVIF, va de fondo CSS con WebP de respaldo (mismo encuadre que «slice»: cover y centrado)
   let s = w.mapaAvif
-   ? `<svg viewBox="0 0 1000 ${MAPA_ALTO}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de ${w.name}" style="${fondoMapa(w,'center/cover no-repeat')}">`
-   : `<svg viewBox="0 0 1000 ${MAPA_ALTO}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de ${w.name}">
+   ? `<svg viewBox="0 0 1000 ${MAPA_ALTO}" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Mapa de ${w.name}" style="${fondoMapa(w,'center/cover no-repeat')}">`
+   : `<svg viewBox="0 0 1000 ${MAPA_ALTO}" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Mapa de ${w.name}">
    <image href="arte/mapa-${w.id}.webp" width="1000" height="${MAPA_ALTO}" preserveAspectRatio="xMidYMid slice"/>`;
   if(w.rizos) s += `<g class="rizos-mapa" stroke="#e9f6f3" stroke-width="5" fill="none" stroke-linecap="round">${w.rizos.map(([x,y],i)=>`<path class="rizo" style="--demora:${-i*1.3}s" d="M${x} ${y}q14-8 28 0t28 0"/>`).join('')}</g>`;
   s += `<g class="nube-mapa" style="--demora:0s"><path d="M-70 96a16 16 0 0 1 6-30 24 24 0 0 1 44-6 19 19 0 0 1 34 36z"/></g><g class="nube-mapa lenta" style="--demora:-34s"><path d="M-70 232a13 13 0 0 1 5-25 19 19 0 0 1 36-5 16 16 0 0 1 28 30z"/></g>`;

@@ -1,10 +1,6 @@
 /* Madera del estero: contorno castaño, vetas suaves, canto de madera
    y pequeños brotes. Familia elegida en prueba-botones.html. */
-:root{
-  --ficha-marco:#513322;
-  --ficha-base:#986139;
-  --ficha-sombra:#49332330;
-}
+/* (los tonos de la madera están en tokens.css) */
 
 #app :where(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp){
   --ficha-color:#dfbb85;
@@ -31,7 +27,7 @@
 
 /* Botones con letra papel (familia «Entrar»): brillo de arriba más suave para que el texto pase AA
    en todo el alto del botón (oliva 5,0:1, estero 4,6:1, barro 4,5:1 en lo más claro). */
-#app :is(.btn-accion,.btn-sun,.btn-play,.btn-zona,.btn-primary){
+#app :is(.btn-accion,.btn-sun,.btn-play,.btn-zona,.btn-primary,.kb-btn){   /* D-01: + la barra de los chicos */
   background:repeating-linear-gradient(176deg,transparent 0 13px,#24361c0b 14px 15px,transparent 16px 25px),
     linear-gradient(180deg,color-mix(in srgb,var(--ficha-color),white 9%),var(--ficha-color));
   text-shadow:0 1px 0 #00000030}
@@ -55,14 +51,14 @@
 
 #app .intro-go-arrow{width:24px;height:24px;margin-left:0}
 
-#app .kb-btn{--ficha-color:#617944;--ficha-borde:var(--oliva-canto);--ficha-tinta:var(--papel);
+#app .kb-btn{--ficha-color:var(--oliva);--ficha-borde:var(--oliva-canto);--ficha-tinta:var(--papel);   /* D-01: oliva #52633b, papel 5,06:1 arriba */
   min-height:68px;min-width:68px;border-width:3px;border-radius:14px 19px 15px 20px;padding:0 16px;gap:10px}
 
 #app .kb-btn .bico{width:32px;height:32px;filter:drop-shadow(0 2px 0 var(--ficha-borde)) drop-shadow(0 -1px 0 #ffffff60)}
 
 #app .kb-btn.kb-yo{--ficha-color:var(--lapacho-suave);--ficha-borde:var(--lapacho-canto);padding:0 3px}
 
-#app .kb-btn.kb-voz{--ficha-color:#dfbb85;--ficha-borde:#b88851;--ficha-tinta:var(--tinta-suave)}
+#app .kb-btn.kb-voz{--ficha-color:#dfbb85;--ficha-borde:#b88851;--ficha-tinta:var(--tinta);text-shadow:none}   /* D-01: voz apagada con tinta (7,5:1) */
 
 #app .kb-btn.kb-voz.on{--ficha-color:var(--estero-oscuro);--ficha-borde:var(--estero-canto);--ficha-tinta:var(--papel)}
 
@@ -163,3 +159,6 @@
   margin:8px 0 8px;padding:.4em .85em;min-height:40px;
   font-size:.95rem;--ficha-alto:3px;
 }
+
+/* D-03: el botón de voz de los chicos se mantiene apretado para silenciar: sin menú del sistema ni selección */
+#app .kb-btn.kb-voz{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}

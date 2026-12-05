@@ -8,7 +8,7 @@ function setup({supported=true,manifest={}}={}){
  const synth={getVoices:()=>[{lang:'en-US'},{lang:'es-AR',name:'Español'}],addEventListener(){},cancel(){},speak(u){utterances.push(u)}};
  const plays=[];let rechazo=null;class AudioMock{constructor(src){this.src=src||'';this.paused=true;this.currentTime=0;this.duration=NaN;audios.push(this);}setAttribute(){}play(){if(rechazo){const e=rechazo;rechazo=null;return Promise.reject(e);}this.paused=false;plays.push(this.src);return Promise.resolve();}pause(){this.paused=true;}remove(){}}
  const context={console,Audio:AudioMock,SpeechSynthesisUtterance:function(text){this.text=text;},window:{addEventListener:(name,fn)=>events['w:'+name]=fn,...(supported?{speechSynthesis:synth}:{})},document:{addEventListener:(name,fn)=>events[name]=fn,hidden:false,body:{appendChild(){}},querySelectorAll:sel=>sel.includes('.habla')?figuras.filter(f=>f.on):figuras},setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},clearTimeout(){},$:()=>caption,toast:t=>notices.push(t),state:{voz:true,me:'garza'},P:{mod:{buddy:'guaca',stations:[{}]},i:0},AUDIOS_VOZ:manifest};
- vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'js/sonido.js'),'utf8'),context);
+ vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'js/voz-comun.js'),'utf8').replace('const VozComun','var VozComun'),context);vm.runInContext(fs.readFileSync(path.join(root,'js/sonido.js'),'utf8'),context);
  const run=code=>vm.runInContext(code,context);
  events.pointerdown=events.pointerdown||(()=>{});
  return {run,events,audios,utterances,notices,caption,context,figuras,timers,plays,rechazar:e=>{rechazo=e;}};
@@ -24,10 +24,10 @@ t=setup({supported:false});t.events.pointerdown({type:'pointerdown'});t.run("spe
 t=setup();t.events.pointerdown({type:'pointerdown'});t.run("speak('Actual');");t.context.document.hidden=true;t.events.visibilitychange();t.run("speak('Otro',{sumar:true});"); // La cola anterior ya no existe.
 assert.equal(t.utterances.length,1);t.context.document.hidden=false;t.run('repetirVoz();');assert.equal(t.utterances.length,2);
 // La voz arranca siempre encendida: ni el apagado viejo ni uno nuevo pasan de una sesión a otra.
-const activities=fs.readFileSync(path.join(root,'js/actividades.js'),'utf8'),app=fs.readFileSync(path.join(root,'js/app.js'),'utf8');
+const activities=fs.readFileSync(path.join(root,'js/datos.js'),'utf8'),app=fs.readFileSync(path.join(root,'js/app.js'),'utf8');
 for(const [saved,expected] of [[null,true],[{voz:false},true],[{vozVersion:1,voz:false},true],[{vozVersion:1,voz:true},true],[{vozVersion:1},true]]){
  const context={localStorage:{getItem:()=>JSON.stringify(saved)},WORLDS:{}};vm.createContext(context);
- vm.runInContext("const CLAVE='test';"+activities.match(/const state = .*;/)[0]+app.slice(app.indexOf('function cargar(){'),app.indexOf('/* ============ módulo infantil'))+'cargar();result=state.voz;',context);assert.equal(context.result,expected);
+ vm.runInContext("const CLAVE='test';"+activities.match(/const state = .*;/)[0]+app.slice(app.indexOf('function cargar(){'),app.indexOf('/* ============ ventanas'))+'cargar();result=state.voz;',context);assert.equal(context.result,expected);
 }
 // Repetir consigna no reproduce la última devolución o el festejo.
 t=setup();t.events.pointerdown({type:'pointerdown'});t.context.P.consigna='Consigna original';t.context.P.last='Devolución';t.run(app.slice(app.indexOf('const ACT = {'),app.indexOf("document.addEventListener('click'"))+"ACT.speak();");assert.equal(t.utterances[0].text,'Consigna original');

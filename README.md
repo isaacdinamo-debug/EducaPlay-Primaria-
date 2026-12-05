@@ -4,7 +4,8 @@ Prototipo navegable de la plataforma Educaplay Primaria (Descubrir, Proyectar y
 Acompañar), con el sistema visual de Kapi y arte flat correntino.
 
 - **Ver en línea:** https://isaacdinamo-debug.github.io/EducaPlay-Primaria-/ (GitHub Pages)
-- **Descargar:** https://github.com/isaacdinamo-debug/EducaPlay-Primaria-/archive/refs/heads/main.zip
+- **Descargar (para usar sin internet):** https://github.com/isaacdinamo-debug/EducaPlay-Primaria-/releases/latest/download/EducaPlay-Primaria.zip
+  (sólo el sitio, unos 28 MB; descomprimir y abrir `index.html`)
 - **Ver en la computadora:** abrir `index.html`. No necesita servidor ni conexión.
 
 La documentación completa (arte, animación, herramientas y pendientes) está en `LEEME.md`.

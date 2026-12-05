@@ -1,0 +1,50 @@
+# Lista única de publicación (auditoría 12/2026, C-07 y R-04).
+# La leen herramientas/publicar_pages.sh, herramientas/armar_zip.sh, herramientas/publicar_main.sh,
+# herramientas/versionar.py y la medición de inventario. Una ruta por renglón; «#» es comentario.
+#
+# [sitio]          lo que sirve GitHub Pages y lleva el zip para docentes (carpetas o archivos)
+# [sitio-excluir]  lo que, estando dentro de [sitio], no se publica
+# [repo-excluir]   pathspecs de git que nunca van al repo público (origin/main)
+# [repo-herramientas] de herramientas/ sólo se publican los scripts con estas extensiones,
+#                  y nunca lo que está en las carpetas de [repo-herramientas-excluir]
+
+[sitio]
+index.html
+sw.js
+tokens.css
+bienvenida.css
+botones.css
+estilos.css
+habitar.css
+js
+fuentes
+modulos
+materiales
+arte
+
+[sitio-excluir]
+arte/originales
+arte/estilo-prueba
+
+[repo-excluir]
+:(glob)recomendaciones se susan*/**
+:(glob)*.docx
+1G-M01_documento_desarrollo.md
+:(glob)AUDITORIA_*.md
+COTEJO_DESCUBRIR_MDDI.md
+:(glob)INFORME_ETAPA*.md
+MDDI_AUDITORIA_ACTIVIDADES.md
+PLAN_DESARROLLO_JUEGOS_MDDI.md
+:(glob)REVISION_CONTENIDO_MDDI_*.md
+
+[repo-herramientas]
+py
+js
+sh
+txt
+
+[repo-herramientas-excluir]
+herramientas/auditoria-m1
+herramientas/auditoria-proyecto-2026-12
+herramientas/cambios-2-12
+herramientas/voces/prueba-voces

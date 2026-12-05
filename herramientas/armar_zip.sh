@@ -9,9 +9,10 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 DESTINO="${1:-$HOME/Downloads/EducaPlay-Primaria-$(date +%Y-%m-%d).zip}"
 
-# Misma lista que publicar_pages.sh (se lee de ahí para que no se desincronicen).
-eval "$(sed -n '/^INCLUIR=(/,/)/p;/^EXCLUIR=(/p' herramientas/publicar_pages.sh)"
-[[ ${#INCLUIR[@]} -gt 5 && ${#EXCLUIR[@]} -ge 1 ]] || { echo "No pude leer INCLUIR/EXCLUIR de publicar_pages.sh" >&2; exit 1; }
+# Misma lista que publicar_pages.sh: herramientas/publicacion.txt (C-07).
+source herramientas/lista_publicacion.sh
+leer_lista sitio INCLUIR
+leer_lista sitio-excluir EXCLUIR
 
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 CARPETA="$TMP/EducaPlay-Primaria"; mkdir -p "$CARPETA"

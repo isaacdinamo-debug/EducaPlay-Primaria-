@@ -1,4 +1,11 @@
-<!doctype html><html lang="es" data-tipo="D"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.cuenta-b.sobre{transform:translate(-50%,-50%);z-index:30}
+<!DOCTYPE html>
+<html lang="es-AR" data-tipo="D">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<!-- C-04: un solo documento; este bloque era el <head> de un primer documento pegado arriba -->
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.cuenta-b.sobre{transform:translate(-50%,-50%);z-index:30}
 .cuenta-b{position:absolute;left:50%;top:-46px;transform:translateX(-50%);min-width:38px;height:38px;border-radius:50%;background:#F6D27A;border:3px solid #C99A1A;color:#2B2B2B;font-weight:700;font-size:24px;display:grid;place-items:center;z-index:3;pointer-events:none}
 .pichon .come{pointer-events:none}
 html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -11,19 +18,15 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
 .confeti i{position:absolute;top:-24px;width:12px;height:18px;border-radius:3px;animation:cae linear infinite}
 @keyframes cae{to{transform:translateY(780px) rotate(540deg)}}
 @keyframes medalla{0%{transform:translate(-50%,-50%) scale(0) rotate(-40deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
-</style></head><body>
-<!DOCTYPE html>
-<html lang="es-AR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<title>1G-M01 · Actividad 1 · Juntando frutos — Educaplay Primaria</title>
+</style>
+<title>Tesoros en el Iberá · Educaplay Primaria</title>
+<link rel="icon" href="../arte/marca/icono.png">
+<link rel="stylesheet" href="../tokens.css">   <!-- D-10: tokens compartidos con el sitio; los propios del juego van con --ibera-* -->
 <style>/* Andika (SIL OFL), «a» y «g» de un solo trazo; dígitos ajustados a la grafía escolar: 4 abierto, 7 barrado, 9 de asta recta */
-@font-face{font-family:"Andika Edu";font-weight:400;font-display:swap;src:url(recursos-1g-m01/fuentes/andika-edu-400.woff2) format("woff2")}
-@font-face{font-family:"Andika Edu";font-weight:700;font-display:swap;src:url(recursos-1g-m01/fuentes/andika-edu-700.woff2) format("woff2")}
+@font-face{font-family:"Andika Edu";font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(recursos-1g-m01/fuentes/andika-edu-400.woff2) format("woff2")}
+@font-face{font-family:"Andika Edu";font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(recursos-1g-m01/fuentes/andika-edu-700.woff2) format("woff2")}
 :root{
-  --papel:#F5EEDC;--arena:#D9C4A0;--adobe:#9C7A57;--barro:#6B4E37;--tinta:#2B2A26;
+  --ibera-papel:#F5EEDC;--arena:#D9C4A0;--adobe:#9C7A57;--ibera-barro:#6B4E37;--ibera-tinta:#2B2A26;
   --ceibo:#C8312D;--ceiboM:#A3262A;--petalo:#E36A5A;--camalote:#4F7F3A;--embalsado:#6E8B3D;
   --brote:#A9BE7B;--verdeTxt:#3E6B2E;--laguna:#2F5D50;--cielo:#BFD7E0;--sol:#F6D27A;--ambar:#F4B860;
 }
@@ -31,7 +34,7 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
 html,body{width:100%;height:100%;overflow:hidden;background:linear-gradient(var(--fondo-cielo,#E8E9D4) 50%,var(--fondo-arena,#ABB586) 50%);font-family:"Andika Edu",system-ui,sans-serif;color:#2B2B2B;
   -webkit-user-select:none;user-select:none;touch-action:manipulation}
 #wrap{position:fixed;inset:0;display:grid;place-items:center}
-#stage{position:absolute;left:50%;top:50%;width:1280px;height:560px;transform-origin:0 0;background:var(--papel);overflow:hidden;
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:560px;transform-origin:0 0;background:var(--ibera-papel);overflow:hidden;
   }
 
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -39,11 +42,11 @@ button:focus-visible{outline:4px solid #1d6fd6;outline-offset:3px}
 
 /* ===== Cabecera (estilo plataforma) ===== */
 header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;align-items:center;gap:12px;padding:0 16px;
-  background:var(--papel);border-bottom:3px solid var(--arena);z-index:30}
-.madera{white-space:nowrap;--c:#617944;--canto:#4a5e33;--tinta-b:#F5EEDC;position:relative;height:56px;padding:0 14px;border-radius:15px 19px 15px 20px;font-weight:700;font-size:24px;letter-spacing:.3px;display:flex;align-items:center;gap:8px;color:var(--tinta-b);border:3px solid #513322;background:linear-gradient(180deg,color-mix(in srgb,var(--c),white 22%),var(--c));box-shadow:inset 0 3px 0 #ffffff45,inset 0 0 0 2px var(--canto),inset 0 -3px 0 #24361c26,0 5px 0 #986139,0 8px 0 #513322,0 14px 8px -3px #49332330;transition:transform .18s}
+  background:var(--ibera-papel);border-bottom:3px solid var(--arena);z-index:30}
+.madera{white-space:nowrap;--ibera-c:#617944;--ibera-canto:#4a5e33;--tinta-b:#F5EEDC;position:relative;height:56px;padding:0 14px;border-radius:15px 19px 15px 20px;font-weight:700;font-size:24px;letter-spacing:.3px;display:flex;align-items:center;gap:8px;color:var(--tinta-b);border:3px solid #513322;background:linear-gradient(180deg,color-mix(in srgb,var(--ibera-c),white 22%),var(--ibera-c));box-shadow:inset 0 3px 0 #ffffff45,inset 0 0 0 2px var(--ibera-canto),inset 0 -3px 0 #24361c26,0 5px 0 #986139,0 8px 0 #513322,0 14px 8px -3px #49332330;transition:transform .18s}
 .madera:active{transform:translateY(3px)}
 .madera img{height:30px;width:auto;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
-.madera.tan{--c:#dfbb85;--canto:#b88851;--tinta-b:#513322}
+.madera.tan{--ibera-c:#dfbb85;--ibera-canto:#b88851;--tinta-b:#513322}
 .madera.tan.off{opacity:.65}
 .madera svg{width:24px;height:24px}
 .tenue{height:46px;padding:0 11px;border-radius:12px;font-weight:700;font-size:15px;white-space:nowrap;background:#FFFBF2;border:2px solid var(--arena)}
@@ -73,7 +76,7 @@ html.en-marco #titulo h1{display:none}
 #huellas i{width:40px;height:40px;border-radius:50%;border:3px solid var(--arena);background:#FFFBF2;display:grid;place-items:center}
 #huellas i svg{width:20px;height:20px;fill:#C9B693}
 #huellas i.hecha{background:var(--laguna);border-color:var(--laguna)}
-#huellas i.hecha svg{fill:var(--papel)}
+#huellas i.hecha svg{fill:var(--ibera-papel)}
 #huellas i.actual{border-color:var(--laguna);box-shadow:0 0 0 3px #cfe0dc}
 #huellas i.actual svg{fill:var(--laguna)}
 
@@ -145,16 +148,16 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
 @keyframes revolotea{0%,100%{transform:none}35%{transform:scale(1.1,.9)}65%{transform:scale(.94,1.12) rotate(-4deg)}}   /* aletea sin despegarse del nido */
 
 /* ===== botones de acción (moodboard: ceibo maduro + anillo claro + ícono) ===== */
-.accion{--c:#A3262A;--canto:#7a1c1f;position:absolute;transform:translate(-50%,-50%);min-width:220px;height:68px;padding:0 26px;z-index:20;
-  border:3px solid #513322;border-radius:16px 21px 17px 22px;background:linear-gradient(180deg,color-mix(in srgb,var(--c),white 18%),var(--c));color:#F5EEDC;
+.accion{--ibera-c:#A3262A;--ibera-canto:#7a1c1f;position:absolute;transform:translate(-50%,-50%);min-width:220px;height:68px;padding:0 26px;z-index:20;
+  border:3px solid #513322;border-radius:16px 21px 17px 22px;background:linear-gradient(180deg,color-mix(in srgb,var(--ibera-c),white 18%),var(--ibera-c));color:#F5EEDC;
   font-weight:700;font-size:26px;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:10px;
-  box-shadow:0 0 0 4px #F5EEDC,inset 0 3px 0 #ffffff40,inset 0 0 0 2px var(--canto),inset 0 -3px 0 #24361c26,0 7px 0 2px #986139,0 10px 0 3px #513322,0 16px 10px -2px #49332340;transition:filter .2s,opacity .2s}
-.accion svg{width:28px;height:28px;fill:var(--papel)}
+  box-shadow:0 0 0 4px #F5EEDC,inset 0 3px 0 #ffffff40,inset 0 0 0 2px var(--ibera-canto),inset 0 -3px 0 #24361c26,0 7px 0 2px #986139,0 10px 0 3px #513322,0 16px 10px -2px #49332340;transition:filter .2s,opacity .2s}
+.accion svg{width:28px;height:28px;fill:var(--ibera-papel)}
 .accion img{height:40px;width:auto;margin:-4px 0}
 .accion:active{transform:translate(-50%,calc(-50% + 3px))}
-.accion:disabled{--c:#B9AE9A;--canto:#9C907A;cursor:default;color:#F5EEDC;filter:saturate(.6)}
+.accion:disabled{--ibera-c:#B9AE9A;--ibera-canto:#9C907A;cursor:default;color:#F5EEDC;filter:saturate(.6)}
 .accion:disabled svg{fill:#F5EEDC}
-.accion.sec{--c:#617944;--canto:#4a5e33}
+.accion.sec{--ibera-c:#617944;--ibera-canto:#4a5e33}
 .accion.grande{min-width:300px;height:84px;font-size:32px;border-radius:26px}
 .accion.entra{animation:entra .5s cubic-bezier(.3,1.5,.5,1)}
 .accion.activo{outline:5px solid #F6D27A;outline-offset:8px}
@@ -166,7 +169,7 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
   box-shadow:0 4px 0 rgba(107,78,55,.25)}
 .consigna.sinBoton{padding:10px 22px}
 .parlante{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(#E8D5AE,#D9C4A0);border:3px solid #9C7A57;display:grid;place-items:center}
-.parlante svg{width:26px;height:26px;fill:var(--barro)}
+.parlante svg{width:26px;height:26px;fill:var(--ibera-barro)}
 .parlante.suena{box-shadow:0 0 0 4px #F6D27A}
 .parlante.llama{animation:llama 1s ease-in-out 5}
 @keyframes llama{0%,100%{box-shadow:0 0 0 0 #F6D27A}50%{box-shadow:0 0 0 9px #F6D27A}}
@@ -206,9 +209,9 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
 @keyframes entra2{from{opacity:0;transform:translate(-50%,-14px)}}
 .num{width:74px;height:74px;border-radius:16px;background:#FFFDF6;border:4px solid var(--arena);font-weight:700;font-size:48px;color:#2B2B2B;
   box-shadow:0 5px 0 rgba(107,78,55,.3);display:grid;place-items:center;transition:transform .15s}
-.num.sel{background:var(--laguna);color:var(--papel);border-color:#1c3a32;transform:translateY(-4px)}
-.num.cuenta{background:#F6D27A;border-color:#C99A1A;color:var(--tinta);transform:scale(1.12)}
-.num.sel.cuenta{background:#F6D27A;color:var(--tinta)}
+.num.sel{background:var(--laguna);color:var(--ibera-papel);border-color:#1c3a32;transform:translateY(-4px)}
+.num.cuenta{background:#F6D27A;border-color:#C99A1A;color:var(--ibera-tinta);transform:scale(1.12)}
+.num.sel.cuenta{background:#F6D27A;color:var(--ibera-tinta)}
 
 /* panel de sistematización */
 .panel{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:980px;height:400px;border-radius:28px;background:#FFFDF6;z-index:10;
@@ -247,24 +250,24 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 #ayuda{flex:none}
 
 /* superposiciones */
-#velo{position:absolute;inset:0;background:var(--papel);opacity:0;pointer-events:none;z-index:60;transition:opacity .5s}
+#velo{position:absolute;inset:0;background:var(--ibera-papel);opacity:0;pointer-events:none;z-index:60;transition:opacity .5s}
 #velo.on{opacity:1}
 .modal{position:absolute;inset:0;z-index:70;background:rgba(43,42,38,.45);display:grid;place-items:center}
-.modal .caja{width:900px;max-height:600px;overflow:auto;background:var(--papel);border-radius:26px;border:4px solid var(--arena);padding:30px 40px;position:relative}
+.modal .caja{width:900px;max-height:600px;overflow:auto;background:var(--ibera-papel);border-radius:26px;border:4px solid var(--arena);padding:30px 40px;position:relative}
 .modal h2{font-size:32px;font-weight:800;color:var(--laguna)}
-.modal h3{font-size:21px;font-weight:800;margin-top:14px;color:var(--barro)}
+.modal h3{font-size:21px;font-weight:800;margin-top:14px;color:var(--ibera-barro)}
 .modal p,.modal li{font-size:19px;font-weight:600;line-height:1.35;margin-top:4px}
 .modal ul{margin-left:22px}
 .modal .cerrar{position:absolute;right:18px;top:16px}
 .modal .nota{margin-top:16px;padding:12px 16px;border-radius:14px;background:#EFE5CC;font-size:17px}
-#toast{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:80;background:var(--laguna);color:var(--papel);font-weight:700;font-size:21px;
+#toast{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:80;background:var(--laguna);color:var(--ibera-papel);font-weight:700;font-size:21px;
   padding:10px 24px;border-radius:16px;opacity:0;transition:opacity .4s;pointer-events:none}
 #toast.on{opacity:1}
 
 /* portada */
 .portada-t{position:absolute;left:50%;top:44px;transform:translateX(-50%);text-align:center;z-index:12}
 .portada-t .chip{display:inline-block;background:#FFFBF2;color:#2B2B2B;border:3px solid var(--arena);font-weight:400;font-size:24px;border-radius:999px;padding:4px 18px}
-.portada-t h2{font-size:64px;font-weight:700;line-height:1;margin-top:10px;color:var(--tinta);text-shadow:0 3px 0 #FFFBF2}
+.portada-t h2{font-size:64px;font-weight:700;line-height:1;margin-top:10px;color:var(--ibera-tinta);text-shadow:0 3px 0 #FFFBF2}
 .portada-t p{font-size:26px;font-weight:400;margin-top:8px;color:#2B2B2B;background:#FFFBF2;display:inline-block;padding:2px 16px;border-radius:12px}
 .mapa-frag{position:absolute;z-index:16;transform:translate(-50%,-50%);transition:all 1.2s ease-in-out}
 .bolsito{position:absolute;z-index:18;left:50%;top:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;transition:all .7s cubic-bezier(.3,1.4,.5,1)}
@@ -332,7 +335,7 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 #btnPausa.on .ic-pausa{display:none}
 #stage.pausado #escena *,#stage.pausado #escena{animation-play-state:paused!important}
 /* ===== Fase A · G-2 / G-5: botonera «semilla» (MAQUETA_BOTONERA.html), fuera del escenario ===== */
-:root{--boton:64px;--accion:92px;--rebote:cubic-bezier(.34,1.56,.64,1);--contorno:#513322;--crema:#FFFBF2}
+:root{--boton:64px;--ibera-accion:92px;--rebote:cubic-bezier(.34,1.56,.64,1);--contorno:#513322;--crema:#FFFBF2}
 #controles{position:fixed;inset:0;z-index:50;pointer-events:none;font-family:"Andika Edu",system-ui,sans-serif}
 #controles>*,#acciones>*{pointer-events:auto}
 #controles>.b,#controles>#huellas{position:absolute}
@@ -342,43 +345,46 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 #acciones{position:absolute;inset:0;pointer-events:none}
 #acciones>.b{position:absolute}
 .slot-der{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
-.slot-centro{left:calc(50% - var(--accion)/2);top:calc(62% - var(--accion)/2)}
-.slot-centro2{left:calc(50% + var(--accion)/2 + 28px);top:calc(62% - var(--boton)/2)}
-.slot-abajo{left:calc(50% - var(--accion)/2);bottom:max(16px,env(safe-area-inset-bottom))}
-.slot-abajo2{left:calc(50% + var(--accion)/2 + 24px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + (var(--accion) - var(--boton))/2)}
+.slot-centro{left:calc(50% - var(--ibera-accion)/2);top:calc(62% - var(--ibera-accion)/2)}
+.slot-centro2{left:calc(50% + var(--ibera-accion)/2 + 28px);top:calc(62% - var(--boton)/2)}
+.slot-abajo{left:calc(50% - var(--ibera-accion)/2);bottom:max(16px,env(safe-area-inset-bottom))}
+.slot-abajo2{left:calc(50% + var(--ibera-accion)/2 + 24px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + (var(--ibera-accion) - var(--boton))/2)}
 #huellas{left:50%;top:max(8px,env(safe-area-inset-top));translate:-50% 0;display:flex;gap:6px;pointer-events:none}
-#huellas svg{width:22px;height:22px;fill:#6B4E37;opacity:.28}
-#huellas svg.hecha{fill:var(--laguna);opacity:1}
-#huellas svg.actual{fill:var(--laguna);opacity:1;animation:huellaAhora 2s ease-in-out infinite}
+/* D-02: la pendiente con contorno castaño (≥3:1 sobre el cielo y el papel); la actual más grande y con anillo
+   claro, así se distingue de las hechas también sin movimiento */
+#huellas{align-items:center}
+#huellas svg{width:22px;height:22px;fill:#FFFBF2;stroke:#6B4E37;stroke-width:44;paint-order:stroke;overflow:visible}   /* el ícono mide 385 de ancho: 44 ≈ 2,5 px */
+#huellas svg.hecha{fill:var(--laguna);stroke:var(--laguna)}
+#huellas svg.actual{width:30px;height:30px;fill:var(--laguna);stroke:#FFFBF2;stroke-width:48;filter:drop-shadow(0 0 1.5px #6B4E37);animation:huellaAhora 2s ease-in-out infinite}
 @keyframes huellaAhora{50%{transform:scale(1.18)}}
 /* el botón «semilla»: redondo, plano, contorno castaño, canto de un solo color, sólo el ícono */
-.b{--c:var(--crema);--t:#6B4E37;--canto:var(--contorno);
-  width:var(--boton);height:var(--boton);border-radius:50%;border:3px solid var(--contorno);background:var(--c);color:var(--t);
+.b{--ibera-c:var(--crema);--t:#6B4E37;--ibera-canto:var(--contorno);
+  width:var(--boton);height:var(--boton);border-radius:50%;border:3px solid var(--contorno);background:var(--ibera-c);color:var(--t);
   display:grid;place-items:center;cursor:pointer;position:relative;padding:0;
-  box-shadow:0 5px 0 var(--canto);transition:transform .12s ease-out,box-shadow .12s ease-out,filter .2s}
+  box-shadow:0 5px 0 var(--ibera-canto);transition:transform .12s ease-out,box-shadow .12s ease-out,filter .2s}
 .b svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .b::after{content:"";position:absolute;inset:-10px;border-radius:50%}
 .b:focus-visible{outline:4px solid #1d6fd6;outline-offset:4px}
 /* tanda 2 · R14: la semilla dibujada (sprite de Higgsfield) es el botón; el círculo CSS queda sólo para Kapi.
-   El color de cada botón sigue acá (--c, --t, --canto) y el canto pasa a ser una sombra con la forma de la semilla. */
-.b:not(.kapi){--semilla:var(--c);background:none;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 5px 0 var(--canto))}
+   El color de cada botón sigue acá (--ibera-c, --t, --ibera-canto) y el canto pasa a ser una sombra con la forma de la semilla. */
+.b:not(.kapi){--semilla:var(--ibera-c);background:none;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 5px 0 var(--ibera-canto))}
 .b svg.sem{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:none;overflow:visible}
-.b:not(.kapi).apreta{box-shadow:none;filter:drop-shadow(0 1px 0 var(--canto))}
-.b:not(.kapi).dormido{box-shadow:none;filter:saturate(.55) brightness(1.04) drop-shadow(0 3px 0 var(--canto))}
-.b:not(.kapi).confirma{box-shadow:none;filter:drop-shadow(0 5px 0 var(--canto)) drop-shadow(0 0 5px #F6D27A) drop-shadow(0 0 4px #F6D27A)}
-.b.apreta{transform:translateY(4px) scale(1.06,.88);box-shadow:0 1px 0 var(--canto)}
+.b:not(.kapi).apreta{box-shadow:none;filter:drop-shadow(0 1px 0 var(--ibera-canto))}
+.b:not(.kapi).dormido{box-shadow:none;filter:saturate(.55) brightness(1.04) drop-shadow(0 3px 0 var(--ibera-canto))}
+.b:not(.kapi).confirma{box-shadow:none;filter:drop-shadow(0 5px 0 var(--ibera-canto)) drop-shadow(0 0 5px #F6D27A) drop-shadow(0 0 4px #F6D27A)}
+.b.apreta{transform:translateY(4px) scale(1.06,.88);box-shadow:0 1px 0 var(--ibera-canto)}
 .b.suelta{animation:rebota .38s var(--rebote)}
-.b.verde{--c:#4F7F3A;--t:var(--papel);--canto:#2E4D22}
-.b.laguna{--c:var(--laguna);--t:var(--papel);--canto:#1C3A32}
-.b.grande{width:var(--accion);height:var(--accion)}
+.b.verde{--ibera-c:#4F7F3A;--t:var(--ibera-papel);--ibera-canto:#2E4D22}
+.b.laguna{--ibera-c:var(--laguna);--t:var(--ibera-papel);--ibera-canto:#1C3A32}
+.b.grande{width:var(--ibera-accion);height:var(--ibera-accion)}
 .b.grande svg{stroke-width:3.6}
 /* dormido: todavía no sirve. Nunca gris: se achica, pierde un poco de color y, si se toca, dice «todavía no» con la cabeza */
-.b.dormido{transform:scale(.84);filter:saturate(.55) brightness(1.04);box-shadow:0 3px 0 var(--canto);cursor:default}
+.b.dormido{transform:scale(.84);filter:saturate(.55) brightness(1.04);box-shadow:0 3px 0 var(--ibera-canto);cursor:default}
 .b.dormido.niega{animation:niega .4s ease-in-out}
 .b.llama{animation:llamaB 2.4s ease-in-out infinite}
 .b.entra{animation:entraB .45s var(--rebote) both}
 .b.resalta{outline:5px solid #F6D27A!important;outline-offset:5px}
-.b.kapi{--c:#fff;overflow:visible;background:#fff}
+.b.kapi{--ibera-c:#fff;overflow:visible;background:#fff}
 /* Las orejas de Kapi asoman por encima del aro (pedido de Isaac, 2/12): la cabeza (kapi-cabeza.webp, 10 KB, de la pose
    de reposo) es una capa sobre el botón, recortada por el círculo sólo abajo y a los lados; arriba del centro no hay
    recorte. No toma toques: la zona de toque sigue siendo la del botón (64 px + 10 px de margen). */
@@ -390,7 +396,7 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 .b.kapi .pregunta{position:absolute;right:-14px;top:-1px;z-index:1;width:28px;height:28px;border-radius:50%;background:#F6D27A;border:3px solid var(--contorno);display:grid;place-items:center;font-weight:700;font-size:16px;line-height:1;color:var(--contorno);scale:0;transition:scale .3s var(--rebote)}
 .b.kapi.trabado .pregunta{scale:1;animation:respiraP 1.4s ease-in-out infinite}
 .b .tacha{display:none}.b.off .tacha{display:inline}
-.b.confirma{box-shadow:0 5px 0 var(--canto),0 0 0 7px #F6D27A}
+.b.confirma{box-shadow:0 5px 0 var(--ibera-canto),0 0 0 7px #F6D27A}
 @keyframes rebota{0%{transform:translateY(4px) scale(1.06,.88)}55%{transform:translateY(-4px) scale(.96,1.06)}100%{transform:none}}
 @keyframes llamaB{0%,78%,100%{transform:none}84%{transform:scale(1.1) rotate(-6deg)}90%{transform:scale(1.1) rotate(6deg)}96%{transform:scale(1.04)}}
 @keyframes entraB{from{transform:scale(.2);opacity:0}}
@@ -398,7 +404,7 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 @keyframes respiraP{50%{transform:scale(1.15)}}
 /* pausa (G-5): un ▶ grande para seguir; abajo, chicos: empezar de nuevo (pide dos toques), música, subtítulos y mapa */
 .velo-pausa{position:fixed;inset:0;z-index:60;background:rgba(43,42,38,.45);display:grid;place-items:center;pointer-events:auto}
-.velo-pausa .hojaP{background:var(--papel);border:3px solid var(--contorno);border-radius:32px;padding:22px 26px;display:grid;gap:18px;justify-items:center;animation:entraB .35s var(--rebote)}
+.velo-pausa .hojaP{background:var(--ibera-papel);border:3px solid var(--contorno);border-radius:32px;padding:22px 26px;display:grid;gap:18px;justify-items:center;animation:entraB .35s var(--rebote)}
 .velo-pausa .fila{display:flex;gap:18px}
 @media (prefers-reduced-motion:reduce){.b,.b.llama,.b.suelta,.b.entra,#huellas svg{animation:none!important;transition:none!important}}
 /* cambios 2/12 (4, 11): cada control dice su nombre debajo (PAUSAR, SONIDO, VOZ, AYUDA, CONTINUAR, LISTO, REINICIAR…) */
@@ -410,7 +416,7 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 .c-kapi{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 26px)}
 .slot-der .etq{top:50%;left:auto;right:calc(100% + 6px);translate:0 -50%}   /* abajo a la derecha: el nombre al costado, el botón no sube */
 .slot-abajo{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 26px)}
-.slot-abajo2{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 26px + (var(--accion) - var(--boton))/2)}
+.slot-abajo2{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 26px + (var(--ibera-accion) - var(--boton))/2)}
 html.retrato .c-oir{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
 .velo-pausa .fila{gap:44px;padding-bottom:30px}
 .velo-pausa .hojaP{padding-bottom:16px}
@@ -447,10 +453,10 @@ html.retrato .velo-tarjetas{width:396px;height:430px}
 html.retrato .velo-tarjetas.cinco{width:396px;height:556px}
 /* controles en vertical: todo lo que se toca queda abajo, al alcance del pulgar (maqueta) */
 html.retrato .c-oir{top:auto;right:auto;left:calc(50% - var(--boton)/2);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
-html.retrato .slot-centro{top:calc(46% - var(--accion)/2)}
+html.retrato .slot-centro{top:calc(46% - var(--ibera-accion)/2)}
 html.retrato .slot-centro2{top:calc(46% - var(--boton)/2)}
 html.retrato .slot-abajo{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 70px)}
-html.retrato .slot-abajo2{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 70px + (var(--accion) - var(--boton))/2)}
+html.retrato .slot-abajo2{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 70px + (var(--ibera-accion) - var(--boton))/2)}
 /* pedido de Isaac (2/12): en vertical nada se pisa. LISTO / CONTINUAR / VOLVER suben como AYUDA y VOZ y llevan el
    nombre debajo, alineado a su borde derecho (antes el nombre al costado caía sobre VOZ); al final, REINICIAR y
    VOLVER AL MAPA se separan (antes se tocaban los nombres); el cartel «¡Módulo completado!» baja de la botonera. */
@@ -554,8 +560,8 @@ html[data-tipo][data-tipo].barra-encima:not(.retrato) .consigna{font-size:30px;m
    la maestra; el parlante va pegado a la consigna. Las fuentes son las del sitio (../fuentes/), así se bajan una sola vez.
    3/12: abierto con doble clic (file://), Chrome no deja usar letras de una carpeta de arriba; por eso hay copia de respaldo
    en recursos-1g-m01/fuentes/ (sólo se baja si falla la del sitio). ===== */
-@font-face{font-family:"Playpen";font-weight:400 600;font-display:swap;src:url(../fuentes/playpen-sans-500.woff2) format("woff2"),url(recursos-1g-m01/fuentes/playpen-sans-500.woff2) format("woff2")}
-@font-face{font-family:"Playpen";font-weight:700 900;font-display:swap;src:url(../fuentes/playpen-sans-700.woff2) format("woff2"),url(recursos-1g-m01/fuentes/playpen-sans-700.woff2) format("woff2")}
+@font-face{font-family:"Playpen";font-weight:400 600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(../fuentes/playpen-sans-500.woff2) format("woff2"),url(recursos-1g-m01/fuentes/playpen-sans-500.woff2) format("woff2")}
+@font-face{font-family:"Playpen";font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(../fuentes/playpen-sans-700.woff2) format("woff2"),url(recursos-1g-m01/fuentes/playpen-sans-700.woff2) format("woff2")}
 html[data-tipo][data-tipo] .consigna{font-size:34px;line-height:1.25;gap:14px;padding:10px 26px 10px 12px;max-width:1060px}
 html[data-tipo][data-tipo].retrato .consigna{font-size:46px;max-width:640px;top:150px;padding:12px 24px 12px 12px;text-wrap:balance}
 html[data-tipo][data-tipo] .consigna>span{text-wrap:balance}
@@ -566,11 +572,13 @@ html[data-tipo][data-tipo] .b .etq{font-size:16px;padding:3px 10px}
 html[data-tipo][data-tipo].retrato .b .etq{font-size:17px}
 html[data-tipo][data-tipo] .b.grande .etq{font-size:18px}
 html[data-tipo][data-tipo].retrato .titulo-act{font-size:52px;top:150px}
-html[data-tipo][data-tipo] #sub{font-size:26px}
+html[data-tipo][data-tipo] #sub{font-size:max(26px,calc(18px / var(--s,1)))}
 html[data-tipo][data-tipo]:not(.retrato) .serie{top:150px!important}
 html[data-tipo][data-tipo].retrato .fin{padding-top:200px!important}
 html[data-tipo][data-tipo].retrato .fin h2{font-size:50px!important;white-space:normal;text-align:center}
-html[data-tipo][data-tipo].retrato #sub{font-size:34px}
+html[data-tipo][data-tipo].retrato #sub{font-size:max(34px,calc(18px / var(--s,1)))}
+/* D-04: el pie se apoya arriba de los botones de abajo (lo calcula acomodarPieYHuellas) */
+html[data-tipo] footer{bottom:var(--pie,10px)}
 html[data-tipo] .consigna,html[data-tipo] #sub,html[data-tipo] .fin p{font-family:"Playpen",sans-serif;font-weight:500}
 html[data-tipo] .consigna{color:#2B2A26;border:0;border-radius:4px;padding-left:52px!important;
   background:linear-gradient(90deg,transparent 0 40px,#E36A5A 40px 43px,transparent 43px),#FFFDF6;
@@ -588,13 +596,25 @@ html[data-tipo] .num:nth-child(odd){rotate:-2deg} html[data-tipo] .num:nth-child
 html[data-tipo] .num.sel{background:#2F5D50;color:#F5EEDC}
 html[data-tipo] .num.cuenta{background:#F6D27A;color:#2B2A26}
 html[data-tipo] footer{border:0;border-radius:4px;background:#FFFDF6;box-shadow:0 6px 12px -4px #6b4e3766}
+
+/* D-06 (auditoría 12/2026): todo lo que se toca en la escena se alcanza con Tab (o un pulsador) y se activa con Enter
+   o Espacio; el foco se ve con el color del sitio */
+#escena [tabindex="0"]:focus{outline:none}
+#escena [tabindex="0"]:focus-visible{outline:5px solid #246e78;outline-offset:5px;border-radius:14px;box-shadow:0 0 0 9px #fffaf0cc}
+/* D-05 (auditoría 12/2026): «reducir movimiento» también en el juego. Misma regla que el sitio (los fines de
+   animación y transición siguen llegando, así nada queda esperando); las tiras de los personajes quedan en su
+   primer cuadro y el webm no se usa: los personajes cambian de pose pero no se mueven. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .ksp,.pj>.in>div,.tvuelo img,.tcapa,#huellas svg,.b{animation:none!important}
+}
 </style>
 </head>
 <body>
 <!-- tanda 2 · R14 + R15: los íconos de los botones semilla, en línea (sin pedido extra; herramientas/relevamiento-higgsfield/integrar_tanda2.py) -->
 <!-- BOTONES-SEMILLA --><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="semilla" viewBox="0 0 383 443"><g transform="translate(-152 -92)"><path fill="var(--contorno,#4a2c1a)" d="M342 98c27 1 53 22 72 40 88 84 168 223 68 330a186 186 0 0 1-260 15c-122-105-48-250 47-341 20-19 45-42 73-44"/><path fill="var(--semilla,#e9d796)" d="M338 108c23-1 47 17 63 32 84 76 169 212 77 316q-51 59-128 63-54 2-100-28c-98-61-102-170-41-260 27-39 81-112 129-123"/></g></symbol><symbol id="i-pausa" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-152 -92)"><path  d="M291 234q15 0 26 8 13 10 16 26l1 115c1 28-8 47-39 51q-15 1-27-8-13-8-15-24c-3-38-1-77-2-116 0-29 9-47 40-52m96 0c18 0 40 12 43 31q3 37 1 72l-1 62c-1 23-16 32-37 35-19 1-41-11-43-32-3-34 0-71-1-106-1-32 2-55 38-62"/></g></symbol><symbol id="i-oir" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-613 -92)"><path  d="M793 250q6 0 11 2 6 3 7 9v111c0 8 2 31-3 37q-3 5-10 6c-9 0-47-33-57-41-11-7-40 4-51-7-10-9-5-35-6-47-1-7 0-18 5-22 11-9 35-5 49-5 18-12 36-32 55-43m103 0c12 1 25 21 31 31 15 26 20 57 12 85-5 19-22 48-39 58q-7 1-11-5c-3-10 13-22 19-31 23-34 20-72-2-106-6-8-19-16-17-26q2-4 7-6"/><path  d="M869 273q15 0 21 15c12 20 18 46 11 69-4 14-14 34-27 42q-6 0-10-3-2-3-1-7c11-22 19-21 23-47 4-33-24-51-23-63z"/><path  d="M841 294c27 0 40 62 4 83-26-1 2-24 4-38 4-21-25-31-8-45"/></g></symbol><symbol id="i-listo" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-1066 -92)"><path  d="M1341 248c19 0 33 20 22 34-10 13-26 26-37 38l-80 80c-23 23-37 4-53-14l-23-24c-6-7-16-16-21-23-11-16 2-35 20-34q7 0 13 4c8 5 35 36 43 44l70-68c12-10 32-33 46-37"/></g></symbol><symbol id="i-adelante" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-1517 -92)"><path  d="M1721 238c13 1 18 5 26 14l58 55c22 19 24 33 1 54l-67 63c-15 13-38 0-37-19 1-14 20-28 30-37l8-9h-90c-10 0-34 1-43-1q-8 0-13-6-8-6-8-15-1-11 6-19c11-12 43-8 59-8h91c-11-13-27-24-36-37-10-16-2-30 15-35"/></g></symbol><symbol id="i-atras" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-152 -574)"><path  d="M325 715h5c12-1 27 9 26 21-1 17-30 40-42 52h91c16 1 45-4 56 10 9 12 5 30-10 36-14 5-128-2-134 2l2 2c12 11 37 30 36 48-2 18-23 26-36 13l-69-66q-15-12-13-31c0-2 6-11 8-12 20-17 59-64 80-75"/></g></symbol><symbol id="i-otra-vez" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-1067 -574)"><path  d="M1250 717c37-4 77 14 98 44q26 35 19 77c-15 93-143 118-197 40-6-11 7-20 12-15 11 9 18 21 30 28 41 25 97 14 123-28q18-28 11-61c-11-47-60-72-103-63-5 1-13-3-14-9 2-10 13-12 21-13"/><path  d="M1172 740c9-1 33-2 39 1 7 6 5 21 5 30 0 8 1 24-9 27-13-3-10-16-10-26a69 69 0 0 0-22 41c-1 9 0 18-9 22-23 0-7-45 0-55 6-9 9-13 17-21q-11 2-20-4c-9-8-1-15 9-15"/></g></symbol><symbol id="i-casa" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-1519 -574)"><path  d="M1707 691q7 0 13 4l35 32 50 46c6 6 49 37 19 43-8 2-17-7-23-12q1 55-1 110l-66 1v-40h-20l-28 1v39h-67V804l-11 9q-5 4-11 3t-9-6q-2-5-1-8c3-8 100-97 114-107z"/></g></symbol><symbol id="i-musica" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-613 -1053)"><path  d="M889 1182h3l1 17v130c1 42-69 51-82 19q-4-8 0-17c11-25 46-29 69-19l1-82-67 14-39 9-1 7v93q3 24-19 35c-19 10-58 10-64-16-4-16 11-30 26-35q23-8 45 2l-1-129z"/></g></symbol><symbol id="i-subtitulos" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-1068 -1053)"><path  d="M1244 1188h2l25 1c73 5 147 71 84 140 5 11 24 39 23 46-8 10-54-21-65-20q-16 5-33 7c-39 6-80-1-112-26-34-25-45-70-17-104 23-28 58-40 93-44"/><path fill="var(--semilla,#e9d796)" d="M1254 1196c34 1 68 9 93 33 36 34 27 67-3 99l22 38-51-20-19 5q-14 4-29 4c-49 3-119-19-124-76-1-15 7-34 18-45 25-27 58-36 93-38"/></g></symbol><symbol id="i-pata" viewBox="1518 1142 385 313"><path  d="M1703 1271c39-3 78 30 98 61 15 24 17 60-11 76-26 15-45-1-68-7h-1c-24-2-29 7-52 12-10 2-28 1-37-6-58-49 22-127 71-136m55-102c34 7 32 82-7 88-38-6-31-78 7-88m-93 1c37-3 53 70 17 85-37 6-52-67-17-85m-72 60c39-3 59 56 26 75-36 7-59-55-26-75m233-1c33 0 31 69-13 76-39-6-24-68 10-75z"/></symbol></svg><!-- /BOTONES-SEMILLA -->
 <div id="wrap"><div id="stage">
-  <main id="escena" aria-live="polite"></main>
+  <main id="escena"></main>
   <footer>
     <p id="sub" aria-live="polite"></p>
   </footer>
@@ -611,17 +631,15 @@ html[data-tipo] footer{border:0;border-radius:4px;background:#FFFDF6;box-shadow:
   <button class="b kapi c-kapi" id="ayuda" aria-label="Ayuda: pedirle una pista a Kapi"><span class="pregunta" aria-hidden="true">?</span><span class="etq" aria-hidden="true">AYUDA</span></button>
   <div id="acciones"></div>
 </div>
-<!-- Voces producidas de la plataforma (opcional: existe si el módulo está en la carpeta del sitio) -->
-<script src="arte/voces/audios.js"></script>
 <!-- Voces agregadas después del demo (catálogo recursos-1g-m01/voces/catalogo.json; ver herramientas/voces/LEEME.md) -->
-<script src="recursos-1g-m01/voces/audios.js"></script>
+<script src="../js/voz-comun.js"></script>   <!-- C-03: reproductor y carga de voces comunes con el sitio -->
+<script src="recursos-1g-m01/voces/voces.js"></script>   <!-- C-08: índice único de voces -->
 <script>const IMG = {"kapi_reposo": "recursos-1g-m01/img/9038b62b73eb9f04.webp", "kapi_anima": "recursos-1g-m01/img/307b051d6f307e95.webp", "kapi_celebra": "recursos-1g-m01/img/b8ea537b3dfed510.webp", "kapi_piensa": "recursos-1g-m01/img/87fdf0c24dafa5cf.webp", "kapi_saluda": "recursos-1g-m01/img/32a655261c8e7b4d.webp", "kapi_senala": "recursos-1g-m01/img/57456d51b3831423.webp", "kapi_mata": "recursos-1g-m01/img/kapi-senala-mata.webp", "kapi_uy": "recursos-1g-m01/img/kapi-uy.webp", "kapi_dale": "recursos-1g-m01/img/kapi-dale.webp", "tata_posada": "recursos-1g-m01/img/tata-c-cara.webp", "cesta": "recursos-1g-m01/img/b266735948a73030.webp", "btn_mapa": "recursos-1g-m01/img/24f98e98f2b552d9.webp", "btn_voz": "recursos-1g-m01/img/fe8448435c07cced.webp", "btn_casa": "recursos-1g-m01/img/c7e8ce1f09d9224f.webp", "btn_seguir": "recursos-1g-m01/img/58e6eed50d65bf37.webp", "btn_volver": "recursos-1g-m01/img/49c0783a6e74f4b1.webp", "btn_jugar": "recursos-1g-m01/img/e9eb273aa294ad73.webp", "btn_cerrar": "recursos-1g-m01/img/f7ad4b81531026d5.webp", "btn_cuaderno": "recursos-1g-m01/img/f5b6a9b91b4694a3.webp"};
 /* tanda 1: las piezas que se ven antes del primer toque van en AVIF, con el WebP de respaldo (mismo dibujo, menos peso) */
 const IMG_AVIF = {kapi_uy:'recursos-1g-m01/img/kapi-uy.avif', kapi_dale:'recursos-1g-m01/img/kapi-dale.avif'};
 const conAvif = (avif, img) => avif ? `<picture style="display:block"><source type="image/avif" srcset="${avif}">${img}</picture>` : img;
 const IMG_TAM = {"kapi_reposo": [341, 420], "kapi_anima": [279, 420], "kapi_celebra": [328, 420], "kapi_piensa": [241, 420], "kapi_saluda": [310, 420], "kapi_senala": [329, 420], "kapi_triste": [254, 420], "kapi_mata": [312, 420], "kapi_uy": [340, 420], "kapi_dale": [340, 420], "tata_posada": [160, 160], "cesta": [480, 213], "btn_mapa": [111, 96], "btn_voz": [137, 96], "btn_casa": [102, 96], "btn_seguir": [92, 96], "btn_volver": [93, 96], "btn_jugar": [92, 96], "btn_cerrar": [93, 96], "btn_cuaderno": [76, 96]};
 
-const IDS_VOZ = {"narrador|Con PAUSAR, detenés el juego.": "ae181e5688b6e5d9", "narrador|Con SONIDO, apagás o prendés la música.": "00072abe79842497", "narrador|Con VOZ, volvés a escuchar.": "82709adc38fda279", "narrador|Con AYUDA, te damos una pista.": "843d2b34f354edd2", "narrador|Es una hermosa mañana en los Esteros del Iberá.": "2c645d225eeac3ee", "narrador|¡Ahí está Kapi, un carpincho muy curioso!": "341c7b95d08040a3", "narrador|¿Ves eso? Kapi está preocupado.": "e793ae5c4c2473b0", "kapi|¿Y ahora cómo vuelvo a casa?": "99d6509b37d35e98", "narrador|Pero esperá… ¿Qué es eso que se acerca volando? ¡Es Tatarendy!": "b34e656eb0ccc414", "narrador|Tal vez pueda ayudar a Kapi.": "11e6ec5e6dc2a932", "guacamayo|¡Hola, Kapi! ¿Estás buscando algo?": "555c46addbc49bee", "kapi|Sí… perdí mi mapa y no sé cómo volver a mi laguna.": "11d9f2f7ae621467", "narrador|Tatarendy piensa un momento… ¡y se le ocurre una idea!": "44ad206ad325eec2", "guacamayo|Yo puedo ayudarte. Desde el cielo veo una parte del camino.": "5f6ed9154b4a6127", "kapi|¿De verdad? ¡Gracias!": "0fe5b2ce509b1ac4", "guacamayo|Pero antes necesito tu ayuda.": "90dd89b48d9b124b", "guacamayo|¿Me ayudás a buscar frutos para mis pichones?": "40b5b521c579526f", "kapi|¡Claro que sí! ¡Vamos juntos!": "2ab5081c89fe0b20", "narrador|Kapi y Tatarendy salen a buscar frutos… ¿Los ayudamos?": "f282a229b75f9e46", "narrador|¡Mirá! Llegaron a una palmera de pindó, llena de frutos dulces.": "6338f9068623e25e", "narrador|Pero algunos frutos se cayeron y quedaron escondidos por todos lados.": "e313e5f4ce84e07e", "guacamayo|¿Encontraremos un fruto para cada uno de mis pichones?": "0c2ada51285c27a2", "kapi|Mmm… ¡Tenemos que averiguarlo!": "bfef97773f7a9fcb", "kapi|¡Lo hicimos!": "a43ddb7bfe5c31a4", "guacamayo|¡Gracias por ayudarme!": "648404443580328b", "guacamayo|Cada pichón tiene su fruto y no sobró ninguno.": "d6b4f260f97ffbca", "narrador|Los pichones ya comieron. Kapi y Tatarendy siguen su camino.": "e7a1457629106da0", "kapi|¡Gracias por ayudarnos!": "07af57e561babf8d", "narrador|Primer grado. Matemática. Módulo 1. Tesoros en el Iberá.": "c8a4823cefd6abc2", "narrador|Kapi y Tatarendy te esperan en los esteros.": "07ce51f431e0d406", "narrador|Cuando termines, tocá CONTINUAR.": "bc3ac77a87d8fd6e", "kapi|Mmm… Todavía falta algún fruto. ¡Seguí buscando!": "75b75e3bd73e2be0", "kapi|¡Uy, sobran frutos! Cada pichón come uno solo.": "70359aa7a01bd369", "kapi|Tocá un fruto de la canasta para sacarlo.": "965f5aaef89af614", "narrador|¡Módulo completado! Contaste, comparaste y ayudaste a todos los pichones.": "5278cbb312f4fdde", "narrador|Juntando frutos": "14f43c78f703f79b", "narrador|Cuando termines, tocá LISTO.": "f837ceed90fc9bc8", "narrador|Para jugar otra vez, tocá REINICIAR.": "401e184122499dfb", "narrador|Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.": "03b7b50ad4288f11", "narrador|Tocá COMENZAR para empezar la aventura.": "4bb9834f47dff8bd", "narrador|Escuchá la historia de Kapi y Tatarendy. Cuando termine, tocá CONTINUAR.": "4bcbb91eeaceeb08", "narrador|Escuchá a Kapi y a Tatarendy. Después, tocá CONTINUAR.": "0b33469a38f43a47", "narrador|Si querés jugar otra vez, tocá REINICIAR.": "9faf65a19592ef98", "narrador|Reuní los frutos necesarios para que cada pichón reciba uno,": "500eaa3037c52ca6", "narrador|sin que sobre ni falte ninguno.": "9c3200569ce7379f", "kapi|¡Parece que vi un fruto entre las hojas!": "1804bdef40e71ea3", "kapi|¡Parece que vi un fruto en el arbusto!": "c1f3169b4cc9986a", "kapi|¡Parece que vi un fruto entre las pajas!": "862a448c93a36ad4", "kapi|¡Parece que vi un fruto cerca de la laguna!": "7f823464283d2a4a", "kapi|¡Parece que vi un fruto detrás del tronco!": "e57a6c8ed71d7864"};
 /* ============================================================
    ARTE — Ilustraciones en SVG con la paleta del Iberá (moodboard 19-11)
    Contorno de color (un tono más oscuro que el relleno), nada de negro
@@ -789,7 +807,9 @@ const ASSET_URL = ASSET_B64;   // T-3: rutas a archivos (antes, base64 convertid
 const QS = new URLSearchParams(location.search);
 const PRUEBA = QS.has('prueba');           // modo de prueba: sin voz y tiempos cortos
 const VEL = PRUEBA ? 12 : Math.max(1, +QS.get('vel')||1);   // factor de velocidad de esperas (?vel=N: sólo para probar_voces.js, con voz)
-const CLAVE = 'educaplay_1G-M01_modulo';
+/* F-01: el avance del chico se guarda sólo cuando juega dentro de Descubrir (?marco=descubrir).
+   El visor de la guía docente y el juego abierto suelto usan otra clave: probar no pisa lo del chico. */
+const CLAVE = 'educaplay_1G-M01_modulo' + (QS.get('marco')==='descubrir' && window.parent!==window ? '' : '_visor');
 const $ = (s,r=document)=>r.querySelector(s);
 const escena = ()=>$('#escena');
 
@@ -847,8 +867,29 @@ function ajustar(){
   const bajo=Math.ceil((114-offY)/s); st.style.setProperty('--hoja', ret && bajo>112 ? ((870-bajo)/(870-112)).toFixed(3) : '1'); st.style.transformOrigin='50% 50%'; st.style.width=VISTA.W+'px'; st.style.height=VISTA.H+'px';
   st.style.transform=`translate(-50%,calc(-50% + ${(BA-BB)/2}px)) scale(${s})`;
   document.documentElement.classList.toggle('retrato', ret);
+  st.style.setProperty('--s', s.toFixed(4));   // D-04: el subtítulo mide al menos 18 px reales
+  VISTA.s=s; requestAnimationFrame(acomodarPieYHuellas);
   if(antes!==VISTA.ret+'|'+VISTA.W && typeof S!=='undefined') reacomodarVista();
 }
+/* D-04: el globo del subtítulo queda arriba de la franja de botones de abajo (en vertical VOZ y AYUDA lo tapaban)
+   y las huellas se centran en el lugar libre entre los botones de arriba (en vertical quedaban detrás de SONIDO). */
+function acomodarPieYHuellas(){
+  const st=$('#stage'), hs=$('#huellas'); if(!st) return;
+  const R=e=>e.getBoundingClientRect(), vis=e=>{ const r=R(e); return r.width>2 && getComputedStyle(e).display!=='none'; };
+  const caja=b=>{ const r=R(b), e=b.querySelector('.etq'); if(!e || !vis(e)) return r; const q=R(e); return {left:Math.min(r.left,q.left), right:Math.max(r.right,q.right), top:Math.min(r.top,q.top), bottom:Math.max(r.bottom,q.bottom)}; };
+  const bots=[...document.querySelectorAll('#controles>.b')].filter(vis).map(caja);
+  const abajo=bots.filter(r=>r.top>innerHeight/2), arriba=bots.filter(r=>r.bottom<innerHeight/2);
+  const s=VISTA.s||1, fondo=R(st).bottom;
+  const tope=abajo.length ? Math.min(...abajo.map(r=>r.top)) : innerHeight;
+  st.style.setProperty('--pie', VISTA.ret ? Math.max(10, Math.ceil((fondo-tope)/s)+10)+'px' : '10px');   // acostado, acomodarSub esquiva sólo lo que de verdad pisa
+  if(typeof acomodarSub==='function') acomodarSub();
+  if(hs){
+    const izq=arriba.filter(r=>(r.left+r.right)/2<innerWidth/2), der=arriba.filter(r=>(r.left+r.right)/2>=innerWidth/2);
+    const a=izq.length ? Math.max(...izq.map(r=>r.right)) : 0, b=der.length ? Math.min(...der.map(r=>r.left)) : innerWidth;
+    hs.style.left=Math.round((a+b)/2)+'px';
+  }
+}
+addEventListener('load', ()=>requestAnimationFrame(acomodarPieYHuellas));
 addEventListener('resize', ajustar); addEventListener('orientationchange', ()=>setTimeout(ajustar,250));
 
 /* ---------- control de pantalla activa (cancela secuencias viejas) ---------- */
@@ -874,8 +915,7 @@ const Inact = {
 
 /* ---------- VOZ ----------
    Orden de prioridad (igual que la plataforma, js/sonido.js):
-   1) Grabación producida: AUDIOS_VOZ['personaje|texto'] (arte/voces/audios.js) o
-      arte/voces/<id>.mp3 (id = sha256('personaje|texto') a 16 caracteres; ver guion de locución).
+   1) Grabación producida: AUDIOS_VOZ['personaje|texto'], el índice único recursos-1g-m01/voces/voces.js (C-08).
    2) Respaldo: la voz más natural disponible en el dispositivo (voces "Natural/Online"
       de Paraguay o Argentina primero: es la tonada más cercana a la correntina).        */
 const QUIEN = {
@@ -883,32 +923,23 @@ const QUIEN = {
   kapi:{nombre:'Kapi', clave:'kapi'},
   tata:{nombre:'Tatarendy', clave:'guacamayo'}
 };
-const normalizarVoz = t => t.normalize('NFC').replace(/\s+/g,' ').trim();
+const normalizarVoz = VozComun.normalizar;   // C-03: piezas comunes con el sitio (../js/voz-comun.js)
 /* REPRODUCTOR ÚNICO (pedido de Isaac, 02/12: «las voces siempre tienen que estar activas» y «quedaban medio
    inconclusas»). Safari/iOS sólo deja sonar un elemento de audio que ya sonó dentro de un toque: si cada frase
    crea su Audio, alguna queda muda o a medias. Todas las voces pasan por un solo elemento. Dentro del sitio se
    usa el del sitio (window.EducaVoz, js/sonido.js), que ya se desbloqueó con el toque del mapa: así el cuento
    suena aunque el marco del juego todavía no haya recibido ningún toque. */
-const SILENCIO_WAV='data:audio/wav;base64,UklGRkYDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSID'+'A'.repeat(1072);
+const SILENCIO_WAV=VozComun.SILENCIO_WAV;
 const Repro = (()=>{
-  let propio=null, desbloqueado=false;
+  const propio=VozComun.reproductor({soloNoPermitido:true});
   const sitio=()=>{ try{ return (window.parent!==window && window.parent.EducaVoz) || null; }catch(e){ return null; } };
-  const el=()=>{ const s=sitio(); if(s) return s.el; if(!propio){ propio=new Audio(); propio.preload='auto'; propio.setAttribute('playsinline',''); } return propio; };
-  return { el, sitio,
-    desbloquear(){ const s=sitio(); if(s){ s.desbloquear(); return; } const a=el(); if(desbloqueado) return; desbloqueado=true;
-      if(a.src && !a.paused) return;
-      try{ a.src=SILENCIO_WAV; const p=a.play(); if(p && p.catch) p.catch(e=>{ if(e && e.name==='NotAllowedError') desbloqueado=false; }); }catch(e){ desbloqueado=false; } } };
+  const el=()=>{ const s=sitio(); return s ? s.el : propio.el; };
+  return { el, sitio, desbloquear(){ const s=sitio(); if(s){ s.desbloquear(); return; } propio.desbloquear(); } };
 })();
 /* PRECARGA: cada voz se baja entera antes de sonar, y al entrar a una pantalla se bajan las de esa pantalla y
    las de la siguiente. Con red lenta la frase puede empezar un poco más tarde, pero nunca se corta a la mitad. */
 const VozCache = new Map();
-function cargarVoz(url){
-  if(!url) return Promise.resolve(null);
-  if(VozCache.has(url)) return VozCache.get(url);
-  const p=(/^https?:$/.test(location.protocol) ? fetch(url).then(r=>{ if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b=>URL.createObjectURL(b))
-    : Promise.resolve(url)).catch(()=>{ VozCache.delete(url); return url; });
-  p.then(u=>{ p.listo=u; }); VozCache.set(url,p); return p;
-}
+const cargarVoz = VozComun.cargador(VozCache);
 const Voz = {
   on: !PRUEBA, hablando:false, pend:null, ultima:null, audio:null, carpeta:true, asignadas:{}, gen:0, run:0, reiniciar:null, guardia:null, reanudar:null, cola:Promise.resolve(), n:0, oculta:false,
   esNatural: v => /natural|online|neural|premium|enhanced|mejorad/i.test(v.name),
@@ -966,8 +997,6 @@ const paraHablar = t => t.replace(/\bM{1,}m+\b[.…]*/g,'mmmmm,').replace(/(\S)\
 function rutaGrabada(quien, texto){
   const clave=QUIEN[quien].clave+'|'+texto;
   if(typeof AUDIOS_VOZ!=='undefined' && AUDIOS_VOZ[clave]) return {src:AUDIOS_VOZ[clave], manifiesto:true};
-  const id=(typeof IDS_VOZ!=='undefined') && IDS_VOZ[clave];
-  if(id && Voz.carpeta && location.protocol!=='about:') return {src:'arte/voces/'+id+'.mp3', manifiesto:false};
   return null;
 }
 
@@ -1004,13 +1033,16 @@ function trozos(quien, texto){
 const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 /* T-5 · si el globo del subtítulo cae sobre un botón visible, sube hasta quedar arriba del botón */
 function acomodarSub(){
-  const f=$('footer'); if(!f) return; f.style.bottom='10px';
+  const f=$('footer'); if(!f) return;
+  // D-04: arranca arriba de la franja de botones de abajo (--pie) y también esquiva la botonera fija con sus nombres
+  const base=parseFloat(getComputedStyle($('#stage')).getPropertyValue('--pie'))||10; f.style.bottom=base+'px';
   if(!$('#sub').textContent) return;
   const fr=f.getBoundingClientRect();
   let sube=0;
-  document.querySelectorAll('#acciones .b').forEach(b=>{ if(b.style.display==='none') return; const r=b.getBoundingClientRect();
-    if(r.width && r.right>fr.left && r.left<fr.right && r.bottom>fr.top) sube=Math.max(sube, fr.bottom-r.top); });
-  if(sube){ const k=fr.height/f.offsetHeight||1; f.style.bottom=(10+sube/k+8)+'px'; }
+  document.querySelectorAll('#acciones .b, #controles>.b').forEach(b=>{ if(b.style.display==='none' || getComputedStyle(b).display==='none') return; const r=b.getBoundingClientRect(), e=b.querySelector('.etq');
+    const top=Math.min(r.top, e && e.getBoundingClientRect().width ? e.getBoundingClientRect().top : r.top), bot=Math.max(r.bottom, e && e.getBoundingClientRect().width ? e.getBoundingClientRect().bottom : r.bottom);
+    if(r.width && r.right>fr.left && r.left<fr.right && bot>fr.top && top<fr.bottom) sube=Math.max(sube, fr.bottom-top); });
+  if(sube){ const k=fr.height/f.offsetHeight||1; f.style.bottom=(base+sube/k+8)+'px'; }
 }
 function subtitulo(quien, texto){
   const s=$('#sub');
@@ -1066,7 +1098,7 @@ document.addEventListener('visibilitychange', ()=>{
   if('speechSynthesis' in window) speechSynthesis.resume();
 });
 function decirTramo(quien, texto, o={}){
-  if(PRUEBA && typeof IDS_VOZ!=='undefined' && !IDS_VOZ[QUIEN[quien].clave+'|'+texto] && !rutaGrabada(quien, texto)) (window.__sinId=window.__sinId||new Set()).add(quien+'|'+texto);
+  if(PRUEBA && !rutaGrabada(quien, texto)) (window.__sinId=window.__sinId||new Set()).add(quien+'|'+texto);
   const conSub = o.subtitulo!==false;
   if(conSub) subtitulo(quien, o.partes ? o.partes[0] : (o.mostrar||texto));
   musica.bajar(true);
@@ -1229,8 +1261,11 @@ function tonoPajaro(dest){ const a=AC, t=a.currentTime+.2; for(let i=0;i<3;i++){
 /* ---------- estado guardado (reingreso / pérdida de conexión) ---------- */
 const Estado = {
   d:{pantalla:null, hechas:[], a1:[], a2:{sel:[]}, a3:{mazo:1}},
-  cargar(){ try{ const s=localStorage.getItem(CLAVE); if(s) this.d=Object.assign(this.d, JSON.parse(s)); }catch(e){} return this.d; },
-  guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify(this.d)); }catch(e){} },
+  /* F-02: lo guardado lleva versión; si no coincide (estado viejo o de otra versión del juego) se empieza limpio. */
+  V:2,
+  cargar(){ try{ const s=localStorage.getItem(CLAVE); const g=s && JSON.parse(s);
+    if(g && g.v===this.V){ delete g.v; this.d=Object.assign(this.d, g); } else if(s) localStorage.removeItem(CLAVE); }catch(e){ try{ localStorage.removeItem(CLAVE); }catch(_){} } return this.d; },
+  guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify(Object.assign({v:this.V}, this.d))); }catch(e){} },
   borrar(){ this.d={pantalla:null, hechas:[], a1:[], a2:{sel:[]}, a3:{mazo:1}}; try{ localStorage.removeItem(CLAVE); }catch(e){} }
 };
 
@@ -1261,8 +1296,26 @@ const KSP = { kquieta:[194,250], khabla:[218,250], kcamina:[194,250], kbusca:[18
    pasos se elige para que el largo de cada paso sea el de Kapi a ese ritmo: así no patina. Arranca y se
    frena en el cuadro más parecido al quieto (PARAR), y el cambio al quieto no salta.
    Donde el navegador muestra webm con transparencia (no Safari) usa el video; si no, la tira AVIF. */
+/* D-06: teclado y pulsador. Cada pieza tocable de la escena (role=button, números de la serie) entra en el orden de
+   Tab; Enter o Espacio hacen lo mismo que un toque (pointerdown + click). aria-pressed refleja lo elegido. */
+const TOCABLE = '#escena [role="button"]:not(button), #escena .num';
+function prepararTeclado(){
+  document.querySelectorAll(TOCABLE).forEach(el=>{
+    if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+    if(el.matches('.tarjeta, .num')){ const v=String(el.classList.contains('sel')); if(el.getAttribute('aria-pressed')!==v) el.setAttribute('aria-pressed', v); }
+  });
+}
+new MutationObserver(prepararTeclado).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
+addEventListener('keydown', e=>{
+  if(e.key!=='Enter' && e.key!==' ' && e.key!=='Spacebar') return;
+  const el=e.target && e.target.closest && e.target.closest(TOCABLE); if(!el || el.tagName==='BUTTON') return;
+  e.preventDefault();
+  el.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true, cancelable:true, isPrimary:true, pointerType:'mouse'}));
+  el.click();
+});
+const SIN_MOVIMIENTO = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);   // D-05
 const KVID = { url:'recursos-1g-m01/img/kapi-camina.webm', el:null,
-  usar:(()=>{ const ua=navigator.userAgent, v=document.createElement('video');
+  usar:(()=>{ if(SIN_MOVIMIENTO) return false; const ua=navigator.userAgent, v=document.createElement('video');
     const apple=/AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|Android/.test(ua);   // Safari y todo iOS: sin alfa en webm
     return !apple && !!v.canPlayType && v.canPlayType('video/webm; codecs="vp9"')!==''; })(),
   pedir(){ if(this.el) return; const v=this.el=document.createElement('video');
@@ -1323,7 +1376,7 @@ const TATA2 = { vuelo:{c:[332,326],b0:[185.5,125]}, vmapa:{c:[360,318],b0:[195,1
   vueloMs:1333, posaMs:1400 };
 /* webm con transparencia donde se puede (no Safari, como la caminata de Kapi). Se baja una sola vez como blob
    y cada capa le pone su propio <video>. Los bucles se suman aunque lleguen tarde; la llegada, sólo si ya está. */
-const TVID = { usar:KVID.usar, src:{}, falla:{},
+const TVID = { usar:KVID.usar && /^https?:$/.test(location.protocol), src:{}, falla:{},   // F-07: con doble clic (file://) va directo la tira AVIF
   url:{vuelo:'recursos-1g-m01/img/tata-vuela.webm', vmapa:'recursos-1g-m01/img/tata-vmapa.webm', posa:'recursos-1g-m01/img/tata-posa.webm', pmapa:'recursos-1g-m01/img/tata-posa-mapa.webm'},
   pedir(k){ fetch(this.url[k]).then(r=>{ if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b=>{
       this.src[k]=URL.createObjectURL(b); document.documentElement.classList.add('sp-'+k);
@@ -1968,11 +2021,6 @@ function fondo(modo='dia', o={}){
   document.documentElement.style.setProperty('--fondo-cielo', c[0]); document.documentElement.style.setProperty('--fondo-arena', c[1]);
   return `<div class="fondo fondo-h ${k}" aria-hidden="true"></div><div class="fondo fondo-v ${k}" aria-hidden="true"></div>`;
 }
-const AUDIOS_VOZ={"narrador|Primer grado. Matemática. Módulo 1. Tesoros en el Iberá. Kapi y Tatarendy te esperan en los esteros.": "recursos-1g-m01/voces/1abcf550a2da6248.mp3", "narrador|Primer grado. Matemática. Módulo 1. Tesoros en el Iberá.": "recursos-1g-m01/voces/268115c425ca1faf.mp3", "narrador|Kapi y Tatarendy te esperan en los esteros.": "recursos-1g-m01/voces/30248b09d25f5a14.mp3", "narrador|Con PAUSAR, detenés el juego.": "recursos-1g-m01/voces/58645b0f4bd3ff3b.mp3", "narrador|Con SONIDO, apagás o prendés la música.": "recursos-1g-m01/voces/3bba6551ba7425dc.mp3", "narrador|Con VOZ, volvés a escuchar.": "recursos-1g-m01/voces/227821e7ed54adad.mp3", "narrador|Con AYUDA, te damos una pista.": "recursos-1g-m01/voces/88092053adf91c8e.mp3", "narrador|Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.": "recursos-1g-m01/voces/8e453a9738a34d8b.mp3", "narrador|Tocá COMENZAR para empezar la aventura.": "recursos-1g-m01/voces/2e617c530360d2b0.mp3", "narrador|Es una mañana en los Esteros del Iberá. ¡Ahí está Kapi!": "recursos-1g-m01/voces/f20c877f9ddee8d3.mp3", "narrador|¿Qué viene volando? ¡Es Tatarendy!": "recursos-1g-m01/voces/d4086b4e39abb81d.mp3", "narrador|Cuando termine, tocá CONTINUAR.": "recursos-1g-m01/voces/fb07f8a04dc20fc3.mp3", "narrador|Escuchá la historia de Kapi y Tatarendy. Cuando termine, tocá CONTINUAR.": "recursos-1g-m01/voces/bdbce149286db9b5.mp3", "narrador|Escuchá a Kapi y a Tatarendy. Después, tocá CONTINUAR.": "recursos-1g-m01/voces/aba171ea94295394.mp3", "narrador|Juntá un fruto para cada pichón.": "recursos-1g-m01/voces/02193227d92f574d.mp3", "narrador|Mirá bien los pichones. Cuando estés listo, tocá CONTINUAR.": "recursos-1g-m01/voces/f663841edd24a09a.mp3", "narrador|Elegí tantos frutos como pichones.": "recursos-1g-m01/voces/d55f3fee710ea3f0.mp3", "narrador|¿Te acordás de cuántos pichones eran? Buscá esa misma cantidad de frutos.": "recursos-1g-m01/voces/7fe48be491d47cd9.mp3", "narrador|Podés contar los pichones. Después, tocá VOLVER.": "recursos-1g-m01/voces/36d88a34f6a515c9.mp3", "narrador|Tatarendy salió a buscar más frutos. Kapi le deja mensajes para decirle cuántos traer.": "recursos-1g-m01/voces/c6801d51b5510b6d.mp3", "narrador|Tatarendy salió a buscar más frutos.": "recursos-1g-m01/voces/44cb93790472a0e1.mp3", "narrador|Kapi le deja mensajes para decirle cuántos traer.": "recursos-1g-m01/voces/0f010297cca7ff87.mp3", "narrador|Escuchá a Kapi. Los mensajes aparecen enseguida.": "recursos-1g-m01/voces/5cba4a1057e4bc78.mp3", "narrador|Elegí las tarjetas iguales.": "recursos-1g-m01/voces/b55f27e43a752cc4.mp3", "narrador|Contá los puntos y los frutos de las tarjetas para encontrar las que son iguales.": "recursos-1g-m01/voces/9c817894e29f1ade.mp3", "narrador|Contá los puntos y los frutos de las tarjetas para encontrar las que son": "recursos-1g-m01/voces/a291f29a44831c16.mp3", "narrador|iguales.": "recursos-1g-m01/voces/69aeed5783b46a12.mp3", "narrador|Escuchá a Kapi y a Tatarendy. Después seguimos.": "recursos-1g-m01/voces/6bfbd6101822586d.mp3", "narrador|Escuchá y mirá. Después, tocá CONTINUAR.": "recursos-1g-m01/voces/fa2a35ac1bed07ba.mp3", "narrador|Contamos los pichones: son seis. Así sabemos cuántos frutos buscar.": "recursos-1g-m01/voces/c38629a6b9bbec92.mp3", "narrador|Primero, contamos los pichones.": "recursos-1g-m01/voces/915cce8ebc736a8d.mp3", "narrador|Son seis.": "recursos-1g-m01/voces/7ce32491c718f473.mp3", "narrador|Así sabemos cuántos frutos buscar.": "recursos-1g-m01/voces/4e2f5f0ec04b5fa9.mp3", "narrador|Seis dibujos, el número seis y seis puntitos. Todos muestran la misma cantidad.": "recursos-1g-m01/voces/e12b6abe88912805.mp3", "narrador|Seis dibujos, el número seis y seis puntitos.": "recursos-1g-m01/voces/656298f79d307fbc.mp3", "narrador|Todos muestran la misma cantidad.": "recursos-1g-m01/voces/1fa00b4cba014cbc.mp3", "narrador|Seis dibujos.": "recursos-1g-m01/voces/deedb268557af471.mp3", "narrador|El número seis.": "recursos-1g-m01/voces/8703ca644601ce09.mp3", "narrador|Seis puntitos.": "recursos-1g-m01/voces/ae289301ff9f7ceb.mp3", "narrador|Tocá los pichones para llevarlos al nido. Cuando termines, tocá LISTO.": "recursos-1g-m01/voces/2bdf2faca815699c.mp3", "narrador|Formá un grupo de pichones.": "recursos-1g-m01/voces/50e57ffb13ec7ff0.mp3", "narrador|Elegí el número de pichones del nido.": "recursos-1g-m01/voces/7fc267647d95aa0f.mp3", "narrador|Elegí el número que dice cuántos pichones hay en el nido. Después, tocá LISTO.": "recursos-1g-m01/voces/759fc1c0ae88b77a.mp3", "narrador|Elegí el número que dice cuántos pichones hay en el nido.": "recursos-1g-m01/voces/6a32456ac0e9d132.mp3", "narrador|Después, tocá LISTO.": "recursos-1g-m01/voces/cbf20fb7323cae32.mp3", "narrador|Es hora de que Kapi busque el camino a casa. Esperá… ¿Qué trae Tatarendy? ¡Parece un papel!": "recursos-1g-m01/voces/c8bf24b0e596bb10.mp3", "narrador|Es hora de que Kapi busque el camino a casa. Esperá… ¿Qué trae Tatarendy?": "recursos-1g-m01/voces/c2f8f1eeb19671a2.mp3", "narrador|¡Parece un papel!": "recursos-1g-m01/voces/670b1d458ca399bd.mp3", "narrador|¡Módulo completado! Contaste, comparaste y ayudaste a todos los pichones.": "recursos-1g-m01/voces/19b1f2d012a72e70.mp3", "narrador|¡Módulo completado! Ganaste la medalla de los pichones felices.": "recursos-1g-m01/voces/debe96ca520e3677.mp3", "narrador|Si querés jugar otra vez, tocá REINICIAR.": "recursos-1g-m01/voces/2ad37432e35ffecd.mp3", "narrador|Cuando termines, tocá CONTINUAR.": "recursos-1g-m01/voces/fb07f8a04dc20fc3.mp3"};
-Object.assign(AUDIOS_VOZ,{"kapi|¡Ay, perdí mi mapa! ¿Cómo vuelvo a casa?": "recursos-1g-m01/voces/7f05668e700b5ab0.mp3", "kapi|¡Claro que sí! ¡Vamos!": "recursos-1g-m01/voces/d3d6d72f128e0222.mp3", "kapi|¡Claro! Algunos frutos se cayeron. ¡Hay que encontrarlos!": "recursos-1g-m01/voces/4b2051a3d45c81d7.mp3", "kapi|¡Lo hicimos!": "recursos-1g-m01/voces/425cdaca8bed42a0.mp3", "kapi|Mmm… Todavía falta algún fruto. ¡Seguí buscando!": "recursos-1g-m01/voces/d4edd3a00a22f2ac.mp3", "kapi|¡Uy, sobran frutos! Cada pichón come uno solo. Tocá un fruto de la canasta para sacarlo.": "recursos-1g-m01/voces/82917017b7c70a5a.mp3", "kapi|¡Uy, sobran frutos! Cada pichón come uno solo.": "recursos-1g-m01/voces/1643386e3cba8d3c.mp3", "kapi|Tocá un fruto de la canasta para sacarlo.": "recursos-1g-m01/voces/e54757034c181a5b.mp3", "kapi|¡Parece que vi un fruto detrás del tronco!": "recursos-1g-m01/voces/55cdde657a4c32f4.mp3", "kapi|¡Parece que vi un fruto entre las hojas grandes!": "recursos-1g-m01/voces/ab5d10a902d2fb7b.mp3", "kapi|¡Parece que vi un fruto en el arbusto!": "recursos-1g-m01/voces/15b4631f935fe5b3.mp3", "kapi|¡Parece que vi un fruto en el pajonal!": "recursos-1g-m01/voces/cfe2d1c11b6ec677.mp3", "kapi|¡Parece que vi un fruto cerca de la laguna!": "recursos-1g-m01/voces/654d039f397e2ffb.mp3", "kapi|¿Cómo sabremos cuántos frutos traer? ¡Hay que recordarlo!": "recursos-1g-m01/voces/c78550d7e6d075c6.mp3", "kapi|Mirá bien los pichones. Podés tocarlos si querés.": "recursos-1g-m01/voces/1f150202e30f5942.mp3", "kapi|Uno.": "recursos-1g-m01/voces/aeabbb003190df28.mp3", "kapi|Dos.": "recursos-1g-m01/voces/7758d41c636b9e21.mp3", "kapi|Tres.": "recursos-1g-m01/voces/c1b9e9a78b4fdc72.mp3", "kapi|Cuatro.": "recursos-1g-m01/voces/4933995df5c63961.mp3", "kapi|Cinco.": "recursos-1g-m01/voces/2789558dd282fb5f.mp3", "kapi|Seis.": "recursos-1g-m01/voces/fc4283401a5eec91.mp3", "kapi|Siete.": "recursos-1g-m01/voces/a6f808bb312e39d9.mp3", "kapi|Ocho.": "recursos-1g-m01/voces/7e15fe795899f836.mp3", "kapi|Nueve.": "recursos-1g-m01/voces/ff28f3a6bed70f80.mp3", "kapi|Diez.": "recursos-1g-m01/voces/d8503e873ef825bf.mp3", "kapi|¿Te acordás de cuántos pichones eran? Buscá esa misma cantidad de frutos.": "recursos-1g-m01/voces/d532ad0dcf355344.mp3", "kapi|¿Te acordás de cuántos pichones eran?": "recursos-1g-m01/voces/91f27d6cd6792a9b.mp3", "kapi|Buscá esa misma cantidad de frutos.": "recursos-1g-m01/voces/d80b18be428a6305.mp3", "kapi|Mmm… faltan frutos. ¡Volvamos a contar los pichones!": "recursos-1g-m01/voces/5cf54edf48872de5.mp3", "kapi|Mmm… son demasiados. ¡Volvamos a contar los pichones!": "recursos-1g-m01/voces/988eb6b438e39b52.mp3", "kapi|Contemos juntos.": "recursos-1g-m01/voces/8cb81cb2a8d6095b.mp3", "kapi|¡Mirá! ¡Hay más pichones esperando!": "recursos-1g-m01/voces/e6dbdefa02b0035b.mp3", "kapi|¡Uy! ¡Se me mezclaron los mensajes!": "recursos-1g-m01/voces/8cc7f676832aff9f.mp3", "kapi|Mmm… ese número mira para el otro lado. ¡Buscá el 7 bien escrito!": "recursos-1g-m01/voces/5b78d3dccd509ac6.mp3", "kapi|Mmm… no todas son iguales. Revisá y sacá la que no corresponde.": "recursos-1g-m01/voces/6c495897ef5e87c9.mp3", "kapi|Todavía hay otra tarjeta igual. ¡Mirá de nuevo!": "recursos-1g-m01/voces/0c5f0a78f870004a.mp3", "kapi|¡Ahora los mensajes del otro nido!": "recursos-1g-m01/voces/b613783fdbce4366.mp3", "kapi|Contá los puntos y los frutos para encontrar las tarjetas iguales.": "recursos-1g-m01/voces/deff426bb43ee648.mp3", "kapi|Aprendimos a contar para saber cuántos hay.": "recursos-1g-m01/voces/e0ac34f6ba160a3d.mp3", "kapi|Y que una misma cantidad se puede mostrar de distintas formas.": "recursos-1g-m01/voces/ca0c4f40d51a1baf.mp3", "kapi|¡Lo guardo en mi bolsito para no olvidarlo!": "recursos-1g-m01/voces/33e8a63ec34c6cbc.mp3", "kapi|¡Y nos va a servir en la próxima misión!": "recursos-1g-m01/voces/6cd70663a0ab7fb3.mp3", "kapi|Contemos para estar seguros.": "recursos-1g-m01/voces/f03fefcbfcfc16ee.mp3", "kapi|Tocá los pichones para llevarlos al nido.": "recursos-1g-m01/voces/3de49fb4999ea089.mp3", "kapi|¡Muy bien! Ahora Tatarendy puede llevar el mensaje.": "recursos-1g-m01/voces/ba1f1f38b143c35f.mp3", "kapi|¡Sí! Así sabrás cuántos frutos traer.": "recursos-1g-m01/voces/401863389dd7729c.mp3", "kapi|¡Genial, ya tengo una pista! Gracias, Tatarendy. ¡Voy a juntar todos los pedazos!": "recursos-1g-m01/voces/102da4988639b267.mp3", "kapi|¡Genial, ya tengo una pista! Gracias, Tatarendy.": "recursos-1g-m01/voces/0de3888cd82d064b.mp3", "kapi|¡Voy a juntar todos los pedazos!": "recursos-1g-m01/voces/5f142f8445381e5d.mp3", "kapi|¡Gracias por ayudarnos!": "recursos-1g-m01/voces/9e011df5cabc1303.mp3"});
-Object.assign(AUDIOS_VOZ,{"guacamayo|¡Hola, Kapi! Yo te ayudo a volver, pero antes, ¿me ayudás con frutos para mis pichones?": "recursos-1g-m01/voces/6e64b562fdb9d48b.mp3", "guacamayo|¡Hola, Kapi!": "recursos-1g-m01/voces/fc35921629e654ff.mp3", "guacamayo|Yo te ayudo a volver, pero antes,": "recursos-1g-m01/voces/0d007d71bd869952.mp3", "guacamayo|¿me ayudás con frutos para mis pichones?": "recursos-1g-m01/voces/cf163e8ed1b97f11.mp3", "guacamayo|Necesito un fruto para cada pichón. ¿Me ayudás a buscarlos?": "recursos-1g-m01/voces/6f64754169d7da7c.mp3", "guacamayo|¡Gracias, Kapi! Cada pichón tiene su fruto.": "recursos-1g-m01/voces/01f461ea3aef58ea.mp3", "guacamayo|¡Estos pichones también tienen hambre!": "recursos-1g-m01/voces/b2be441f8acefbd2.mp3", "guacamayo|Voy a buscar frutos a la palmera, pero desde allá no veo los nidos.": "recursos-1g-m01/voces/d80491b3c238e63c.mp3", "guacamayo|Voy a buscar frutos a la palmera,": "recursos-1g-m01/voces/15ed7d7d06c001bf.mp3", "guacamayo|pero desde allá no veo los nidos.": "recursos-1g-m01/voces/4d8c9aa14a94f9a4.mp3", "guacamayo|¡Lo logramos, Kapi! ¡Cada pichón tiene su fruto!": "recursos-1g-m01/voces/097545f8882bd00d.mp3", "guacamayo|¡Entendido! Con estos mensajes ya sé cuántos frutos buscar.": "recursos-1g-m01/voces/a93d6143d0cf904b.mp3", "guacamayo|¡Cada pichón tiene su fruto, Kapi! ¿Qué aprendimos?": "recursos-1g-m01/voces/1f6a59cd70bae445.mp3", "guacamayo|¡Ya sabemos cómo averiguar cuántos frutos traer!": "recursos-1g-m01/voces/71a89b234b0d2251.mp3", "guacamayo|Quiero ayudar a más pichones. ¿Armamos un mensaje con la cantidad?": "recursos-1g-m01/voces/01fe4be37379a435.mp3", "guacamayo|Encontré este pedacito de mapa. Dicen que cada amigo del estero guarda el suyo.": "recursos-1g-m01/voces/35c13382ab23c1dd.mp3", "guacamayo|Encontré este pedacito de mapa.": "recursos-1g-m01/voces/10ad794a9d2033c9.mp3", "guacamayo|Dicen que cada amigo del estero guarda el suyo.": "recursos-1g-m01/voces/c8fd95c2b664375b.mp3"});
-Object.assign(AUDIOS_VOZ,{"kapi|¡Claro que sí! ¡Vamos!": "recursos-1g-m01/voces/2a3c2b7b83b2d75a.mp3", "kapi|¡Claro! Algunos frutos se cayeron. ¡Hay que encontrarlos!": "recursos-1g-m01/voces/ef52912a97c3ec9a.mp3", "kapi|¡Lo hicimos!": "recursos-1g-m01/voces/28619a3bd5845345.mp3"});
-if(typeof AUDIOS_VOZ_EXTRA!=='undefined') Object.assign(AUDIOS_VOZ,AUDIOS_VOZ_EXTRA);
 /* =========================================================
    AYUDANTES DE ESCENA (entradas, salidas y gestos)
    Cada escena: Kapi entra caminando por la izquierda y Tatarendy llega volando por la derecha.
@@ -2622,7 +2670,8 @@ const Subs = {
 };
 Subs.aplicar();
 
-function avisarSitio(tipo, extra={}){ if(!EN_MARCO) return; try{ window.parent.postMessage(Object.assign({educaplay:1, modulo:'1G-M01', tipo}, extra), '*'); }catch(e){} }
+/* C-09: por http(s) el mensaje sólo lo puede leer el sitio del mismo origen; con doble clic (file://, origen «null») va a «*». */
+function avisarSitio(tipo, extra={}){ if(!EN_MARCO) return; try{ window.parent.postMessage(Object.assign({educaplay:1, modulo:'1G-M01', tipo}, extra), /^https?:$/.test(location.protocol) ? location.origin : '*'); }catch(e){} }
 /* Fase A · G-2 (H10): el mapa pasa adentro de la pausa y «Para casa» a la pantalla final; la barra del
    chico queda en tres botones. El sitio igual esconde su barra para que haya una sola. */
 function barraDelSitio(){
@@ -2666,5 +2715,3 @@ addEventListener('load', iniciar);
 </script>
 </body>
 </html>
-
-</body></html>

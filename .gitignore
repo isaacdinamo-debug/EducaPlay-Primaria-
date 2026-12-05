@@ -5,6 +5,14 @@ arte/originales/
 .DS_Store
 *.parcial
 __pycache__/
+node_modules/
+
+# Salidas nuevas de pruebas; los datos de línea de base ya versionados se conservan.
+herramientas/voces/prueba-voces/resultado.json
+herramientas/auditoria-m1/fase-b/despues/juego*.json
+herramientas/auditoria-m1/fase-b/despues/*.png
+herramientas/auditoria-proyecto-2026-12/datos/*-despues.json
+herramientas/auditoria-proyecto-2026-12/despues/
 
 # No se publican en GitHub (repo público): devoluciones del Ministerio y documentos
 # internos de la raíz. En main local pueden estar versionados; herramientas/publicar_main.sh

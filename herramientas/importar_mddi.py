@@ -380,5 +380,14 @@ if stamp:
 else:
     from datetime import date
     exported = date.fromtimestamp(max(Path(f).stat().st_mtime for f in FILES)).strftime("%d/%m/%Y")
-out.write_text(f"/* Resumen de los documentos MDDI descargados el {exported}. Regenerar con herramientas/importar_mddi.py. */\nconst MDDI_MODULES = " + fix_text_json(fix_names(json.dumps(modules, ensure_ascii=False, separators=(",", ":")))) + ";\n", encoding="utf-8")
-print(f"{len(modules)} módulos / {sum(len(m['activities']) for m in modules)} actividades → {out}")
+indice = [{k: m[k] for k in ("id", "code", "grade", "number", "title", "area", "axis", "content")}
+          | {"family": {"title": m["family"]["title"], "time": m["family"]["time"]}} for m in modules]
+out.write_text(f"/* Índice de módulos MDDI ({exported}); las fichas se cargan al entrar. */\nconst MDDI_MODULES = "
+               + fix_text_json(fix_names(json.dumps(indice, ensure_ascii=False, separators=(",", ":")))) + ";\n", encoding="utf-8")
+fichas = ROOT / "js" / "mddi-fichas"
+fichas.mkdir(exist_ok=True)
+for m in modules:
+    codigo = "Object.assign(MDDI_MODULES.find(m => m.id === " + json.dumps(m["id"]) + "), "
+    codigo += fix_text_json(fix_names(json.dumps(m, ensure_ascii=False, separators=(",", ":")))) + ");\n"
+    (fichas / (m["id"] + ".js")).write_text(codigo, encoding="utf-8")
+print(f"{len(modules)} módulos / {sum(len(m['activities']) for m in modules)} actividades → índice y {len(modules)} fichas")

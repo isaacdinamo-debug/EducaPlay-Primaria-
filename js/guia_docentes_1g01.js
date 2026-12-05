@@ -24,6 +24,7 @@ function srcModuloHTML(d, n, marco){
 /* T-1 · el juego avisa con postMessage: «listo» (se esconde la barra del sitio y queda una sola),
    «aventuras», «paraCasa» y «avance» (T-8: festejo y «Ya lo jugó» sin esperar a cambiar de pantalla). */
 window.addEventListener('message', e=>{
+  if(e.origin!==location.origin && e.origin!=='null') return;   // C-09: sólo el juego del mismo sitio (o abierto con doble clic)
   const m=e.data; if(!m || m.educaplay!==1) return;
   const marco=document.querySelector('.kmod-html'), fr=marco && marco.querySelector('iframe');
   if(!fr || e.source!==fr.contentWindow) return;
@@ -46,7 +47,7 @@ function vModuloHTML(g, d, n){
   return `<div class="kmod kmod-html"><header class="kbar"><a class="kb-btn" href="${volverAventuras()}" aria-label="${volverAventurasTexto()}">${boton(vuelta)}<span>${state.volverA?'Volver a la guía':'Mapa'}</span></a>
     <div class="grow kb-title">${glifo(d.icon)}<span>${esc(d.title)}</span></div>
     <button class="kb-btn" data-act="share" aria-label="Llevar esta misión a casa">${boton('casa')}<span>Para casa</span></button></header>
-   <main class="modulo-html" id="main" tabindex="-1"><iframe src="${srcModuloHTML(d,n,'descubrir')}" title="${esc(d.title)}: módulo ${d.numero} de ${ordinal(d.grade)} grado" allow="autoplay; fullscreen"></iframe></main></div>`;
+   <main class="modulo-html" id="main" tabindex="-1"><h1 class="sr">${esc(d.title)}</h1><iframe src="${srcModuloHTML(d,n,'descubrir')}" title="${esc(d.title)}: módulo ${d.numero} de ${ordinal(d.grade)} grado" allow="autoplay; fullscreen"></iframe></main></div>`;
 }
 
 /* Los módulos producidos como página propia guardan su avance en este
@@ -175,13 +176,14 @@ function solapa(k, d, mid, q){
 /* tanda 2 · R19: el banner del módulo (fondo del estero, Kapi saluda y Tatarendy posada, los dos en la arena),
    para que el docente reconozca la aventura de un vistazo. AVIF con WebP de respaldo. */
 const BANNERS = {'1g-01':'arte/guias/1g01-banner'};
+/* D-09: la guía lleva el banner (y entonces no la insignia); el visor no lleva banner: el juego empieza arriba. */
 function bannerModulo(id){ const b=BANNERS[id]; if(!b) return '';
   return `<picture class="banner-mod"><source type="image/avif" srcset="${b}.avif"><img src="${b}.webp" alt="" width="1200" height="400" loading="lazy" decoding="async"></picture>`; }
 function vGuiaDocentes(m, d, q){
   const t=solapaDe(q.tab||q.sec);
   return `${topnav('proyectar','',filtrosGuia(q))}<main class="pmain ficha" id="main" tabindex="-1">${membrete('Guía docente · '+d.title)}${crumbs([['Proyectar','#/proyectar'],['Guías docentes',volverGuias(q)],[d.title,null]])}
-   ${bannerModulo(m.id)}<div class="sheethead"><span class="sheet-ico" aria-hidden="true">${glifo(d.icon)}</span><div class="grow"><span class="mddi-code">Guía docente · Módulo ${d.numero} · ${d.codigo}</span><h1 class="ph1">${d.title}</h1><div class="meta">${chipArea(d.area,d.grade)}<span class="chip dato">${d.eje}</span>${chipDato('reloj',d.guia.duracion)}${chipDato('huella','5 actividades')}</div></div>
-    <div class="sheet-acts no-print">${botonVolverGuias(q)}<button class="btn btn-zona" data-act="print">${ico('imprimir')}Imprimir la guía completa</button><button class="btn" data-act="imprimirSolapa">${ico('imprimir')}Imprimir esta solapa</button><a class="btn" href="${visorHref(m.id,0,q)}">${ico('jugar')}Probar el módulo</a></div></div>
+   ${bannerModulo(m.id)}<div class="sheethead">${bannerModulo(m.id)?'':`<span class="sheet-ico" aria-hidden="true">${glifo(d.icon)}</span>`}<div class="grow"><span class="mddi-code">Guía docente · Módulo ${d.numero} · ${d.codigo}</span><h1 class="ph1">${d.title}</h1><div class="meta">${chipArea(d.area,d.grade)}<span class="chip dato">${d.eje}</span>${chipDato('reloj',d.guia.duracion)}${chipDato('huella','5 actividades')}</div></div>
+    <div class="sheet-acts no-print">${botonVolverGuias(q)}${/^https?:$/.test(location.protocol)?`<button class="btn" data-act="sinInternet" aria-describedby="sin-internet-estado">${ico('descargar')}Dejar listo para usar sin internet</button>`:''}<button class="btn btn-zona" data-act="print">${ico('imprimir')}Imprimir la guía completa</button><button class="btn" data-act="imprimirSolapa">${ico('imprimir')}Imprimir esta solapa</button><a class="btn" href="${visorHref(m.id,0,q)}">${ico('jugar')}Probar el módulo</a></div><p class="sin-internet-estado no-print" id="sin-internet-estado" role="status"></p></div>
    <p class="ayuda no-print">Elegí una solapa. Cada una sigue un momento de la clase; en «Las 5 actividades» abrís cualquier actividad del módulo y marcás las que vas a usar.</p>
    <div class="tablist solapas no-print" role="tablist" aria-label="Partes de la guía">${SOLAPAS.map(([k,l,sub],i)=>`<button role="tab" id="tab-${k}" aria-controls="p-${k}" aria-selected="${k===t}" tabindex="${k===t?0:-1}" data-act="tab" data-tab="${k}" data-ruta="${guiaHref(m.id,q,{tab:k})}"><b><span class="tab-num">${i+1}</span>${l}</b><small>${sub}</small></button>`).join('')}</div>
    ${SOLAPAS.map(([k,l,sub],i)=>`<div class="tpanel" role="tabpanel" id="p-${k}" aria-labelledby="tab-${k}" ${k===t?'':'hidden'}><h2 class="solo-print momento">${i+1}. ${l} · ${sub}</h2>${solapa(k,d,m.id,q)}</div>`).join('')}
@@ -193,7 +195,7 @@ function vVisor(mid, n, q){
   const m=mddiModule(mid), d=docentesDe(mid); if(!m || !d) return null;
   const k=Math.max(0,Math.min(d.stations.length,+n||0)); const st=k?d.stations[k-1]:null;
   return `${topnav('proyectar','',filtrosGuia(q))}<main class="pmain" id="main" tabindex="-1">${crumbs([['Proyectar','#/proyectar'],['Guías docentes',volverGuias(q)],[d.title,guiaHref(mid,q,{tab:'actividades'})],[st?'Actividad '+st.n:'Módulo completo',null]])}
-   ${bannerModulo(mid)}<div class="sheethead"><span class="sheet-ico" aria-hidden="true">${glifo(d.icon)}</span><div class="grow"><span class="mddi-code">Probar el módulo · ${d.codigo}</span><h1 class="ph1">${st?`Actividad ${st.n}: ${st.title}`:d.title}</h1><div class="meta">${chipArea(d.area,d.grade)}${st?`<span class="chip dato">${st.momento}</span><span class="chip dato">En pantalla: ${st.pantalla}</span>`:chipDato('huella','5 actividades')}</div></div>
+   <div class="sheethead sheethead-visor"><span class="sheet-ico" aria-hidden="true">${glifo(d.icon)}</span><div class="grow"><span class="mddi-code">Probar el módulo · ${d.codigo}</span><h1 class="ph1">${st?`Actividad ${st.n}: ${st.title}`:d.title}</h1><div class="meta">${chipArea(d.area,d.grade)}${st?`<span class="chip dato">${st.momento}</span><span class="chip dato">En pantalla: ${st.pantalla}</span>`:chipDato('huella','5 actividades')}</div></div>
     <div class="sheet-acts"><button class="btn btn-zona" data-act="pantallaCompleta">${ico('pantalla')}Pantalla completa</button><a class="btn" href="${guiaHref(mid,q,{tab:'actividades'})}">${ico('volver')}Volver a la guía</a></div></div>
    <nav class="visor-tabs subtabs" aria-label="Elegí qué abrir"><a href="${visorHref(mid,0,q)}" ${k===0?'aria-current="page"':''}>Módulo completo</a>${d.stations.map(s=>`<a href="${visorHref(mid,s.n,q)}" ${s.n===k?'aria-current="page"':''}><span class="tab-num">${s.n}</span>${s.pantalla}</a>`).join('')}</nav>
    <div class="visor-marco" id="visor"><iframe src="${srcModuloHTML(d,k)}" title="${esc(d.title)}${st?': actividad '+st.n:''}" allow="autoplay; fullscreen"></iframe></div>
