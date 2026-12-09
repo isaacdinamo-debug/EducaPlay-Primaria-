@@ -32,6 +32,12 @@ Flat design minimalista con el contorno castaño de Kapi, todo autóctono de Cor
 y siempre sobre terreno plano (en Corrientes no hay lomas). Se generó con la CLI de
 Higgsfield; los pedidos están en `herramientas/generar_arte.py`.
 
+**Vegetación del agua (9/12/2026, criterio de Isaac):** en el Iberá, vegetación flotante = camalotal;
+nada de irupé o Victoria (hojas redondas gigantes con el borde levantado) ni nenúfares con flor blanca.
+El agua lleva matas de camalote (hojas redondeadas y brillantes, pecíolo inflado, flores lilas), pocas y
+sin competir con lo que se toca; el paisaje es de estero (pastizal, embalsado, agua, camalotes) y los
+animales siempre apoyados en algo. Qué se cambió: `herramientas/camalotal-12-09/INFORME.html`.
+
 | Carpeta | Qué hay |
 |---|---|
 | `arte/originales/v3/` | Las imágenes tal como salieron (PNG, 2K). No las carga la página. |
@@ -145,6 +151,23 @@ de los momentos, las consignas y lo que se le pide al chico son los de la refere
   y pindó con su racimo (`palmera-pindo.webp`); los frutos de P2-02 están en el suelo, en 3 filas de 4, como la referencia.
 - **Voces:** tres voces fijas (narrador, Kapi y Tatarendy), la marca de cada línea decide la voz. Tres frases del narrador nuevas
   con el clon del narrador del juego. `GUION_LOCUTORES.md` regenerado.
+
+### Módulos de los docentes · 9/12/2026
+
+Los docentes mandaron cuatro copias del sitio (armadas sobre el zip del 3/12, `566b1ac`), cada una con un módulo abierto. Se aplicó
+lo que cambiaron sobre main (con la auditoría ya ejecutada), sin copiar sus carpetas. Informe con lo que trae cada zip, qué cambió,
+capturas y decisiones pendientes: `herramientas/modulos-docentes-12-09/INFORME.html` (herramientas y pruebas en la misma carpeta).
+
+- **Abiertos:** 1G-M01 «Tesoros en el Iberá», 1G-M02 «Una pista, una aventura», 2G-M01 «¡Cuidado con el tronco que respira!» y
+  2G-M02 «Misión en las alturas» (`MODULOS_ABIERTOS` en `js/vistas.js`); el resto, «En proceso».
+- **Mundo de 2.º:** se llama **«Kapi y el mensaje del viento»** (antes «Kapi y el mensaje oculto»), como lo nombran los docentes;
+  misión «El viento se llevó el mensaje de Ñasaindy…», lugares «El tronco» (2G-M01) y «El ibapoy» (2G-M02). Mismo mapa y forma de jugar que 1.º.
+- **Juegos:** `modulos/G1-M02-una-pista-una-aventura.html`, `2G-M01-cuidado-con-el-tronco-que-respira.html` y `2G-M02-mision-en-las-alturas.html`,
+  con sus imágenes y voces en `modulos/recursos-1g-m02/`, `recursos-2g-m01/` y `recursos-2g-m02/` (venían embebidas: 10-14 MB → ~280 KB cada HTML).
+  Los cuatro juegos llevan el subtítulo en la franja de abajo (corrección de los docentes al 1G-M01: reemplaza los subtítulos apagados en modo chico).
+- **Datos del sitio:** `js/modulo-1g-m02.js`, `modulo-2g-m01.js`, `modulo-2g-m02.js` (guía docente, Mapa de Verbos, Estar cerca); materiales en `materiales/`.
+- **Nombres (decisión de Isaac, 9/12):** en todo el sitio Tatarendy es «la guacamaya roja» y Ñasaindy «la jabirú» (los identificadores internos siguen `guacamayo` y `yabiru`).
+- **Sin internet:** una lista de precarga por módulo (`modulos/recursos-*/precarga.json`, `herramientas/generar_precarga.py`).
 
 ## Pendiente
 

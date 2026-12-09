@@ -5,6 +5,10 @@
 # [sitio]          lo que sirve GitHub Pages y lleva el zip para docentes (carpetas o archivos)
 # [sitio-excluir]  lo que, estando dentro de [sitio], no se publica
 # [repo-excluir]   pathspecs de git que nunca van al repo público (origin/main)
+# [modulos-publicados] los módulos que se abren en lo publicado (Pages, zip y repo público). En la copia local se
+#                  abren los de js/modulos-abiertos.js; al publicar, esa lista se reemplaza por esta
+#                  (herramientas/arbol_publicado.py) y los archivos de los demás módulos no se suben.
+# [modulos-archivos] «<módulo> <ruta o pathspec de git>»: lo que es sólo de cada módulo
 # [repo-herramientas] de herramientas/ sólo se publican los scripts con estas extensiones,
 #                  y nunca lo que está en las carpetas de [repo-herramientas-excluir]
 
@@ -48,3 +52,32 @@ herramientas/auditoria-m1
 herramientas/auditoria-proyecto-2026-12
 herramientas/cambios-2-12
 herramientas/voces/prueba-voces
+
+[modulos-publicados]
+# 9/12/2026: Isaac publica sólo el módulo 1 de 1.º; 1G-M02, 2G-M01 y 2G-M02 quedan en la copia local.
+1g-01
+
+[modulos-archivos]
+1g-02 modulos/G1-M02-una-pista-una-aventura.html
+1g-02 modulos/recursos-1g-m02
+1g-02 js/modulo-1g-m02.js
+1g-02 materiales/tarjetas-una-pista-una-aventura.html
+1g-02 materiales/tarjetas-una-pista-una-aventura.pdf
+1g-02 :(glob)materiales/img/m2-*
+1g-02 materiales/img/dorado.svg
+2g-01 modulos/2G-M01-cuidado-con-el-tronco-que-respira.html
+2g-01 modulos/recursos-2g-m01
+2g-01 js/modulo-2g-m01.js
+2g-01 materiales/cuadernillo-cuidado-con-el-tronco-que-respira.html
+2g-01 materiales/cuadernillo-cuidado-con-el-tronco-que-respira.pdf
+2g-01 :(glob)materiales/img/g2-*
+2g-02 modulos/2G-M02-mision-en-las-alturas.html
+2g-02 modulos/recursos-2g-m02
+2g-02 js/modulo-2g-m02.js
+2g-02 materiales/tableros-mision-en-las-alturas.html
+2g-02 materiales/tableros-mision-en-las-alturas.pdf
+2g-02 materiales/img/tablero-2g02.webp
+2g-02 materiales/img/higo-dorado.webp
+2g-02 materiales/img/yvytu.webp
+2g-02 arte/2g02
+2g-02 :(glob)arte/guias/2g02-banner.*

@@ -16,8 +16,13 @@ leer_lista sitio-excluir EXCLUIR
 
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 CARPETA="$TMP/EducaPlay-Primaria"; mkdir -p "$CARPETA"
-git archive HEAD -- "${INCLUIR[@]}" | tar -x -C "$CARPETA"
-for x in "${EXCLUIR[@]}"; do rm -rf "${CARPETA:?}/$x"; done
+# 9/12: el mismo árbol que se publica (sólo los módulos de [modulos-publicados]; herramientas/arbol_publicado.py)
+IDX="$TMP/indice"
+GIT_INDEX_FILE="$IDX" git read-tree --empty
+git ls-tree -r -z HEAD -- "${INCLUIR[@]}" | GIT_INDEX_FILE="$IDX" git update-index -z --index-info
+for x in "${EXCLUIR[@]}"; do GIT_INDEX_FILE="$IDX" git rm -r -q --cached --ignore-unmatch -- "$x"; done
+GIT_INDEX_FILE="$IDX" python3 herramientas/arbol_publicado.py
+git archive "$(GIT_INDEX_FILE="$IDX" git write-tree)" | tar -x -C "$CARPETA"
 
 cat > "$CARPETA/LEEME.txt" <<TXT
 EducaPlay Primaria · prototipo ($(date +%d/%m/%Y))

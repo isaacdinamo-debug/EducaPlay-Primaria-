@@ -6,15 +6,17 @@
    - Lo demás (imágenes, voces, estilos, scripts, fuentes): lo guardado al instante y, por detrás,
      se actualiza desde la red para la próxima vez.
    - Cuando la actividad 1 ya se puede jugar, el juego pide «precargar»: se baja en segundo plano el
-     resto del módulo (lista en modulos/recursos-1g-m01/precarga.json, ver herramientas/generar_precarga.py).
+     resto del módulo (lista en modulos/recursos-<módulo>/precarga.json, ver herramientas/generar_precarga.py).
+     9/12: una lista por módulo abierto (1G-M01, 1G-M02, 2G-M01 y 2G-M02).
    E-07 (auditoría 12/2026): dos cachés. «núcleo»: lo de la precarga, las páginas, los estilos, los scripts y las
    fuentes (sin tope). «extra»: lo demás (otras imágenes y voces), con tope de 40 entradas: al pasarse se borra
    la más vieja. Los videos (webm/mp4) que no están en la precarga no se guardan. Un pedido por partes (Range)
    de algo guardado se responde 206 con ese pedazo. */
-const VERSION = 'educaplay-44352a47fae8';
+const VERSION = 'educaplay-pub-3b0d8e98b6e4';
 const NUCLEO = VERSION + '-nucleo', EXTRA = VERSION + '-extra', TOPE_EXTRA = 40;
-const LISTO = '/__educaplay/precarga-modulo-1-lista';
+const LISTO = '/__educaplay/precarga-modulo-lista';
 const LISTA = 'modulos/recursos-1g-m01/precarga.json';
+const LISTAS = ['modulos/recursos-1g-m01/precarga.json'];
 const base = () => new URL('./', self.registration.scope);
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -30,9 +32,13 @@ const sinRango = req => req.headers.has('range') ? new Request(req.url, { creden
 let nucleo = null;
 function listaNucleo() {
   if (!nucleo) nucleo = (async () => {
-    try { const r = (await caches.match(new URL(LISTA, base()).href, { ignoreSearch: true })) || await fetch(new URL(LISTA, base()), { cache: 'no-store' });
-      const { rutas } = await r.clone().json(); return new Set(rutas.map(x => new URL(x, base()).href.split('?')[0])); }
-    catch (e) { nucleo = null; return new Set(); }
+    const todas = new Set();
+    for (const l of LISTAS) {
+      try { const r = (await caches.match(new URL(l, base()).href, { ignoreSearch: true })) || await fetch(new URL(l, base()), { cache: 'no-store' });
+        const { rutas } = await r.clone().json(); rutas.forEach(x => todas.add(new URL(x, base()).href.split('?')[0])); }
+      catch (e) { if (l === LISTA) { nucleo = null; return new Set(); } }
+    }
+    return todas;
   })();
   return nucleo;
 }

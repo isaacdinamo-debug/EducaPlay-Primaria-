@@ -10,32 +10,9 @@ Volver a correrlo cuando cambien archivos del módulo:  python3 herramientas/gen
 import json, re, pathlib, hashlib, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-JUEGO = RAIZ / 'modulos' / '1G-M01-tesoros-en-el-ibera.html'
-REC = RAIZ / 'modulos' / 'recursos-1g-m01'
-
-html = JUEGO.read_text(encoding='utf-8')
-rutas = {'modulos/1G-M01-tesoros-en-el-ibera.html'}
-
-# todo lo que el juego nombra dentro de recursos-1g-m01 (imágenes, fuentes, voces, manifiesto)
-for m in re.finditer(r'recursos-1g-m01/[\w./-]+\.(?:avif|webp|webm|png|svg|woff2|mp3|json|js)\b', html):
-    rutas.add('modulos/' + m.group(0))
-rutas.discard('modulos/recursos-1g-m01/precarga.json')  # evitar una huella circular
-# E-06: la copia de Playpen del juego sólo sirve abierto con doble clic (file://, sin service worker);
-# por http el juego usa la del sitio (fuentes/), que ya está en la precarga.
-for f in list(rutas):
-    if f.startswith('modulos/recursos-1g-m01/fuentes/playpen-'):
-        rutas.discard(f)
-# las crías se arman por nombre (cria, cria-feliz, cria-come…): se incluyen todas las que existen
-for f in (REC / 'img').glob('cria*.webp'):
-    rutas.add('modulos/recursos-1g-m01/img/' + f.name)
-# tanda 2 · R10: los escondites también se arman por nombre (esc-tronco, esc-helecho…), en AVIF y WebP
-for f in (REC / 'img').glob('esc-*.*'):
-    rutas.add('modulos/recursos-1g-m01/img/' + f.name)
-# las voces del módulo (índice único, C-08)
-man = REC / 'voces' / 'voces.js'   # C-08: índice único de voces
-if man.exists():
-    for m in re.finditer(r'recursos-1g-m01/voces/[\w.-]+\.mp3', man.read_text(encoding='utf-8')):
-        rutas.add('modulos/' + m.group(0))
+# 9/12: una lista por módulo abierto. (juego, carpeta de recursos)
+MODULOS = [('1G-M01-tesoros-en-el-ibera.html', 'recursos-1g-m01'), ('G1-M02-una-pista-una-aventura.html', 'recursos-1g-m02'),
+           ('2G-M01-cuidado-con-el-tronco-que-respira.html', 'recursos-2g-m01'), ('2G-M02-mision-en-las-alturas.html', 'recursos-2g-m02')]
 
 # base del sitio: lo que index.html carga siempre (con su ?v=, tal cual se pide)
 index = (RAIZ / 'index.html').read_text(encoding='utf-8')
@@ -45,18 +22,50 @@ for m in re.finditer(r'(?:src|href)="([^"#:]+)"', index):
 for f in (RAIZ / 'fuentes').glob('*.woff2'):
     sitio.add('fuentes/' + f.name)
 
-faltan = [r for r in rutas | sitio if not (RAIZ / r.split('?')[0]).exists()]
-lista = sorted(r for r in rutas | sitio if r not in faltan)
-peso = sum((RAIZ / r.split('?')[0]).stat().st_size for r in lista)
-huella = hashlib.sha256(''.join(f'{r}:{hashlib.sha256((RAIZ / r.split("?")[0]).read_bytes()).hexdigest()}' for r in lista).encode()).hexdigest()[:12]
-salida = json.dumps({'version': 1, 'huella': huella, 'rutas': lista}, ensure_ascii=False, indent=0)
-destino = REC / 'precarga.json'
-if '--revisar' in sys.argv:
-    if not destino.exists() or destino.read_text(encoding='utf-8') != salida:
-        print('Desfasada: modulos/recursos-1g-m01/precarga.json', file=sys.stderr)
-        sys.exit(1)
-else:
-    destino.write_text(salida, encoding='utf-8')
-print(f'{len(lista)} archivos, {peso/1048576:.2f} MB → modulos/recursos-1g-m01/precarga.json')
-if faltan:
-    print('No existen (se omiten):', ', '.join(sorted(faltan)))
+mal = False
+for nombre, carpeta in MODULOS:
+    JUEGO = RAIZ / 'modulos' / nombre
+    REC = RAIZ / 'modulos' / carpeta
+    html = JUEGO.read_text(encoding='utf-8')
+    rutas = {'modulos/' + nombre}
+    # todo lo que el juego nombra dentro de una carpeta de recursos (la suya o la compartida recursos-1g-m01)
+    for m in re.finditer(r'recursos-[12]g-m0\d/[\w./-]+\.(?:avif|webp|webm|png|svg|woff2|mp3|json|js)\b', html):
+        rutas.add('modulos/' + m.group(0))
+    for x in list(rutas):
+        if x.endswith('/precarga.json'):
+            rutas.discard(x)   # evitar una huella circular
+    # E-06: la copia de Playpen del juego sólo sirve abierto con doble clic (file://, sin service worker)
+    for f in list(rutas):
+        if '/fuentes/playpen-' in f:
+            rutas.discard(f)
+    if carpeta == 'recursos-1g-m01':
+        # las crías se arman por nombre (cria, cria-feliz, cria-come…): se incluyen todas las que existen
+        for f in (REC / 'img').glob('cria*.webp'):
+            rutas.add('modulos/recursos-1g-m01/img/' + f.name)
+        # tanda 2 · R10: los escondites también se arman por nombre (esc-tronco, esc-helecho…), en AVIF y WebP
+        for f in (REC / 'img').glob('esc-*.*'):
+            rutas.add('modulos/recursos-1g-m01/img/' + f.name)
+    # las voces del módulo (índice único, C-08; en los juegos nuevos, voces-extra.js)
+    for man in [REC / 'voces' / 'voces.js', REC / 'voces' / 'voces-extra.js']:
+        if man.exists():
+            for m in re.finditer(r'recursos-[12]g-m0\d/voces/[\w.-]+\.mp3', man.read_text(encoding='utf-8')):
+                rutas.add('modulos/' + m.group(0))
+            rutas.add('modulos/' + carpeta + '/voces/' + man.name)
+
+    faltan = [r for r in rutas | sitio if not (RAIZ / r.split('?')[0]).exists()]
+    lista = sorted(r for r in rutas | sitio if r not in faltan)
+    peso = sum((RAIZ / r.split('?')[0]).stat().st_size for r in lista)
+    huella = hashlib.sha256(''.join(f'{r}:{hashlib.sha256((RAIZ / r.split("?")[0]).read_bytes()).hexdigest()}' for r in lista).encode()).hexdigest()[:12]
+    salida = json.dumps({'version': 1, 'huella': huella, 'rutas': lista}, ensure_ascii=False, indent=0)
+    destino = REC / 'precarga.json'
+    if '--revisar' in sys.argv:
+        if not destino.exists() or destino.read_text(encoding='utf-8') != salida:
+            print(f'Desfasada: modulos/{carpeta}/precarga.json', file=sys.stderr)
+            mal = True
+    else:
+        destino.write_text(salida, encoding='utf-8')
+    print(f'{len(lista)} archivos, {peso/1048576:.2f} MB → modulos/{carpeta}/precarga.json')
+    if faltan:
+        print('No existen (se omiten):', ', '.join(sorted(faltan)))
+if mal:
+    sys.exit(1)

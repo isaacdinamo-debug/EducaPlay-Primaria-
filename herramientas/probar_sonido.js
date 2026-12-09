@@ -41,7 +41,7 @@ t.run(vistas.match(/const presentacionAmigo = .*;/)[0]+"speak(presentacionAmigo(
 const hablan=t=>t.figuras.filter(f=>f.on).map(f=>f.dataset.hablapj);
 t=setup();t.events.pointerdown({type:'pointerdown'});t.run("speak('Mirá estas situaciones.',{personaje:'htortuga'});");assert.match(t.caption.textContent,/^La tortuga: /);assert.deepEqual(hablan(t),['htortuga']);t.utterances[0].onend();assert.deepEqual(hablan(t),[]);
 t=setup();t.events.pointerdown({type:'pointerdown'});t.run("speak('Hola',{personaje:'kapi'});detenerVoz();");assert.deepEqual(hablan(t),[]);
-for(const [pj,n] of [['htortuga','La tortuga'],['hyabiru','El yabirú']]){ t=setup();t.events.pointerdown({type:'pointerdown'});t.run(`speak('Hola',{personaje:'${pj}'});`);assert.match(t.caption.textContent,new RegExp('^'+n+': ')); }
+for(const [pj,n] of [['htortuga','La tortuga'],['hyabiru','La jabirú']]){ t=setup();t.events.pointerdown({type:'pointerdown'});t.run(`speak('Hola',{personaje:'${pj}'});`);assert.match(t.caption.textContent,new RegExp('^'+n+': ')); }
 // Sin voz, el personaje igual se mueve un rato y después se queda quieto.
 t=setup();t.context.state.voz=false;t.run("hablaPor('kapi','¡Quiero ese fruto!');");assert.deepEqual(hablan(t),['kapi']);assert.ok(t.timers.at(-1).ms<=7000);t.timers.at(-1).fn();assert.deepEqual(hablan(t),[]);
 t=setup();t.context.HABITAR_INTRO='Intro.';t.events.pointerdown({type:'pointerdown'});t.run("orientarVoz(['acompanar','habitar']);");assert.match(t.caption.textContent,/^Kapi: Intro\. Elegí un tema/);

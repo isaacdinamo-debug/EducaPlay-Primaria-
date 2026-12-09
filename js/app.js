@@ -39,15 +39,21 @@ function openShare(id){
 const mddiDe = modId => Object.keys(MODULO_DOCENTES).find(k=>MODULO_DOCENTES[k]===modId);
 const desdeValido = d => typeof d==='string' && /^#\/(proyectar|acompanar)\//.test(d) ? d : null;
 
+/* 9/12: la lista de lo que hay que guardar para jugar sin internet, por módulo (herramientas/generar_precarga.py). */
+const PRECARGA_DE = {'1g-01':'1g-m01', '1g-02':'1g-m02', '2g-01':'2g-m01', '2g-02':'2g-m02'};
 /* Sólo Habitar necesita cargar código al entrar a su pantalla. */
 const DIFERIDOS = {
-  mddi: ['js/mddi-fichas/1g-01.js?v=d4267736'],
-  habitar: ['js/habitar-datos.js?v=021e9125', 'js/habjuegos.js?v=1e2387be']
+  'mddi:1g-01': ['js/mddi-fichas/1g-01.js?v=7d019641'],
+  'mddi:1g-02': ['js/mddi-fichas/1g-02.js?v=465772bc'],
+  'mddi:2g-01': ['js/mddi-fichas/2g-01.js?v=2b43c012'],
+  'mddi:2g-02': ['js/mddi-fichas/2g-02.js?v=5eda0003'],
+  habitar: ['js/habitar-datos.js?v=021e9125', 'js/habjuegos.js?v=a17f1377']
 };
 const cargados = new Set(Array.from(document.scripts||[]).map(s=>s.getAttribute("src")).filter(Boolean));
 function cargarScript(src){ return new Promise((ok,mal)=>{ const s=document.createElement('script'); s.src=src; s.async=false; s.onload=()=>{ cargados.add(src); ok(); }; s.onerror=()=>mal(new Error('No se pudo cargar '+src)); document.head.appendChild(s); }); }
 const cargando = {};
-const PRESENTE = { mddi:()=>Array.isArray(mddiModule('1g-01')?.activities), habitar:()=>typeof hjIniciar==='function' };
+const PRESENTE = { habitar:()=>typeof hjIniciar==='function' };
+['1g-01','1g-02','2g-01','2g-02'].forEach(id=>{ PRESENTE['mddi:'+id]=()=>Array.isArray(mddiModule(id)?.activities); });
 function necesita(...claves){
   const faltan=claves.filter(k=>!(PRESENTE[k] && PRESENTE[k]())).flatMap(k=>DIFERIDOS[k]||[]).filter(src=>!cargados.has(src));
   if(!faltan.length) return null;
@@ -55,7 +61,7 @@ function necesita(...claves){
 }
 function diferidosDeRuta(parts){
   const [a,b,c]=parts;
-  if(c==='1g-01' && ((a==='proyectar' && ['guias','actividad'].includes(b)) || (a==='acompanar' && b==='mddi'))) return ['mddi'];
+  if(DIFERIDOS['mddi:'+c] && ((a==='proyectar' && ['guias','actividad'].includes(b)) || (a==='acompanar' && b==='mddi'))) return ['mddi:'+c];
   if(a==='acompanar' && b==='habitar') return ['habitar'];
   return [];
 }
@@ -80,12 +86,12 @@ const ZONAS = {
   descubrir: {zona:'descubrir', reglas:[
     [({b})=>!b, ()=>({html:vExplorar()})],
     [()=>!state.me && !state.volverA, ()=>({html:vElegir()})],
-    /* cambios 2/12: lo que no es el módulo 1 de 1.º se ve «En proceso» y no se abre */
+    /* 9/12: lo que no son los módulos 1 y 2 de 1.º y de 2.º se ve «En proceso» y no se abre */
     [({b})=>!gradoAbierto(+b) && WORLDS[+b], ({b})=>({html:vSoonWorld(+b)})],
     [({c,d})=>c==='mddi' && !moduloAbierto(d), ({b,d})=>({html:vEnProceso('descubrir', (mddiModule(d)||{}).title||'Esta aventura', '#/descubrir/'+(+b||1), 'Volver al mapa')})],
     [({c,d})=>c==='modulo' && MODS[d] && !(MODS[d].html && mddiDe(d) && moduloAbierto(mddiDe(d))), ({b,d})=>({html:vEnProceso('descubrir', MODS[d].title, '#/descubrir/'+(+b||1), 'Volver al mapa')})],
-    /* 1.º: el mapa de los docentes; 2.º: el catálogo de aventuras de MDDI. */
-    [({c})=>!c, ({b})=>{ const g=+b; if(!WORLDS[g]) return {hash:'#/descubrir'}; return g===1 ? {html:vWorld(g), after:()=>mountMap(g)} : {html:vSoonWorld(g)}; }],
+    /* 1.º y 2.º: el mapa (en 2.º, «Kapi y el mensaje del viento», como lo armaron los docentes el 04/12). */
+    [({c})=>!c, ({b})=>{ const g=+b; if(!WORLDS[g]) return {hash:'#/descubrir'}; return (g===1||g===2) ? {html:vWorld(g), after:()=>mountMap(g)} : {html:vSoonWorld(g)}; }],
     [({b,c,d})=>c==='mddi' && docentesDe(d) && docentesDe(d).grade===+b, ({b,d,q})=>{ const dm=docentesDe(d); return {html:vModuloHTML(+b,dm,+q.act), mod:dm}; }],
     [({c,d})=>c==='modulo' && MODS[d] && MODS[d].html && mddiDe(d), ({b,d})=>({reemplazar:'#/descubrir/'+b+'/mddi/'+mddiDe(d)})],
     [({c})=>c==='modulo', ({b})=>({html:vEnProceso('descubrir', 'Esta aventura', '#/descubrir/'+(+b||1), 'Volver al mapa')})],
@@ -237,7 +243,8 @@ const ACT = {
     if(!('serviceWorker' in navigator)){ if(e) e.textContent='Este navegador no puede guardar el juego para usarlo sin internet.'; return; }
     if(e) e.textContent='Preparando…';
     navigator.serviceWorker.register('sw.js').catch(()=>{});
-    navigator.serviceWorker.ready.then(r=>{ (r.active||navigator.serviceWorker.controller).postMessage({tipo:'precargar', lista:'modulos/recursos-1g-m01/precarga.json'}); })
+    const mid=(location.hash.match(/guias\/(\dg-\d+)/)||[])[1], rec='modulos/recursos-'+(PRECARGA_DE[mid]||'1g-m01')+'/precarga.json';
+    navigator.serviceWorker.ready.then(r=>{ (r.active||navigator.serviceWorker.controller).postMessage({tipo:'precargar', lista:rec}); })
       .catch(()=>{ if(e) e.textContent='No se pudo preparar. Revisá la conexión y probá otra vez.'; }); },
   reintentar(){ avisoCarga(null); route(); },
   cambiarme(){ state.me=null; guardar(); location.hash='#/descubrir'; route(); },

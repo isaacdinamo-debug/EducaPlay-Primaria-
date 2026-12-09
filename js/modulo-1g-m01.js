@@ -57,7 +57,7 @@ MODS.tesoros = {
       historia:'Kapi descubre otros nidos con pichones y le deja mensajes a Tatarendy para que traiga la cantidad justa, pero los mensajes se mezclaron y necesita ayuda para identificar los que representan la misma cantidad.',
       consigna:'Observá los mensajes y seleccioná los que representan la misma cantidad.',
       enPantalla:'Elegí las tarjetas que tienen la misma cantidad.',
-      queHace:'Resuelve dos mazos de tarjetas, uno para el 6 (cinco tarjetas) y otro para el 7 (cuatro), con frutos, puntos (sueltos o de dado) y números escritos. En el del 6 hay dos tarjetas que no corresponden: cinco frutos y el 6 escrito seis veces en tres filas (6 6 / 6 6 / 6 6); en el del 7, un 7 escrito en espejo.',
+      queHace:'Resuelve dos mazos de tarjetas, uno para el 6 (cuatro tarjetas) y otro para el 7 (cuatro), con frutos, puntos (sueltos o de dado) y números escritos. En el del 6 hay una tarjeta que no corresponde: cinco frutos; en el del 7, un 7 escrito en espejo.',
       termina:'Cuando resuelve el mazo del 6 y después el del 7.',
       relacion:'Retoma el conteo de la actividad 2. Lo que se construye acá se sistematiza en la actividad 4.',
       confrontacion:[

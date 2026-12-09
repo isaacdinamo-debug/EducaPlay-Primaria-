@@ -4,7 +4,7 @@
    dinámico o todavía no producido. Nunca se llama a Higgsfield desde la web. */
 const VOZ = { lista:[], actual:null, ultimo:null, preparada:false, turno:0, voces:[] };
 const GUIA_MODULO = {guaca:'guacamayo', yaca:'ita', kapi:'kapi'};
-const NOMBRES_VOZ = {kapi:'Kapi', guacamayo:'Tatarendy', ita:'Itá', garza:'Yrupe', yarara:'Mbyja', caraya:'Yvytu', tortuga:'Yvy', yabiru:'Ñasaindy', arandu:'Arandu', yvoty:'Yvoty', jasy:'Jasy', htortuga:'La tortuga', hyabiru:'El yabirú'};
+const NOMBRES_VOZ = {kapi:'Kapi', guacamayo:'Tatarendy', ita:'Itá', garza:'Yrupe', yarara:'Mbyja', caraya:'Yvytu', tortuga:'Yvy', yabiru:'Ñasaindy', arandu:'Arandu', yvoty:'Yvoty', jasy:'Jasy', htortuga:'La tortuga', hyabiru:'La jabirú'};
 const FESTEJOS_VOZ = {
   kapi:'¡Lo logramos! Gracias por explorar conmigo.',
   guacamayo:'¡Qué alegría! Seguimos descubriendo juntos.',
@@ -171,7 +171,7 @@ function precargarSiguientes(a,b){
   else if(a==='inicio'){ k('¿Quién sos hoy? Elegí un compañero para explorar. Podés cambiarlo después.'); k('Elegí tu grado para conocer las aventuras del Iberá.'); }
   else if(a==='descubrir' && !b){
     k('Elegí tu grado para conocer las aventuras del Iberá.');
-    Object.keys(typeof WORLDS!=='undefined'?WORLDS:{}).forEach(i=>{ const w=WORLDS[i]; if(w && w.ready && +i===1) k(w.mission+' Tocá un lugar del mapa para conocer su aventura.', w.avatar==='guacamayo'?'guacamayo':'kapi'); });
+    Object.keys(typeof WORLDS!=='undefined'?WORLDS:{}).forEach(i=>{ const w=WORLDS[i]; if(w && w.ready && (+i===1||+i===2)) k(w.mission+' Tocá un lugar del mapa para conocer su aventura.', w.avatar==='guacamayo'?'guacamayo':'kapi'); });
   }
 }
 function orientarVoz(parts){
@@ -182,7 +182,7 @@ function orientarVoz(parts){
   else if(a==='descubrir' && (!b || !state.me)) texto=state.me?'Elegí tu grado para conocer las aventuras del Iberá.':'¿Quién sos hoy? Elegí un compañero para explorar. Podés cambiarlo después.';
   else if(a==='descubrir' && !c){
     const w=WORLDS[+b];
-    if(w && w.ready){ personaje=w.avatar==='guacamayo'?'guacamayo':'kapi';texto=+b===1 ? w.mission+' Tocá un lugar del mapa para conocer su aventura.' : 'Este grado tiene cinco aventuras del Iberá. Tocá una para conocerla.'; }
+    if(w && w.ready){ personaje=w.avatar==='guacamayo'?'guacamayo':'kapi';texto=(+b===1||+b===2) ? w.mission+' Tocá un lugar del mapa para conocer su aventura.' : 'Este grado tiene cinco aventuras del Iberá. Tocá una para conocerla.'; }   // 9/12: 2.º también tiene su mapa
     else texto='Este mundo se está preparando. Podés elegir otro mundo.';
   }
   else if(a==='acompanar' && b==='habitar'){ texto=HABITAR_INTRO+' Elegí un tema y tocá una situación o un juego.'; }

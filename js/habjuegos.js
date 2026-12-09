@@ -38,7 +38,7 @@ const HJ_TRUCO_IMG = {carpincho:'truco-kapi', yabiru:'truco-yabiru', yacare:'tru
 const trucoImg = id => `<picture class="hj-truco-ico"><source type="image/avif" srcset="arte/habitar/${HJ_TRUCO_IMG[id]}.avif"><img src="arte/habitar/${HJ_TRUCO_IMG[id]}.webp" alt="" width="160" height="160" draggable="false"></picture>`;
 const HJ_TRUCOS = [
   {id:'carpincho',ic:'respirar',n:'Respirar como el carpincho en el agua',l:'Inflo la barriga como un globo… y suelto despacito. Otra vez. ¡Ya estoy mejor!',anim:'respira',c:'Inflá la barriga como un globo… y soltá despacito.'},
-  {id:'yabiru',ic:'estirar',n:'Estirarse alto como el yabirú',l:'Me estiro bien alto… y bajo despacio. ¡Qué bien se siente!',anim:'estira',c:'Estirate bien alto… y bajá despacio.'},
+  {id:'yabiru',ic:'estirar',n:'Estirarse alto como la jabirú',l:'Me estiro bien alto… y bajo despacio. ¡Qué bien se siente!',anim:'estira',c:'Estirate bien alto… y bajá despacio.'},
   {id:'yacare',ic:'quieto',n:'Quedarse quieto como el yacaré',l:'Me quedo quietito y cuento hasta cinco: uno, dos, tres, cuatro, cinco.',anim:'quieto',c:'Quedate quietito y contá hasta cinco.'}
 ];
 function hjIniciar(juego, hablar=false){

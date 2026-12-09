@@ -106,7 +106,7 @@ function solapa(k, d, mid, q){
         ${dlx([['¿Qué hace el niño?',a.hace],['¿Qué puede empezar a comprender, construir o hacer?',a.comprende],['Referencia curricular',a.curricular.join('<br>')]])}</div>`).join('')}</div></section>`;
     case 'inicio': { const I=G.inicio, ec=d.card; return `
       <section class="fsec"><h2>Actividad inicial</h2>
-        <p>Es un momento breve, <b>sin pantalla</b>, antes de entrar al módulo. Sirve para que los chicos entren en la historia y pongan en juego el conteo con objetos. Tenés dos maneras de hacerlo: elegí la que mejor le quede a tu grupo.</p>
+        <p>Es un momento breve, <b>sin pantalla</b>, antes de entrar al módulo. Sirve para que los chicos entren en la historia y ${I.intro||'pongan en juego '+(I.pone||'el conteo con objetos')}. Tenés dos maneras de hacerlo: elegí la que mejor le quede a tu grupo.</p>
         ${dlx([['Para qué sirve',I.relacion],['Organización en el aula',I.variante],['Mediación docente',I.mediacion]])}</section>
       <section class="fsec"><h2>Elegí cómo empezar</h2>
         <div class="twocol opciones-inicio">
@@ -144,7 +144,7 @@ function solapa(k, d, mid, q){
         <h3>Señales para ajustar el ritmo</h3><table class="vtable"><tbody><tr><th scope="row">Acelerar</th><td>${D.acelerar}</td></tr><tr><th scope="row">Pausar o repetir</th><td>${D.pausar}</td></tr></tbody></table></section>`; }
     case 'desconectada': { const X=G.desconectada; return `
       <section class="fsec"><h2>Actividad desconectada</h2><p>Una propuesta sin pantalla que no involucra el módulo. Se usa como complemento, en subgrupos que rotan, o como reemplazo cuando el módulo no se puede usar.</p>
-        ${dlx([['Uso en esta guía',X.uso],['Tipo de actividad',X.tipo]])}
+        ${X.nombre?`<h3>${X.nombre}</h3>`:''}${dlx([['Uso en esta guía',X.uso],['Tipo de actividad',X.tipo],['Organización',X.agrupamiento]])}
         <h3>Consignas de trabajo</h3>${X.consignas.map((c,i)=>`<p class="decir"><b>Consigna ${i+1}.</b> ${c}</p>`).join('')}
         <h3>Propuesta de actividad</h3><p>${X.propuesta}</p></section>
       <section class="fsec"><h2>Qué hace y dice la maestra</h2><table class="vtable"><tbody>${X.maestra.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>
@@ -156,17 +156,20 @@ function solapa(k, d, mid, q){
         <h3>Puesta en común entre subgrupos</h3>${li(C.subgrupos)}
         <h3>Forma de registrar lo aprendido</h3><p>${C.registro}</p></section>
       <section class="fsec" id="s-cuaderno"><h2>Opciones para el cuaderno</h2>${dlx([['Qué queda registrado',Q.consigna],['Momento de la secuencia',Q.momento],['Formato de registro',Q.formato]])}
+        ${Q.animarse?`<h3>Ahora, ¿se animan a dibujar y describir…?</h3>${li(Q.animarse)}`:''}
         <h3>Mensaje para la familia</h3><div class="consigna">${Q.titulo}<br><span class="frase-casa">${Q.frase}</span></div></section>`; }
     case 'materiales': { const M=G.materiales, P=d.imprimibles; return `
       ${P?`<section class="fsec" id="s-imprimibles"><h2>Para imprimir</h2>
+        ${P.items?`<p>${P.desc||P.texto}</p>
+        <div class="imprimibles">${P.items.map(x=>Array.isArray(x)?{img:x[0],t:x[1],d:x[2],num:x[3]}:x).map(x=>`<figure>${x.img?`<img src="${x.img}" alt="">`:`<span class="imp-num">${x.num||''}</span>`}<figcaption><b>${x.t}</b>${x.d}</figcaption></figure>`).join('')}</div>`:`
         <p>Tarjetas con los pichones de Tatarendy y los frutos de pindó, para la actividad de inicio y la actividad sin pantalla. Las cantidades van de 5 a 20. Los frutos se pueden reemplazar por tapitas, semillas o bodoquitos de papel.</p>
         <div class="imprimibles">
           <figure><img src="materiales/img/pichon.webp" alt=""><figcaption><b>Pichones de Tatarendy</b>16 tarjetas, de 5 a 20 pichones</figcaption></figure>
           <figure><img src="materiales/img/fruto.webp" alt=""><figcaption><b>Frutos de pindó</b>16 tarjetas, de 5 a 20 frutos</figcaption></figure>
           <figure><span class="imp-num">12</span><figcaption><b>Mensajes con números</b>16 tarjetas, del 5 al 20</figcaption></figure>
           <figure><img src="materiales/img/fruto.webp" alt=""><figcaption><b>Frutos para recortar</b>48 fichas sueltas</figcaption></figure>
-        </div>
-        <div class="fila no-print"><a class="btn btn-zona" href="${P.pdf}" target="_blank" rel="noopener">${ico('descargar')}Abrir el PDF para imprimir</a><a class="btn" href="${P.html}">${ico('imprimir')}Ver las tarjetas</a></div></section>`:''}
+        </div>`}
+        <div class="fila no-print"><a class="btn btn-zona" href="${P.pdf}" target="_blank" rel="noopener">${ico('descargar')}Abrir el PDF para imprimir</a><a class="btn" href="${P.html}">${ico('imprimir')}${P.ver||'Ver las tarjetas'}</a></div></section>`:''}
       <section class="fsec"><h2>Materiales y recursos</h2><div class="twocol"><div><h3>Recursos digitales</h3>${li(M.digitales)}</div><div><h3>Recursos analógicos</h3>${li(M.analogicos)}</div></div>
         <h3>Preparación previa</h3>${li(M.preparacion)}</section>
       <section class="fsec"><h2>Referencias bibliográficas</h2><ul>${M.bibliografia.map(b=>`<li>${b.ref} <span class="chip dato">${b.estado}</span></li>`).join('')}</ul></section>`; }
@@ -175,7 +178,7 @@ function solapa(k, d, mid, q){
 }
 /* tanda 2 · R19: el banner del módulo (fondo del estero, Kapi saluda y Tatarendy posada, los dos en la arena),
    para que el docente reconozca la aventura de un vistazo. AVIF con WebP de respaldo. */
-const BANNERS = {'1g-01':'arte/guias/1g01-banner'};
+const BANNERS = {'1g-01':'arte/guias/1g01-banner','2g-02':'arte/guias/2g02-banner'};
 /* D-09: la guía lleva el banner (y entonces no la insignia); el visor no lleva banner: el juego empieza arriba. */
 function bannerModulo(id){ const b=BANNERS[id]; if(!b) return '';
   return `<picture class="banner-mod"><source type="image/avif" srcset="${b}.avif"><img src="${b}.webp" alt="" width="1200" height="400" loading="lazy" decoding="async"></picture>`; }
@@ -211,9 +214,10 @@ function vTarjetaDocentes(m, d){
   return `${topnav('acompanar')}<main class="amain" id="main" tabindex="-1">${membrete('Estar cerca · idea para hacer en casa')}${crumbs([['Acompañar','#/acompanar'],['Estar cerca','#/acompanar/estar-cerca'],[d.title,null]])}
    <article class="tarj">
     <div class="rel"><span class="rel-ico" aria-hidden="true">${glifo(d.icon)}</span><span>Idea para estar cerca, a partir de <b>${d.title}</b> (módulo ${d.numero})</span>${chipArea(d.area,d.grade)}${jugado?`<span class="chip jugado">${ico('tilde')}Ya lo jugó</span>`:''}</div>
-    ${c.idea?`<p class="tarj-idea">${c.idea}</p>`:''}
+    ${c.opciones?`<div class="tarj-idea">${c.opciones.map((o,i)=>`<p><b>Opción ${i+1}.</b> ${o}</p>`).join('')}</div>`:c.idea?`<p class="tarj-idea">${c.idea}</p>`:''}
     <h1 class="consigna">${c.consigna}</h1>
     <div class="facts"><div class="fact">${ico('reloj')}<div><b>Tiempo aproximado</b>${c.tiempo}</div></div><div class="fact">${ico('personas')}<div><b>Con quién</b>${c.con}</div></div><div class="fact">${ico('materiales')}<div><b>Materiales</b>${c.materiales}</div></div></div>
+    ${c.ideas?`<section><h2>Para buscar juntos</h2><p class="ayuda">Elijan una o varias.</p>${li(c.ideas)}</section>`:''}
     <section><h2>Algunas preguntas para conversar</h2><ul class="qs">${c.preguntas.map(p=>`<li>${ico('chat')}<span>“${p}”</span></li>`).join('')}</ul></section>
     <section class="forwho"><h2>Para quien acompaña</h2><p>${c.orientacion}</p></section>
     <div class="mas">

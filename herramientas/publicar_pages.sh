@@ -38,6 +38,8 @@ git ls-tree -r -z HEAD -- "${INCLUIR[@]}" | git update-index -z --index-info
 for x in "${EXCLUIR[@]}"; do git rm -r -q --cached --ignore-unmatch -- "$x"; done
 # .nojekyll: que Pages sirva los archivos tal cual, sin procesarlos con Jekyll.
 printf '' | git hash-object -w --stdin | xargs -I{} git update-index --add --cacheinfo 100644,{},.nojekyll
+# 9/12: sólo los módulos de [modulos-publicados]; los demás juegos y sus recursos no se suben.
+python3 herramientas/arbol_publicado.py
 ARBOL="$(git write-tree)"
 unset GIT_INDEX_FILE
 

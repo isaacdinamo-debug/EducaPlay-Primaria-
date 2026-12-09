@@ -21,21 +21,23 @@ const WORLDS = {
       palette:{sky:'#fbf3df',sun:'#efbb3f',hill1:'#c9d8a8',hill2:'#a9c187',monte:'#84ad63',water:'#8fc4c4',waterLuz:'#cbe6e2',sand:'#e6d3ae'},
       nodes:[
         {id:'n1',guia:'guacamayo',mod:'tesoros',mddi:'1g-01',x:207,y:511,zone:'Tesoros en el Iberá',icon:'guacamayo',requires:[]},
-        {id:'n2',soon:true,x:167,y:169,zone:'El estero',icon:'hoja',title:'Módulo 2',blurb:'Esta aventura está en proceso.',requires:['tesoros']},   // cambios 2/12 (1): sólo el módulo 1 se abre
+        {id:'n2',guia:'yvoty',mod:'pistas',mddi:'1g-02',x:167,y:169,labx:70,zone:'Una pista, una aventura',icon:'hoja',requires:[]},   // 9/12: módulo 2 de los docentes (04/12)
         {id:'n3',soon:true,x:503,y:307,zone:'La laguna',icon:'yacare',title:'Módulo 3',blurb:'Esta aventura está en proceso.',requires:[]},
         {id:'n4',soon:true,x:741,y:210,zone:'La comunidad',icon:'casa',title:'Módulo 4',blurb:'Esta aventura está en proceso.',requires:[]},
         {id:'n5',soon:true,x:798,y:528,zone:'Los senderos',icon:'brote',title:'Módulo 5',blurb:'Esta aventura está en proceso.',requires:[]}
       ],
       edges:[['n1','n2'],['n2','n3'],['n3','n4'],['n4','n5']] },
-  2:{ id:'aguara', ready:true, name:'Kapi y el mensaje oculto', place:'Costa del Paraná', layout:'rio', avatar:'guacamayo', rizos:[[150,585],[380,620],[560,560],[300,545]],
-      mission:'Tatarendy necesita llevar una carta hasta la feria. Hay dos caminos para llegar: ¡podés elegir por dónde ir!',
+  /* 2.º grado (docentes, 04/12 y 08/12): el universo de «Kapi y el mensaje del viento» (antes «Kapi y el mensaje oculto»),
+     con el mismo mapa y la misma forma de jugar que 1.º. Están abiertos «El tronco» (2G-M01) y «El ibapoy» (2G-M02). */
+  2:{ id:'aguara', ready:true, name:'Kapi y el mensaje del viento', place:'Esteros del Iberá', layout:'rio', avatar:'kapi', rizos:[[150,585],[380,620],[560,560],[300,545]],
+      mission:'El viento se llevó el mensaje de Ñasaindy y lo rompió en pedazos. Ayudá a Kapi a encontrarlos: en cada aventura aparece uno.',
       palette:{sky:'#fbf3df',sun:'#f0b36b',hill1:'#c9d8a8',hill2:'#a9c187',monte:'#84ad63',water:'#8fc4c4',waterLuz:'#cbe6e2',sand:'#e6d3ae'},
       nodes:[
-        {id:'m1',mod:'puerto',x:114,y:350,zone:'El puerto',icon:'lancha',requires:[]},
-        {id:'m2',mod:'carta',x:273,y:232,zone:'El correo',icon:'carta',requires:['puerto']},
-        {id:'m3',mod:'peces',x:409,y:350,zone:'El río',icon:'pez',requires:['puerto']},
-        {id:'m4',mod:'feria',x:859,y:105,zone:'La feria',icon:'feria',requires:['carta','peces']},
-        {id:'m5',soon:true,x:938,y:418,zone:'La isla',icon:'isla',title:'Cuentos de la orilla',blurb:'Un camino que se está construyendo.',requires:['feria']}
+        {id:'m1',mod:'tronco',mddi:'2g-01',x:114,y:350,labx:24,zone:'El tronco',icon:'carta',requires:[]},
+        {id:'m2',mod:'alturas',mddi:'2g-02',x:273,y:232,zone:'El ibapoy',icon:'hoja',requires:[]},
+        {id:'m3',soon:true,x:409,y:350,zone:'El río',icon:'pez',title:'Módulo 3',blurb:'Esta aventura está en proceso.',requires:[]},
+        {id:'m4',soon:true,x:859,y:105,zone:'La feria',icon:'feria',title:'Módulo 4',blurb:'Esta aventura está en proceso.',requires:[]},
+        {id:'m5',soon:true,x:938,y:418,zone:'La isla',icon:'isla',title:'Módulo 5',blurb:'Esta aventura está en proceso.',requires:[]}
       ],
       edges:[['m1','m2'],['m1','m3'],['m2','m4'],['m3','m4'],['m4','m5']],
       scenery:[
@@ -103,13 +105,13 @@ const VERB_FAMILIES = [
   {id:'explorar', name:'EXPLORAR', verbs:['observar','explorar','descubrir','experimentar']},
   {id:'pensar', name:'PENSAR', verbs:['comparar','relacionar','anticipar','clasificar','inferir','resolver','registrar','ubicarse']},
   {id:'crear', name:'CREAR', verbs:['imaginar','diseñar','construir','transformar','producir']},
-  {id:'comunicar', name:'COMUNICAR', verbs:['contar','explicar','preguntar','argumentar','representar']},
+  {id:'comunicar', name:'COMUNICAR', verbs:['contar','describir','explicar','preguntar','argumentar','representar']},
   {id:'interactuar', name:'INTERACTUAR', verbs:['escuchar','compartir','acordar','colaborar','participar','cuidar']},
   {id:'usar', name:'USAR CONOCIMIENTOS', verbs:['contar','medir','localizar','identificar','reconocer','seleccionar']}
 ];
 // Verbos nuevos propuestos (no están aún en el documento base; ver informe de arquitectura):
 // REGISTRAR y UBICARSE se sumaron a PENSAR, CUIDAR se sumó a INTERACTUAR — marcados como propuesta.
-const VERB_NEW = ['registrar','ubicarse','cuidar'];
+const VERB_NEW = ['registrar','ubicarse','cuidar','describir'];
 const familyOfVerb = v => VERB_FAMILIES.find(f=>f.verbs.includes(v));
 
 /* ---------- Conocer Educaplay Primaria (Acompañar) ---------- texto base del documento, con una corrección de tipeo evidente ---------- */

@@ -230,10 +230,13 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
 
 /* ===== Pie: narrador ===== */
 /* T-5 · el subtítulo es un globo sobre la escena (abajo al centro) y sólo aparece mientras alguien habla */
-footer{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:900px;background:rgba(255,251,242,.93);border:3px solid var(--arena);border-radius:20px;box-shadow:0 4px 0 rgba(107,78,55,.25);display:flex;align-items:center;justify-content:center;padding:6px 22px;z-index:30;pointer-events:none}
-footer:has(#sub:empty){display:none}
+/* 08/12 (docentes): el subtítulo va en una franja propia, abajo de todo y afuera de la escena (como en los otros módulos):
+   no tapa a los personajes ni a los objetos. La escena y los botones de abajo quedan arriba de la franja. */
+footer{position:fixed;left:0;right:0;bottom:0;height:var(--franja,84px);z-index:45;pointer-events:none;
+  background:#FFFBF2;border-top:3px solid var(--arena);box-shadow:0 -3px 0 rgba(107,78,55,.12);
+  display:flex;align-items:center;justify-content:center;padding:0 max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
 /* Fase A · G-3: en el modo chico los subtítulos arrancan apagados; quien habla rebota un poco y le sale una ondita */
-html.sin-subs footer{display:none!important}
+html.sin-subs #sub{visibility:hidden}
 html.sin-subs .pj.habla::before{content:"";position:absolute;left:50%;top:-38px;width:46px;height:30px;translate:-50% 0;z-index:2;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 30'%3E%3Cpath d='M9 22q5-7 0-14M19 26q9-11 0-22M29 22q5-7 0-14' fill='none' stroke='%23513322' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
   animation:ondita .9s ease-in-out infinite}
@@ -245,7 +248,7 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 #quien{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--laguna);min-width:0}
 #quien .mini{width:46px;height:46px;border-radius:50%;background-color:#fff;border:3px solid var(--arena);overflow:hidden;display:grid;place-items:center}
 #quien:empty{display:none}
-#sub{font-weight:400;font-size:24px;line-height:1.4;color:#2B2B2B;text-align:center}
+#sub{font-weight:400;font-size:24px;line-height:1.3;color:#2B2B2B;text-align:center;text-wrap:balance;margin:0}
 #sub b{font-weight:700}
 #ayuda{flex:none}
 
@@ -336,7 +339,10 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 #stage.pausado #escena *,#stage.pausado #escena{animation-play-state:paused!important}
 /* ===== Fase A · G-2 / G-5: botonera «semilla» (MAQUETA_BOTONERA.html), fuera del escenario ===== */
 :root{--boton:64px;--ibera-accion:92px;--rebote:cubic-bezier(.34,1.56,.64,1);--contorno:#513322;--crema:#FFFBF2}
+/* 9/12: parado, la botonera queda arriba de la franja de subtítulos; acostado (poca altura), los botones de las esquinas
+   se apoyan sobre la franja y el texto del subtítulo usa el centro libre (acomodarSub) */
 #controles{position:fixed;inset:0;z-index:50;pointer-events:none;font-family:"Andika Edu",system-ui,sans-serif}
+html.retrato #controles{bottom:var(--franja,0px)}
 #controles>*,#acciones>*{pointer-events:auto}
 #controles>.b,#controles>#huellas{position:absolute}
 .c-pausa{left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top))}
@@ -563,7 +569,7 @@ html[data-tipo][data-tipo].barra-encima:not(.retrato) .consigna{font-size:30px;m
 @font-face{font-family:"Playpen";font-weight:400 600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(../fuentes/playpen-sans-500.woff2) format("woff2"),url(recursos-1g-m01/fuentes/playpen-sans-500.woff2) format("woff2")}
 @font-face{font-family:"Playpen";font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(../fuentes/playpen-sans-700.woff2) format("woff2"),url(recursos-1g-m01/fuentes/playpen-sans-700.woff2) format("woff2")}
 html[data-tipo][data-tipo] .consigna{font-size:34px;line-height:1.25;gap:14px;padding:10px 26px 10px 12px;max-width:1060px}
-html[data-tipo][data-tipo].retrato .consigna{font-size:46px;max-width:640px;top:150px;padding:12px 24px 12px 12px;text-wrap:balance}
+html[data-tipo][data-tipo].retrato .consigna{font-size:var(--cons-ret,46px);max-width:640px;top:max(150px, calc(var(--bajo) + 10px));padding:12px 24px 12px 12px;text-wrap:balance}
 html[data-tipo][data-tipo] .consigna>span{text-wrap:balance}
 html[data-tipo][data-tipo] .parl-int{flex:none;display:grid;place-items:center;width:58px;height:58px;padding:0;border-radius:50%;cursor:pointer}
 html[data-tipo][data-tipo].retrato .parl-int{width:70px;height:70px}
@@ -573,12 +579,11 @@ html[data-tipo][data-tipo].retrato .b .etq{font-size:17px}
 html[data-tipo][data-tipo] .b.grande .etq{font-size:18px}
 html[data-tipo][data-tipo].retrato .titulo-act{font-size:52px;top:150px}
 html[data-tipo][data-tipo] #sub{font-size:max(26px,calc(18px / var(--s,1)))}
-html[data-tipo][data-tipo]:not(.retrato) .serie{top:150px!important}
+html[data-tipo][data-tipo]:not(.retrato) .serie{top:max(150px, var(--bajo,0px))!important}   /* 9/12: con la franja, debajo de los nombres de PAUSAR y SONIDO */
 html[data-tipo][data-tipo].retrato .fin{padding-top:200px!important}
 html[data-tipo][data-tipo].retrato .fin h2{font-size:50px!important;white-space:normal;text-align:center}
 html[data-tipo][data-tipo].retrato #sub{font-size:max(34px,calc(18px / var(--s,1)))}
 /* D-04: el pie se apoya arriba de los botones de abajo (lo calcula acomodarPieYHuellas) */
-html[data-tipo] footer{bottom:var(--pie,10px)}
 html[data-tipo] .consigna,html[data-tipo] #sub,html[data-tipo] .fin p{font-family:"Playpen",sans-serif;font-weight:500}
 html[data-tipo] .consigna{color:#2B2A26;border:0;border-radius:4px;padding-left:52px!important;
   background:linear-gradient(90deg,transparent 0 40px,#E36A5A 40px 43px,transparent 43px),#FFFDF6;
@@ -595,7 +600,7 @@ html[data-tipo] .num{font-family:"Andika Edu",sans-serif;font-weight:700;font-si
 html[data-tipo] .num:nth-child(odd){rotate:-2deg} html[data-tipo] .num:nth-child(even){rotate:1.5deg}
 html[data-tipo] .num.sel{background:#2F5D50;color:#F5EEDC}
 html[data-tipo] .num.cuenta{background:#F6D27A;color:#2B2A26}
-html[data-tipo] footer{border:0;border-radius:4px;background:#FFFDF6;box-shadow:0 6px 12px -4px #6b4e3766}
+html[data-tipo] footer{background:#FFFDF6}
 
 /* D-06 (auditoría 12/2026): todo lo que se toca en la escena se alcanza con Tab (o un pulsador) y se activa con Enter
    o Espacio; el foco se ve con el color del sitio */
@@ -615,12 +620,12 @@ html[data-tipo] footer{border:0;border-radius:4px;background:#FFFDF6;box-shadow:
 <!-- BOTONES-SEMILLA --><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="semilla" viewBox="0 0 383 443"><g transform="translate(-152 -92)"><path fill="var(--contorno,#4a2c1a)" d="M342 98c27 1 53 22 72 40 88 84 168 223 68 330a186 186 0 0 1-260 15c-122-105-48-250 47-341 20-19 45-42 73-44"/><path fill="var(--semilla,#e9d796)" d="M338 108c23-1 47 17 63 32 84 76 169 212 77 316q-51 59-128 63-54 2-100-28c-98-61-102-170-41-260 27-39 81-112 129-123"/></g></symbol><symbol id="i-pausa" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-152 -92)"><path  d="M291 234q15 0 26 8 13 10 16 26l1 115c1 28-8 47-39 51q-15 1-27-8-13-8-15-24c-3-38-1-77-2-116 0-29 9-47 40-52m96 0c18 0 40 12 43 31q3 37 1 72l-1 62c-1 23-16 32-37 35-19 1-41-11-43-32-3-34 0-71-1-106-1-32 2-55 38-62"/></g></symbol><symbol id="i-oir" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-613 -92)"><path  d="M793 250q6 0 11 2 6 3 7 9v111c0 8 2 31-3 37q-3 5-10 6c-9 0-47-33-57-41-11-7-40 4-51-7-10-9-5-35-6-47-1-7 0-18 5-22 11-9 35-5 49-5 18-12 36-32 55-43m103 0c12 1 25 21 31 31 15 26 20 57 12 85-5 19-22 48-39 58q-7 1-11-5c-3-10 13-22 19-31 23-34 20-72-2-106-6-8-19-16-17-26q2-4 7-6"/><path  d="M869 273q15 0 21 15c12 20 18 46 11 69-4 14-14 34-27 42q-6 0-10-3-2-3-1-7c11-22 19-21 23-47 4-33-24-51-23-63z"/><path  d="M841 294c27 0 40 62 4 83-26-1 2-24 4-38 4-21-25-31-8-45"/></g></symbol><symbol id="i-listo" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-1066 -92)"><path  d="M1341 248c19 0 33 20 22 34-10 13-26 26-37 38l-80 80c-23 23-37 4-53-14l-23-24c-6-7-16-16-21-23-11-16 2-35 20-34q7 0 13 4c8 5 35 36 43 44l70-68c12-10 32-33 46-37"/></g></symbol><symbol id="i-adelante" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-1517 -92)"><path  d="M1721 238c13 1 18 5 26 14l58 55c22 19 24 33 1 54l-67 63c-15 13-38 0-37-19 1-14 20-28 30-37l8-9h-90c-10 0-34 1-43-1q-8 0-13-6-8-6-8-15-1-11 6-19c11-12 43-8 59-8h91c-11-13-27-24-36-37-10-16-2-30 15-35"/></g></symbol><symbol id="i-atras" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-152 -574)"><path  d="M325 715h5c12-1 27 9 26 21-1 17-30 40-42 52h91c16 1 45-4 56 10 9 12 5 30-10 36-14 5-128-2-134 2l2 2c12 11 37 30 36 48-2 18-23 26-36 13l-69-66q-15-12-13-31c0-2 6-11 8-12 20-17 59-64 80-75"/></g></symbol><symbol id="i-otra-vez" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-1067 -574)"><path  d="M1250 717c37-4 77 14 98 44q26 35 19 77c-15 93-143 118-197 40-6-11 7-20 12-15 11 9 18 21 30 28 41 25 97 14 123-28q18-28 11-61c-11-47-60-72-103-63-5 1-13-3-14-9 2-10 13-12 21-13"/><path  d="M1172 740c9-1 33-2 39 1 7 6 5 21 5 30 0 8 1 24-9 27-13-3-10-16-10-26a69 69 0 0 0-22 41c-1 9 0 18-9 22-23 0-7-45 0-55 6-9 9-13 17-21q-11 2-20-4c-9-8-1-15 9-15"/></g></symbol><symbol id="i-casa" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-1519 -574)"><path  d="M1707 691q7 0 13 4l35 32 50 46c6 6 49 37 19 43-8 2-17-7-23-12q1 55-1 110l-66 1v-40h-20l-28 1v39h-67V804l-11 9q-5 4-11 3t-9-6q-2-5-1-8c3-8 100-97 114-107z"/></g></symbol><symbol id="i-musica" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-613 -1053)"><path  d="M889 1182h3l1 17v130c1 42-69 51-82 19q-4-8 0-17c11-25 46-29 69-19l1-82-67 14-39 9-1 7v93q3 24-19 35c-19 10-58 10-64-16-4-16 11-30 26-35q23-8 45 2l-1-129z"/></g></symbol><symbol id="i-subtitulos" viewBox="0 0 383 443"><use href="#semilla"/><g fill="var(--t,#4a2c1a)" transform="translate(-1068 -1053)"><path  d="M1244 1188h2l25 1c73 5 147 71 84 140 5 11 24 39 23 46-8 10-54-21-65-20q-16 5-33 7c-39 6-80-1-112-26-34-25-45-70-17-104 23-28 58-40 93-44"/><path fill="var(--semilla,#e9d796)" d="M1254 1196c34 1 68 9 93 33 36 34 27 67-3 99l22 38-51-20-19 5q-14 4-29 4c-49 3-119-19-124-76-1-15 7-34 18-45 25-27 58-36 93-38"/></g></symbol><symbol id="i-pata" viewBox="1518 1142 385 313"><path  d="M1703 1271c39-3 78 30 98 61 15 24 17 60-11 76-26 15-45-1-68-7h-1c-24-2-29 7-52 12-10 2-28 1-37-6-58-49 22-127 71-136m55-102c34 7 32 82-7 88-38-6-31-78 7-88m-93 1c37-3 53 70 17 85-37 6-52-67-17-85m-72 60c39-3 59 56 26 75-36 7-59-55-26-75m233-1c33 0 31 69-13 76-39-6-24-68 10-75z"/></symbol></svg><!-- /BOTONES-SEMILLA -->
 <div id="wrap"><div id="stage">
   <main id="escena"></main>
-  <footer>
-    <p id="sub" aria-live="polite"></p>
-  </footer>
   <div id="velo"></div>
   <div id="toast" role="status" aria-live="polite"></div>
 </div></div>
+<footer>
+  <p id="sub" aria-live="polite"></p>
+</footer>
 <!-- Fase A · G-2: la botonera vive afuera del escenario que se achica, en una capa con medidas reales
      (64 px los de sistema y 92 px los de acción) que la cámara no mueve. Tres botones redondos, sin texto. -->
 <div id="controles">
@@ -852,7 +857,11 @@ function ajustar(){
   /* 2/12 (celulares chicos, 375×667 y 360×640): en vertical la botonera (de tamaño fijo en px) tiene su franja arriba y
      abajo; el escenario nunca se mete debajo de ella (antes PAUSAR y SONIDO tapaban la consigna y AYUDA a Kapi). En los
      celulares altos ya sobraba ese lugar y nada cambia. */
-  const BA = ret ? 52 : 0, BB = ret ? 84 : 0, hUtil = h - BA - BB;   // abajo, más: el botón de acción (92 px) y su nombre
+  const FR = Math.round(ret ? Math.min(120, Math.max(h<700 ? 60 : 76, h*.1)) : Math.min(96, Math.max(58, h*.12)));   // 08/12 (docentes): franja del subtítulo
+  document.documentElement.style.setProperty('--franja', FR+'px');
+  document.documentElement.style.setProperty('--cons-ret', ret && h<700 ? '40px' : '46px');   // 9/12: celulares chicos parados
+  const sb=$('#sub'); if(sb) sb.style.fontSize = Math.max(18, Math.round(Math.min(FR*.27, ret ? w*.045 : 26)))+'px';   // D-04: al menos 18 px reales
+  const BA = ret ? 52 : 0, BB = (ret ? 84 : 0) + FR, hUtil = h - BA - BB;   // abajo, más: el botón de acción (92 px) y su nombre
   if(ret){ VISTA.H=VH; VISTA.W=Math.round(Math.min(960, Math.max(VW, VH*w/hUtil))); VISTA.RX=Math.round((VISTA.W-VW)/2); }
   else { VISTA.W=1280; VISTA.H=560; VISTA.RX=0; }
   const s = Math.min(w/VISTA.W, hUtil/VISTA.H);
@@ -861,7 +870,7 @@ function ajustar(){
      serie de números baja lo justo para no quedar debajo de PAUSAR y SONIDO */
   const offY=(h-VISTA.H*s)/2+(BA-BB)/2, encima=!ret && offY+44*s < 114;
   document.documentElement.classList.toggle('barra-encima', encima);
-  VISTA.bajo = !ret && h<=500; VISTA.kmin = Math.ceil(112/s + 72);   // Kapi, a la derecha de AYUDA y su nombre
+  VISTA.bajo = !ret && h<=500; VISTA.kmin = Math.ceil(Math.max(0, 112 - (w-VISTA.W*s)/2)/s + 72);   // Kapi, a la derecha de AYUDA y su nombre (9/12: descontando el margen del costado)
   st.style.setProperty('--barra', Math.ceil(196/s)+'px'); st.style.setProperty('--bajo', Math.ceil((114-offY)/s)+'px');
   /* parado y chico: la hoja de P4 baja hasta debajo de la botonera y se achica lo mismo, así su borde de abajo no le llega a Kapi */
   const bajo=Math.ceil((114-offY)/s); st.style.setProperty('--hoja', ret && bajo>112 ? ((870-bajo)/(870-112)).toFixed(3) : '1'); st.style.transformOrigin='50% 50%'; st.style.width=VISTA.W+'px'; st.style.height=VISTA.H+'px';
@@ -890,6 +899,8 @@ function acomodarPieYHuellas(){
   }
 }
 addEventListener('load', ()=>requestAnimationFrame(acomodarPieYHuellas));
+/* 9/12: cuando aparece o se va un botón de acción, el texto del subtítulo vuelve a dejarle lugar */
+addEventListener('load', ()=>{ const a=$('#acciones'); if(a && window.MutationObserver) new MutationObserver(()=>requestAnimationFrame(acomodarSub)).observe(a,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']}); });
 addEventListener('resize', ajustar); addEventListener('orientationchange', ()=>setTimeout(ajustar,250));
 
 /* ---------- control de pantalla activa (cancela secuencias viejas) ---------- */
@@ -1032,21 +1043,30 @@ function trozos(quien, texto){
 }
 const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 /* T-5 · si el globo del subtítulo cae sobre un botón visible, sube hasta quedar arriba del botón */
+/* 9/12: el subtítulo tiene su franja (docentes, 08/12). Acostado, AYUDA y el botón de acción se apoyan sobre los
+   costados de la franja: el texto se centra en el espacio libre entre ellos (con sus nombres). */
 function acomodarSub(){
   const f=$('footer'); if(!f) return;
-  // D-04: arranca arriba de la franja de botones de abajo (--pie) y también esquiva la botonera fija con sus nombres
-  const base=parseFloat(getComputedStyle($('#stage')).getPropertyValue('--pie'))||10; f.style.bottom=base+'px';
-  if(!$('#sub').textContent) return;
-  const fr=f.getBoundingClientRect();
-  let sube=0;
-  document.querySelectorAll('#acciones .b, #controles>.b').forEach(b=>{ if(b.style.display==='none' || getComputedStyle(b).display==='none') return; const r=b.getBoundingClientRect(), e=b.querySelector('.etq');
-    const top=Math.min(r.top, e && e.getBoundingClientRect().width ? e.getBoundingClientRect().top : r.top), bot=Math.max(r.bottom, e && e.getBoundingClientRect().width ? e.getBoundingClientRect().bottom : r.bottom);
-    if(r.width && r.right>fr.left && r.left<fr.right && bot>fr.top && top<fr.bottom) sube=Math.max(sube, fr.bottom-top); });
-  if(sube){ const k=fr.height/f.offsetHeight||1; f.style.bottom=(base+sube/k+8)+'px'; }
+  const fr=f.getBoundingClientRect(); let izq=0, der=0;
+  document.querySelectorAll('#acciones .b, #controles>.b').forEach(b=>{ if(b.style.display==='none' || getComputedStyle(b).display==='none') return;
+    const cajas=[b, b.querySelector('.etq')].filter(x=>x && x.getBoundingClientRect().width).map(x=>x.getBoundingClientRect());
+    const L=Math.min(...cajas.map(c=>c.left)), R=Math.max(...cajas.map(c=>c.right)), T=Math.min(...cajas.map(c=>c.top)), B=Math.max(...cajas.map(c=>c.bottom));
+    if(!cajas.length || B<=fr.top+2 || T>=fr.bottom) return;
+    if((L+R)/2 < innerWidth/2) izq=Math.max(izq, R-fr.left+12); else der=Math.max(der, fr.right-L+12); });
+  const m=Math.max(izq, der);   // simétrico: el texto queda centrado en la pantalla
+  f.style.paddingLeft = m ? m+'px' : ''; f.style.paddingRight = m ? m+'px' : '';
+}
+const normSub = x => (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]+/g,' ').trim();
+function yaEnPantalla(t){
+  const q=normSub(t); if(q.length<6) return false;
+  return [...document.querySelectorAll('#escena .consigna, #escena .titulo-act, #escena .portada-t, #escena .fin, #escena .serie')]
+    .some(e=>e.offsetParent!==null && getComputedStyle(e).visibility!=='hidden' && +getComputedStyle(e).opacity>0.05 && normSub(e.textContent).includes(q));
 }
 function subtitulo(quien, texto){
   const s=$('#sub');
   if(!texto){ s.innerHTML=''; return; }
+  if(yaEnPantalla(texto)){ s.innerHTML=''; return; }   // 08/12 (docentes): la consigna ya está escrita: no se repite abajo
+  acomodarSub();
   const pref=prefijo(quien), lineas=envolver(pref+texto);
   setTimeout(acomodarSub,0);
   s.innerHTML=lineas.map((l,i)=> i===0 && pref ? `<b style="color:${quien==='kapi'?'#86532C':'#2F5D50'}">${esc(pref.trim())}</b> ${esc(l.slice(pref.length))}` : esc(l)).join('<br>');
@@ -2317,7 +2337,7 @@ function caraTarjeta(c){
   return `<text x="80" y="140" font-size="124" font-weight="700" text-anchor="middle" fill="#2B2A26" font-family="Andika Edu"${c.espejo?' transform="translate(160 0) scale(-1 1)"':''}>${c.n}</text>`;
 }
 const MAZOS_A3 = [
-  { n:6, ok:[0,2,3], cartas:[{t:'puntos',n:6},{t:'fruta',n:5},{t:'num',n:6},{t:'fruta',n:6},{t:'repetido',n:6}] },   // cambios 3/12 (docentes)
+  { n:6, ok:[0,2,3], cartas:[{t:'puntos',n:6},{t:'fruta',n:5},{t:'num',n:6},{t:'fruta',n:6}] },   // 08/12 (docentes): sale la tarjeta del 6 repetido (6 6 / 6 6 / 6 6)
   { n:7, ok:[1,2,3], cartas:[{t:'num',n:7,espejo:true},{t:'dado',n:7},{t:'fruta',n:7},{t:'num',n:7}] }
 ];
 const GRILLA_A3_V = [[147,330],[343,330],[147,550],[343,550]];   // Fase B: 2×2 al centro del celular parado

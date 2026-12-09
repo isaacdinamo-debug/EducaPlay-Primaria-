@@ -26,7 +26,7 @@ const SIN_MOVIMIENTO = window.matchMedia && window.matchMedia('(prefers-reduced-
    compañero no tenga sus clips (COMPANEROS_VIVOS), se muestra su insignia. */
 const COMPANEROS_VIVOS = ['garza','yarara','caraya','guacamayo','tortuga','yabiru','ita','arandu','yvoty','jasy'];
 /* Los personajes de 1.° grado del universo: viven en cada lugar del mapa. */
-const PERSONAJES_1 = {guacamayo:'Tatarendy, el guacamayo rojo', ita:'Itá, el yacaré', arandu:'Arandu, el yaguareté', yvoty:'Yvoty, el ciervo de los pantanos', jasy:'Jasy, la aguará guazú'};
+const PERSONAJES_1 = {guacamayo:'Tatarendy, la guacamaya roja', ita:'Itá, el yacaré', arandu:'Arandu, el yaguareté', yvoty:'Yvoty, el ciervo de los pantanos', jasy:'Jasy, la aguará guazú'};
 /* Los clips no tienen fondo (WebM con transparencia): el personaje queda
    parado sobre la escena. Safari no reproduce esa transparencia; ahí se
    muestra la figura recortada, quieta. */
@@ -135,7 +135,7 @@ const ico = (n, cls='') => `<svg class="ico ${cls}" viewBox="0 0 64 64" aria-hid
 const LUGARES = ['guacamayo','hoja','yacare','casa','brote','lancha','carta','pez','feria','isla'];
 const HALLAZGOS = ['pluma','huella','flor','cesta','ancla','sello','escama','acordeon'];
 /* Los compañeros llevan el nombre guaraní que ya tienen en el universo de Kapi. */
-const COMPANEROS = [['garza','Yrupe','la garza'],['yarara','Mbyja','la yarará'],['caraya','Yvytu','la mona carayá'],['guacamayo','Tatarendy','el guacamayo rojo'],['tortuga','Yvy','la tortuga'],['yabiru','Ñasaindy','la yabirú']];
+const COMPANEROS = [['garza','Yrupe','la garza'],['yarara','Mbyja','la yarará'],['caraya','Yvytu','la mona carayá'],['guacamayo','Tatarendy','la guacamaya roja'],['tortuga','Yvy','la tortuga'],['yabiru','Ñasaindy','la jabirú']];
 const RESPALDO = {
   aguara:`<g ${T}><path d="M22 40V60M30 42v18M42 42v18M50 40v20" fill="none" stroke-width="3"/><ellipse cx="36" cy="36" rx="18" ry="10" fill="#d9682b"/><path d="M44 30l8-14 8 6-6 12z" fill="#d9682b"/><path d="M52 16l-2-10 8 8z" fill="#d9682b"/><path d="M18 34q-10 0-10 10 8-2 12-6z" fill="${TRAZO}"/><circle cx="55" cy="19" r="1.4" fill="${TRAZO}" stroke="none"/></g>`,
   /* pedacito del mapa de Kapi: el hallazgo del módulo 1 (el mismo dibujo que entrega Tatarendy). Tomado del prototipo de los docentes (27/11). */
@@ -224,7 +224,7 @@ function mapSVG(world, view){
       <circle class="halo" r="${r+14}"/><circle class="canto" r="${r+3}" cy="7"/>
       <g class="tecla"><circle class="base" r="${r+3}"/><image class="dibujo" href="arte/lugares/${n.icon}.webp" x="${-r}" y="${-r}" width="${r*2}" height="${r*2}"/></g>
       ${st==='hecho'?`<g transform="translate(36 -36)"><circle r="17" fill="#52633b" stroke="#fffaf0" stroke-width="3"/><path d="M-7 0l5 6 10-12" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}
-      <text class="lab" y="${r+40}">${n.zone}</text>
+      <text class="lab" x="${n.labx||0}" y="${r+40}">${n.zone}</text>
     </g>`;
   });
   {

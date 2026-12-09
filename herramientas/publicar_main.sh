@@ -37,6 +37,8 @@ for x in "${EXCLUIR[@]}" "${EXCLUIR_HERR[@]}"; do git rm -r -q --cached --ignore
 # R-04: de herramientas/ sólo van los scripts (informes, capturas y datos internos quedan en main local).
 EXT_RE="\\.($(IFS='|'; echo "${EXT_HERR[*]}"))\$"
 git ls-files -z -- herramientas | tr '\0' '\n' | grep -vE "$EXT_RE" | tr '\n' '\0' | xargs -0 git --literal-pathspecs rm -q --cached --ignore-unmatch -- 2>/dev/null || true
+# 9/12: sólo los módulos de [modulos-publicados] (herramientas/publicacion.txt); los demás quedan en main local.
+python3 herramientas/arbol_publicado.py
 ARBOL="$(git write-tree)"
 unset GIT_INDEX_FILE
 

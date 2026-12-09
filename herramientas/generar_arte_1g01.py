@@ -69,7 +69,7 @@ T = {
       "(high-left, middle-right, low-center) that are flat on top, ready for nests to be placed later (do not draw nests). "
       "Behind: lagoon with reeds, pale sky. Open short grass at the bottom-left for two characters."),
   "fondo-sereno": fondo("a very calm, quiet and simplified view of the Iberá lagoon for a reflection screen: a low "
-      "straight horizon at 60% height, a few pale reeds at the far sides, two irupé leaves on still water, huge empty pale "
+      "straight horizon at 60% height, a few pale reeds at the far sides, two small camalote clumps (water hyacinth, lilac flowers) on still water, huge empty pale "
       "cream sky. Very low contrast and desaturated, mostly empty space."),
   "fondo-atardecer": fondo("the Iberá lagoon at golden sunset: warm amber sky (#F4B860) fading to lapacho pink and soft "
       "violet (#7E6B9E) clouds, a round sun low over the water (#E8833A) with a long reflection, silhouetted pindó palms "
@@ -100,8 +100,9 @@ T = {
   "paja": sprite("a tall tuft of paja colorada grass: many thin reddish-ochre and golden blades bending gently in the "
       "wind.", ar="3:4"),
   "hojarasca": sprite("a low pile of big fallen leaves on the ground, greens, yellows and one red ceibo flower.", ar="16:9"),
-  "irupe": sprite("two huge round floating irupé leaves (Victoria cruziana) with upturned reddish rims, seen from a "
-      "low angle, plus one white-and-pink irupé flower between them.", ar="16:9"),
+  # 9/12: en el Iberá la vegetación flotante es el camalotal; nada de irupé ni Victoria.
+  "camalote": sprite("a small floating clump of camalote (water hyacinth, Pontederia crassipes): rounded glossy green "
+      "leaves on swollen bulb-like petioles and one upright spike of lilac flowers, seen from a low angle.", ar="16:9"),
   # ---------- poses nuevas ----------
   "kapi-triste": sprite("the SAME capybara character Kapi from the reference (same proportions, colors, face and green "
       "shoulder bag), full body standing, looking sad and worried: ears lowered, eyebrows tilted up, small frown, "
