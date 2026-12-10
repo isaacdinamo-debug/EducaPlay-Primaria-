@@ -4,4 +4,4 @@
    En la copia local están los cuatro módulos de los docentes. Al publicar (Pages, zip y repo público) esta lista se
    reemplaza por la sección [modulos-publicados] de herramientas/publicacion.txt y los juegos de los módulos que no
    están ahí no se suben (herramientas/arbol_publicado.py). */
-const MODULOS_ABIERTOS = ['1g-01'];
+const MODULOS_ABIERTOS = ['1g-01','1g-02','2g-01','2g-02'];

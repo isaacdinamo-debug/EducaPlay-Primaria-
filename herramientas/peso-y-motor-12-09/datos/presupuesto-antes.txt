@@ -1,0 +1,111 @@
+Presupuesto de peso (sólo avisa; límites en herramientas/peso-7-grados/presupuesto.js y LEEME.md)
+  1g-01: 6.29 MB sin red (voces 2.56 · imágenes 1.47 · video 0.22 · código propio 0.38 · lo común del sitio 0.44 · fuentes 0.13)  ← se pasa
+  1g-02: 11.02 MB sin red (voces 7.93 · imágenes 2.20 · video 0.00 · código propio 0.42 · lo común del sitio 0.65 · fuentes 0.13)  ← se pasa
+  2g-01: 9.29 MB sin red (voces 1.81 · imágenes 6.58 · video 0.00 · código propio 0.42 · lo común del sitio 0.73 · fuentes 0.14)  ← se pasa
+  2g-02: 8.16 MB sin red (voces 3.91 · imágenes 3.36 · video 0.00 · código propio 0.41 · lo común del sitio 0.65 · fuentes 0.14)  ← se pasa
+  1.º grado: 17.31 MB sin red con 2 módulo(s)
+  2.º grado: 17.45 MB sin red con 2 módulo(s)
+  AVISO: 85 cosas se pasan del presupuesto (no frena la verificación):
+    · 1g-01: el módulo entero (precarga) pesa 6.29 MB (límite 5.00 MB)
+    · 1g-01: las voces suman 2.56 MB (límite 2.50 MB)
+    · 1g-02: imagen sobre el límite de peso
+    · 1g-02: voz sobre el límite de peso (40)
+    · 1g-02: el módulo entero (precarga) pesa 11.02 MB (límite 5.00 MB)
+    · 1g-02: las voces suman 7.93 MB (límite 2.50 MB)
+    · 1g-02: las imágenes suman 2.20 MB (límite 2.00 MB)
+    · 2g-01: imagen sobre el límite de peso (9)
+    · 2g-01: imagen demasiado grande en píxeles (7)
+    · 2g-01: el módulo entero (precarga) pesa 9.29 MB (límite 5.00 MB)
+    · 2g-01: las imágenes suman 6.58 MB (límite 2.00 MB)
+    · 2g-02: imagen sobre el límite de peso (2)
+    · 2g-02: voz sobre el límite de peso (14)
+    · 2g-02: el módulo entero (precarga) pesa 8.16 MB (límite 5.00 MB)
+    · 2g-02: las voces suman 3.91 MB (límite 2.50 MB)
+    · 2g-02: las imágenes suman 3.36 MB (límite 2.00 MB)
+    · material cuadernillo-cuidado-con-el-tronco-que-respira.pdf: 3.50 MB (límite 1.5 MB)
+    · material tarjetas-una-pista-una-aventura.pdf: 2.85 MB (límite 1.5 MB)
+      1g-01: el módulo entero (precarga) pesa 6.29 MB (límite 5.00 MB)
+      1g-01: las voces suman 2.56 MB (límite 2.50 MB)
+      1g-02: imagen de 255 KB (límite 250 KB): modulos/recursos-1g-m02/img/e16aad144c492585.webp
+      1g-02: voz de 142 KB (límite 60 KB): modulos/recursos-1g-m02/voces/04ed8c9b509b7135.mp3
+      1g-02: voz de 70 KB (límite 60 KB): modulos/recursos-1g-m02/voces/0778f8d328be78ac.mp3
+      1g-02: voz de 68 KB (límite 60 KB): modulos/recursos-1g-m02/voces/0d7e9fc1bbc3cb1d.mp3
+      1g-02: voz de 62 KB (límite 60 KB): modulos/recursos-1g-m02/voces/0de2e0a812050d98.mp3
+      1g-02: voz de 77 KB (límite 60 KB): modulos/recursos-1g-m02/voces/114a2c76346c2113.mp3
+      1g-02: voz de 81 KB (límite 60 KB): modulos/recursos-1g-m02/voces/1a4a43ee2078c46b.mp3
+      1g-02: voz de 65 KB (límite 60 KB): modulos/recursos-1g-m02/voces/282e9e3589b426bc.mp3
+      1g-02: voz de 65 KB (límite 60 KB): modulos/recursos-1g-m02/voces/3011da67d2acf3e1.mp3
+      1g-02: voz de 88 KB (límite 60 KB): modulos/recursos-1g-m02/voces/405e05a129dc26d0.mp3
+      1g-02: voz de 104 KB (límite 60 KB): modulos/recursos-1g-m02/voces/45907271c2cad26c.mp3
+      1g-02: voz de 69 KB (límite 60 KB): modulos/recursos-1g-m02/voces/4668e8fe5c00eab9.mp3
+      1g-02: voz de 85 KB (límite 60 KB): modulos/recursos-1g-m02/voces/4c33c3ae7461ff50.mp3
+      1g-02: voz de 146 KB (límite 60 KB): modulos/recursos-1g-m02/voces/5037fb8d39117ca2.mp3
+      1g-02: voz de 81 KB (límite 60 KB): modulos/recursos-1g-m02/voces/527b7d55c4b2f0ef.mp3
+      1g-02: voz de 67 KB (límite 60 KB): modulos/recursos-1g-m02/voces/571673c67372e686.mp3
+      1g-02: voz de 110 KB (límite 60 KB): modulos/recursos-1g-m02/voces/5b39e1577620bac6.mp3
+      1g-02: voz de 81 KB (límite 60 KB): modulos/recursos-1g-m02/voces/5c41e011ae212eb5.mp3
+      1g-02: voz de 123 KB (límite 60 KB): modulos/recursos-1g-m02/voces/5da8b1d4bc734ff0.mp3
+      1g-02: voz de 64 KB (límite 60 KB): modulos/recursos-1g-m02/voces/61faf76640db70e7.mp3
+      1g-02: voz de 75 KB (límite 60 KB): modulos/recursos-1g-m02/voces/6b40e44667467116.mp3
+      1g-02: voz de 71 KB (límite 60 KB): modulos/recursos-1g-m02/voces/731c371b9a3a7ab9.mp3
+      1g-02: voz de 139 KB (límite 60 KB): modulos/recursos-1g-m02/voces/7503aea9f9e5c176.mp3
+      1g-02: voz de 93 KB (límite 60 KB): modulos/recursos-1g-m02/voces/764c5bd2ed45f5c9.mp3
+      1g-02: voz de 70 KB (límite 60 KB): modulos/recursos-1g-m02/voces/826f758b44874e58.mp3
+      1g-02: voz de 71 KB (límite 60 KB): modulos/recursos-1g-m02/voces/86e229bdce5bf3e3.mp3
+      1g-02: voz de 62 KB (límite 60 KB): modulos/recursos-1g-m02/voces/9dbd95ecc888c57a.mp3
+      1g-02: voz de 89 KB (límite 60 KB): modulos/recursos-1g-m02/voces/ae9b73939b2979e5.mp3
+      1g-02: voz de 82 KB (límite 60 KB): modulos/recursos-1g-m02/voces/b5aabd6f407e3af3.mp3
+      1g-02: voz de 70 KB (límite 60 KB): modulos/recursos-1g-m02/voces/c3eada34c2c466ad.mp3
+      1g-02: voz de 93 KB (límite 60 KB): modulos/recursos-1g-m02/voces/c62028d3f47fe6be.mp3
+      1g-02: voz de 63 KB (límite 60 KB): modulos/recursos-1g-m02/voces/c6e2b8801a899553.mp3
+      1g-02: voz de 76 KB (límite 60 KB): modulos/recursos-1g-m02/voces/cd9ac9cb9feb2788.mp3
+      1g-02: voz de 87 KB (límite 60 KB): modulos/recursos-1g-m02/voces/d13f8e12d3288597.mp3
+      1g-02: voz de 83 KB (límite 60 KB): modulos/recursos-1g-m02/voces/d39328957b159c1c.mp3
+      1g-02: voz de 62 KB (límite 60 KB): modulos/recursos-1g-m02/voces/d9e65464d339d032.mp3
+      1g-02: voz de 83 KB (límite 60 KB): modulos/recursos-1g-m02/voces/e41e304c83e6df43.mp3
+      1g-02: voz de 82 KB (límite 60 KB): modulos/recursos-1g-m02/voces/eb99fe117806106b.mp3
+      1g-02: voz de 103 KB (límite 60 KB): modulos/recursos-1g-m02/voces/f2e9a7ee047d193f.mp3
+      1g-02: voz de 81 KB (límite 60 KB): modulos/recursos-1g-m02/voces/f85c88a0916d547e.mp3
+      1g-02: voz de 151 KB (límite 60 KB): modulos/recursos-1g-m02/voces/fa545c08dd2a8009.mp3
+      1g-02: el módulo entero (precarga) pesa 11.02 MB (límite 5.00 MB)
+      1g-02: las voces suman 7.93 MB (límite 2.50 MB)
+      1g-02: las imágenes suman 2.20 MB (límite 2.00 MB)
+      2g-01: imagen de 372 KB (límite 250 KB): modulos/recursos-2g-m01/img/036d7711c669ed95.webp
+      2g-01: imagen de 13380×328 px (límite 8192 px por lado y 4 millones de px): modulos/recursos-2g-m01/img/036d7711c669ed95.webp
+      2g-01: imagen de 348 KB (límite 250 KB): modulos/recursos-2g-m01/img/095231402caf9e1c.webp
+      2g-01: imagen de 305 KB (límite 250 KB): modulos/recursos-2g-m01/img/2e66ab2b51e92554.webp
+      2g-01: imagen de 15360×248 px (límite 8192 px por lado y 4 millones de px): modulos/recursos-2g-m01/img/2e66ab2b51e92554.webp
+      2g-01: imagen de 392 KB (límite 250 KB): modulos/recursos-2g-m01/img/2fffa90f7b2c03e2.webp
+      2g-01: imagen de 12690×261 px (límite 8192 px por lado y 4 millones de px): modulos/recursos-2g-m01/img/2fffa90f7b2c03e2.webp
+      2g-01: imagen de 626 KB (límite 250 KB): modulos/recursos-2g-m01/img/81a26f7734d41695.webp
+      2g-01: imagen de 12780×427 px (límite 8192 px por lado y 4 millones de px): modulos/recursos-2g-m01/img/81a26f7734d41695.webp
+      2g-01: imagen de 316 KB (límite 250 KB): modulos/recursos-2g-m01/img/c7897de6383830fb.webp
+      2g-01: imagen de 14625×293 px (límite 8192 px por lado y 4 millones de px): modulos/recursos-2g-m01/img/c7897de6383830fb.webp
+      2g-01: imagen de 285 KB (límite 250 KB): modulos/recursos-2g-m01/img/d907763a9b90e581.webp
+      2g-01: imagen de 330 KB (límite 250 KB): modulos/recursos-2g-m01/img/da994ba1d879a0a4.webp
+      2g-01: imagen de 14940×333 px (límite 8192 px por lado y 4 millones de px): modulos/recursos-2g-m01/img/da994ba1d879a0a4.webp
+      2g-01: imagen de 375 KB (límite 250 KB): modulos/recursos-2g-m01/img/e40fa284de4881bb.webp
+      2g-01: imagen de 13380×328 px (límite 8192 px por lado y 4 millones de px): modulos/recursos-2g-m01/img/e40fa284de4881bb.webp
+      2g-01: el módulo entero (precarga) pesa 9.29 MB (límite 5.00 MB)
+      2g-01: las imágenes suman 6.58 MB (límite 2.00 MB)
+      2g-02: imagen de 293 KB (límite 250 KB): modulos/recursos-2g-m02/img/7e4f9f459fc0a660.webp
+      2g-02: imagen de 851 KB (límite 250 KB): modulos/recursos-2g-m02/img/d02c5016a96aac6a.webp
+      2g-02: voz de 60 KB (límite 60 KB): modulos/recursos-2g-m02/voces/128bf69cd58140df.mp3
+      2g-02: voz de 79 KB (límite 60 KB): modulos/recursos-2g-m02/voces/17cb177437552152.mp3
+      2g-02: voz de 61 KB (límite 60 KB): modulos/recursos-2g-m02/voces/1c568197f5db1c4f.mp3
+      2g-02: voz de 73 KB (límite 60 KB): modulos/recursos-2g-m02/voces/24b14aa1a5fc9c08.mp3
+      2g-02: voz de 76 KB (límite 60 KB): modulos/recursos-2g-m02/voces/2d260815d75e9df7.mp3
+      2g-02: voz de 61 KB (límite 60 KB): modulos/recursos-2g-m02/voces/5f4cc5a4f567339b.mp3
+      2g-02: voz de 64 KB (límite 60 KB): modulos/recursos-2g-m02/voces/5faa7f40eb836b12.mp3
+      2g-02: voz de 71 KB (límite 60 KB): modulos/recursos-2g-m02/voces/6e69c184bd756994.mp3
+      2g-02: voz de 71 KB (límite 60 KB): modulos/recursos-2g-m02/voces/72e8abb9db61bef0.mp3
+      2g-02: voz de 65 KB (límite 60 KB): modulos/recursos-2g-m02/voces/ed902cc242d6fb1e.mp3
+      2g-02: voz de 64 KB (límite 60 KB): modulos/recursos-2g-m02/voces/f0052826fc6978f7.mp3
+      2g-02: voz de 69 KB (límite 60 KB): modulos/recursos-2g-m02/voces/f27ddab1fd04562f.mp3
+      2g-02: voz de 66 KB (límite 60 KB): modulos/recursos-2g-m02/voces/f467637ba050b688.mp3
+      2g-02: voz de 65 KB (límite 60 KB): modulos/recursos-2g-m02/voces/fb1dc8781ae79122.mp3
+      2g-02: el módulo entero (precarga) pesa 8.16 MB (límite 5.00 MB)
+      2g-02: las voces suman 3.91 MB (límite 2.50 MB)
+      2g-02: las imágenes suman 3.36 MB (límite 2.00 MB)
+      material cuadernillo-cuidado-con-el-tronco-que-respira.pdf: 3.50 MB (límite 1.5 MB)
+      material tarjetas-una-pista-una-aventura.pdf: 2.85 MB (límite 1.5 MB)

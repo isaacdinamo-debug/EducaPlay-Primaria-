@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="papel" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fbf3e4"/><stop offset="1" stop-color="#f3e5cd"/></radialGradient>
+ <linearGradient id="cuerpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d49a1c"/><stop offset=".5" stop-color="#f3c53a"/><stop offset="1" stop-color="#fbe596"/></linearGradient>
+ <linearGradient id="cola" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3a02f"/><stop offset="1" stop-color="#e05a20"/></linearGradient>
+ <clipPath id="cc"><path id="silueta" d="M44 266 Q70 214 150 192 Q250 166 322 190 Q372 210 404 248 L404 270 Q372 306 322 324 Q250 350 150 336 Q92 326 60 290 Q46 280 44 266Z"/></clipPath>
+</defs>
+<circle cx="256" cy="256" r="244" fill="url(#papel)" stroke="#2e1a12" stroke-width="6"/>
+<!-- aleta dorsal y adiposa -->
+<path d="M200 178 Q222 118 280 104 Q276 144 296 178Z" fill="#f3a634" stroke="#3b2618" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M222 170 L246 124 M246 172 L264 116 M268 174 L278 114" stroke="#cf7419" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M340 196 Q352 174 374 174 Q370 192 374 214Z" fill="#f3a634" stroke="#3b2618" stroke-width="4" stroke-linejoin="round"/>
+<!-- cola naranja con la franja oscura del medio -->
+<path d="M396 258 Q426 200 474 168 Q458 230 462 258 Q458 286 474 348 Q426 316 396 258Z" fill="url(#cola)" stroke="#3b2618" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M400 258 Q436 248 462 258 Q436 268 400 258Z" fill="#3b2a1c"/>
+<path d="M418 234 L452 196 M424 226 L462 186 M418 282 L452 320 M424 290 L462 330" stroke="#b9481a" stroke-width="2.6" stroke-linecap="round"/>
+<!-- aletas de abajo -->
+<path d="M296 326 Q314 368 348 376 Q342 350 346 320Z" fill="#f3a634" stroke="#3b2618" stroke-width="4" stroke-linejoin="round"/>
+<path d="M310 334 L332 366 M324 330 L340 362" stroke="#cf7419" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M186 334 Q186 372 218 384 Q220 360 232 340Z" fill="#f3a634" stroke="#3b2618" stroke-width="4" stroke-linejoin="round"/>
+<path d="M198 342 L208 374 M212 344 L218 376" stroke="#cf7419" stroke-width="2.4" stroke-linecap="round"/>
+<!-- cuerpo -->
+<use href="#silueta" fill="url(#cuerpo)"/>
+<g clip-path="url(#cc)">
+ <path d="M40 236 Q200 156 410 226 L410 120 L30 120Z" fill="#c68a14" opacity=".4"/>
+ <!-- líneas de puntitos oscuros que siguen el cuerpo: la marca del dorado -->
+ <g fill="none" stroke="#3b2a1c" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 11" opacity=".75">
+  <path d="M170 204 Q270 186 380 212"/>
+  <path d="M168 220 Q272 202 392 228"/>
+  <path d="M166 236 Q274 220 398 244"/>
+  <path d="M166 252 Q276 238 400 258"/>
+  <path d="M166 268 Q276 256 400 272"/>
+  <path d="M168 284 Q276 274 396 286"/>
+  <path d="M170 300 Q274 292 386 300"/>
+  <path d="M174 316 Q270 310 370 314"/>
+ </g>
+ <path d="M60 296 Q200 344 410 286 L410 380 L30 380Z" fill="#fff3c6" opacity=".5"/>
+</g>
+<use href="#silueta" fill="none" stroke="#3b2618" stroke-width="5" stroke-linejoin="round"/>
+<!-- cabeza: opérculo, boca grande con la mandíbula de abajo adelantada -->
+<path d="M154 200 Q132 262 156 330" fill="none" stroke="#3b2618" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M46 264 Q76 270 112 266" fill="none" stroke="#3b2618" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M40 270 Q52 292 100 284 L108 270 Q72 274 40 270Z" fill="#f5cd4a" stroke="#3b2618" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M60 270 l3 6 l3 -6 M74 271 l3 6 l3 -6 M88 270 l3 6 l3 -6" fill="#fffaf0" stroke="#3b2618" stroke-width="1.4" stroke-linejoin="round"/>
+<!-- aleta del costado -->
+<path d="M172 282 Q208 264 238 282 Q212 302 172 296Z" fill="#f3a634" stroke="#3b2618" stroke-width="4" stroke-linejoin="round"/>
+<path d="M190 284 L226 282 M190 290 L220 292" stroke="#cf7419" stroke-width="2.2" stroke-linecap="round"/>
+<!-- ojo -->
+<circle cx="104" cy="234" r="17" fill="#fffaf0" stroke="#3b2618" stroke-width="4.5"/>
+<circle cx="107" cy="235" r="11.5" fill="#5a3a22"/><circle cx="107" cy="235" r="7" fill="#2a180e"/><circle cx="103" cy="230" r="4" fill="#fffaf0"/>
+</svg>

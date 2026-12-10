@@ -14,10 +14,10 @@ Los diez módulos exportados de MDDI el 24/11/2026 (cinco por grado, 50 activida
 Guías docentes (`#/proyectar/guias`), cada uno con sus orientaciones didácticas, sus cinco actividades
 de libre acceso y su parte del Mapa de Verbos. Sus ideas para el hogar aparecen en `#/acompanar/estar-cerca`.
 En MDDI figuran como contenido **en diseño docente**. En «Descubrir» se ven los diez módulos
-en el orden de MDDI. **1G-M01 · Tesoros en el Iberá**, **1G-M02 · Una pista, una aventura**
-y **1G-M03 · En el camalotal** tienen pilotos interactivos de cinco actividades cada uno
-(`#/descubrir/1/mddi/1g-01`, `#/descubrir/1/mddi/1g-02` y `#/descubrir/1/mddi/1g-03`).
-Los otros siete figuran como juegos en preparación. Los pilotos
+en el orden de MDDI. Están abiertos cuatro juegos de cinco actividades cada uno:
+**1G-M01 · Tesoros en el Iberá** y **1G-M02 · Una pista, una aventura** (1.º grado),
+**2G-M01 · ¡Cuidado con el tronco que respira!** y **2G-M02 · Misión en las alturas** (2.º grado).
+Los otros seis figuran «En proceso». Los juegos
 siguen sus documentos MDDI y todavía necesitan validación didáctica, activos y audio finales.
 La auditoría detallada de las 50 actividades y la propuesta de producción de los 10 módulos son
 documentos internos del equipo y no se publican en este repositorio.

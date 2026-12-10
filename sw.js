@@ -12,11 +12,11 @@
    fuentes (sin tope). «extra»: lo demás (otras imágenes y voces), con tope de 40 entradas: al pasarse se borra
    la más vieja. Los videos (webm/mp4) que no están en la precarga no se guardan. Un pedido por partes (Range)
    de algo guardado se responde 206 con ese pedazo. */
-const VERSION = 'educaplay-pub-215aa95b0eab';
+const VERSION = 'educaplay-pub-1de918ced280';
 const NUCLEO = VERSION + '-nucleo', EXTRA = VERSION + '-extra', TOPE_EXTRA = 40;
 const LISTO = '/__educaplay/precarga-modulo-lista';
 const LISTA = 'modulos/recursos-1g-m01/precarga.json';
-const LISTAS = ['modulos/recursos-1g-m01/precarga.json'];
+const LISTAS = ['modulos/recursos-1g-m01/precarga.json', 'modulos/recursos-1g-m02/precarga.json', 'modulos/recursos-2g-m01/precarga.json', 'modulos/recursos-2g-m02/precarga.json'];
 const base = () => new URL('./', self.registration.scope);
 
 // C-02 (9/12/2026): el motor común de los juegos se guarda al instalar, así un juego abierto sin red siempre lo encuentra

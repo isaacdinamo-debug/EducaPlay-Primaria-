@@ -1,0 +1,86 @@
+P1-01 · narrador · Kapi sigue el rastro de otro pedazo del mensaje. Está enganchado en la copa de un ibapoy enorme.
+P1-01 · narrador · Yvytu, la mona carayá, baja atraída por los higos dulces del ibapoy.
+P1-01 · kapi · ¡Yvytu! Allá arriba, en la copa, quedó enganchado un pedazo del mensaje. ¿Me ayudás a buscarlo?
+P1-01 · yvytu · ¡Claro, Kapi!
+P1-01 · narrador · Cada cálculo correcto hace madurar un higo que le da energía a Yvytu para el siguiente salto.
+P1-01 · narrador · Con PAUSAR, detenés el juego.
+P1-01 · narrador · Con SONIDO, apagás o prendés la música.
+P1-01 · narrador · Con VOZ, volvés a escuchar.
+P1-01 · narrador · Con AYUDA, te damos una pista.
+P1-01 · narrador · Sumas que dan 10
+P1-01 · narrador · Buscá casilleros que están pegados y que juntos sumen 10.
+P1-01 · narrador · ¡Muy bien! ¡Esa pareja suma diez y hace madurar al higo!
+P1-01 · narrador · Probemos si juntos suman 10. Cinco, seis, siete. Necesitamos que juntos sumen 10. Probá con otra pareja.
+P1-01 · narrador · Esos dos suman diez, pero tienen que estar juntos, uno al lado del otro. ¿Encontrás dos números que estén juntos?
+P1-01 · narrador · ¡Muy bien! ¡Esa pareja suma diez y hace madurar al higo!
+P1-01 · narrador · ¡Muy bien! ¡Esa pareja suma diez y hace madurar al higo!
+P1-01 · narrador · ¡Muy bien! ¡Esa pareja suma diez y hace madurar al higo!
+P1-01 · yvytu · ¡Mmm, qué rico! ¡Ya tengo energía para saltar!
+P2-01 · narrador · Los alguaciles, el 10 y los dobles
+P2-01 · narrador · Yvytu llegó a una rama a media altura. A su alrededor vuela una nube de alguaciles: cada uno lleva una cuenta en sus alas.
+P2-02 · narrador · Las cuentas de los carteles ya están resueltas. Tocá un alguacil y después tocá la cuenta resuelta que te ayuda a resolver la suya.
+P2-02 · kapi · Mirá bien los números de cada ala antes de elegir su rama.
+P2-02 · kapi · Mirá los números del alguacil: ¿están más cerquita de sumar 10 o del doble 12? ¿Cuál te ayuda más a calcular?
+P2-02 · narrador · Como 6 + 4 = 10, entonces 6 + 3 da 9.
+P2-02 · narrador · Como 6 + 4 = 10, entonces 7 + 4 da 11.
+P2-02 · narrador · Como 6 + 6 = 12, entonces 6 + 7 da 13.
+P2-02 · narrador · Como 6 + 6 = 12, entonces 6 + 8 da 14.
+P2-02 · narrador · Como 6 + 4 = 10, entonces 6 + 5 da 11.
+P2-02 · narrador · Como 6 + 4 = 10, entonces 5 + 6 da 11.
+P2-02 · narrador · Cuando ubiques todos los alguaciles, tocá LISTO.
+P2-02 · narrador · ¡Exacto! Apoyarse en el 10 y en los dobles le dio a Yvytu la energía justa. ¡El higo maduró por completo!
+P3-01 · narrador · Distintos caminos para una misma cuenta
+P3-01 · narrador · Yvytu llegó a una horqueta del ibapoy, bien arriba.
+P3-01 · kapi · ¡Yvytu! ¿Me escuchás? ¡Las hojas me tapan la vista!
+P3-01 · tata · ¡Acá estoy, Kapi! Soy Tatarendy, yo te cuento lo que pasa acá arriba.
+P3-01 · kapi · ¡Qué suerte, Tatarendy! Yo te espero acá abajo.
+P3-02 · narrador · Para resolver 8 + 5, aparecieron tres caminos distintos. Descubrí cuál es cuál. Tocá un cartel para escucharlo y después tocá el camino que explica.
+P3-02 · narrador · A partir del 8, Yvytu salta de uno en uno: 9, 10, 11, 12 y 13.
+P3-02 · narrador · Pensó el 5 como 4 + 1.
+P3-02 · narrador · A partir del 8, contó 5 más.
+P3-02 · narrador · Al 8, le sumó 2 y al resultado le sumó 3.
+P3-02 · kapi · ¡Podés tocar las tarjetas!
+P3-02 · narrador · A partir del 8, contó 5 más.
+P3-02 · narrador · A partir del 8, Yvytu salta de uno en uno: 9, 10, 11, 12 y 13.
+P3-02 · narrador · Al 8, le sumó 2 y al resultado le sumó 3.
+P3-02 · narrador · A partir del 8, Yvytu salta dos casilleros y llega al 10.
+P3-02 · narrador · Después salta tres casilleros más y llega al 13.
+P3-02 · narrador · Pensó el 8 como 5 + 3, sumó los dos 5 y los 3 que quedaron.
+P3-02 · narrador · Yvytu piensa el 8 como 5 + 3.
+P3-02 · narrador · Junta el 5 con el 5, y llega al 10.
+P3-02 · narrador · Al 10 le suma los 3 que quedaron, y llega al 13.
+P3-04 · tata · ¡Mirá, Yvytu! Tres caminos distintos, y los tres llegan al trece.
+P3-04 · yvytu · ¡Qué divertido! Por cualquiera de los tres caminos llegué al trece.
+P4-01 · narrador · Sumas que ayudan a sumar
+P4-01 · narrador · Tatarendy vuela junto a Yvytu hasta la rama más alta que alcanzan.
+P4-01 · tata · Yvytu encuentra una rama con dos cálculos conocidos: seis más cuatro, y seis más seis.
+P4-02 · narrador · Elegí qué suma ya conocida puede ayudarte a resolver 6 + 5.
+P4-02 · narrador · ¿Qué hay que hacerle a la suma conocida 6 + 6 para obtener 6 + 5?
+P4-02 · narrador · ¿Lo probamos juntos? Seis más seis es igual a doce, y doce más tres es igual a quince. Probá con otra opción.
+P4-04 · tata · Ese mismo truco también te puede servir para seis más siete. ¿Lo probamos?
+P4-04 · narrador · Elegí qué suma ya conocida puede ayudarte a resolver 6 + 7.
+P4-04 · narrador · ¿Qué hay que hacerle a la suma conocida 6 + 4 para obtener 6 + 7?
+P4-04 · narrador · ¿Lo probamos juntos? Seis más cuatro es igual a diez, y diez más uno es igual a once. Probá con otra opción.
+P4-04 · tata · Hay sumas que ya conocemos que nos ayudan a resolver otras sumas.
+P5-01 · narrador · La copa del ibapoy y el mensaje recuperado
+P5-01 · narrador · Yvytu ya se encuentra en lo más alto del ibapoy. ¡Casi puede alcanzar el fragmento del mensaje!
+P5-01 · narrador · Completá los saltos pasando por el 10 para que Yvytu alcance el mensaje.
+P5-02 · narrador · 16 + 4 te lleva justo a 20. Si de los 8 ya sumaste 4... ¿Qué falta agregar al 20 para terminar la cuenta?
+P5-02 · narrador · Tocá un número y después tocá el lugar vacío.
+P5-02 · narrador · Como ya se sumó cuatro al dieciséis, y uno más cuatro es igual a cinco, no alcanza para completar el salto. Probá con otra opción.
+P5-02 · narrador · ¡Muy bien! Apoyarse en la decena hace más fácil el salto.
+P5-03 · narrador · 9 + 1 te lleva a 10. Si del 8 ya sumaste 1... ¿Qué falta agregar al 10 para terminar la cuenta?
+P5-03 · narrador · Como ya se sumó uno al nueve, y dos más uno es igual a tres, no alcanza para completar el salto. Probá con otra opción.
+P5-03 · narrador · ¡Muy bien! Apoyarse en la decena hace más fácil el salto.
+P5-04 · narrador · Desarmá el 6 para llegar primero al 20 y encontrar el resultado final.
+P5-04 · narrador · Tocá un número y después tocá el lugar vacío.
+P5-04 · kapi · ¡Fijate en el diecisiete! ¿Cómo te conviene desarmar al seis para llegar primero al veinte y después sumar lo que sobra?
+P5-04 · narrador · ¡Llegaste a 20! Ya usaste 3 de los 6. ¿Cuánto falta usar del 6 para llegar al resultado final?
+P5-04 · kapi · ¡Llegamos a 20! Ahora falta sumar lo que queda del 6.
+P5-04 · narrador · ¡Muy bien! Apoyarse en la decena hace más fácil el salto.
+P5-05 · kapi · ¡Qué alegría! Gracias a los saltos exactos recuperamos este pedazo del mensaje. Escuchá bien lo que avisa: ¡Atención! La gran crecida comenzó a llegar.
+P5-05 · kapi · ¡Misión cumplida en el ibapoy! Guardá este aviso para ayudar a todo el estero.
+P5-05 · narrador · ¡Misión cumplida! Con la ayuda de las sumas conocidas recuperamos el mensaje.
+P5-05 · kapi · ¡Gracias por ayudarnos!
+P5-05 · narrador · Si querés jugar otra vez, tocá REINICIAR.
+P5-05 · narrador · Si querés jugar otra vez, tocá REINICIAR.

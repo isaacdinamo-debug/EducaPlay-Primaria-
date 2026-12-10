@@ -1,9 +1,9 @@
 {
 "version": 1,
-"huella": "45304d5bd3dd",
+"huella": "c03947672d8f",
 "rutas": [
 "arte/marca/icono.png",
-"arte/voces/audios.js?v=d296f79e",
+"arte/voces/audios.js?v=87dbc8a3",
 "bienvenida.css?v=503297c7",
 "botones.css?v=4801e86c",
 "estilos.css?v=842bf500",
@@ -21,7 +21,10 @@
 "js/guia_docentes_1g01.js?v=d8468cac",
 "js/mddi.js?v=53a1ffe4",
 "js/modulo-1g-m01.js?v=1b4950f0",
-"js/modulos-abiertos.js?v=645b4e4d",
+"js/modulo-1g-m02.js?v=4e5fdb30",
+"js/modulo-2g-m01.js?v=2becfb93",
+"js/modulo-2g-m02.js?v=cbfe3df0",
+"js/modulos-abiertos.js?v=faa0beb6",
 "js/motor-juego.js?v=1d49ca41",
 "js/sonido.js?v=384368cf",
 "js/vistas.js?v=2d170970",

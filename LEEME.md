@@ -354,6 +354,7 @@ Capturas de verificación en `herramientas/capturas-devolucion-v2/`.
 - No se hizo: estado de espera con el personaje, control de tamaño de texto.
 - La versión impresa no se revisó en papel. El ancho de celular no se pudo comprobar en pantalla.
 - El sitio se publica en GitHub Pages (https://isaacdinamo-debug.github.io/EducaPlay-Primaria-/) con `herramientas/publicar_pages.sh`.
+- 10/12/2026: se publican los cuatro módulos de los docentes (1G-M01, 1G-M02, 2G-M01, 2G-M02) en el repo público, Pages y el zip. Para dejar cerrado un módulo que llegue después (el 3 de 1.º o de 2.º): `[modulos-publicados]` y `[modulos-archivos]` de `herramientas/publicacion.txt`.
 - El movimiento no se revisó en pantalla: sólo se vieron capturas fijas.
 
 ## Auditoría de sonido · 16 de octubre de 2026

@@ -60,81 +60,20 @@ herramientas/voces/originales
 herramientas/imagenes/originales
 
 [modulos-publicados]
-# 9/12/2026: Isaac publica sólo el módulo 1 de 1.º; 1G-M02, 2G-M01 y 2G-M02 quedan en la copia local.
+# 9/12/2026: sólo el módulo 1 de 1.º. 10/12/2026: Isaac publica los cuatro módulos de los docentes.
+# Para cerrar un módulo nuevo en lo publicado (p. ej. el 3 de 1.º o de 2.º, cuando lleguen): abrirlo en
+# js/modulos-abiertos.js (copia local), NO sumarlo acá y listar sus archivos propios en [modulos-archivos].
 1g-01
+1g-02
+2g-01
+2g-02
 
 [modulos-archivos]
-1g-02 modulos/1G-M02-una-pista-una-aventura.html
-1g-02 modulos/recursos-1g-m02
-1g-02 js/modulo-1g-m02.js
-1g-02 js/motor-juego-vertical.js
-1g-02 materiales/tarjetas-una-pista-una-aventura.html
-1g-02 materiales/tarjetas-una-pista-una-aventura.pdf
-1g-02 :(glob)materiales/img/m2-*
-1g-02 materiales/img/dorado.svg
-2g-01 modulos/2G-M01-cuidado-con-el-tronco-que-respira.html
-2g-01 modulos/recursos-2g-m01
-2g-01 js/modulo-2g-m01.js
-2g-01 js/motor-juego-vertical.js
-2g-01 js/motor-juego-2g.js
-2g-01 materiales/cuadernillo-cuidado-con-el-tronco-que-respira.html
-2g-01 materiales/cuadernillo-cuidado-con-el-tronco-que-respira.pdf
-2g-01 :(glob)materiales/img/g2-*
-2g-02 modulos/2G-M02-mision-en-las-alturas.html
-2g-02 modulos/recursos-2g-m02
-2g-02 js/modulo-2g-m02.js
-2g-02 js/motor-juego-vertical.js
-2g-02 js/motor-juego-2g.js
-2g-02 materiales/tableros-mision-en-las-alturas.html
-2g-02 materiales/tableros-mision-en-las-alturas.pdf
-2g-02 materiales/img/tablero-2g02.webp
-2g-02 materiales/img/higo-dorado.webp
-2g-02 materiales/img/yvytu.webp
-2g-02 arte/2g02
-2g-02 :(glob)arte/guias/2g02-banner.*
-
-# 10/12: herramientas, datos y archivos viejos con contenido de los módulos de los docentes (de varios a la vez)
-1g-02 js/mddi-fichas/1g-02.js
-1g-02 archivo/js/mddi_ninos_02.js
-1g-02 herramientas/voces/descartadas/1g-m02-yvyty
-1g-02 herramientas/modulos-nivel-1/partidas/guion-1g-m02.js
-1g-02 :(glob)herramientas/modulos-nivel-1/partidas/resultados/1g-m02-*
-1g-02 herramientas/modulos-docentes-12-09/piel_semilla_1g02.py
-2g-01 js/mddi-fichas/2g-01.js
-2g-01 herramientas/modulos-nivel-1/partidas/guion-2g-m01.js
-2g-01 :(glob)herramientas/modulos-nivel-1/partidas/resultados/2g-m01-*
-2g-01 herramientas/modulos-docentes-12-09/piel_semilla_2g01.py
-2g-02 js/mddi-fichas/2g-02.js
-2g-02 herramientas/voces/descartadas/yvytu-caraya-archie
-2g-02 herramientas/modulos-nivel-1/partidas/guion-2g-m02.js
-2g-02 :(glob)herramientas/modulos-nivel-1/partidas/resultados/2g-m02-*
-1g-02 archivo/js/mddi_ninos.js
-2g-01 archivo/js/mddi_ninos.js
-2g-02 archivo/js/mddi_ninos.js
-1g-02 herramientas/modulos-docentes-12-09
-2g-01 herramientas/modulos-docentes-12-09
-2g-02 herramientas/modulos-docentes-12-09
-1g-02 herramientas/modulos-nivel-1
-2g-01 herramientas/modulos-nivel-1
-2g-02 herramientas/modulos-nivel-1
-1g-02 herramientas/peso-y-motor-12-09/datos
-2g-01 herramientas/peso-y-motor-12-09/datos
-2g-02 herramientas/peso-y-motor-12-09/datos
-1g-02 herramientas/peso-y-motor-12-09/armar_informe.py
-2g-01 herramientas/peso-y-motor-12-09/armar_informe.py
-2g-02 herramientas/peso-y-motor-12-09/armar_informe.py
-1g-02 herramientas/peso-y-motor-12-09/sin_unificar.js
-2g-01 herramientas/peso-y-motor-12-09/sin_unificar.js
-2g-02 herramientas/peso-y-motor-12-09/sin_unificar.js
-1g-02 herramientas/peso-y-motor-12-09/capturar.js
-2g-01 herramientas/peso-y-motor-12-09/capturar.js
-2g-02 herramientas/peso-y-motor-12-09/capturar.js
-1g-02 herramientas/probar_toques_2g.js
-2g-01 herramientas/probar_toques_2g.js
-2g-02 herramientas/probar_toques_2g.js
-1g-02 herramientas/probar_voces_juegos.js
-2g-01 herramientas/probar_voces_juegos.js
-2g-02 herramientas/probar_voces_juegos.js
-1g-02 herramientas/camalotal-12-09/capturar.js
-2g-01 herramientas/camalotal-12-09/capturar.js
-2g-02 herramientas/camalotal-12-09/capturar.js
+# «<módulo> <ruta o pathspec de git>», un renglón por ruta. Ejemplo (cuando llegue 1G-M03 y siga cerrado):
+#   1g-03 modulos/1G-M03-<nombre>.html
+#   1g-03 modulos/recursos-1g-m03
+#   1g-03 js/modulo-1g-m03.js
+#   1g-03 js/mddi-fichas/1g-03.js
+#   1g-03 :(glob)materiales/img/m3-*
+# Un archivo compartido por varios módulos se lista una vez por módulo: sale mientras ninguno se publique.
+# 10/12/2026: los cuatro módulos (1G-M01, 1G-M02, 2G-M01, 2G-M02) están publicados; no queda nada que sacar.
