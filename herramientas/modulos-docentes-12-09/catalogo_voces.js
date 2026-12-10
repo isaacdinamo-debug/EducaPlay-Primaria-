@@ -8,7 +8,7 @@ const puppeteer = require('puppeteer-core');
 const crypto = require('crypto'), fs = require('fs'), path = require('path');
 const RAIZ = path.resolve(__dirname, '..', '..');
 const BASE = process.env.MEDIR_BASE || 'http://localhost:8791/';
-const JUEGOS = { '1g-m02': 'G1-M02-una-pista-una-aventura', '2g-m01': '2G-M01-cuidado-con-el-tronco-que-respira', '2g-m02': '2G-M02-mision-en-las-alturas' };
+const JUEGOS = { '1g-m02': '1G-M02-una-pista-una-aventura', '2g-m01': '2G-M01-cuidado-con-el-tronco-que-respira', '2g-m02': '2G-M02-mision-en-las-alturas' };
 // narrador, Kapi y Tatarendy: las voces fijas del juego (clones); los demás, voces del elenco Higgsfield del sitio
 const VOZ = { narrador: 'narrador-juego', kapi: 'kapi-juego', guacamayo: 'guacamayo-juego' };
 

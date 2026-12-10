@@ -8,7 +8,7 @@ MAPA, REINICIAR ACTIVIDAD y PARA CASA pasan al menú de pausa (como en 1G-M01). 
 Uso: python3 herramientas/modulos-docentes-12-09/piel_semilla_1g02.py"""
 import pathlib
 M = pathlib.Path(__file__).resolve().parents[2] / 'modulos'
-A = M / 'G1-M02-una-pista-una-aventura.html'
+A = M / '1G-M02-una-pista-una-aventura.html'
 B = (M / '2G-M02-mision-en-las-alturas.html').read_text(encoding='utf-8')
 s = A.read_text(encoding='utf-8')
 assert 'BOTONES-SEMILLA' not in s, 'ya tiene la piel'

@@ -1,0 +1,29 @@
+Presupuesto de peso (sólo avisa; límites en herramientas/peso-7-grados/presupuesto.js y LEEME.md)
+  1g-01: 5.66 MB sin red (voces 1.93 · imágenes 1.47 · video 0.22 · código propio 0.38 · lo común del sitio 0.44 · fuentes 0.13)  ← se pasa
+  1g-02: 5.67 MB sin red (voces 2.94 · imágenes 1.84 · video 0.00 · código propio 0.42 · lo común del sitio 0.65 · fuentes 0.13)  ← se pasa
+  2g-01: 8.34 MB sin red (voces 1.72 · imágenes 5.72 · video 0.00 · código propio 0.42 · lo común del sitio 0.71 · fuentes 0.14)  ← se pasa
+  2g-02: 5.51 MB sin red (voces 2.18 · imágenes 2.44 · video 0.00 · código propio 0.41 · lo común del sitio 0.65 · fuentes 0.14)  ← se pasa
+  1.º grado: 11.33 MB sin red con 2 módulo(s)
+  2.º grado: 13.85 MB sin red con 2 módulo(s)
+  AVISO: 13 cosas se pasan del presupuesto (no frena la verificación):
+    · 1g-01: el módulo entero (precarga) pesa 5.66 MB (límite 5.00 MB)
+    · 1g-02: el módulo entero (precarga) pesa 5.67 MB (límite 5.00 MB)
+    · 1g-02: las voces suman 2.94 MB (límite 2.50 MB)
+    · 2g-01: imagen sobre el límite de peso (6)
+    · 2g-01: el módulo entero (precarga) pesa 8.34 MB (límite 5.00 MB)
+    · 2g-01: las imágenes suman 5.72 MB (límite 2.00 MB)
+    · 2g-02: el módulo entero (precarga) pesa 5.51 MB (límite 5.00 MB)
+    · 2g-02: las imágenes suman 2.44 MB (límite 2.00 MB)
+      1g-01: el módulo entero (precarga) pesa 5.66 MB (límite 5.00 MB)
+      1g-02: el módulo entero (precarga) pesa 5.67 MB (límite 5.00 MB)
+      1g-02: las voces suman 2.94 MB (límite 2.50 MB)
+      2g-01: imagen de 270 KB (límite 250 KB): modulos/recursos-2g-m01/img/036d7711c669ed95.webp
+      2g-01: imagen de 275 KB (límite 250 KB): modulos/recursos-2g-m01/img/2fffa90f7b2c03e2.webp
+      2g-01: imagen de 537 KB (límite 250 KB): modulos/recursos-2g-m01/img/81a26f7734d41695.webp
+      2g-01: imagen de 353 KB (límite 250 KB): modulos/recursos-2g-m01/img/c7897de6383830fb.webp
+      2g-01: imagen de 334 KB (límite 250 KB): modulos/recursos-2g-m01/img/da994ba1d879a0a4.webp
+      2g-01: imagen de 266 KB (límite 250 KB): modulos/recursos-2g-m01/img/e40fa284de4881bb.webp
+      2g-01: el módulo entero (precarga) pesa 8.34 MB (límite 5.00 MB)
+      2g-01: las imágenes suman 5.72 MB (límite 2.00 MB)
+      2g-02: el módulo entero (precarga) pesa 5.51 MB (límite 5.00 MB)
+      2g-02: las imágenes suman 2.44 MB (límite 2.00 MB)

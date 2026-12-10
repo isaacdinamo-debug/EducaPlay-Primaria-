@@ -1700,14 +1700,20 @@
     "previous_jobs": [
       "08467f71-b9b7-40d9-ac2e-6cc1834159f4"
     ],
-    "job_id": "db15499c-df38-468d-8882-f7c59fae4d5f",
-    "voice_id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
-    "variant": "elevenlabs",
+    "zona": "portada",
+    "voz": "yvytu-juego",
+    "nota": "9/12: regrabada con yvytu-juego (antes voz caraya, Archie, masculina)",
+    "texto_locucion": "Soy Ivitú. ¡Vamos a explorar juntos!",
+    "job_id": "3cbe3346-1e89-462c-ae34-566b2eddd24d",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/yvytu.wav",
     "src": "arte/voces/2a7a1987d79880ff.mp3",
-    "duration": 3.6,
+    "duration": 3.014,
     "status": "generated",
+    "generado_en": "2026-12-09",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación",
-    "zona": "portada"
+    "cola": "fundido 25 ms + 300 ms de silencio",
+    "transcripcion_whisper": "completa"
   },
   {
     "id": "ff1f720d025fd255",
@@ -1716,13 +1722,18 @@
     "previous_jobs": [
       "d42956ba-bef7-4b07-83ad-632ed325c993"
     ],
-    "job_id": "0e157993-a041-4ee1-9975-b40be59f0f9e",
-    "voice_id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
-    "variant": "elevenlabs",
+    "voz": "yvytu-juego",
+    "nota": "9/12: regrabada con yvytu-juego (antes voz caraya, Archie, masculina)",
+    "job_id": "70132d34-50d9-4744-8b1e-0c873ee05aca",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/yvytu.wav",
     "src": "arte/voces/ff1f720d025fd255.mp3",
-    "duration": 2.48,
+    "duration": 2.086,
     "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "generado_en": "2026-12-09",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación",
+    "cola": "fundido 25 ms + 300 ms de silencio",
+    "transcripcion_whisper": "completa"
   },
   {
     "id": "1b83f75639303b42",
@@ -1731,13 +1742,18 @@
     "previous_jobs": [
       "a8d122b2-8b8c-4937-be24-09c2f364a9ce"
     ],
-    "job_id": "4754eecf-cd55-41f2-8eea-8046bbfe3db3",
-    "voice_id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
-    "variant": "elevenlabs",
+    "voz": "yvytu-juego",
+    "nota": "9/12: regrabada con yvytu-juego (antes voz caraya, Archie, masculina)",
+    "job_id": "930df29d-1df9-42e0-961f-5c549ebcde67",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/yvytu.wav",
     "src": "arte/voces/1b83f75639303b42.mp3",
-    "duration": 3.44,
+    "duration": 3.638,
     "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "generado_en": "2026-12-09",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación",
+    "cola": "fundido 25 ms + 300 ms de silencio",
+    "transcripcion_whisper": "completa"
   },
   {
     "id": "a467a784fd108f9c",
@@ -1746,13 +1762,18 @@
     "previous_jobs": [
       "f867267f-4cd9-4185-a222-a03727e4f272"
     ],
-    "job_id": "875cd3d7-546b-41d9-a57a-5c7b9db20f2c",
-    "voice_id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
-    "variant": "elevenlabs",
+    "voz": "yvytu-juego",
+    "nota": "9/12: regrabada con yvytu-juego (antes voz caraya, Archie, masculina)",
+    "job_id": "d3635170-6d43-48fb-95d0-dc31259300d2",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/yvytu.wav",
     "src": "arte/voces/a467a784fd108f9c.mp3",
-    "duration": 4,
+    "duration": 3.758,
     "status": "generated",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
+    "generado_en": "2026-12-09",
+    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación",
+    "cola": "fundido 25 ms + 300 ms de silencio",
+    "transcripcion_whisper": "completa"
   },
   {
     "id": "d8231608b67172b7",

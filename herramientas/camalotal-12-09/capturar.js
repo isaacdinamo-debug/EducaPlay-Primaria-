@@ -10,8 +10,8 @@ const LISTA = [
   ['bienvenida-1366', 'index.html', 1366, 768],
   ['bienvenida-panoramica', 'index.html', 1920, 820],
   ['bienvenida-celular', 'index.html', 390, 844],
-  ['1g02-fondo', 'modulos/G1-M02-una-pista-una-aventura.html?prueba&p=P1-01', 1366, 768],
-  ['1g02-vista-aerea', 'modulos/G1-M02-una-pista-una-aventura.html?prueba&p=P1-03', 1366, 768],
+  ['1g02-fondo', 'modulos/1G-M02-una-pista-una-aventura.html?prueba&p=P1-01', 1366, 768],
+  ['1g02-vista-aerea', 'modulos/1G-M02-una-pista-una-aventura.html?prueba&p=P1-03', 1366, 768],
   ['2g01-fondo', 'modulos/2G-M01-cuidado-con-el-tronco-que-respira.html?prueba&p=P1-01', 1366, 768],
   ['2g01-pedestales', 'modulos/2G-M01-cuidado-con-el-tronco-que-respira.html?prueba&p=P3-02', 1366, 768],
 ];

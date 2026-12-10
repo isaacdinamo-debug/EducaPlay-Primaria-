@@ -45,6 +45,9 @@ async function esperarPuerto(puerto) {
 (async () => {
   correr('Versiones', 'python3', ['herramientas/versionar.py', '--revisar']);
   vocesEstaticas();
+  // Presupuesto de peso (9/12/2026, LEEME.md): sólo avisa cuando un módulo o un grado se pasa; no suma fallos.
+  console.log('');
+  try { require('./peso-7-grados/presupuesto.js').informar(); } catch (e) { console.log('Presupuesto de peso: no se pudo revisar (' + e.message + ')'); }
   correr('Vistas', process.execPath, ['herramientas/probar_vistas.js']);
   correr('Sonido', process.execPath, ['herramientas/probar_sonido.js']);
   if (completo) {

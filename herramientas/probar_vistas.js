@@ -80,7 +80,7 @@ for(const m of modulosAbiertos()){ const h=vGuiaMddi(m.id,{}); const n=(h.match(
   if(!vVisor('1g-01','',{}).includes('src="modulos/1G-M01-tesoros-en-el-ibera.html"')) falla('el visor no abre el módulo completo');
   if(vVisor('1g-03','1',{})!==null) falla('el visor abre módulos sin juego de los docentes');
   // 9/12: los módulos nuevos de los docentes (1G-M02, 2G-M01, 2G-M02) tienen guía, visor y Estar cerca propios
-  for(const [mid,html,g] of [['1g-02','modulos/G1-M02-una-pista-una-aventura.html','1'],['2g-01','modulos/2G-M01-cuidado-con-el-tronco-que-respira.html','2'],['2g-02','modulos/2G-M02-mision-en-las-alturas.html','2']].filter(([mid])=>moduloAbierto(mid))){
+  for(const [mid,html,g] of [['1g-02','modulos/1G-M02-una-pista-una-aventura.html','1'],['2g-01','modulos/2G-M01-cuidado-con-el-tronco-que-respira.html','2'],['2g-02','modulos/2G-M02-mision-en-las-alturas.html','2']].filter(([mid])=>moduloAbierto(mid))){
     const dm=docentesDe(mid); if(!dm){ falla('falta el módulo de los docentes '+mid); continue; }
     if(!(vVisor(mid,'2',{g})||'').includes('src="'+html+'?p=P2-01"')) falla('el visor de '+mid+' no abre la actividad 2');
     if(!vGuiaMddi(mid,{g}).includes(dm.title)) falla('la guía de '+mid+' no es la de los docentes');
@@ -136,7 +136,7 @@ if(/Ideas de los módulos MDDI|acompanar\\/tarjeta/.test(cerca) || (cerca.match(
 { const g=vGuias({}), v=vVerbos('proyectar')+vVerbos('proyectar',null,{ver:'modulo'});
   if((g.match(/mddi-guia-card/g)||[]).length!==MODULOS_ABIERTOS.length || !modulosAbiertos().every(m=>g.includes(docentesDe(m.id)?docentesDe(m.id).title:m.title)) || !/En proceso/.test(g) || !g.includes('Probar el módulo')) falla('Guías docentes no quedó con los módulos abiertos');
   { const cerrados=['1g-02','2g-01','2g-02'].filter(id=>!moduloAbierto(id)).map(id=>mddiModule(id).title); if(cerrados.some(t=>(g+v+vEstarCerca()).includes(t))) falla('Proyectar o Estar cerca muestran un módulo cerrado'); }
-  if(/1G-M03|2G-L03|2G-M04|En el camalotal/.test(g+v)) falla('Proyectar todavía muestra módulos en proceso');
+  if(/1G-M03|2G-L03|2G-M03|2G-M04|En el camalotal/.test(g+v)) falla('Proyectar todavía muestra módulos en proceso');
   const appFijo=el(), qs0=document.querySelector; document.querySelector=s=>s==='#app'?appFijo:qs0(s);
   for(const h of ['#/descubrir/1/mddi/1g-03','#/descubrir/3','#/proyectar/guias/2g-03','#/acompanar/mddi/1g-03','#/proyectar/actividad/1g-04/2',...['1g-02','2g-01','2g-02'].filter(id=>!moduloAbierto(id)).flatMap(id=>['#/descubrir/'+id[0]+'/mddi/'+id,'#/proyectar/guias/'+id,'#/proyectar/actividad/'+id+'/1','#/acompanar/mddi/'+id])]){ appFijo.innerHTML=''; location.hash=h; route(); if(!/En proceso/.test(appFijo.innerHTML||'')) falla('la ruta '+h+' no muestra «En proceso»'); }
   document.querySelector=qs0; }

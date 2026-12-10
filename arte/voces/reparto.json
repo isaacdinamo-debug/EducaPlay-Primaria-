@@ -39,7 +39,8 @@
     "voice_id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
     "variant": "elevenlabs",
     "voice_type": "preset",
-    "estado_editorial": "voz de trabajo, pendiente de escucha y validación regional"
+    "estado_editorial": "SIN USO desde el 9/12: Yvytu habla con yvytu-juego en el sitio y en los juegos. (voz de trabajo, pendiente de escucha y validación regional)",
+    "sin_uso": true
   },
   "tortuga": {
     "voice_name": "Willow",
@@ -103,5 +104,12 @@
     "referencia": "herramientas/voces/referencias/guacamayo.wav",
     "audio_reference": "199a2279-566d-4656-a5cb-ff6cc0808444",
     "estado_editorial": "voz provisoria elegida por Isaac el 2026-11-30: clona con Seed Audio 1.5 la voz del juego de los docentes (Fish Audio) a partir de sus propios audios; se reemplaza por grabación de locutor"
+  },
+  "yvytu-juego": {
+    "voice_name": "clon de la voz de Yvytu de los docentes (2G-M02)",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/yvytu.wav",
+    "audio_reference": "83bbb020-0d68-4ee6-843b-567c1cc43557",
+    "estado_editorial": "9/12: Yvytu en 1G-M02 suena como en 2G-M02 (grabaciones Fish Audio de los docentes: recursos-2g-m02/voces/a1cd63c587040010, 7404d9c7a2a05308, 53a93c5b6e26d3d3). Desde el 9/12 también la usan las 4 frases de Yvytu del sitio."
   }
 }

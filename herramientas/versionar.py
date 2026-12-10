@@ -23,7 +23,8 @@ def seccion(nombre):
 
 INCLUIR = seccion('sitio')
 EXCLUIR = seccion('sitio-excluir')
-ARCHIVOS = ['js/app.js', 'modulos/1G-M01-tesoros-en-el-ibera.html', 'index.html']
+ARCHIVOS = ['js/app.js', 'modulos/1G-M01-tesoros-en-el-ibera.html', 'modulos/1G-M02-una-pista-una-aventura.html',
+            'modulos/2G-M01-cuidado-con-el-tronco-que-respira.html', 'modulos/2G-M02-mision-en-las-alturas.html', 'index.html']
 fallos = []
 
 
@@ -47,6 +48,8 @@ for nombre in ARCHIVOS:
     def cambiar(match):
         recurso = match.group('ruta')
         destino = RAIZ / recurso.lstrip('/')
+        if recurso.startswith('../'):   # C-02: los juegos piden el motor común como ../js/motor-juego*.js
+            destino = (RAIZ / nombre).parent / recurso
         if not destino.is_file():
             fallos.append(f'{nombre}: falta {recurso}')
             return match.group(0)

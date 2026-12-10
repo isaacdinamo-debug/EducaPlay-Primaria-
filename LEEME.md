@@ -58,6 +58,26 @@ El juego del módulo 1 usa el estero dibujado en la línea de los personajes (`m
 
 En el juego del módulo 1: los 4 escondites de una misma lámina (`esc-*`), los botones semilla dibujados (sprite en línea al principio del `<body>`, 4,4 KB, con la huella de carpincho de las huellas de avance), Kapi «¡uy!» que busca el mapa en el piso en P1-01 (tira `kapi-busca`), la hoja de papel de los repasos de P4 (`hoja-repaso`, como `border-image` para que no se deforme parado), el pedacito de mapa y la medalla con la cría en su nido. En el sitio: el mapa plano de 1.º (`arte/mapa-kapi.avif` + `.webp`, nodos en el centro de cada claro), el banner del módulo en la guía docente y el visor (`arte/guias/1g01-banner`) y, en Habitar, el árbol de la escalera, la laguna, camalotes, piedras y flores de «La señal secreta» y los tres trucos dibujados. Todo en AVIF con WebP de respaldo. Antes y después, peso y pruebas: `herramientas/relevamiento-higgsfield/TANDA2_INTEGRADA.html`.
 
+## Nombres según los prototipos de los docentes · 09/12/2026
+
+Decisión de Isaac: para nombres de personajes, lugares y módulos manda lo último de los docentes (los cuatro prototipos
+del 9/12), por encima del MDDI y de lo que tenía el sitio. Si los prototipos no coinciden, la forma más usada en ellos
+(empate: la del módulo más reciente), marcada como dudosa. Sólo nombres: consignas y textos de los docentes, igual.
+
+- **Yvytu** (no «Yvyty») en 1G-M02; se regrabaron las 3 frases del narrador que la nombran con `narrador-juego`
+  (catálogo en `modulos/recursos-1g-m02/voces/catalogo.json`; las tomas viejas, en `herramientas/voces/descartadas/1g-m02-yvyty/`).
+- **la mona carayá** (no «el mono») en 2G-M01: juego, guía y cuadernillo (PDF rehecho).
+- **Arandu** e **Yrupe** sin tilde en 1G-M02.
+- Código **1G-M02** (no «G1-M02»): el juego pasa a `modulos/1G-M02-una-pista-una-aventura.html`; tarjetas y su PDF.
+  La clave de avance guardado (`educaplay_G1-M02_completo_v1`) no cambia, para no perder partidas.
+- **2G-M03** en vez de «2G-L03» (ficha MDDI del módulo 3 de 2.º, en proceso).
+- Listado para el equipo docente, por tema y con las preguntas: `herramientas/incongruencias-12-09/LISTADO.html` y `.pdf`.
+- **Voz de Yvytu** (9/12): en 1G-M02 sus 8 frases de P5 se grabaron con `yvytu-juego`, un clon (Seed Audio 1.5) de la voz
+  de Yvytu que grabaron los docentes en 2G-M02 (`herramientas/voces/referencias/yvytu.wav`), femenina como en 2G-M01 y 2G-M02.
+  Las 4 frases de Yvytu del sitio («Soy Yvytu. ¡Vamos a explorar juntos!» y tres felicitaciones) también pasaron a
+  `yvytu-juego` (antes «caraya», Archie, masculina; las tomas viejas en `herramientas/voces/descartadas/yvytu-caraya-archie/`).
+  «caraya» queda en el reparto marcada como sin uso.
+
 ## Tipografía · 02/12/2026
 
 Isaac eligió la dirección **D · «Cuaderno de Tatarendy»** de `herramientas/tipografia/PROPUESTAS.html`.
@@ -74,6 +94,75 @@ Isaac eligió la dirección **D · «Cuaderno de Tatarendy»** de `herramientas/
 - `arte/companeros-video/`: los seis compañeros de 2.° (Yrupe, Mbyja, Yvytu, Tatarendy, Yvy, Ñasaindy) y los personajes de 1.° del universo (Itá, Arandu, Yvoty, Jasy), en tres gestos cada uno: 30 clips. Los de 1.° viven en su lugar del mapa y saludan cuando se lo toca; Itá acompaña «Entre los esteros». Se generan con `herramientas/generar_clips.py` se empaquetan con `herramientas/empaquetar_clips.sh` (que ancla el principio y el final de cada clip al dibujo base (`arte/originales/v3/base-*.png`) para que el bucle y el cambio de gesto no salten) y se les quita el fondo con `herramientas/clips_sin_fondo.py`. La página usa sólo los `.webm` sin fondo; los `.mp4` intermedios no se guardan.
 - `arte/botones/` y `arte/secciones/`: botonera ilustrada e ilustración de cada sección de Proyectar y Acompañar.
 - El resto del movimiento está en `estilos.css`, en la sección «Vida». Con "reducir movimiento" activado en el dispositivo, todo queda quieto.
+
+## Peso: presupuesto por módulo y por grado · 09/12/2026 (regla del proyecto)
+
+Pedido de Isaac: **el juego tiene que ser liviano.** La plataforma va a tener de 1.º a 7.º grado, unos 10 módulos por
+grado (70 en total), y muchos chicos van a jugar con datos del celular o con el wifi de la escuela. Cada módulo nuevo
+o corregido tiene que entrar en este presupuesto antes de abrirse. `node herramientas/verificar.js --rapido` lo revisa
+(`herramientas/peso-7-grados/presupuesto.js`) y **avisa** cuando algo se pasa. No frena la verificación. Mediciones, estimación
+con los siete grados y medidas: `herramientas/peso-7-grados/INFORME.html`.
+
+| Qué | Límite | Cómo estaba el 9/12 |
+|---|---|---|
+| **Módulo entero sin red** (lo que lista `precarga.json`: todo lo que baja un chico para jugarlo completo) | **≤ 5 MB** (meta 4 MB) | 6,3 · 10,4 · 9,3 · 8,2 MB |
+| **Pantalla de arranque** (de tocar «Entrar» en el mapa a la portada del juego lista; el sitio ya abierto) | **≤ 500 KB** y ≤ 10 s en 3G | 0,7 a 1,5 MB abriendo en frío, con el sitio |
+| **Hasta jugar la actividad 1** (abriendo el sitio por primera vez) | **≤ 1,5 MB** | 2,2 MB (1G-M01) |
+| Voces de un módulo | ≤ 2,5 MB (≈ 10 min de voz) | 1,8 a 7,4 MB |
+| **Cada voz** | **≤ 60 KB**: MP3 mono, 24 kHz, 32 kbps (≈ 4 KB por segundo); una frase ≤ 15 s | 1G-M02 a 97 kbps y 44,1 kHz |
+| Imágenes de un módulo (contando un formato por imagen) | ≤ 2 MB | 1,5 a 6,6 MB |
+| **Fondo** (pantalla entera) | **≤ 150 KB**, ≤ 1920 px de ancho (1600 alcanza) | |
+| **Personaje u objeto suelto** | **≤ 60 KB**, ≤ 1024 px del lado mayor (el doble de lo que se ve) | |
+| Tira de cuadros (sprite) | ≤ 250 KB, ≤ 8192 px por lado y ≤ 4 millones de píxeles | tiras de 15 360 px en 2G-M01 |
+| Cualquier imagen | ≤ 250 KB | 12 se pasaban; la mayor, de 851 KB |
+| Video dentro de un juego | sólo si el movimiento es el contenido: ≤ 150 KB y ≤ 6 s por clip, ≤ 480 px; ≤ 300 KB por módulo | 220 KB (1G-M01) |
+| Código propio del juego (HTML + `js/modulo-*.js` + índices) | ≤ 450 KB sin comprimir; **nada embebido en base64** | 380 a 420 KB |
+| Material para imprimir (PDF, no lo baja el chico) | ≤ 1,5 MB | 0,9 a 3,5 MB |
+| **Caché sin red de un grado** (sus 10 módulos y lo común) | **≤ 50 MB** | ≈ 85 MB si se sigue como hoy |
+| Lo común del sitio (bienvenida, mapas, compañeros, banco de voces, código) | ≤ 15 MB y no crece con cada módulo | 22 MB |
+| **Sitio publicado con los siete grados** | **≤ 450 MB** (GitHub Pages admite hasta 1 GB) | ≈ 780 MB si se sigue como hoy |
+
+Cómo se cumple:
+
+- **Un formato por imagen**: WebP con calidad entre 75 y 80. AVIF con WebP de respaldo, sólo en los fondos grandes. Las imágenes
+  se exportan al tamaño en que se ven (por 2), nunca el original de 2K.
+- **Personajes, botones, fuentes y sonidos se comparten**: se usan desde `arte/` y `fuentes/`. No se copian a `modulos/recursos-*`.
+  Hoy hay 1,6 MB de copias iguales entre los cuatro módulos.
+- **Voces** (convertidas el 9/12: 26,7 → 15,8 MB): se graban una vez y se convierten a MP3 mono de 24 kHz y 32 kbps con
+  `herramientas/voces/convertir_voces.py`, que guarda el original en `herramientas/voces/originales/<misma ruta>` (no se publica)
+  y siempre convierte desde ahí; `herramientas/voces/escuchar_conversion.py` compara con whisper original y convertida. Una voz nueva
+  se deja en su carpeta y se corre el conversor. Al convertirlas no se recorta ninguna frase
+  (*Voces siempre activas y enteras*, más arriba). Después se corre `herramientas/probar_voces.js`.
+- **Imágenes de los módulos nuevos** (9/12): `herramientas/peso-y-motor-12-09/aligerar_imagenes.py` las deja al doble de lo que
+  se ven (medido con `capturar.js` en todas las pantallas y 7 tamaños), ≤ 8192 px por lado y ≤ 4 millones de px, en WebP con pérdida
+  (calidad 80, nunca menos de 75); guarda los originales en `herramientas/imagenes/originales/` y siempre convierte desde ahí.
+  Cinco tiras de 2G-M01 de 12 690 a 15 360 px pasaron a 2 o 3 filas (CSS `spriteX`/`spriteY`: mismos cuadros, mismo tiempo); las de
+  Mbyja (quieta y hablando), achicadas a 8190 px. Los PDF de 1G-M02 y 2G-M01 pasan por `aligerar_pdf.py` (ilustraciones en JPEG
+  con los mismos píxeles): 2,9 → 1,5 MB y 3,5 → 1,0 MB. Lo que todavía se pasa (2G-M01 con 5,7 MB de imágenes, 4,2 de ellos en sus 24 tiras
+  de animación) está en `herramientas/peso-y-motor-12-09/INFORME.html`.
+- **Nada embebido**: los juegos de los docentes venían con imágenes y voces en base64, con HTML de 10 a 14 MB. Al integrarlos, todo
+  va a `recursos-*` y pasa por este presupuesto.
+- Si un módulo necesita pasarse, se decide con Isaac y se anota acá.
+
+## Motor común de los juegos · 09/12/2026 (C-02)
+
+Decisión de Isaac: hacer el motor común antes de los módulos de 3.º. Lo que era **igual** en los juegos salió a tres archivos
+compartidos, que cada juego carga antes de su script principal (`<script src="../js/motor-juego….js?v=…">`):
+
+| Archivo | Para | Qué tiene |
+|---|---|---|
+| `js/motor-juego.js` | los cuatro juegos | lectura de `?prueba`/`?p=`, `$`/`escena`, turno, audio y sonidos base, aviso, velo, repetir, estado de pantallas, precarga del módulo (`JUEGO.precarga`), aviso al sitio (`JUEGO.codigo`), dibujos básicos (fronda, arbusto, tronco, nido) |
+| `js/motor-juego-vertical.js` | 1G-M02, 2G-M01, 2G-M02 | diseño vertical propio (`ajustar`, `retEncuadre`, `grillaV`, `relativoV`, `retProcesar`), `VISTA`, `VEL`, `mover`, `terminar` (avance y guardado), poses de Kapi, escenario (ceibo, juncos, pasto, nido, canasta, mapa) |
+| `js/motor-juego-2g.js` | 2G-M01, 2G-M02 | voz y cola (`Voz`, `dialogo`, `prosodia`), franja de subtítulos (`subtitulo`, `partirFrase`), pausa (`pausar`, `reanudar`, `salir`), ayuda, música y sonidos, íconos, `Estado`, cámara, consigna que suena, retFondo/retPieza |
+
+- Cada juego conserva sus pantallas, sus datos y lo que hace distinto, y define `const JUEGO = {codigo, precarga}`.
+- Para cambiar el motor: editar `js/motor-juego*.js` (vale para todos los juegos que lo cargan) y correr `python3 herramientas/versionar.py`
+  (pone los `?v=`, la precarga y la versión del service worker). `herramientas/peso-y-motor-12-09/armar_motor.js` se corrió una sola vez.
+- El service worker guarda el motor al instalarse; las precargas lo incluyen; `arbol_publicado.py` publica `motor-juego.js` con 1G-M01
+  y deja afuera las otras dos capas mientras sus módulos no se publiquen.
+- Lo que **no** se unificó (mismo nombre, código distinto: 1G-M01 tiene su propio motor de voz, pausa y subtítulos; 1G-M02 difiere de 2.º en la
+  voz, la música y los tiempos de lectura) está listado en `herramientas/peso-y-motor-12-09/INFORME.html`, con lo que haría falta para unirlo.
+- Prueba: capturas de las 67 pantallas en 7 tamaños antes y después (`capturar.js` + `comparar.py`) y partidas completas.
 
 ## Reemplazos de contenido, para que los revise el equipo
 
@@ -162,12 +251,33 @@ capturas y decisiones pendientes: `herramientas/modulos-docentes-12-09/INFORME.h
   2G-M02 «Misión en las alturas» (`MODULOS_ABIERTOS` en `js/vistas.js`); el resto, «En proceso».
 - **Mundo de 2.º:** se llama **«Kapi y el mensaje del viento»** (antes «Kapi y el mensaje oculto»), como lo nombran los docentes;
   misión «El viento se llevó el mensaje de Ñasaindy…», lugares «El tronco» (2G-M01) y «El ibapoy» (2G-M02). Mismo mapa y forma de jugar que 1.º.
-- **Juegos:** `modulos/G1-M02-una-pista-una-aventura.html`, `2G-M01-cuidado-con-el-tronco-que-respira.html` y `2G-M02-mision-en-las-alturas.html`,
+- **Juegos:** `modulos/1G-M02-una-pista-una-aventura.html`, `2G-M01-cuidado-con-el-tronco-que-respira.html` y `2G-M02-mision-en-las-alturas.html`,
   con sus imágenes y voces en `modulos/recursos-1g-m02/`, `recursos-2g-m01/` y `recursos-2g-m02/` (venían embebidas: 10-14 MB → ~280 KB cada HTML).
   Los cuatro juegos llevan el subtítulo en la franja de abajo (corrección de los docentes al 1G-M01: reemplaza los subtítulos apagados en modo chico).
 - **Datos del sitio:** `js/modulo-1g-m02.js`, `modulo-2g-m01.js`, `modulo-2g-m02.js` (guía docente, Mapa de Verbos, Estar cerca); materiales en `materiales/`.
 - **Nombres (decisión de Isaac, 9/12):** en todo el sitio Tatarendy es «la guacamaya roja» y Ñasaindy «la jabirú» (los identificadores internos siguen `guacamayo` y `yabiru`).
 - **Sin internet:** una lista de precarga por módulo (`modulos/recursos-*/precarga.json`, `herramientas/generar_precarga.py`).
+
+### Los tres juegos nuevos al nivel del 1G-M01 · 9/12/2026
+
+Informe con el antes y el después (apaisado y parado), el mapa nuevo, los créditos y las propuestas para Isaac:
+`herramientas/modulos-nivel-1/INFORME.html`.
+
+- **Parado sin girar el celular:** G1-M02, 2G-M01 y 2G-M02 ya no giran la escena ni se ven chicos. Cada juego tiene un bloque
+  «diseño vertical propio» (`ajustar`, `mapV`, `S.vert`): apaisado, escenario 1280 × 640; parado, W × H (W de 720 a 960) con la
+  escena abajo y lo que se toca arriba. Cada pieza guarda su lugar apaisado y un observador la redibuja parada; las pantallas con
+  tarjetas tienen su acomodo propio (`S.vert`, `grillaV`, `ponV`). G1-M02 usa el paisaje entero abajo y el cielo arriba (la vista
+  aérea de P1-03 se gira); 2G-M01, un dibujo vertical del estero (`recursos-2g-m01/img/estero-vertical.webp`); 2G-M02, el ibapoy
+  encuadrado en alto alrededor del tronco.
+- **Botones semilla:** ELEGIR, REPETIR y VER OTRO del panel de G1-M02, el parlante de cada pedestal de 2G-M01, los ajustes
+  «sumar 1 / restar 1 / sumar 3» de 2G-M02 y las flechas de los caminos de G1-M02 (eran rojas).
+- **2G-M01:** Kapi e Yrupe se ven en P2-02 y P4-02 en ventanitas redondas a los costados (las columnas de P4 son un poco más angostas).
+- **Fondos de estero:** G1-M02 ya no tiene arena (pastizal, `recursos-1g-m02/img/paisaje-pastizal.webp`). **Mapa de 2.º** nuevo, de estero
+  (`arte/mapa-aguara.avif` + `.webp`), con El tronco, El ibapoy, El río, La feria y La isla.
+- **Letra:** los tres juegos en Playpen Sans con los números en Andika («Cifras»); G1-M02 ya no usa Baloo.
+- **Kapi nunca triste:** en G1-M02 la cara triste y la lágrima de Kapi pasan a «pensativo» y a la duda.
+- **Pruebas:** `herramientas/modulos-nivel-1/partidas/jugar.js` juega cada módulo entero con errores y aciertos y controla las devoluciones;
+  `fotos.js` saca capturas rápidas de cualquier pantalla y tamaño.
 
 ## Pendiente
 

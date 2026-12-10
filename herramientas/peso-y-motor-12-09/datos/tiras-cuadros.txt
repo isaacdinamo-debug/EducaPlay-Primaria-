@@ -1,0 +1,5 @@
+81a26f7734d41695: 45 cuadros en 3 filas × 15; cuadro 284×427 → 243×365; PSNR medio 37.2 dB, peor 37.0 dB (cuadro 13)
+c7897de6383830fb: 45 cuadros en 3 filas × 15; cuadro 325×293 → 314×283; PSNR medio 38.4 dB, peor 37.9 dB (cuadro 15)
+da994ba1d879a0a4: 30 cuadros en 2 filas × 15; cuadro 498×333 → 446×298; PSNR medio 37.9 dB, peor 37.3 dB (cuadro 20)
+2fffa90f7b2c03e2: 30 cuadros en 2 filas × 15; cuadro 423×261 → 423×261; PSNR medio 41.3 dB, peor 40.8 dB (cuadro 12)
+2e66ab2b51e92554: 30 cuadros en 2 filas × 15; cuadro 512×248 → 512×248; PSNR medio 45.8 dB, peor 42.3 dB (cuadro 3)

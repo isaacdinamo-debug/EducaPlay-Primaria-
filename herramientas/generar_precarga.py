@@ -11,7 +11,7 @@ import json, re, pathlib, hashlib, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 # 9/12: una lista por módulo abierto. (juego, carpeta de recursos)
-MODULOS = [('1G-M01-tesoros-en-el-ibera.html', 'recursos-1g-m01'), ('G1-M02-una-pista-una-aventura.html', 'recursos-1g-m02'),
+MODULOS = [('1G-M01-tesoros-en-el-ibera.html', 'recursos-1g-m01'), ('1G-M02-una-pista-una-aventura.html', 'recursos-1g-m02'),
            ('2G-M01-cuidado-con-el-tronco-que-respira.html', 'recursos-2g-m01'), ('2G-M02-mision-en-las-alturas.html', 'recursos-2g-m02')]
 
 # base del sitio: lo que index.html carga siempre (con su ?v=, tal cual se pide)
@@ -31,6 +31,9 @@ for nombre, carpeta in MODULOS:
     # todo lo que el juego nombra dentro de una carpeta de recursos (la suya o la compartida recursos-1g-m01)
     for m in re.finditer(r'recursos-[12]g-m0\d/[\w./-]+\.(?:avif|webp|webm|png|svg|woff2|mp3|json|js)\b', html):
         rutas.add('modulos/' + m.group(0))
+    # C-02: el motor común y demás scripts compartidos que carga el juego (../js/…), con su ?v= tal cual se piden
+    for m in re.finditer(r'src="\.\./(js/[\w.-]+\.js(?:\?v=[\w]+)?)"', html):
+        rutas.add(m.group(1))
     for x in list(rutas):
         if x.endswith('/precarga.json'):
             rutas.discard(x)   # evitar una huella circular

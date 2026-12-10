@@ -12,7 +12,7 @@ const puppeteer = require('puppeteer-core');
 const fs = require('fs'), path = require('path');
 const BASE = process.env.MEDIR_BASE || 'http://localhost:8791/';
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const JUEGOS = { '1g-m02': 'G1-M02-una-pista-una-aventura', '2g-m01': '2G-M01-cuidado-con-el-tronco-que-respira', '2g-m02': '2G-M02-mision-en-las-alturas' };
+const JUEGOS = { '1g-m02': '1G-M02-una-pista-una-aventura', '2g-m01': '2G-M01-cuidado-con-el-tronco-que-respira', '2g-m02': '2G-M02-mision-en-las-alturas' };
 const juego = JUEGOS[process.argv[2]] || process.argv[2];
 const TODOS = [[390, 844], [844, 390], [768, 1024], [1024, 768], [1366, 768], [375, 667], [360, 640]];
 const pedidos = process.argv.slice(3).map(t => t.split('x').map(Number));

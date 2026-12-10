@@ -6,7 +6,7 @@ const RAIZ = path.resolve(__dirname, '..', '..'), U = r => 'file://' + path.join
 const OUT = path.join(__dirname, 'capturas', 'doble-clic'); fs.mkdirSync(OUT, { recursive: true });
 const PAGS = [['sitio-mapa-2', U('index.html') + '#/descubrir/2'], ['sitio-1g-02', U('index.html') + '#/descubrir/1/mddi/1g-02'], ['sitio-2g-01', U('index.html') + '#/descubrir/2/mddi/2g-01'],
   ['sitio-2g-02', U('index.html') + '#/descubrir/2/mddi/2g-02'], ['guia-2g-01', U('index.html') + '#/proyectar/guias/2g-01?tab=materiales'],
-  ['juego-1g-01', U('modulos/1G-M01-tesoros-en-el-ibera.html') + '?p=P3-01'], ['juego-1g-02', U('modulos/G1-M02-una-pista-una-aventura.html') + '?p=P2-01'],
+  ['juego-1g-01', U('modulos/1G-M01-tesoros-en-el-ibera.html') + '?p=P3-01'], ['juego-1g-02', U('modulos/1G-M02-una-pista-una-aventura.html') + '?p=P2-01'],
   ['juego-2g-01', U('modulos/2G-M01-cuidado-con-el-tronco-que-respira.html') + '?p=P4-02'], ['juego-2g-02', U('modulos/2G-M02-mision-en-las-alturas.html') + '?p=P3-02'],
   ['tarjetas-1g-02', U('materiales/tarjetas-una-pista-una-aventura.html')], ['cuadernillo-2g-01', U('materiales/cuadernillo-cuidado-con-el-tronco-que-respira.html')], ['tableros-2g-02', U('materiales/tableros-mision-en-las-alturas.html')]];
 (async () => {

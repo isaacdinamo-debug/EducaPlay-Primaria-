@@ -53,7 +53,8 @@ def escribir(ruta, texto):
 
 
 # 1) los archivos de los módulos que no se publican
-quitar = [ruta for mod, ruta in archivos if mod not in publicados]
+# (un archivo de varios módulos, como js/motor-juego-2g.js, queda si alguno de ellos se publica)
+quitar = sorted({ruta for mod, ruta in archivos if mod not in publicados} - {ruta for mod, ruta in archivos if mod in publicados})
 for ruta in quitar:
     git('rm', '-r', '-q', '--cached', '--ignore-unmatch', '--', ruta)
 hay = en_indice()

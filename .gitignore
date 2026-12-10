@@ -9,6 +9,7 @@ node_modules/
 
 # Salidas nuevas de pruebas; los datos de línea de base ya versionados se conservan.
 herramientas/voces/prueba-voces/resultado.json
+herramientas/voces/prueba-voces-juegos/
 herramientas/auditoria-m1/fase-b/despues/juego*.json
 herramientas/auditoria-m1/fase-b/despues/*.png
 herramientas/auditoria-proyecto-2026-12/datos/*-despues.json
@@ -26,3 +27,5 @@ recomendaciones se susan /
 /MDDI_AUDITORIA_ACTIVIDADES.md
 /PLAN_DESARROLLO_JUEGOS_MDDI.md
 /REVISION_CONTENIDO_MDDI_*.md
+herramientas/modulos-nivel-1/partidas/resultados/*-final.png
+herramientas/modulos-nivel-1/partidas/resultados/*-imagenes.json

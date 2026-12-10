@@ -12,14 +12,18 @@
    fuentes (sin tope). «extra»: lo demás (otras imágenes y voces), con tope de 40 entradas: al pasarse se borra
    la más vieja. Los videos (webm/mp4) que no están en la precarga no se guardan. Un pedido por partes (Range)
    de algo guardado se responde 206 con ese pedazo. */
-const VERSION = 'educaplay-pub-3b0d8e98b6e4';
+const VERSION = 'educaplay-pub-8cd679d451cf';
 const NUCLEO = VERSION + '-nucleo', EXTRA = VERSION + '-extra', TOPE_EXTRA = 40;
 const LISTO = '/__educaplay/precarga-modulo-lista';
 const LISTA = 'modulos/recursos-1g-m01/precarga.json';
 const LISTAS = ['modulos/recursos-1g-m01/precarga.json'];
 const base = () => new URL('./', self.registration.scope);
 
-self.addEventListener('install', () => self.skipWaiting());
+// C-02 (9/12/2026): el motor común de los juegos se guarda al instalar, así un juego abierto sin red siempre lo encuentra
+// (los que no se publican faltan en lo publicado: se ignoran)
+const MOTOR = ['js/voz-comun.js', 'js/motor-juego.js', 'js/motor-juego-vertical.js', 'js/motor-juego-2g.js'];
+self.addEventListener('install', e => { self.skipWaiting();
+  e.waitUntil(caches.open(NUCLEO).then(c => Promise.all(MOTOR.map(m => fetch(new URL(m, base()), { cache: 'no-store' }).then(r => r.ok ? c.put(new URL(m, base()).href, r) : null).catch(() => null)))).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(k => Promise.all(k.filter(n => n !== NUCLEO && n !== EXTRA).map(n => caches.delete(n)))).then(() => self.clients.claim())
 ));

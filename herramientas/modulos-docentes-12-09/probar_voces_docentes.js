@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path');
 const RAIZ = path.resolve(__dirname, '..', '..');
 const PUERTO = 8798, BASE = `http://127.0.0.1:${PUERTO}/`;
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const JUEGOS = { '1g-m02': 'G1-M02-una-pista-una-aventura', '2g-m01': '2G-M01-cuidado-con-el-tronco-que-respira', '2g-m02': '2G-M02-mision-en-las-alturas' };
+const JUEGOS = { '1g-m02': '1G-M02-una-pista-una-aventura', '2g-m01': '2G-M01-cuidado-con-el-tronco-que-respira', '2g-m02': '2G-M02-mision-en-las-alturas' };
 const args = process.argv.slice(2);
 const juegos = args.filter(a => JUEGOS[a]); const JS = juegos.length ? juegos : Object.keys(JUEGOS);
 const modos = args.filter(a => /^(normal|3g|sinred)$/.test(a)); const MODOS = modos.length ? modos : ['normal', '3g', 'sinred'];

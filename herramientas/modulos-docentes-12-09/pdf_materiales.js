@@ -1,6 +1,7 @@
 // Rehace los PDF para imprimir de 1G-M02 y 2G-M01 desde su HTML (9/12: los títulos pasaron de Baloo 2, que el sitio ya
 // no tiene, a Playpen Sans, la letra de la tipografía D). Mismo A4 y márgenes que define cada HTML (@page).
 //   python3 -m http.server 8791 ; NODE_PATH=node_modules node herramientas/modulos-docentes-12-09/pdf_materiales.js
+// 9/12 (peso): después de rehacerlos, pasar herramientas/peso-y-motor-12-09/aligerar_pdf.py (≤ 1,5 MB, ilustraciones en JPEG).
 const puppeteer = require('puppeteer-core'), path = require('path');
 const BASE = process.env.MEDIR_BASE || 'http://localhost:8791/';
 (async () => {

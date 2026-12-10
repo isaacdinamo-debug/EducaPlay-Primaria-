@@ -46,6 +46,8 @@ T["mapa-kapi"] = dict(ar="3:2", refs=[BASE, ESCENA], p=ESTILO +
     "4) UPPER RIGHT, the community: three small ranchos exactly like the hut in the reference (cream walls, straw roof, brown door) and one pink lapacho tree.\n"
     "5) FAR RIGHT, lower: open grass with two yatay palm trees and one blank wooden signpost.\n"
     "Very few extra elements: a handful of small round bushes. Keep it simple and uncluttered.")
+# 9/12/2026 (modulos-nivel-1): el mapa de 2.º ya no es la costa del Paraná. Se rehízo como estero del Iberá con GPT Image 2.5
+# (referencia: arte/mapa-kapi.webp); el pedido está en herramientas/modulos-nivel-1/INFORME.html. Este pedido viejo queda sólo de registro.
 T["mapa-aguara"] = dict(ar="3:2", refs=[BASE, ESCENA], p=ESTILO +
     "SUBJECT: a storybook adventure MAP of the riverside of the city of Corrientes on the Paraná river, seen straight from above, "
     "filling the whole frame edge to edge. No sky, no horizon, no sun.\n"

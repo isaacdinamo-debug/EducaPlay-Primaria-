@@ -29,15 +29,15 @@ const WORLDS = {
       edges:[['n1','n2'],['n2','n3'],['n3','n4'],['n4','n5']] },
   /* 2.º grado (docentes, 04/12 y 08/12): el universo de «Kapi y el mensaje del viento» (antes «Kapi y el mensaje oculto»),
      con el mismo mapa y la misma forma de jugar que 1.º. Están abiertos «El tronco» (2G-M01) y «El ibapoy» (2G-M02). */
-  2:{ id:'aguara', ready:true, name:'Kapi y el mensaje del viento', place:'Esteros del Iberá', layout:'rio', avatar:'kapi', rizos:[[150,585],[380,620],[560,560],[300,545]],
+  2:{ id:'aguara', ready:true, name:'Kapi y el mensaje del viento', place:'Esteros del Iberá', layout:'estero', avatar:'kapi', mapaAvif:true, rizos:[[60,110],[860,250],[90,600],[640,575]],   // 9/12 (modulos-nivel-1): mapa de estero nuevo (Higgsfield), nodos en el centro de cada claro
       mission:'El viento se llevó el mensaje de Ñasaindy y lo rompió en pedazos. Ayudá a Kapi a encontrarlos: en cada aventura aparece uno.',
       palette:{sky:'#fbf3df',sun:'#f0b36b',hill1:'#c9d8a8',hill2:'#a9c187',monte:'#84ad63',water:'#8fc4c4',waterLuz:'#cbe6e2',sand:'#e6d3ae'},
       nodes:[
-        {id:'m1',mod:'tronco',mddi:'2g-01',x:114,y:350,labx:24,zone:'El tronco',icon:'carta',requires:[]},
-        {id:'m2',mod:'alturas',mddi:'2g-02',x:273,y:232,zone:'El ibapoy',icon:'hoja',requires:[]},
-        {id:'m3',soon:true,x:409,y:350,zone:'El río',icon:'pez',title:'Módulo 3',blurb:'Esta aventura está en proceso.',requires:[]},
-        {id:'m4',soon:true,x:859,y:105,zone:'La feria',icon:'feria',title:'Módulo 4',blurb:'Esta aventura está en proceso.',requires:[]},
-        {id:'m5',soon:true,x:938,y:418,zone:'La isla',icon:'isla',title:'Módulo 5',blurb:'Esta aventura está en proceso.',requires:[]}
+        {id:'m1',mod:'tronco',mddi:'2g-01',x:186,y:337,zone:'El tronco',icon:'carta',requires:[]},
+        {id:'m2',mod:'alturas',mddi:'2g-02',x:367,y:213,zone:'El ibapoy',icon:'hoja',requires:[]},
+        {id:'m3',soon:true,x:497,y:450,zone:'El río',icon:'pez',title:'Módulo 3',blurb:'Esta aventura está en proceso.',requires:[]},
+        {id:'m4',soon:true,x:724,y:203,zone:'La feria',icon:'feria',title:'Módulo 4',blurb:'Esta aventura está en proceso.',requires:[]},
+        {id:'m5',soon:true,x:818,y:496,zone:'La isla',icon:'isla',title:'Módulo 5',blurb:'Esta aventura está en proceso.',requires:[]}
       ],
       edges:[['m1','m2'],['m1','m3'],['m2','m4'],['m3','m4'],['m4','m5']],
       scenery:[

@@ -52,15 +52,18 @@ herramientas/auditoria-m1
 herramientas/auditoria-proyecto-2026-12
 herramientas/cambios-2-12
 herramientas/voces/prueba-voces
+herramientas/voces/originales
+herramientas/imagenes/originales
 
 [modulos-publicados]
 # 9/12/2026: Isaac publica sólo el módulo 1 de 1.º; 1G-M02, 2G-M01 y 2G-M02 quedan en la copia local.
 1g-01
 
 [modulos-archivos]
-1g-02 modulos/G1-M02-una-pista-una-aventura.html
+1g-02 modulos/1G-M02-una-pista-una-aventura.html
 1g-02 modulos/recursos-1g-m02
 1g-02 js/modulo-1g-m02.js
+1g-02 js/motor-juego-vertical.js
 1g-02 materiales/tarjetas-una-pista-una-aventura.html
 1g-02 materiales/tarjetas-una-pista-una-aventura.pdf
 1g-02 :(glob)materiales/img/m2-*
@@ -68,12 +71,16 @@ herramientas/voces/prueba-voces
 2g-01 modulos/2G-M01-cuidado-con-el-tronco-que-respira.html
 2g-01 modulos/recursos-2g-m01
 2g-01 js/modulo-2g-m01.js
+2g-01 js/motor-juego-vertical.js
+2g-01 js/motor-juego-2g.js
 2g-01 materiales/cuadernillo-cuidado-con-el-tronco-que-respira.html
 2g-01 materiales/cuadernillo-cuidado-con-el-tronco-que-respira.pdf
 2g-01 :(glob)materiales/img/g2-*
 2g-02 modulos/2G-M02-mision-en-las-alturas.html
 2g-02 modulos/recursos-2g-m02
 2g-02 js/modulo-2g-m02.js
+2g-02 js/motor-juego-vertical.js
+2g-02 js/motor-juego-2g.js
 2g-02 materiales/tableros-mision-en-las-alturas.html
 2g-02 materiales/tableros-mision-en-las-alturas.pdf
 2g-02 materiales/img/tablero-2g02.webp
