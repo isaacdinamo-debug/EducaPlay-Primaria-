@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetas para imprimir · Una pista, una aventura</title><style>
+/* Tarjetas del módulo 1G-M02 · Una pista, una aventura. Mismo papel, contorno y tipografía que la plataforma. */
+@font-face{font-family:"Playpen Sans";font-weight:700 900;src:url(../fuentes/playpen-sans-700.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:700;src:url(../fuentes/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:600;src:url(../fuentes/nunito-latin-600-normal.woff2) format("woff2")}
+:root{--papel:#fffaf0;--crema:#f6ead4;--marco:#d9c7a7;--tinta:#3b2a22;--suave:#6f5b50;--barro:#8a5a34;--nido:#b5884a;--nido-o:#6b4e37;--estero:#246e78}
+*{box-sizing:border-box}
+@page{size:A4;margin:8mm}
+body{margin:0;background:#e9e0cf;color:var(--tinta);font:600 15px/1.45 "Nunito",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playpen Sans",system-ui,sans-serif;font-weight:800;margin:0;line-height:1.1}
+
+/* barra de pantalla (no se imprime) */
+.barra{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;background:var(--papel);border-bottom:3px solid var(--marco)}
+.barra b{flex:1;min-width:220px;font-family:"Playpen Sans";font-size:1.25rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:0 16px;border-radius:14px;border:2px solid #1b545c;background:var(--estero);color:var(--papel);font:800 1rem "Nunito";text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #1b545c;margin-bottom:4px}
+.btn.claro{background:#fff;color:var(--tinta);border-color:#cbbbad;box-shadow:0 4px 0 #cbbbad}
+
+/* hoja A4 */
+.hoja{width:194mm;min-height:281mm;margin:14px auto;background:#fff;padding:0;position:relative;box-shadow:0 2px 12px #0002;break-after:page;page-break-after:always}
+.hoja:last-child{break-after:auto;page-break-after:auto}
+.portada{padding:12mm 14mm;display:flex;flex-direction:column;gap:4mm;font-size:10.5pt}
+.portada .cab{display:flex;gap:8mm;align-items:center}
+.portada .cab img{height:30mm}
+.portada h1{font-size:26pt;color:var(--tinta)}
+.portada .sub{font-size:13pt;color:var(--suave)}
+.portada h2{font-size:13pt;color:var(--barro);margin-top:1mm}
+.portada ul,.portada ol{margin:0;padding-left:6mm;font-size:10.5pt}
+.portada li{margin:1mm 0}
+.recuadro{border:2px solid var(--marco);background:var(--crema);border-radius:4mm;padding:4mm 5mm;font-size:11pt}
+.indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(55mm,1fr));gap:3mm}
+.indice div{border:2px dashed var(--marco);border-radius:3mm;padding:3mm;font-size:10.5pt}
+.indice b{display:block;font-family:"Playpen Sans";font-size:12pt}
+.pie-hoja{position:absolute;left:0;right:0;bottom:1mm;text-align:center;font-size:7.5pt;color:#9a8a7c}
+.titulo-hoja{display:flex;justify-content:space-between;align-items:baseline;padding:3mm 4mm 1mm;font-size:9pt;color:var(--suave)}
+.titulo-hoja b{font-family:"Playpen Sans";font-size:12pt;color:var(--barro)}
+
+/* cuatro tarjetas por hoja, con línea de corte */
+.grilla{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:194mm;height:262mm}
+.carta{position:relative;border:1px dashed #b9a995;padding:4mm;display:flex}
+.carta-in{flex:1;border:3px solid var(--barro);border-radius:6mm;background:var(--papel);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.carta-cab{display:flex;align-items:center;gap:2mm;padding:2.5mm 3.5mm;background:var(--crema);border-bottom:2px solid var(--marco);font-family:"Playpen Sans";font-size:11pt;color:var(--barro)}
+.carta-cab img{height:9mm}
+.carta-cab span{flex:1}
+.carta-cab small{font-family:"Nunito";font-size:7pt;color:var(--suave);font-weight:700}
+.zona{position:relative;flex:1;padding:2mm 3mm 3mm}
+.zona svg{display:block;width:100%;height:100%}
+.numero{flex:1;display:grid;place-items:center;font-family:"Playpen Sans";font-size:88pt;color:var(--tinta);line-height:1}
+
+/* fichas sueltas para recortar */
+.fichas{display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:2mm 4mm}
+.ficha{height:33mm;display:grid;place-items:center;border:1px dashed #cdbfae}
+.ficha div{width:25mm;height:25mm;border-radius:50%;border:2px solid var(--marco);background:var(--papel);display:grid;place-items:center}
+.ficha img{height:18mm}
+
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  .hoja{margin:0;box-shadow:none;width:auto}
+}
+@media screen and (max-width:820px){
+  .hoja{transform-origin:top left;zoom:.48}
+}
+
+.g2x1{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr;width:194mm;height:262mm}
+.g2x5{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);width:194mm;height:262mm}
+.g2x6{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,1fr);width:194mm;height:262mm}
+.g2x6 .pista .carta-in{padding-top:6.5mm;padding-bottom:2mm}
+.g2x6 .pista p{font-size:11.5pt;line-height:1.25}
+.g2x4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);width:194mm;height:262mm}
+.tarjeton .carta-in{align-items:center;justify-content:center}
+.tarjeton .dib{flex:1;display:grid;place-items:center;width:100%;padding:6mm}
+.tarjeton .dib img,.tarjeton .dib svg{max-width:150mm;max-height:88mm;width:auto;height:auto}
+.tarjeton h2{font-size:24pt;color:var(--tinta);padding:0 4mm 5mm;text-align:center}
+.pista .carta-in{flex-direction:row;align-items:center;gap:3mm;padding:3mm 4mm}
+.pista p{flex:1;margin:0;font:700 13pt/1.3 "Nunito";color:var(--tinta)}
+.pista .resp{width:26mm;text-align:center;font-size:7pt;color:var(--suave)}
+.pista .resp img,.pista .resp svg{width:24mm;height:16mm;object-fit:contain;display:block;margin:0 auto 1mm}
+.pista .num{position:absolute;top:2mm;left:3mm;font:800 9pt "Playpen Sans";color:var(--barro)}
+.preg .carta-in{align-items:center;justify-content:center;gap:2mm}
+.preg svg{width:24mm;height:24mm}
+.preg h2{font-size:24pt;color:var(--tinta);text-align:center}
+.preg.tapa .carta-in{background:var(--crema)}
+.preg.tapa h2{font-size:15pt;color:var(--barro)}
+.ficha-cuad{position:relative;border:1px dashed #b9a995;padding:5mm}
+.ficha-cuad .carta-in{padding:3mm 5mm}
+.ficha-cuad h2{font-size:15pt;color:var(--barro);text-align:center;margin:1mm 0 2mm}
+.morral-preg{position:relative;height:76mm}
+.morral-preg .centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60mm;text-align:center}
+.morral-preg .centro svg{width:56mm;height:auto}
+.morral-preg .q{position:absolute;border:2px solid var(--barro);background:#fff;border-radius:3mm;padding:1.2mm 2.5mm;font:800 10.5pt "Playpen Sans";color:var(--tinta);white-space:nowrap}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.dibujo-libre{border:2px dashed var(--marco);border-radius:3mm;height:34mm;margin-top:2mm;padding:2mm;font-size:9pt;color:var(--suave)}
+.animal .carta-in{align-items:center;justify-content:center}
+.animal img,.animal svg{height:38mm;max-width:80mm;object-fit:contain}
+.animal h2{font-size:20pt;color:var(--tinta);margin-top:2mm;text-align:center}
+.animal.blanca .carta-in{border-style:dashed}
+.animal.blanca .vacio{height:38mm;width:60mm;border:2px dashed var(--marco);border-radius:4mm;display:grid;place-items:center;font-size:9pt;color:var(--suave);text-align:center;padding:3mm}
+.como{grid-column:1 / span 2;grid-row:3 / span 2;padding:6mm 10mm;font-size:11pt}
+.como h2{font-size:15pt;color:var(--barro);margin-bottom:2mm}
+.como ol{padding-left:6mm;margin:0}.como li{margin:1.4mm 0}
+.portada{font-size:9.5pt;gap:3mm}.portada ol,.portada ul{font-size:9.5pt}.portada li{margin:.6mm 0}.indice div{font-size:9pt;padding:2.2mm}.portada .cab img{height:24mm}.portada h1{font-size:22pt}</style></head><body>
+<div class="barra"><b>Tarjetas para imprimir · Una pista, una aventura</b>
+<button class="btn" type="button" onclick="window.print()">Imprimir</button>
+<a class="btn claro" href="tarjetas-una-pista-una-aventura.pdf" target="_blank" rel="noopener">Abrir el PDF</a>
+<a class="btn claro" href="../index.html#/proyectar/modulo/pistas?tab=materiales">Volver a la guía</a></div>
+<section class="hoja portada"><div class="cab"><img src="img/m2-tata.webp" alt=""><div><h1>Una pista, una aventura</h1><p class="sub">Tarjetas para imprimir · 1.º grado · Lengua · Módulo 2 (1G-M02)</p></div><img src="img/m2-yvoty.webp" alt=""></div>
+<div class="recuadro">Imprimí en A4, a color o en blanco y negro. Recortá por la línea punteada. Si podés, pegá los tarjetones y las tarjetas sobre cartulina para que duren más y guardá cada juego en un sobre o en una bolsita, que hace de “morral”.</div>
+<h2>Qué hay en este cuadernillo</h2>
+<div class="indice">
+<div><b>El morral de Kapi</b>Imagen grande del morral para usar como “caja misteriosa” en la actividad de inicio. Hoja 2.</div>
+<div><b>Tarjetas de animales del Iberá</b>16 tarjetas para el juego de adivinar con la tarjeta en la frente. Hojas 9 y 10.</div>
+<div><b>Tarjetones del estero</b>12 tarjetones: los 4 del módulo (piedra, tronco, tatú mulita y morral) y 8 nuevos (caparazón de tortuga, nido de hornero, sombrero de guardaparque, mochila, canasto, banquito, canoa y camalote). Hojas 3 a 5.</div>
+<div><b>Mazo de pistas de Tatarendy</b>12 tarjetas, una para cada tarjetón. En la esquina, el dibujo de la respuesta para quien da la pista. Hoja 6.</div>
+<div><b>Preguntas para describir</b>7 tarjetas de preguntas guía y una tapa. El kit de cada mesa lleva 6: ¿Qué es?, ¿Cómo es?, ¿De qué color es?, ¿Qué tamaño tiene?, ¿Qué forma tiene? y ¿Para qué sirve? La de ¿Dónde está? se suma para la lámina del cierre. Hoja 7.</div>
+<div><b>Morral de las preguntas</b>Ficha para pegar en el cuaderno, dos por hoja. Hoja 8.</div>
+</div>
+<h2>Juego “El mazo de Tatarendy y el morral de Kapi” (actividad sin pantalla)</h2>
+<ol><li>En cada mesa, de 4 a 5 chicos, se ponen a la vista los 12 tarjetones y al lado las tarjetas de preguntas.</li>
+<li>Por turnos, un chico hace de Tatarendy: saca una tarjeta del mazo de pistas y dice la pista sin nombrar el elemento. Si todavía no lee, la maestra le lee la tarjeta al oído o mira el dibujo de la esquina y la cuenta con sus palabras.</li>
+<li>Los demás escuchan la pista completa, señalan el tarjetón que creen y dicen por qué: “Es este, porque la pista decía que era redondo y marrón”.</li>
+<li>Se mira el dibujo de la esquina de la tarjeta. Si acertaron, la tarjeta va al morral del equipo. Si no, se vuelve a escuchar la pista.</li>
+<li>Los roles rotan: uno saca la carta, otro elige las tarjetas de preguntas que sirven para esa pista y otro descubre qué es.</li>
+<li>Para avanzar: quien hace de Tatarendy inventa su propia pista mirando las tarjetas de preguntas (¿de qué color es?, ¿qué forma tiene?, ¿para qué sirve?).</li></ol>
+<div class="pie-hoja">Educaplay Primaria · 1.º grado · Lengua · Módulo 2 · Una pista, una aventura · hoja 1</div></section><section class="hoja"><div class="titulo-hoja"><b>El morral de Kapi</b><span>Para el inicio: la “caja misteriosa”</span></div>
+<div style="height:250mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8mm;padding:0 10mm"><div style="width:175mm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" overflow="visible">
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#4A2C18" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#8A5530" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="62" cy="60" rx="46" ry="40" fill="#7A4A2A" stroke="#4A2C18" stroke-width="4"/>
+    <path d="M18 52 Q62 8 106 52 Q62 70 18 52Z" fill="#8A5530" stroke="#4A2C18" stroke-width="4"/><rect x="55" y="54" width="14" height="12" rx="3" fill="#E8C35A" stroke="#4A2C18" stroke-width="2.5"/>
+    <path d="M30 78 q32 14 64 0" stroke="#4A2C18" stroke-width="2" fill="none" opacity=".5"/></svg></div>
+<h2 style="font-size:34pt;color:var(--tinta)">¿Qué hay en el morral de Kapi?</h2>
+<p style="max-width:150mm;text-align:center;font-size:12pt;color:var(--suave)">Pegá esta hoja sobre una caja o un sobre grande y guardá adentro un objeto de la clase. Das pistas sobre cómo es (su forma, su tamaño, su color, para qué sirve) y los chicos adivinan qué es sin verlo.</p></div><div class="pie-hoja">Educaplay Primaria · 1.º grado · Lengua · Módulo 2 · Una pista, una aventura · hoja 2</div></section><section class="hoja"><div class="titulo-hoja"><b>Tarjetones del estero</b><span>Los 4 que aparecen en el módulo · recortá por la línea punteada</span></div><div class="grilla" style="height:266mm"><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200"><ellipse cx="110" cy="186" rx="92" ry="9" fill="#6B4E37" opacity=".2"/>
+<path d="M34 72 Q34 62 44 58 L104 36 Q112 34 120 36 L178 60 Q188 64 188 74 L188 146 Q188 156 178 160 L118 182 Q110 185 102 182 L42 158 Q34 154 34 146Z" fill="#8F7A62" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<path d="M36 70 L110 98 L186 70" fill="none" stroke="#3A2418" stroke-width="4"/><path d="M110 98 V182" stroke="#3A2418" stroke-width="4"/>
+<path d="M40 70 L110 96 L184 70 L112 42Z" fill="#A8927A"/><g fill="#5E4C3B" opacity=".55"><circle cx="64" cy="118" r="4"/><circle cx="82" cy="140" r="3"/><circle cx="140" cy="126" r="5"/><circle cx="160" cy="104" r="3"/><circle cx="96" cy="62" r="3"/><circle cx="132" cy="58" r="4"/></g></svg></div><h2>Piedra</h2></div></div><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160"><ellipse cx="150" cy="146" rx="134" ry="10" fill="#6B4E37" opacity=".2"/>
+<path d="M90 68 L60 22 M120 66 L134 18 M200 70 L232 30 M236 74 L262 56" stroke="#3A2418" stroke-width="11" stroke-linecap="round"/>
+<path d="M90 68 L60 22 M120 66 L134 18 M200 70 L232 30 M236 74 L262 56" stroke="#8A5530" stroke-width="6" stroke-linecap="round"/>
+<path d="M60 22 l-8 -6 M134 18 l6 -8 M232 30 l10 -2" stroke="#3A2418" stroke-width="5" stroke-linecap="round"/>
+<rect x="30" y="64" width="240" height="66" rx="30" fill="#8A5530" stroke="#3A2418" stroke-width="5"/>
+<ellipse cx="262" cy="97" rx="18" ry="32" fill="#C49A76" stroke="#3A2418" stroke-width="5"/><ellipse cx="262" cy="97" rx="9" ry="17" fill="none" stroke="#8A5530" stroke-width="3"/>
+<path d="M60 84 h80 M90 104 h120 M70 118 h60 M160 80 h70" stroke="#3A2418" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg></div><h2>Tronco</h2></div></div><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" overflow="visible">
+    <ellipse cx="120" cy="160" rx="96" ry="8" fill="#6B4E37" opacity=".2"/>
+    <path d="M196 120 Q226 126 232 150" stroke="#3A2418" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M196 120 Q226 126 232 150" stroke="#B88A64" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M40 130 Q40 40 120 36 Q200 40 200 130Z" fill="#A87D5C" stroke="#3A2418" stroke-width="5"/>
+    <path d="M70 56.5 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M95 50.25 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M120 44 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M145 50.25 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M170 56.5 V130" stroke="#3A2418" stroke-width="3.5"/>
+    <path d="M44 100 H196" stroke="#3A2418" stroke-width="3"/>
+    <path d="M54 118 Q20 112 10 122 Q8 136 40 136Z" fill="#C49A76" stroke="#3A2418" stroke-width="4"/>
+    <path d="M40 104 l-4 -22 l12 16Z" fill="#C49A76" stroke="#3A2418" stroke-width="3"/>
+    <circle cx="30" cy="120" r="4" fill="#2B2A26"/>
+    <path d="M70 130 v18 M100 130 v18 M150 130 v18 M180 130 v18" stroke="#3A2418" stroke-width="9" stroke-linecap="round"/></svg></div><h2>Tatú mulita</h2></div></div><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" overflow="visible">
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#4A2C18" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#8A5530" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="62" cy="60" rx="46" ry="40" fill="#7A4A2A" stroke="#4A2C18" stroke-width="4"/>
+    <path d="M18 52 Q62 8 106 52 Q62 70 18 52Z" fill="#8A5530" stroke="#4A2C18" stroke-width="4"/><rect x="55" y="54" width="14" height="12" rx="3" fill="#E8C35A" stroke="#4A2C18" stroke-width="2.5"/>
+    <path d="M30 78 q32 14 64 0" stroke="#4A2C18" stroke-width="2" fill="none" opacity=".5"/></svg></div><h2>El morral de Kapi</h2></div></div></div><div class="pie-hoja">Educaplay Primaria · 1.º grado · Lengua · Módulo 2 · Una pista, una aventura · hoja 3</div></section><section class="hoja"><div class="titulo-hoja"><b>Tarjetones del estero</b><span>Tarjetones nuevos · recortá por la línea punteada</span></div><div class="grilla" style="height:266mm"><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><ellipse cx="120" cy="148" rx="100" ry="8" fill="#6B4E37" opacity=".2"/>
+<path d="M24 132 Q24 30 120 26 Q216 30 216 132Z" fill="#7C8A3E" stroke="#3A2418" stroke-width="5"/>
+<g fill="#A3AE5C" stroke="#3A2418" stroke-width="3.5"><path d="M96 48 h48 l14 28 -14 28 h-48 l-14 -28z"/><path d="M40 112 l14 -28 h28 l14 28z"/><path d="M144 112 l14 -28 h28 l14 28z"/><path d="M60 70 l20 -20 h12 l-10 26z"/><path d="M180 70 l-20 -20 h-12 l10 26z"/></g>
+<path d="M22 132 H218" stroke="#3A2418" stroke-width="6" stroke-linecap="round"/><path d="M30 140 H210" stroke="#C9B58A" stroke-width="10" stroke-linecap="round"/></svg></div><h2>Caparazón de tortuga</h2></div></div><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><rect x="98" y="150" width="24" height="64" fill="#8A5530" stroke="#3A2418" stroke-width="4"/>
+<path d="M40 150 Q40 50 110 46 Q180 50 180 150Z" fill="#C08A52" stroke="#3A2418" stroke-width="5"/><path d="M34 150 H186" stroke="#3A2418" stroke-width="8" stroke-linecap="round"/>
+<path d="M60 90 q20 6 36 -2 M120 76 q24 4 40 16 M66 124 q30 8 56 0" stroke="#8A5530" stroke-width="3" fill="none"/>
+<path d="M118 150 V118 Q118 98 136 98 Q154 98 154 118 V150Z" fill="#3B2416" stroke="#3A2418" stroke-width="4"/></svg></div><h2>Nido de hornero</h2></div></div><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160"><ellipse cx="130" cy="150" rx="110" ry="7" fill="#6B4E37" opacity=".2"/>
+<ellipse cx="130" cy="118" rx="120" ry="26" fill="#B79A62" stroke="#3A2418" stroke-width="5"/>
+<path d="M70 116 Q70 40 110 34 L130 46 L150 34 Q190 40 190 116Z" fill="#C9AE74" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<path d="M72 98 Q130 112 188 98 L190 114 Q130 128 70 114Z" fill="#5E6B3A" stroke="#3A2418" stroke-width="4"/></svg></div><h2>Sombrero de guardaparque</h2></div></div><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230"><ellipse cx="100" cy="220" rx="80" ry="7" fill="#6B4E37" opacity=".2"/>
+<path d="M70 40 Q70 14 100 14 Q130 14 130 40" fill="none" stroke="#3A2418" stroke-width="9"/>
+<rect x="34" y="36" width="132" height="176" rx="40" fill="#3E7A7E" stroke="#3A2418" stroke-width="5"/>
+<path d="M36 96 Q100 70 164 96" fill="#4F9296" stroke="#3A2418" stroke-width="4"/><rect x="56" y="130" width="88" height="62" rx="14" fill="#4F9296" stroke="#3A2418" stroke-width="4"/>
+<path d="M60 150 H140" stroke="#E8C35A" stroke-width="4"/><circle cx="140" cy="150" r="5" fill="#E8C35A" stroke="#3A2418" stroke-width="2"/></svg></div><h2>Mochila</h2></div></div></div><div class="pie-hoja">Educaplay Primaria · 1.º grado · Lengua · Módulo 2 · Una pista, una aventura · hoja 4</div></section><section class="hoja"><div class="titulo-hoja"><b>Tarjetones del estero</b><span>Tarjetones nuevos · recortá por la línea punteada</span></div><div class="grilla" style="height:266mm"><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200"><ellipse cx="120" cy="190" rx="96" ry="7" fill="#6B4E37" opacity=".2"/>
+<path d="M54 88 Q54 10 120 10 Q186 10 186 88" fill="none" stroke="#3A2418" stroke-width="12"/><path d="M54 88 Q54 10 120 10 Q186 10 186 88" fill="none" stroke="#C99A5A" stroke-width="6"/>
+<path d="M30 86 H210 L190 182 H50Z" fill="#C99A5A" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<g stroke="#8A5530" stroke-width="3"><path d="M34 108 H206 M38 130 H202 M43 152 H197"/><path d="M70 86 V182 M100 86 V182 M130 86 V182 M160 86 V182 M188 86 L180 182"/></g>
+<path d="M26 86 H214" stroke="#3A2418" stroke-width="8" stroke-linecap="round"/></svg></div><h2>Canasto</h2></div></div><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200"><ellipse cx="110" cy="190" rx="90" ry="7" fill="#6B4E37" opacity=".2"/>
+<g stroke="#3A2418" stroke-width="5" stroke-linejoin="round" fill="#9C6A3C"><path d="M44 74 L30 186 H46 L62 74Z"/><path d="M176 74 L190 186 H174 L158 74Z"/><path d="M84 74 L80 170 H94 L100 74Z" fill="#7A4E2A"/><path d="M136 74 L140 170 H126 L120 74Z" fill="#7A4E2A"/></g>
+<path d="M44 132 H176" stroke="#3A2418" stroke-width="8" stroke-linecap="round"/><path d="M44 132 H176" stroke="#9C6A3C" stroke-width="4" stroke-linecap="round"/>
+<rect x="20" y="54" width="180" height="26" rx="10" fill="#B98351" stroke="#3A2418" stroke-width="5"/><path d="M40 64 h60 M120 70 h50" stroke="#8A5530" stroke-width="3"/></svg></div><h2>Banquito</h2></div></div><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170"><path d="M10 128 Q80 116 150 128 T290 128" fill="none" stroke="#5b8fb3" stroke-width="6" stroke-linecap="round"/><path d="M30 146 Q100 136 160 146 T280 146" fill="none" stroke="#5b8fb3" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+<path d="M18 74 Q40 122 150 124 Q260 122 282 74 Q150 92 18 74Z" fill="#9C6A3C" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<path d="M18 74 Q150 92 282 74 Q150 66 18 74Z" fill="#6B3F22" stroke="#3A2418" stroke-width="4" stroke-linejoin="round"/>
+<path d="M60 84 L64 104 M240 84 L236 104" stroke="#3A2418" stroke-width="3" opacity=".5"/><path d="M40 98 Q150 116 260 98" fill="none" stroke="#C49A76" stroke-width="4" opacity=".8"/>
+<path d="M200 20 L150 112" stroke="#3A2418" stroke-width="9" stroke-linecap="round"/><path d="M200 20 L150 112" stroke="#C49A76" stroke-width="4" stroke-linecap="round"/>
+<path d="M146 106 Q132 130 146 140 Q162 132 158 112Z" fill="#C49A76" stroke="#3A2418" stroke-width="4" stroke-linejoin="round"/></svg></div><h2>Canoa</h2></div></div><div class="carta tarjeton"><div class="carta-in"><div class="dib"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200"><ellipse cx="130" cy="168" rx="120" ry="20" fill="#7fb0cf" stroke="#3A2418" stroke-width="4"/><path d="M40 168 q20 -6 40 0 M150 172 q24 -6 48 0" stroke="#e8f2f8" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g stroke="#3A2418" stroke-width="4" stroke-linejoin="round"><ellipse cx="70" cy="132" rx="34" ry="26" fill="#6e9e4a" transform="rotate(-20 70 132)"/><ellipse cx="190" cy="132" rx="34" ry="26" fill="#6e9e4a" transform="rotate(20 190 132)"/>
+<ellipse cx="104" cy="112" rx="30" ry="34" fill="#7fb35a"/><ellipse cx="158" cy="114" rx="30" ry="34" fill="#7fb35a"/><path d="M130 140 V58" fill="none" stroke-width="6"/></g>
+<path d="M104 92 V130 M158 94 V132" stroke="#4f7a32" stroke-width="3"/>
+<g stroke="#3A2418" stroke-width="3"><ellipse cx="130" cy="44" rx="14" ry="20" fill="#a98ad6"/><ellipse cx="110" cy="56" rx="13" ry="18" fill="#9b7bcc" transform="rotate(-40 110 56)"/><ellipse cx="150" cy="56" rx="13" ry="18" fill="#9b7bcc" transform="rotate(40 150 56)"/><ellipse cx="130" cy="72" rx="12" ry="14" fill="#b79be0"/></g>
+<circle cx="130" cy="40" r="5" fill="#efbb3f" stroke="#3A2418" stroke-width="2"/></svg></div><h2>Camalote</h2></div></div></div><div class="pie-hoja">Educaplay Primaria · 1.º grado · Lengua · Módulo 2 · Una pista, una aventura · hoja 5</div></section><section class="hoja"><div class="titulo-hoja"><b>Mazo de pistas de Tatarendy</b><span>12 tarjetas · el dibujo de la esquina es la respuesta</span></div><div class="g2x6"><div class="carta pista"><div class="carta-in"><span class="num">Pista 1</span><p>Veo algo en la orilla. Es grande, marrón y se parece a una caja.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200"><ellipse cx="110" cy="186" rx="92" ry="9" fill="#6B4E37" opacity=".2"/>
+<path d="M34 72 Q34 62 44 58 L104 36 Q112 34 120 36 L178 60 Q188 64 188 74 L188 146 Q188 156 178 160 L118 182 Q110 185 102 182 L42 158 Q34 154 34 146Z" fill="#8F7A62" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<path d="M36 70 L110 98 L186 70" fill="none" stroke="#3A2418" stroke-width="4"/><path d="M110 98 V182" stroke="#3A2418" stroke-width="4"/>
+<path d="M40 70 L110 96 L184 70 L112 42Z" fill="#A8927A"/><g fill="#5E4C3B" opacity=".55"><circle cx="64" cy="118" r="4"/><circle cx="82" cy="140" r="3"/><circle cx="140" cy="126" r="5"/><circle cx="160" cy="104" r="3"/><circle cx="96" cy="62" r="3"/><circle cx="132" cy="58" r="4"/></g></svg>Piedra</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 2</span><p>Más allá hay algo ancho, alargado y marrón, cerca de unas flores amarillas.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160"><ellipse cx="150" cy="146" rx="134" ry="10" fill="#6B4E37" opacity=".2"/>
+<path d="M90 68 L60 22 M120 66 L134 18 M200 70 L232 30 M236 74 L262 56" stroke="#3A2418" stroke-width="11" stroke-linecap="round"/>
+<path d="M90 68 L60 22 M120 66 L134 18 M200 70 L232 30 M236 74 L262 56" stroke="#8A5530" stroke-width="6" stroke-linecap="round"/>
+<path d="M60 22 l-8 -6 M134 18 l6 -8 M232 30 l10 -2" stroke="#3A2418" stroke-width="5" stroke-linecap="round"/>
+<rect x="30" y="64" width="240" height="66" rx="30" fill="#8A5530" stroke="#3A2418" stroke-width="5"/>
+<ellipse cx="262" cy="97" rx="18" ry="32" fill="#C49A76" stroke="#3A2418" stroke-width="5"/><ellipse cx="262" cy="97" rx="9" ry="17" fill="none" stroke="#8A5530" stroke-width="3"/>
+<path d="M60 84 h80 M90 104 h120 M70 118 h60 M160 80 h70" stroke="#3A2418" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>Tronco</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 3</span><p>Debajo de unas matas veo algo marrón, con rayas, que se parece a una pelota.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" overflow="visible">
+    <ellipse cx="120" cy="160" rx="96" ry="8" fill="#6B4E37" opacity=".2"/>
+    <path d="M196 120 Q226 126 232 150" stroke="#3A2418" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M196 120 Q226 126 232 150" stroke="#B88A64" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M40 130 Q40 40 120 36 Q200 40 200 130Z" fill="#A87D5C" stroke="#3A2418" stroke-width="5"/>
+    <path d="M70 56.5 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M95 50.25 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M120 44 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M145 50.25 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M170 56.5 V130" stroke="#3A2418" stroke-width="3.5"/>
+    <path d="M44 100 H196" stroke="#3A2418" stroke-width="3"/>
+    <path d="M54 118 Q20 112 10 122 Q8 136 40 136Z" fill="#C49A76" stroke="#3A2418" stroke-width="4"/>
+    <path d="M40 104 l-4 -22 l12 16Z" fill="#C49A76" stroke="#3A2418" stroke-width="3"/>
+    <circle cx="30" cy="120" r="4" fill="#2B2A26"/>
+    <path d="M70 130 v18 M100 130 v18 M150 130 v18 M180 130 v18" stroke="#3A2418" stroke-width="9" stroke-linecap="round"/></svg>Tatú mulita</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 4</span><p>Junto a una piedra veo algo redondo, con una cola larga y de color marrón.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" overflow="visible">
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#4A2C18" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#8A5530" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="62" cy="60" rx="46" ry="40" fill="#7A4A2A" stroke="#4A2C18" stroke-width="4"/>
+    <path d="M18 52 Q62 8 106 52 Q62 70 18 52Z" fill="#8A5530" stroke="#4A2C18" stroke-width="4"/><rect x="55" y="54" width="14" height="12" rx="3" fill="#E8C35A" stroke="#4A2C18" stroke-width="2.5"/>
+    <path d="M30 78 q32 14 64 0" stroke="#4A2C18" stroke-width="2" fill="none" opacity=".5"/></svg>El morral de Kapi</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 5</span><p>Es duro y redondeado, como un techito. Tiene dibujos de muchos cuadraditos.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><ellipse cx="120" cy="148" rx="100" ry="8" fill="#6B4E37" opacity=".2"/>
+<path d="M24 132 Q24 30 120 26 Q216 30 216 132Z" fill="#7C8A3E" stroke="#3A2418" stroke-width="5"/>
+<g fill="#A3AE5C" stroke="#3A2418" stroke-width="3.5"><path d="M96 48 h48 l14 28 -14 28 h-48 l-14 -28z"/><path d="M40 112 l14 -28 h28 l14 28z"/><path d="M144 112 l14 -28 h28 l14 28z"/><path d="M60 70 l20 -20 h12 l-10 26z"/><path d="M180 70 l-20 -20 h-12 l10 26z"/></g>
+<path d="M22 132 H218" stroke="#3A2418" stroke-width="6" stroke-linecap="round"/><path d="M30 140 H210" stroke="#C9B58A" stroke-width="10" stroke-linecap="round"/></svg>Caparazón de tortuga</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 6</span><p>Es de barro, tiene forma de horno y una puerta redonda. Está arriba de un poste.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><rect x="98" y="150" width="24" height="64" fill="#8A5530" stroke="#3A2418" stroke-width="4"/>
+<path d="M40 150 Q40 50 110 46 Q180 50 180 150Z" fill="#C08A52" stroke="#3A2418" stroke-width="5"/><path d="M34 150 H186" stroke="#3A2418" stroke-width="8" stroke-linecap="round"/>
+<path d="M60 90 q20 6 36 -2 M120 76 q24 4 40 16 M66 124 q30 8 56 0" stroke="#8A5530" stroke-width="3" fill="none"/>
+<path d="M118 150 V118 Q118 98 136 98 Q154 98 154 118 V150Z" fill="#3B2416" stroke="#3A2418" stroke-width="4"/></svg>Nido de hornero</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 7</span><p>Tiene un ala ancha y redonda. Se lleva en la cabeza para cuidarse del sol.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160"><ellipse cx="130" cy="150" rx="110" ry="7" fill="#6B4E37" opacity=".2"/>
+<ellipse cx="130" cy="118" rx="120" ry="26" fill="#B79A62" stroke="#3A2418" stroke-width="5"/>
+<path d="M70 116 Q70 40 110 34 L130 46 L150 34 Q190 40 190 116Z" fill="#C9AE74" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<path d="M72 98 Q130 112 188 98 L190 114 Q130 128 70 114Z" fill="#5E6B3A" stroke="#3A2418" stroke-width="4"/></svg>Sombrero de guardaparque</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 8</span><p>Tiene dos tiras para colgarla en la espalda y un bolsillo. Sirve para llevar cosas.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230"><ellipse cx="100" cy="220" rx="80" ry="7" fill="#6B4E37" opacity=".2"/>
+<path d="M70 40 Q70 14 100 14 Q130 14 130 40" fill="none" stroke="#3A2418" stroke-width="9"/>
+<rect x="34" y="36" width="132" height="176" rx="40" fill="#3E7A7E" stroke="#3A2418" stroke-width="5"/>
+<path d="M36 96 Q100 70 164 96" fill="#4F9296" stroke="#3A2418" stroke-width="4"/><rect x="56" y="130" width="88" height="62" rx="14" fill="#4F9296" stroke="#3A2418" stroke-width="4"/>
+<path d="M60 150 H140" stroke="#E8C35A" stroke-width="4"/><circle cx="140" cy="150" r="5" fill="#E8C35A" stroke="#3A2418" stroke-width="2"/></svg>Mochila</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 9</span><p>Está hecho de tiras tejidas y tiene una manija arriba. Sirve para juntar frutas.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200"><ellipse cx="120" cy="190" rx="96" ry="7" fill="#6B4E37" opacity=".2"/>
+<path d="M54 88 Q54 10 120 10 Q186 10 186 88" fill="none" stroke="#3A2418" stroke-width="12"/><path d="M54 88 Q54 10 120 10 Q186 10 186 88" fill="none" stroke="#C99A5A" stroke-width="6"/>
+<path d="M30 86 H210 L190 182 H50Z" fill="#C99A5A" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<g stroke="#8A5530" stroke-width="3"><path d="M34 108 H206 M38 130 H202 M43 152 H197"/><path d="M70 86 V182 M100 86 V182 M130 86 V182 M160 86 V182 M188 86 L180 182"/></g>
+<path d="M26 86 H214" stroke="#3A2418" stroke-width="8" stroke-linecap="round"/></svg>Canasto</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 10</span><p>Es de madera, tiene una tabla arriba y cuatro patas. Sirve para sentarse.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200"><ellipse cx="110" cy="190" rx="90" ry="7" fill="#6B4E37" opacity=".2"/>
+<g stroke="#3A2418" stroke-width="5" stroke-linejoin="round" fill="#9C6A3C"><path d="M44 74 L30 186 H46 L62 74Z"/><path d="M176 74 L190 186 H174 L158 74Z"/><path d="M84 74 L80 170 H94 L100 74Z" fill="#7A4E2A"/><path d="M136 74 L140 170 H126 L120 74Z" fill="#7A4E2A"/></g>
+<path d="M44 132 H176" stroke="#3A2418" stroke-width="8" stroke-linecap="round"/><path d="M44 132 H176" stroke="#9C6A3C" stroke-width="4" stroke-linecap="round"/>
+<rect x="20" y="54" width="180" height="26" rx="10" fill="#B98351" stroke="#3A2418" stroke-width="5"/><path d="M40 64 h60 M120 70 h50" stroke="#8A5530" stroke-width="3"/></svg>Banquito</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 11</span><p>Es larga, angosta y de madera. Flota en la laguna y sirve para cruzar el agua.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170"><path d="M10 128 Q80 116 150 128 T290 128" fill="none" stroke="#5b8fb3" stroke-width="6" stroke-linecap="round"/><path d="M30 146 Q100 136 160 146 T280 146" fill="none" stroke="#5b8fb3" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+<path d="M18 74 Q40 122 150 124 Q260 122 282 74 Q150 92 18 74Z" fill="#9C6A3C" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/>
+<path d="M18 74 Q150 92 282 74 Q150 66 18 74Z" fill="#6B3F22" stroke="#3A2418" stroke-width="4" stroke-linejoin="round"/>
+<path d="M60 84 L64 104 M240 84 L236 104" stroke="#3A2418" stroke-width="3" opacity=".5"/><path d="M40 98 Q150 116 260 98" fill="none" stroke="#C49A76" stroke-width="4" opacity=".8"/>
+<path d="M200 20 L150 112" stroke="#3A2418" stroke-width="9" stroke-linecap="round"/><path d="M200 20 L150 112" stroke="#C49A76" stroke-width="4" stroke-linecap="round"/>
+<path d="M146 106 Q132 130 146 140 Q162 132 158 112Z" fill="#C49A76" stroke="#3A2418" stroke-width="4" stroke-linejoin="round"/></svg>Canoa</div></div></div><div class="carta pista"><div class="carta-in"><span class="num">Pista 12</span><p>Es una planta que flota en el agua. Tiene hojas verdes y redondas, y una flor violeta.</p><div class="resp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200"><ellipse cx="130" cy="168" rx="120" ry="20" fill="#7fb0cf" stroke="#3A2418" stroke-width="4"/><path d="M40 168 q20 -6 40 0 M150 172 q24 -6 48 0" stroke="#e8f2f8" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g stroke="#3A2418" stroke-width="4" stroke-linejoin="round"><ellipse cx="70" cy="132" rx="34" ry="26" fill="#6e9e4a" transform="rotate(-20 70 132)"/><ellipse cx="190" cy="132" rx="34" ry="26" fill="#6e9e4a" transform="rotate(20 190 132)"/>
+<ellipse cx="104" cy="112" rx="30" ry="34" fill="#7fb35a"/><ellipse cx="158" cy="114" rx="30" ry="34" fill="#7fb35a"/><path d="M130 140 V58" fill="none" stroke-width="6"/></g>
+<path d="M104 92 V130 M158 94 V132" stroke="#4f7a32" stroke-width="3"/>
+<g stroke="#3A2418" stroke-width="3"><ellipse cx="130" cy="44" rx="14" ry="20" fill="#a98ad6"/><ellipse cx="110" cy="56" rx="13" ry="18" fill="#9b7bcc" transform="rotate(-40 110 56)"/><ellipse cx="150" cy="56" rx="13" ry="18" fill="#9b7bcc" transform="rotate(40 150 56)"/><ellipse cx="130" cy="72" rx="12" ry="14" fill="#b79be0"/></g>
+<circle cx="130" cy="40" r="5" fill="#efbb3f" stroke="#3A2418" stroke-width="2"/></svg>Camalote</div></div></div></div><div class="pie-hoja">Educaplay Primaria · 1.º grado · Lengua · Módulo 2 · Una pista, una aventura · hoja 6</div></section><section class="hoja"><div class="titulo-hoja"><b>Preguntas para describir</b><span>7 tarjetas y la tapa del mazo</span></div><div class="g2x4"><div class="carta preg"><div class="carta-in"><svg viewBox="0 0 64 64" ><circle cx="32" cy="32" r="26" fill="#f6ead4" stroke="#8a5a34" stroke-width="4"/><path d="M24 25q0-9 8-9t8 8q0 6-8 9v4" fill="none" stroke="#3b2a22" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="47" r="3" fill="#3b2a22"/></svg><h2>¿Qué es?</h2></div></div><div class="carta preg"><div class="carta-in"><svg viewBox="0 0 64 64" ><circle cx="27" cy="27" r="16" fill="#cbe6e2" stroke="#3b2a22" stroke-width="5"/><path d="M39 39l14 14" stroke="#3b2a22" stroke-width="7" stroke-linecap="round"/></svg><h2>¿Cómo es?</h2></div></div><div class="carta preg"><div class="carta-in"><svg viewBox="0 0 64 64" ><circle cx="22" cy="24" r="11" fill="#d9682b" stroke="#3b2a22" stroke-width="3"/><circle cx="42" cy="24" r="11" fill="#efbb3f" stroke="#3b2a22" stroke-width="3"/><circle cx="32" cy="42" r="11" fill="#6e9e4a" stroke="#3b2a22" stroke-width="3"/></svg><h2>¿De qué color es?</h2></div></div><div class="carta preg"><div class="carta-in"><svg viewBox="0 0 64 64" ><rect x="6" y="30" width="16" height="16" rx="3" fill="#cbe6e2" stroke="#3b2a22" stroke-width="3"/><rect x="28" y="12" width="32" height="34" rx="4" fill="#cbe6e2" stroke="#3b2a22" stroke-width="3"/><path d="M6 54h54" stroke="#3b2a22" stroke-width="3"/></svg><h2>¿Qué tamaño tiene?</h2></div></div><div class="carta preg"><div class="carta-in"><svg viewBox="0 0 64 64" ><circle cx="16" cy="20" r="10" fill="#efbb3f" stroke="#3b2a22" stroke-width="3"/><rect x="36" y="10" width="20" height="20" fill="#d9682b" stroke="#3b2a22" stroke-width="3"/><path d="M32 36l14 22H18z" fill="#6e9e4a" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round"/></svg><h2>¿Qué forma tiene?</h2></div></div><div class="carta preg"><div class="carta-in"><svg viewBox="0 0 64 64" ><path d="M14 50l22-22" stroke="#8a5a34" stroke-width="7" stroke-linecap="round"/><path d="M34 16a12 12 0 0 0 14 16l-6 6-14-14 6-6z" fill="#cbe6e2" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="50" r="5" fill="#efbb3f" stroke="#3b2a22" stroke-width="3"/></svg><h2>¿Para qué sirve?</h2></div></div><div class="carta preg"><div class="carta-in"><svg viewBox="0 0 64 64" ><path d="M32 58S12 38 12 24a20 20 0 0 1 40 0c0 14-20 34-20 34z" fill="#d9682b" stroke="#3b2a22" stroke-width="3"/><circle cx="32" cy="24" r="7" fill="#fffaf0" stroke="#3b2a22" stroke-width="3"/></svg><h2>¿Dónde está?</h2></div></div><div class="carta preg tapa"><div class="carta-in"><div style="width:44mm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" overflow="visible">
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#4A2C18" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#8A5530" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="62" cy="60" rx="46" ry="40" fill="#7A4A2A" stroke="#4A2C18" stroke-width="4"/>
+    <path d="M18 52 Q62 8 106 52 Q62 70 18 52Z" fill="#8A5530" stroke="#4A2C18" stroke-width="4"/><rect x="55" y="54" width="14" height="12" rx="3" fill="#E8C35A" stroke="#4A2C18" stroke-width="2.5"/>
+    <path d="M30 78 q32 14 64 0" stroke="#4A2C18" stroke-width="2" fill="none" opacity=".5"/></svg></div><h2>Preguntas para describir</h2></div></div></div><div class="pie-hoja">Educaplay Primaria · 1.º grado · Lengua · Módulo 2 · Una pista, una aventura · hoja 7</div></section><section class="hoja"><div class="titulo-hoja"><b>Para el cuaderno: el morral de las preguntas</b><span>Dos fichas por hoja</span></div><div class="g2x1" style="height:266mm"><div class="ficha-cuad"><div class="carta-in"><h2>El morral de las preguntas</h2><div class="morral-preg"><div class="centro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" overflow="visible">
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#4A2C18" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#8A5530" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="62" cy="60" rx="46" ry="40" fill="#7A4A2A" stroke="#4A2C18" stroke-width="4"/>
+    <path d="M18 52 Q62 8 106 52 Q62 70 18 52Z" fill="#8A5530" stroke="#4A2C18" stroke-width="4"/><rect x="55" y="54" width="14" height="12" rx="3" fill="#E8C35A" stroke="#4A2C18" stroke-width="2.5"/>
+    <path d="M30 78 q32 14 64 0" stroke="#4A2C18" stroke-width="2" fill="none" opacity=".5"/></svg></div><span class="q" style="left:2%;top:4%">¿Cómo es?</span><span class="q" style="left:64%;top:2%">¿De qué color es?</span><span class="q" style="left:0%;top:44%">¿Qué forma tiene?</span><span class="q" style="left:67%;top:42%">¿Qué tamaño tiene?</span><span class="q" style="left:6%;top:84%">¿Dónde está?</span><span class="q" style="left:62%;top:84%">¿Para qué sirve?</span></div>
+<div class="dos"><div class="dibujo-libre">Dibujá algo que adivinaste o describiste en el juego.</div><div class="dibujo-libre">¿Te animás? Dibujá y describí las huellas de los caracoles, las hormigas o los grillos, o el rastro de una yarará o de una rana.</div></div></div></div><div class="ficha-cuad"><div class="carta-in"><h2>El morral de las preguntas</h2><div class="morral-preg"><div class="centro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" overflow="visible">
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#4A2C18" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M100 52 Q140 70 160 54 Q178 40 196 58" stroke="#8A5530" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="62" cy="60" rx="46" ry="40" fill="#7A4A2A" stroke="#4A2C18" stroke-width="4"/>
+    <path d="M18 52 Q62 8 106 52 Q62 70 18 52Z" fill="#8A5530" stroke="#4A2C18" stroke-width="4"/><rect x="55" y="54" width="14" height="12" rx="3" fill="#E8C35A" stroke="#4A2C18" stroke-width="2.5"/>
+    <path d="M30 78 q32 14 64 0" stroke="#4A2C18" stroke-width="2" fill="none" opacity=".5"/></svg></div><span class="q" style="left:2%;top:4%">¿Cómo es?</span><span class="q" style="left:64%;top:2%">¿De qué color es?</span><span class="q" style="left:0%;top:44%">¿Qué forma tiene?</span><span class="q" style="left:67%;top:42%">¿Qué tamaño tiene?</span><span class="q" style="left:6%;top:84%">¿Dónde está?</span><span class="q" style="left:62%;top:84%">¿Para qué sirve?</span></div>
+<div class="dos"><div class="dibujo-libre">Dibujá algo que adivinaste o describiste en el juego.</div><div class="dibujo-libre">¿Te animás? Dibujá y describí las huellas de los caracoles, las hormigas o los grillos, o el rastro de una yarará o de una rana.</div></div></div></div></div><div class="pie-hoja">Educaplay Primaria · 1.º grado · Lengua · Módulo 2 · Una pista, una aventura · hoja 8</div></section><section class="hoja"><div class="titulo-hoja"><b>Animales del Iberá · ¿Qué animal soy?</b><span>Tarjetas 1 a 8 · la maestra se pone una en la frente sin mirarla y los chicos le dan pistas</span></div><div class="g2x4"><div class="carta animal"><div class="carta-in"><img src="img/m2-kapi.webp" alt=""><h2>Carpincho</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/animales/guacamayo.webp" alt=""><h2>Guacamaya roja</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/cuerpo/yvoty.webp" alt=""><h2>Ciervo de los pantanos</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/animales/yaguarete.webp" alt=""><h2>Yaguareté</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/animales/caraya.webp" alt=""><h2>Mono carayá</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/animales/garza.webp" alt=""><h2>Garza blanca</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/cuerpo/yabiru.webp" alt=""><h2>Jabirú</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/animales/yacare.webp" alt=""><h2>Yacaré</h2></div></div></div><div class="pie-hoja">Educaplay Primaria · 1.º grado · Lengua · Módulo 2 · Una pista, una aventura · hoja 9</div></section><section class="hoja"><div class="titulo-hoja"><b>Animales del Iberá · ¿Qué animal soy?</b><span>Tarjetas 9 a 16 · la maestra se pone una en la frente sin mirarla y los chicos le dan pistas</span></div><div class="g2x4"><div class="carta animal"><div class="carta-in"><img src="../arte/cuerpo/jasy.webp" alt=""><h2>Aguará guazú</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/cuerpo/yarara.webp" alt=""><h2>Yarará</h2></div></div><div class="carta animal"><div class="carta-in"><img src="img/m2-mbyja.svg" alt=""><h2>Curiyú</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/animales/tortuga.webp" alt=""><h2>Tortuga</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/animales/hornero.webp" alt=""><h2>Hornero</h2></div></div><div class="carta animal"><div class="carta-in"><img src="../arte/animales/siriri.webp" alt=""><h2>Sirirí</h2></div></div><div class="carta animal"><div class="carta-in"><img src="img/dorado.svg" alt=""><h2>Dorado</h2></div></div><div class="carta animal"><div class="carta-in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" overflow="visible">
+    <ellipse cx="120" cy="160" rx="96" ry="8" fill="#6B4E37" opacity=".2"/>
+    <path d="M196 120 Q226 126 232 150" stroke="#3A2418" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M196 120 Q226 126 232 150" stroke="#B88A64" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M40 130 Q40 40 120 36 Q200 40 200 130Z" fill="#A87D5C" stroke="#3A2418" stroke-width="5"/>
+    <path d="M70 56.5 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M95 50.25 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M120 44 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M145 50.25 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M170 56.5 V130" stroke="#3A2418" stroke-width="3.5"/>
+    <path d="M44 100 H196" stroke="#3A2418" stroke-width="3"/>
+    <path d="M54 118 Q20 112 10 122 Q8 136 40 136Z" fill="#C49A76" stroke="#3A2418" stroke-width="4"/>
+    <path d="M40 104 l-4 -22 l12 16Z" fill="#C49A76" stroke="#3A2418" stroke-width="3"/>
+    <circle cx="30" cy="120" r="4" fill="#2B2A26"/>
+    <path d="M70 130 v18 M100 130 v18 M150 130 v18 M180 130 v18" stroke="#3A2418" stroke-width="9" stroke-linecap="round"/></svg><h2>Tatú mulita</h2></div></div></div><div class="pie-hoja">Educaplay Primaria · 1.º grado · Lengua · Módulo 2 · Una pista, una aventura · hoja 10</div></section>
+</body></html>

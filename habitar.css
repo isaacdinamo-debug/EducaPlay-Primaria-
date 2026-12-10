@@ -1,0 +1,244 @@
+/* Habitar lo digital. Simple y sintético: un solo foco por pantalla, fondos lisos
+   (sin cajas dentro de cajas) y botones de madera, como el resto del sitio.
+   Mismos tokens de la plataforma. */
+.hab{--hab-a:#c98a1c;--hab-a-suave:#fdf0cf;--hab-a-canto:#8a5a00}
+.hab-voz .kb-btn,.hab-barra .kb-btn{min-height:52px;min-width:52px}
+
+/* Personajes */
+.hab-pj{margin:0;display:grid;place-items:end center;flex:none}
+.hab-pj img{display:block;width:auto;max-width:100%;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 6px 5px rgba(59,42,34,.18))}
+.hab-pj.grande{width:min(200px,34vw)}
+.hab-pj.grande img{height:250px;animation:hab-respira 4.5s ease-in-out infinite}
+.hab-pj.salta img{animation:hab-salta .7s ease-out 1}
+@keyframes hab-respira{0%,100%{transform:scale(1)}50%{transform:scale(1.025,1.035)}}
+@keyframes hab-salta{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-22px) scale(1.02,.98)}60%{transform:translateY(0) scale(1.04,.94)}100%{transform:translateY(0) scale(1)}}
+@keyframes hab-habla{0%,100%{transform:translateY(0) scale(1,1) rotate(0)}18%{transform:translateY(-4px) scale(1.012,.988) rotate(-.8deg)}42%{transform:translateY(0) scale(.992,1.01) rotate(0)}66%{transform:translateY(-3px) scale(1.01,.99) rotate(.8deg)}84%{transform:translateY(-1px) scale(1,1.006) rotate(0)}}
+@keyframes hab-asoma{from{transform:translateY(10px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.hab-pj.habla img,.hj-pj.habla img{animation:hab-habla .55s ease-in-out infinite!important}
+
+/* Arriba: un solo selector, el tema con su personaje, y la voz del sitio */
+.hab-arriba{display:flex;align-items:flex-start;gap:14px;margin:4px 0 22px}
+.hab-tabs{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hab-tab{display:flex;align-items:center;gap:12px;min-width:0;text-align:left;padding:8px 14px 8px 8px;font:inherit;color:var(--tinta);
+  background:var(--blanco);border:3px solid var(--marco);border-radius:20px 24px 20px 26px;box-shadow:0 5px 0 var(--marco);
+  cursor:pointer;transition:transform 180ms var(--empuje),box-shadow 140ms}
+@media (hover:hover){.hab-tab:hover{transform:translateY(-3px) rotate(-.6deg)}}
+.hab-tab:active{transform:translateY(4px);box-shadow:0 1px 0 var(--marco)}
+.hab-tab b{display:block;font-family:var(--fuente-titulo);font-size:1.12rem;line-height:1.15}
+.hab-tab small{display:block;font-size:.875rem;color:var(--tinta-suave);margin-top:2px;line-height:1.3}
+.hab-tab-t{min-width:0}
+.hab-tab-pj{flex:none;width:72px;height:72px;border-radius:50%;background:var(--papel-sombra);overflow:hidden;position:relative;transition:transform 220ms var(--empuje)}
+.hab-tab-pj img{position:absolute;left:50%;top:6%;width:96%;max-width:none;height:auto;transform:translateX(-50%)}
+.hab-tab.kapi .hab-tab-pj img{top:4%;width:118%}
+.hab-tab.tortuga .hab-tab-pj img{top:5%}
+.hab-tab.yabiru .hab-tab-pj img{top:10%;width:104%}
+@media (hover:hover){.hab-tab:hover .hab-tab-pj{transform:scale(1.08) rotate(-4deg)}}
+.hab-tab[aria-selected="true"]{border-color:var(--estero-oscuro);background:var(--estero-suave);box-shadow:0 5px 0 var(--estero-canto)}
+.hab-tab[aria-selected="true"] .hab-tab-pj{background:var(--blanco)}
+
+/* Para jugar ahora: una lista, dos grupos, botones de madera */
+.hab-jugar{margin:0 0 22px;animation:hab-asoma .32s var(--calma) both}
+.hab-jugar>.h2{margin:0 0 6px}
+.hab-grupo{display:flex;align-items:center;gap:8px;margin:16px 0 10px;font-size:.875rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hab-grupo .ico{width:22px;height:22px}
+.hab-grupo.a{color:var(--hab-a-canto)}
+.hab-grupo.j{color:var(--estero-oscuro)}
+.hab-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 14px}
+#app .hab-item{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:64px;text-align:left;padding:8px 16px 8px 8px;font-size:1.08rem}
+#app .hab-item.a{--ficha-color:#f6dc9f;--ficha-borde:#d9a94a}
+#app .hab-item.j{--ficha-color:#bfe3df;--ficha-borde:#7fbdb7}
+@media (hover:hover){#app .hab-item:hover{transform:translateY(-3px) rotate(-.5deg)}}
+#app .hab-item:active{transform:translateY(5px)}
+.hab-item i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;box-shadow:inset 0 -3px 0 #0003}
+.hab-item.a i{background:var(--hab-a)}
+.hab-item.j i{background:var(--estero-oscuro)}
+.hab-item i .ico{width:22px;height:22px}
+
+/* Segundo ciclo, plegado */
+.hab-sc{margin:0 0 22px;border-top:2px dashed var(--marco);padding-top:12px}
+.hab-sc summary{cursor:pointer;font-family:var(--fuente-titulo);font-weight:700;font-size:1.1rem;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hab-sc summary small{font-family:var(--fuente-texto);font-weight:600;font-size:.9rem;color:var(--tinta-suave)}
+.hab-sc dl{margin:6px 0 0;display:grid;gap:10px}
+.hab-sc dt{font-weight:800}
+.hab-sc dd{margin:0;color:var(--tinta-suave)}
+.hab-frase{font-size:clamp(1.1rem,2.4vw,1.35rem);background:none;border:0;border-left:6px solid var(--lapacho);border-radius:0;padding:4px 0 4px 18px;color:var(--tinta-suave)}
+.hab summary{list-style:none}
+.hab summary::-webkit-details-marker{display:none}
+.hab summary::before{content:"+";flex:none;display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--papel-sombra);border:2px solid var(--marco);font-family:var(--fuente-titulo);font-weight:800;line-height:1;transition:transform 180ms var(--empuje)}
+.hab details[open]>summary::before{content:"−";transform:rotate(180deg)}
+
+/* Foco en una propuesta */
+.hab-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+.hab-h{margin:4px 0 10px;scroll-margin-top:90px}
+.hab-h:focus{outline:none}
+.hab-consigna1{margin:0 0 8px;font-family:var(--fuente-titulo);font-weight:700;font-size:1.25rem;line-height:1.3}
+.hab-adulto{margin:0 0 14px}
+.hab-adulto summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--hab-a-canto)}
+.hab-adulto p{margin:.2rem 0 .6rem;max-width:68ch;line-height:1.5}
+
+/* Escenario: personaje y globo, sin marco alrededor */
+.hab-escenario{display:flex;align-items:flex-end;gap:18px;margin:8px 0 14px}
+.hab-globo{position:relative;flex:1;min-width:0;background:var(--blanco);border:3px solid var(--marco);border-radius:22px;padding:16px 20px;box-shadow:0 5px 0 var(--marco);display:grid;gap:10px;justify-items:start;margin-bottom:26px;animation:hab-asoma .3s var(--calma) both}
+.hab-globo::before{content:"";position:absolute;left:-12px;bottom:34px;width:20px;height:20px;background:var(--blanco);border-left:3px solid var(--marco);border-bottom:3px solid var(--marco);transform:rotate(45deg)}
+.hab-globo p{margin:0;font-size:1.15rem;line-height:1.5}
+.hab-chip{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--estero-oscuro)}
+.hab-qq{font-family:var(--fuente-titulo);font-weight:700}
+.hab-pronto .hab-pj img{filter:drop-shadow(0 6px 5px rgba(59,42,34,.18)) saturate(.85)}
+.hab-dots{display:flex;gap:8px;margin:0 0 6px}
+.hab-dots span{flex:1;max-width:56px;height:8px;border-radius:4px;background:var(--marco)}
+.hab-dots span.on{background:var(--estero-oscuro)}
+.hab-cuerpo{margin:0 0 14px;display:grid;gap:14px}
+.hab-nav{margin-top:6px}
+
+/* Elegir respuesta */
+.hab-opcs{display:grid;gap:14px}
+#app .hab-tile{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:64px;padding:10px 16px 10px 10px;text-align:left;font-family:var(--fuente-texto);font-weight:700;font-size:1.08rem;--ficha-color:#fff6e3;--ficha-borde:#e7d2a6}
+@media (hover:hover){#app .hab-tile:hover{transform:translateY(-2px)}}
+#app .hab-tile.sel{--ficha-color:#bfe3df;--ficha-borde:#7fbdb7}
+.hab-letra{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--fuente-titulo);font-weight:800;font-size:1.25rem;background:var(--blanco);color:var(--estero-oscuro);border:2px solid var(--estero-oscuro)}
+.hab-tile.sel .hab-letra{background:var(--estero-oscuro);color:#fff}
+.hab-res{border-left:6px solid var(--estero-oscuro);padding:4px 0 4px 16px;animation:hab-asoma .3s var(--calma) both}
+.hab-res p{margin:0;line-height:1.5;font-size:1.1rem;font-weight:700}
+.hab-res details{margin-top:4px}
+.hab-res summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--estero-oscuro)}
+.hab-res details p{font-weight:400;font-size:1.02rem}
+
+/* Escalera de ayudas (situación) */
+.hab-escalera{display:flex;align-items:flex-end;gap:8px;min-height:190px;padding-top:8px;max-width:560px}
+.esc-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.esc-mini{height:92px;width:auto;margin-bottom:-4px;filter:drop-shadow(0 4px 3px rgba(59,42,34,.2));animation:hab-salta .7s ease-out 1}
+.esc-b{width:100%;height:var(--h);border:3px solid var(--lapacho-canto);border-bottom-width:7px;border-radius:14px 14px 6px 6px;background:var(--lapacho-suave);color:var(--tinta);font-family:var(--fuente-titulo);font-weight:800;font-size:1.5rem;cursor:pointer;transition:transform 180ms var(--empuje),background .2s}
+@media (hover:hover){.esc-b:hover{background:var(--lapacho);transform:translateY(-3px)}}
+.esc-b.on{background:var(--oliva);border-color:var(--oliva-canto);color:#fff}
+.hab-paso-txt{margin:0;font-weight:700;font-size:1.12rem;min-height:1.6em}
+
+/* Juegos con Kapi y Tatarendy */
+.hab-juego-st{margin:0 0 24px}
+.hj-fila{display:flex;align-items:flex-end;gap:14px;margin:6px 0 10px}
+.hj-fila .hj-globo{flex:1;margin-bottom:20px}
+.hj-globo .chip.dato{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--estero-oscuro);background:none;border:0;padding:0;min-height:0}
+.hj-globo.der::before{left:auto;right:-12px;transform:rotate(-135deg);border-left:0;border-bottom:0;border-right:3px solid var(--marco);border-top:3px solid var(--marco);bottom:28px}
+.hj-pj{margin:0;flex:none;display:grid;place-items:end center}
+.hj-pj img{display:block;width:auto;max-width:100%;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 5px 4px rgba(59,42,34,.2))}
+.hj-pj.grande img{height:240px}
+.hj-pj.chico{width:120px}.hj-pj.chico img{height:150px}
+.hj-pj.mini img{height:128px}
+.hj-pj.grande.a-respira img{animation:hj-respira 5s ease-in-out infinite}
+.hj-pj.grande.a-estira img{animation:hj-estira 5s ease-in-out infinite}
+@keyframes hj-respira{0%,100%{transform:scale(1)}45%{transform:scale(1.14,1.1)}}
+@keyframes hj-estira{0%,100%{transform:scaleY(1)}45%{transform:scale(.95,1.16)}}
+.hj-sit{margin:6px 0 10px;font-weight:700;font-size:1.08rem}
+.hj-acc{margin:6px 0 4px}
+#app .hj-campana{--ficha-color:#f6dc9f;--ficha-borde:#d9a94a}
+.hj-campana .ico{width:24px;height:24px}
+.hj-acc .ico{width:1.2rem;height:1.2rem;margin-right:.35rem;vertical-align:-.2em}
+.hj-cierre{display:grid;gap:10px;justify-items:start;margin-top:18px;border-top:2px dashed var(--marco);padding-top:14px}
+.hj-cierre .chip.dato{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--oliva-canto);background:none;border:0;padding:0;min-height:0}
+.hj-cierre p{margin:0;max-width:68ch}
+/* escalera */
+.hj-arbol{position:relative;padding-top:56px;margin-top:6px}
+/* tanda 2 · R22: el árbol de los nidos de la tanda 1, sin los claros; el fruto de pindó del juego en la copa */
+.hj-arbol::before{content:"";position:absolute;right:0;top:0;width:210px;height:151px;background:url(arte/habitar/arbol.webp) 50% 100%/contain no-repeat;background-image:image-set(url(arte/habitar/arbol.avif) type("image/avif"),url(arte/habitar/arbol.webp) type("image/webp"));z-index:0}
+.hj-fruto{position:absolute;z-index:1;top:16px;right:88px;width:34px;height:44px;background:url(modulos/recursos-1g-m01/img/fruto.webp) 50% 50%/contain no-repeat;transition:transform .5s,top .5s,right .5s}
+.hj-fruto.tomado{top:120px;right:8%;transform:scale(.8)}
+/* 2/12 · escalones de madera del estero (contorno castaño como Kapi, borde de pasto arriba), ícono ilustrado del Iberá,
+   rótulos sin cortar en sílabas (se parten con <br> donde corresponde) y Kapi parado sobre el escalón */
+.hj-esc{position:relative;z-index:1;display:flex;align-items:flex-end;gap:6px;min-height:230px}
+.hj-col{container-type:inline-size;position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;--h:calc(76px + var(--n,0)*24px)}
+.hj-col .hj-pj.mini{margin-bottom:-3px;position:relative;z-index:2}
+.hj-col.suelo{flex:.7;--h:40px}
+.hj-col.suelo::after{content:"";display:block;width:100%;height:var(--h);border:3px solid #513322;border-bottom:0;border-radius:14px 18px 0 0;
+  background:linear-gradient(#cfe0a6 0 9px,#d9c4a0 9px);box-shadow:inset 0 -4px 0 #c4a97c}
+.hj-esc-b{position:relative;width:100%;height:var(--h);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;
+  padding:12px 3px 6px;font:inherit;color:#3b2414;text-align:center;cursor:pointer;border:3px solid #513322;border-radius:12px 15px 3px 3px;
+  background:repeating-linear-gradient(176deg,transparent 0 13px,#5133220d 14px 15px,transparent 16px 25px),linear-gradient(#ecd3a3,#dfbb85);
+  box-shadow:inset 0 3px 0 #ffffff55,inset 0 0 0 2px #c99b5f,inset 0 -5px 0 #b88851;transition:transform 180ms var(--empuje),background .2s}
+.hj-esc-b::before{content:"";position:absolute;left:-3px;right:-3px;top:-3px;height:10px;border:3px solid #513322;border-bottom:0;border-radius:12px 15px 0 0;background:#8fae5c;box-shadow:inset 0 2px 0 #ffffff50}
+@media (hover:hover){.hj-esc-b:not(:disabled):hover{transform:translateY(-3px);background:repeating-linear-gradient(176deg,transparent 0 13px,#5133220d 14px 15px,transparent 16px 25px),linear-gradient(#f3dfb7,#e6c591)}}
+.hj-esc-b:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.hj-esc-b.on{color:#2f3d1f;background:linear-gradient(#eef4dc,#d7e5b6);box-shadow:inset 0 3px 0 #ffffff70,inset 0 0 0 2px #9db677,inset 0 -5px 0 #8fae5c}
+.hj-esc-b.on::after{content:"✓";position:absolute;right:-8px;top:-12px;display:grid;place-items:center;width:24px;height:24px;border:3px solid var(--papel);border-radius:50%;
+  background:var(--oliva);color:var(--papel);font:800 14px/1 var(--fuente-titulo);box-shadow:0 2px 0 var(--oliva-canto)}
+.hj-esc-b picture{display:contents}
+.hj-esc-ico{display:block;width:min(48px,70cqi);height:auto;aspect-ratio:1;object-fit:contain;flex:none;margin:0}
+.hj-esc-b span{font:700 clamp(10.5px,17cqi,15px)/1.12 var(--fuente-titulo);hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:keep-all;letter-spacing:-.01em}
+/* escalón ancho y bajo (celular acostado, compu): ícono al lado del rótulo */
+@container (min-width:110px){
+  .hj-esc-b{flex-direction:row;justify-content:center;align-items:center;gap:8px;padding:12px 6px 6px;text-align:left}
+  .hj-esc-ico{width:min(46px,30cqi)}
+  .hj-esc-b span{font-size:clamp(11px,9cqi,15px)}
+}
+/* estero */
+/* tanda 2 · R23 y R24: la laguna del Iberá dibujada; camalotes, piedras y la flor amarilla de una misma lámina */
+.hj-estero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:6px;min-height:190px;padding:0 6px 12px;border-radius:16px;overflow:hidden;background:#79a8bd url(arte/habitar/estero.webp) 50% 100%/cover no-repeat;background-image:image-set(url(arte/habitar/estero.avif) type("image/avif"),url(arte/habitar/estero.webp) type("image/webp"))}
+.hj-agua{display:none}
+.hj-camalote{position:relative;z-index:1;flex:1;min-width:0;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.hj-camalote::after{content:"";width:92%;height:32px;margin-top:-10px;background:url(arte/habitar/camalote.webp) 50% 100%/contain no-repeat;background-image:image-set(url(arte/habitar/camalote.avif) type("image/avif"),url(arte/habitar/camalote.webp) type("image/webp"))}
+.hj-camalote.orilla::after{background:url(arte/habitar/piedra.webp) 50% 100%/contain no-repeat;background-image:image-set(url(arte/habitar/piedra.avif) type("image/avif"),url(arte/habitar/piedra.webp) type("image/webp"));width:100%;height:30px}
+.hj-flores{position:absolute;right:16%;bottom:12px;width:58px;height:34px;background:url(arte/habitar/flor.webp) 0 100%/19px 31px repeat-x;background-image:image-set(url(arte/habitar/flor.avif) type("image/avif"),url(arte/habitar/flor.webp) type("image/webp"))}   /* tres flores, paradas sobre el camalote */
+/* caritas y trucos: la carita elegida queda del lado del chico o la chica */
+.hj-caras,.hj-trucos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0}
+.hj-cara,.hj-truco{display:grid;place-items:center;gap:6px;min-height:120px;padding:12px;font:inherit;font-weight:800;color:var(--tinta);background:var(--blanco);border:3px solid var(--marco);border-radius:20px 24px 20px 26px;box-shadow:0 5px 0 var(--marco);cursor:pointer;transition:transform 180ms var(--empuje),box-shadow 140ms}
+@media (hover:hover){.hj-cara:not(:disabled):hover,.hj-truco:not(:disabled):hover{transform:translateY(-4px) rotate(-1deg);border-color:var(--estero-oscuro)}}
+.hj-cara:not(:disabled):active,.hj-truco:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 var(--marco)}
+.hj-cara svg{width:64px;height:64px}
+.hj-cara span{font-size:1.1rem}
+.hj-truco{min-height:96px;font-size:1.05rem;text-align:center}
+.hj-truco-ico{display:block;width:72px;height:72px}.hj-truco-ico img{display:block;width:100%;height:100%;object-fit:contain}
+.hj-cara:disabled,.hj-truco:disabled,.hj-acc .btn:disabled{opacity:.55;cursor:default}
+.hj-esc-b:disabled{cursor:default}
+.hj-carita{display:flex;align-items:center;gap:10px;margin:4px 0 6px;font-weight:800}
+.hj-carita svg{width:48px;height:48px}
+
+@media (max-width:820px){
+  .hab-arriba{flex-direction:column-reverse;align-items:stretch;gap:10px}
+  .hab-voz{align-self:flex-end}
+  .hab-tabs{grid-template-columns:1fr;gap:10px}
+  .hab-tab{padding:6px 12px 6px 6px}
+  .hab-tab-pj{width:58px;height:58px}
+}
+@media (max-width:640px){
+  .hab-escenario{flex-direction:column;align-items:stretch;gap:0}
+  .hab-pj.grande{width:auto;place-items:end start;margin-bottom:-4px}
+  .hab-pj.grande img{height:150px}
+  .hab-globo{margin-bottom:12px}
+  .hab-globo::before{left:34px;top:-12px;bottom:auto;transform:rotate(135deg)}
+  .esc-mini{height:64px}
+  .esc-b{font-size:1.2rem}
+  .hab-items{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .hj-fila{flex-wrap:wrap;align-items:flex-end}
+  .hj-fila .hj-globo{flex:1 1 100%;order:3;margin-bottom:8px}
+  .hj-globo::before{left:34px;top:-12px;bottom:auto;transform:rotate(135deg)}
+  .hj-globo.der::before{left:auto;right:34px;top:-12px;bottom:auto;transform:rotate(-45deg);border:0;border-left:3px solid var(--marco);border-bottom:3px solid var(--marco)}
+  .hj-pj.grande img{height:150px}
+  .hj-pj.chico{margin-left:auto;width:80px}.hj-pj.chico img{height:100px}
+  .hj-caras,.hj-trucos{grid-template-columns:1fr}
+  .hj-cara{min-height:0;grid-template-columns:auto 1fr;justify-items:start;padding:8px 14px}
+  .hj-cara svg{width:48px;height:48px}
+  .hj-truco{min-height:0;grid-template-columns:auto 1fr;justify-items:start;text-align:left;padding:10px 14px}
+  .hj-pj.mini img{height:90px}
+}
+/* Celular horizontal: poca altura, personajes más chicos para que el juego entre de una vez */
+@media (max-height:500px) and (orientation:landscape){
+  .hab-pj.grande img{height:150px}
+  .hj-pj.grande img{height:140px}
+  .hj-pj.mini img{height:80px}
+  .hj-esc{min-height:170px}
+  .hj-col{--h:calc(62px + var(--n,0)*17px)}
+  .hab-escalera{min-height:150px}
+  .hab-tab-pj{width:54px;height:54px}
+}
+/* En celular angosto la escalera no ensancha la página: las columnas se achican y los rótulos cortan con guion. */
+.hab-st,#hab-juego,.hj-arbol,.hj-esc{min-width:0}
+@media (max-width:480px){
+  .hj-esc{gap:4px}
+  .hj-col.suelo{flex:.45}
+  .hj-esc-b{padding:11px 1px 5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hab-pj img,.hab-pj.grande img,.hab-pj.salta img,.hab-pj.habla img,.hj-pj.habla img,.hj-pj img,.esc-mini{animation:none!important}
+  .hab-jugar,.hab-globo,.hab-res{animation:none}
+  .hab-tab,.hab-tab-pj,.esc-b,.hj-esc-b,.hj-cara,.hj-truco{transition:none}
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Educaplay Primaria</title>
+<link rel="icon" href="arte/marca/icono.png">
+<script>/* F-07: la letra se precarga sólo servida por http(s); abierta con doble clic (file://) el preload con
+   crossorigin falla por CORS y ensucia la consola (la @font-face la carga igual) */
+if(/^https?:$/.test(location.protocol)){var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.href='fuentes/playpen-sans-700.woff2';f.crossOrigin='anonymous';document.head.appendChild(f);}</script>
+<script>/* E-04: en la bienvenida, el paisaje y la marca (imagen principal) se piden primero */
+(function(h){if(h&&h!=='#/'&&h!=='#')return;var B='arte/bienvenida/estero-',M=[['vertical-v3','(max-aspect-ratio: 4/5)'],['horizontal-v2','(min-aspect-ratio: 801/1000) and (max-aspect-ratio: 2099/1000)'],['panoramico-v2','(min-aspect-ratio: 21/10)']];
+var w=document.createElement('link');w.rel='preload';w.as='image';w.href='arte/marca/educaplay-negro.png';w.setAttribute('fetchpriority','high');document.head.appendChild(w);
+M.forEach(function(m){var l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.href=B+m[0]+'.avif';l.media=m[1];l.setAttribute('fetchpriority','high');document.head.appendChild(l);});})(location.hash);</script>
+<link rel="stylesheet" href="tokens.css?v=7d9845c6">
+<link rel="stylesheet" href="estilos.css?v=842bf500">
+<link rel="stylesheet" href="botones.css?v=4801e86c">
+<link rel="stylesheet" href="habitar.css?v=912768c2">
+<link rel="stylesheet" href="bienvenida.css?v=503297c7">
+</head>
+<body>
+<div id="app" data-zone="home"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- El orden importa: el arte primero, después los datos que lo nombran,
+     las actividades, las vistas y por último el arranque. -->
+<script defer src="js/arte.js?v=aaab6f99"></script>
+<script defer src="js/datos.js?v=cbfbca64"></script>
+<script defer src="js/modulo-1g-m01.js?v=1b4950f0"></script>
+<script defer src="js/modulo-1g-m02.js?v=4e5fdb30"></script>
+<script defer src="js/modulo-2g-m01.js?v=2becfb93"></script>
+<script defer src="js/modulo-2g-m02.js?v=cbfe3df0"></script>
+<script defer src="js/mddi.js?v=53a1ffe4"></script>
+<script defer src="arte/voces/audios.js?v=87dbc8a3"></script>
+<script defer src="js/voz-comun.js?v=54bb61e9"></script>
+<script defer src="js/sonido.js?v=384368cf"></script>
+<script defer src="js/modulos-abiertos.js?v=faa0beb6"></script>
+<script defer src="js/vistas.js?v=2d170970"></script>
+<script defer src="js/guia_docentes_1g01.js?v=d8468cac"></script>
+<script defer src="js/app.js?v=49263e9b"></script>
+</body>
+</html>
