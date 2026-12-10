@@ -8,7 +8,11 @@
 # [modulos-publicados] los módulos que se abren en lo publicado (Pages, zip y repo público). En la copia local se
 #                  abren los de js/modulos-abiertos.js; al publicar, esa lista se reemplaza por esta
 #                  (herramientas/arbol_publicado.py) y los archivos de los demás módulos no se suben.
-# [modulos-archivos] «<módulo> <ruta o pathspec de git>»: lo que es sólo de cada módulo
+# [modulos-archivos] «<módulo> <ruta o pathspec de git>»: lo que es sólo de cada módulo (o de varios: sale mientras
+#                  ninguno de ellos se publique). Vale para Pages, el zip y el repo público: incluye las herramientas,
+#                  datos, capturas y archivos viejos con textos, imágenes o voces del módulo (10/12: en el repo público
+#                  no puede haber contenido de un módulo cerrado). Las voces del banco común (arte/voces) de un módulo
+#                  cerrado las saca herramientas/arbol_publicado.py por su texto.
 # [repo-herramientas] de herramientas/ sólo se publican los scripts con estas extensiones,
 #                  y nunca lo que está en las carpetas de [repo-herramientas-excluir]
 
@@ -88,3 +92,49 @@ herramientas/imagenes/originales
 2g-02 materiales/img/yvytu.webp
 2g-02 arte/2g02
 2g-02 :(glob)arte/guias/2g02-banner.*
+
+# 10/12: herramientas, datos y archivos viejos con contenido de los módulos de los docentes (de varios a la vez)
+1g-02 js/mddi-fichas/1g-02.js
+1g-02 archivo/js/mddi_ninos_02.js
+1g-02 herramientas/voces/descartadas/1g-m02-yvyty
+1g-02 herramientas/modulos-nivel-1/partidas/guion-1g-m02.js
+1g-02 :(glob)herramientas/modulos-nivel-1/partidas/resultados/1g-m02-*
+1g-02 herramientas/modulos-docentes-12-09/piel_semilla_1g02.py
+2g-01 js/mddi-fichas/2g-01.js
+2g-01 herramientas/modulos-nivel-1/partidas/guion-2g-m01.js
+2g-01 :(glob)herramientas/modulos-nivel-1/partidas/resultados/2g-m01-*
+2g-01 herramientas/modulos-docentes-12-09/piel_semilla_2g01.py
+2g-02 js/mddi-fichas/2g-02.js
+2g-02 herramientas/voces/descartadas/yvytu-caraya-archie
+2g-02 herramientas/modulos-nivel-1/partidas/guion-2g-m02.js
+2g-02 :(glob)herramientas/modulos-nivel-1/partidas/resultados/2g-m02-*
+1g-02 archivo/js/mddi_ninos.js
+2g-01 archivo/js/mddi_ninos.js
+2g-02 archivo/js/mddi_ninos.js
+1g-02 herramientas/modulos-docentes-12-09
+2g-01 herramientas/modulos-docentes-12-09
+2g-02 herramientas/modulos-docentes-12-09
+1g-02 herramientas/modulos-nivel-1
+2g-01 herramientas/modulos-nivel-1
+2g-02 herramientas/modulos-nivel-1
+1g-02 herramientas/peso-y-motor-12-09/datos
+2g-01 herramientas/peso-y-motor-12-09/datos
+2g-02 herramientas/peso-y-motor-12-09/datos
+1g-02 herramientas/peso-y-motor-12-09/armar_informe.py
+2g-01 herramientas/peso-y-motor-12-09/armar_informe.py
+2g-02 herramientas/peso-y-motor-12-09/armar_informe.py
+1g-02 herramientas/peso-y-motor-12-09/sin_unificar.js
+2g-01 herramientas/peso-y-motor-12-09/sin_unificar.js
+2g-02 herramientas/peso-y-motor-12-09/sin_unificar.js
+1g-02 herramientas/peso-y-motor-12-09/capturar.js
+2g-01 herramientas/peso-y-motor-12-09/capturar.js
+2g-02 herramientas/peso-y-motor-12-09/capturar.js
+1g-02 herramientas/probar_toques_2g.js
+2g-01 herramientas/probar_toques_2g.js
+2g-02 herramientas/probar_toques_2g.js
+1g-02 herramientas/probar_voces_juegos.js
+2g-01 herramientas/probar_voces_juegos.js
+2g-02 herramientas/probar_voces_juegos.js
+1g-02 herramientas/camalotal-12-09/capturar.js
+2g-01 herramientas/camalotal-12-09/capturar.js
+2g-02 herramientas/camalotal-12-09/capturar.js

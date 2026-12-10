@@ -61,7 +61,8 @@ function necesita(...claves){
 }
 function diferidosDeRuta(parts){
   const [a,b,c]=parts;
-  if(DIFERIDOS['mddi:'+c] && ((a==='proyectar' && ['guias','actividad'].includes(b)) || (a==='acompanar' && b==='mddi'))) return ['mddi:'+c];
+  // 10/12: la ficha de un módulo cerrado no se pide (en lo publicado no está): la pantalla muestra «En proceso»
+  if(DIFERIDOS['mddi:'+c] && (typeof moduloAbierto!=='function' || moduloAbierto(c)) && ((a==='proyectar' && ['guias','actividad'].includes(b)) || (a==='acompanar' && b==='mddi'))) return ['mddi:'+c];
   if(a==='acompanar' && b==='habitar') return ['habitar'];
   return [];
 }

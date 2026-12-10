@@ -12,7 +12,7 @@
    fuentes (sin tope). «extra»: lo demás (otras imágenes y voces), con tope de 40 entradas: al pasarse se borra
    la más vieja. Los videos (webm/mp4) que no están en la precarga no se guardan. Un pedido por partes (Range)
    de algo guardado se responde 206 con ese pedazo. */
-const VERSION = 'educaplay-pub-8cd679d451cf';
+const VERSION = 'educaplay-pub-215aa95b0eab';
 const NUCLEO = VERSION + '-nucleo', EXTRA = VERSION + '-extra', TOPE_EXTRA = 40;
 const LISTO = '/__educaplay/precarga-modulo-lista';
 const LISTA = 'modulos/recursos-1g-m01/precarga.json';

@@ -1,9 +1,9 @@
 {
 "version": 1,
-"huella": "2b5fad65fbbb",
+"huella": "45304d5bd3dd",
 "rutas": [
 "arte/marca/icono.png",
-"arte/voces/audios.js?v=87dbc8a3",
+"arte/voces/audios.js?v=d296f79e",
 "bienvenida.css?v=503297c7",
 "botones.css?v=4801e86c",
 "estilos.css?v=842bf500",
@@ -15,7 +15,7 @@
 "fuentes/playpen-sans-700.woff2",
 "habitar.css?v=912768c2",
 "index.html",
-"js/app.js?v=3a2bf00a",
+"js/app.js?v=49263e9b",
 "js/arte.js?v=aaab6f99",
 "js/datos.js?v=cbfbca64",
 "js/guia_docentes_1g01.js?v=d8468cac",

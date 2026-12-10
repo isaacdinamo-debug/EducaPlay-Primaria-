@@ -2365,24 +2365,9 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "b102a7fe0ce1ae0a",
-    "personaje": "narrador",
-    "texto": "Kapi sale a pasear por los Esteros del Iberá; a él le encanta explorar nuevos lugares, pero a veces se distrae y se pierde, por eso siempre lleva en su morral un mapa que lo ayuda a regresar a casa."
-  },
-  {
-    "id": "aeb1c88c95fcca54",
-    "personaje": "narrador",
-    "texto": "Una mañana, Kapi camina tranquilamente con su morral al hombro. Lleva todo lo necesario para su aventura y, sobre todo, algo muy importante: ¡su mapa para volver a casa! De pronto…"
-  },
-  {
     "id": "7ff274df51248bd4",
     "personaje": "kapi",
     "texto": "¿Eh? ¿Qué es eso?"
-  },
-  {
-    "id": "6e4c43b6403bebf9",
-    "personaje": "narrador",
-    "texto": "Algo brillante llama su atención entre los arbustos. Kapi deja su morral colgado en una rama y se acerca para mirar mejor. Pero mientras Kapi investiga aquel misterioso brillo, el viento comienza a soplar cada vez más fuerte. ¡El viento desprende el morral de la rama y se lo lleva!"
   },
   {
     "id": "53622f2e26a663a0",
@@ -2390,44 +2375,9 @@
     "texto": "¡¿Y mi morral?!"
   },
   {
-    "id": "6ff724c66a1e1d1d",
-    "personaje": "narrador",
-    "texto": "El morral desaparece entre los juncos. En ese momento, Tatarendy, el guacamayo rojo, que vuela por encima de los esteros, escucha el grito de Kapi y baja rápidamente para ayudarlo."
-  },
-  {
     "id": "b0a22b9eb9aeeda2",
     "personaje": "guacamayo",
     "texto": "¿Qué pasó, Kapi?"
-  },
-  {
-    "id": "2fe506e370715845",
-    "personaje": "kapi",
-    "texto": "¡El viento se llevó mi morral! Y adentro está mi mapa. ¡Necesito encontrarlo para no perderme!"
-  },
-  {
-    "id": "594e06e63dc4d980",
-    "personaje": "guacamayo",
-    "texto": "Tranquilo, Kapi. Desde acá arriba puedo ver mucho mejor. Vamos a buscarlo juntos."
-  },
-  {
-    "id": "cb04d5c68b0643ec",
-    "personaje": "guacamayo",
-    "texto": "¡Kapi! ¡Desde acá arriba veo varias cosas que pueden confundirse con tu morral!"
-  },
-  {
-    "id": "344dbeb041ee0da1",
-    "personaje": "narrador",
-    "texto": "Escuchá muy bien las pistas y observá las diferentes opciones para descubrir dónde está el morral de Kapi."
-  },
-  {
-    "id": "c4b676aad6b0bb5a",
-    "personaje": "kapi",
-    "texto": "¡Lo encontramos! Seguiste muy bien las pistas y nos ayudaste con el morral."
-  },
-  {
-    "id": "865288c64a4ae613",
-    "personaje": "narrador",
-    "texto": "Pero al abrirlo, Kapi descubre que adentro ¡ya no está el mapa!"
   },
   {
     "id": "86871c013b7b330f",
@@ -2435,194 +2385,9 @@
     "texto": "Pero… el mapa no está."
   },
   {
-    "id": "9088670fb86ce862",
-    "personaje": "guacamayo",
-    "texto": "Esperá, Kapi… hay una huella cerca del morral."
-  },
-  {
     "id": "425fbaf676d1b6e2",
     "personaje": "narrador",
     "texto": "Una nueva pista espera."
-  },
-  {
-    "id": "64a3cb787891d1c0",
-    "personaje": "guacamayo",
-    "texto": "Esperá, Kapi… hay algo más. ¡Mirá! Hay una huella cerca del morral."
-  },
-  {
-    "id": "c273a5e7c0765179",
-    "personaje": "narrador",
-    "texto": "Tenemos que descubrir de qué animal es. Observemos con atención."
-  },
-  {
-    "id": "b3ee474a392e1c4d",
-    "personaje": "kapi",
-    "texto": "Es una huella más grande que la mía y tiene uñas o pezuñas."
-  },
-  {
-    "id": "194cfab14142ba06",
-    "personaje": "guacamayo",
-    "texto": "Veo dos marcas grandes, como dos gotas grandes de agua que se juntan un poco en las puntas."
-  },
-  {
-    "id": "ca7575d923894554",
-    "personaje": "guacamayo",
-    "texto": "Vamos a comparar sus huellas con las que encontramos al lado del morral, ¿te acordás cómo eran, Kapi?"
-  },
-  {
-    "id": "ee7bd092d57d1404",
-    "personaje": "narrador",
-    "texto": "Observá la huella que encontraron. Comparala con las cinco opciones. ¿Cuál coincide?"
-  },
-  {
-    "id": "090dcddcb763add7",
-    "personaje": "arandu",
-    "texto": "Observen bien. Miren la forma, el tamaño y la profundidad de la huella."
-  },
-  {
-    "id": "0aa92b3e945215fa",
-    "personaje": "guacamayo",
-    "texto": "¡Coincide! La forma y el tamaño nos dieron una pista."
-  },
-  {
-    "id": "e66cdc16ff3ce006",
-    "personaje": "narrador",
-    "texto": "Las huellas nos llevaron hasta acá."
-  },
-  {
-    "id": "1fcbe1dd4ab30205",
-    "personaje": "yvoty",
-    "texto": "Yo no vi ningún mapa, pero puedo ayudarlos a seguir buscando."
-  },
-  {
-    "id": "099465eea1ea769d",
-    "personaje": "kapi",
-    "texto": "Las huellas nos trajeron hasta acá. ¡Son tus huellas, Yvoty!"
-  },
-  {
-    "id": "803c9baf1b6ac819",
-    "personaje": "yvoty",
-    "texto": "Sí, son mis huellas, pero yo no vi ningún mapa."
-  },
-  {
-    "id": "a12dbea08b675308",
-    "personaje": "yvoty",
-    "texto": "Cuando el viento lleva un papel puede terminar en el agua, pero lo más seguro es que quede enganchado en alguna rama de un árbol muy alto."
-  },
-  {
-    "id": "d3e8f3b73e1dc6e3",
-    "personaje": "yvoty",
-    "texto": "Ahora les voy a dar otras pistas. Si descubren cuál es la más completa, podrán continuar la búsqueda del mapa."
-  },
-  {
-    "id": "5cb7aaef17749d8a",
-    "personaje": "narrador",
-    "texto": "Escuchá las tres pistas. ¿Cuál nos da más información para encontrar el mapa?"
-  },
-  {
-    "id": "958624a7e19c24aa",
-    "personaje": "narrador",
-    "texto": "Pensá: ¿qué pista nos ayuda a imaginar mejor el lugar?"
-  },
-  {
-    "id": "e6a45d0f3e738cc3",
-    "personaje": "yvoty",
-    "texto": "Miren qué información nos da cada pista. Recuerden que buscamos un lugar con ramas altas."
-  },
-  {
-    "id": "cd663226ce0a1c8a",
-    "personaje": "narrador",
-    "texto": "Elegí la pista que creés que nos acerca más al mapa."
-  },
-  {
-    "id": "9cb8bd0adc55e14a",
-    "personaje": "narrador",
-    "texto": "¡Llegamos a la isla de palmeras! Pero hay tantas hojas que no podemos ver bien."
-  },
-  {
-    "id": "f58c4c68366fd078",
-    "personaje": "kapi",
-    "texto": "¡Llegamos! Pero hay tantas hojas que no puedo ver dónde está el mapa."
-  },
-  {
-    "id": "9c83afcbe2443d09",
-    "personaje": "narrador",
-    "texto": "Necesitamos pensar en las pistas que nos ayudaron a describir: esta aventura todavía no termina y las van a necesitar."
-  },
-  {
-    "id": "eba4f1d0917d826b",
-    "personaje": "guacamayo",
-    "texto": "Kapi, hagamos un descanso y pensemos. Ya seguimos muchas pistas, ¿te parece si las recordamos? Creo que las vamos a necesitar."
-  },
-  {
-    "id": "d4e097ecbf231b33",
-    "personaje": "narrador",
-    "texto": "Hagamos un alto en el camino. ¡Ya seguimos muchas pistas! Vamos a recordar qué preguntas nos ayudaron a descubrir dónde estaba el morral y qué camino seguir para encontrar el mapa."
-  },
-  {
-    "id": "728bd88b03e01164",
-    "personaje": "narrador",
-    "texto": "Tocá cada tarjeta para escuchar la pista y guardala en el morral."
-  },
-  {
-    "id": "b49384c5c3863af6",
-    "personaje": "guacamayo",
-    "texto": "Cuando describimos algo, podemos contar: cómo es, de qué color es, qué tamaño tiene, qué forma tiene, dónde está y qué partes tiene. Cuantas más pistas damos, más fácil es reconocerlo."
-  },
-  {
-    "id": "d7a955536e26a975",
-    "personaje": "guacamayo",
-    "texto": "¡Ya tenemos todo lo necesario! Ahora sí, vamos a recuperar el mapa."
-  },
-  {
-    "id": "72054b7876aa3768",
-    "personaje": "kapi",
-    "texto": "¡Todavía tenemos que encontrar el mapa que me lleve de nuevo a casa!"
-  },
-  {
-    "id": "357c66d8ef1d5724",
-    "personaje": "guacamayo",
-    "texto": "Necesitamos la ayuda de alguien experto. Yo puedo volar hasta ahí, pero mis garras y mi pico pueden romper el papel. Buscamos a alguien que pueda subir, sea rápido, se mueva por las ramas, tenga buena vista y agarre con cuidado."
-  },
-  {
-    "id": "3fc4acf8113049a0",
-    "personaje": "narrador",
-    "texto": "Necesitamos elegir quién ayuda a recuperar el mapa. Mirá bien a cada personaje. Leé las pistas y elegí el que mejor puede subir, llegar con cuidado y traer el mapa sin romperlo."
-  },
-  {
-    "id": "45b267913b818e7f",
-    "personaje": "kapi",
-    "texto": "Mirá bien a cada uno, pensá con atención y elegí al que nos puede ayudar más. ¿A quién elegís?"
-  },
-  {
-    "id": "8c44a1f32cd87be6",
-    "personaje": "kapi",
-    "texto": "¡Exacto! Yvytu es la indicada. Sube veloz, se mueve entre las ramas con destreza y puede tomar el papel con mucho cuidado. ¡Ella nos va a ayudar!"
-  },
-  {
-    "id": "8dca1f6810e85fbf",
-    "personaje": "narrador",
-    "texto": "Yvytu trepa rapidísimo, llega arriba enseguida, se mueve inquieta y por fin lo encuentra. Lo logró… pero es solo un trozo del mapa."
-  },
-  {
-    "id": "ec8cf6c1087de01f",
-    "personaje": "guacamayo",
-    "texto": "¡Yvytu llegó rapidísimo! Le costó quedarse quieta, pero lo logró. Fijate… solo es un trozo. Falta el resto."
-  },
-  {
-    "id": "616bea01a7237c0a",
-    "personaje": "caraya",
-    "texto": "¡Lo tengo! Pero… mirá, Kapi, el mapa está incompleto, solo recuperamos una parte."
-  },
-  {
-    "id": "b7edd377685ef958",
-    "personaje": "kapi",
-    "texto": "Con ayuda de Yvytu y todo lo que aprendimos a describir, recuperamos una parte. Todavía faltan otras… ¡La aventura continúa!"
-  },
-  {
-    "id": "7997aed44ea8205d",
-    "personaje": "narrador",
-    "texto": "¡Gracias por ayudarnos! Elegiste bien y eso nos permitió avanzar. Ahora sabemos: describir nos ayuda a conocer, a elegir y a cuidar. Falta encontrar el resto del mapa… y vamos a hacerlo juntos. ¡Nos vemos en la próxima aventura!"
   },
   {
     "id": "fefbad99d715c9b9",
@@ -2900,71 +2665,6 @@
     "texto": "Gracias por acompañarnos. ¡Hasta la próxima aventura!"
   },
   {
-    "id": "2f2182b616000804",
-    "personaje": "guacamayo",
-    "texto": "Veo algo en la orilla. Es grande, marrón y se parece a una caja. ¿Será este el morral?"
-  },
-  {
-    "id": "f46cb4505fafb318",
-    "personaje": "guacamayo",
-    "texto": "Más allá hay algo ancho, alargado y marrón. Está cerca de unas flores pequeñas y amarillas. ¿Será este el morral?"
-  },
-  {
-    "id": "4fad419d819939d8",
-    "personaje": "guacamayo",
-    "texto": "Debajo de unas matas veo algo marrón, con rayas que se parece a una pelota. ¿Será este el morral?"
-  },
-  {
-    "id": "380ca4277e2ed4d5",
-    "personaje": "guacamayo",
-    "texto": "Y junto a una piedra veo algo redondo, con una cola larga, de color marrón. ¿Será este el morral?"
-  },
-  {
-    "id": "474bfce1eb4f025a",
-    "personaje": "narrador",
-    "texto": "Apretá SÍ, si creés que este elemento es el morral."
-  },
-  {
-    "id": "07031509c476dcc6",
-    "personaje": "narrador",
-    "texto": "Seguí mirando… hay algo más que descubrir. ¿Querés escuchar de nuevo?"
-  },
-  {
-    "id": "6c09f33ac84f1098",
-    "personaje": "guacamayo",
-    "texto": "Mirá nuevamente su forma y su tamaño. ¿Se parece realmente a la huella encontrada?"
-  },
-  {
-    "id": "1bed080ab551ebd4",
-    "personaje": "yvoty",
-    "texto": "Por el sendero de la derecha van a la isla de palmeras. Allí hay una palmera pindó, con un tronco largo y muchas palmas en la parte de arriba."
-  },
-  {
-    "id": "d6b85e1b29f2eab6",
-    "personaje": "yvoty",
-    "texto": "El sendero del medio los lleva a la orilla de la laguna."
-  },
-  {
-    "id": "607fb91a12dd9310",
-    "personaje": "yvoty",
-    "texto": "El sendero de la izquierda va a los pastizales. Ahí hay pocos árboles."
-  },
-  {
-    "id": "17ec6d54ecfc428c",
-    "personaje": "yvoty",
-    "texto": "Esta pista nos da más información: habla de una palmera pindó, de su tronco largo y de las palmas que están arriba."
-  },
-  {
-    "id": "d4ffd0f5430fdc2e",
-    "personaje": "yvoty",
-    "texto": "¿Esta pista nos cuenta dónde podría estar un árbol alto? Volvé a escuchar las tres pistas. ¿Cuál nos cuenta más sobre el lugar donde podría estar el mapa?"
-  },
-  {
-    "id": "728aef7dafc4b9b4",
-    "personaje": "yvoty",
-    "texto": "¿Esta pista nos ayuda a encontrar un árbol alto? Volvé a escuchar las tres pistas. ¿Cuál nos cuenta más sobre el lugar donde podría estar el mapa?"
-  },
-  {
     "id": "e1f0093303e28e7f",
     "personaje": "narrador",
     "texto": "¿A qué se parece?"
@@ -3023,41 +2723,6 @@
     "id": "04ab909ec906b4cc",
     "personaje": "guacamayo",
     "texto": "¡Muy bien! Elegiste: ¿De qué color es?"
-  },
-  {
-    "id": "836d4b1726a9a892",
-    "personaje": "guacamayo",
-    "texto": "¡Excelente! Esa es una pista muy clara."
-  },
-  {
-    "id": "b98973dcf9cfa697",
-    "personaje": "kapi",
-    "texto": "Claro, elegí el que te parezca mejor. Mirá bien las pistas y tocá al que quieras que nos ayude."
-  },
-  {
-    "id": "81cdbb385dd72eda",
-    "personaje": "kapi",
-    "texto": "Mirá nuevamente con atención. ¿Tiene todas las cualidades que necesitamos? Fijate si puede subir ágilmente y agarrar con cuidado."
-  },
-  {
-    "id": "7c14d745ff5b2cd1",
-    "personaje": "kapi",
-    "texto": "¿Ahí? Mirá bien la escena y tocá lo que creas que es el morral de Kapi."
-  },
-  {
-    "id": "2e183fa854e8f375",
-    "personaje": "kapi",
-    "texto": "¿Seguimos buscando? Escuchá nuevamente las pistas."
-  },
-  {
-    "id": "41fea99db6e4baf1",
-    "personaje": "kapi",
-    "texto": "¿Viste las tarjetas? Tocá la que te guste más."
-  },
-  {
-    "id": "4af5c40b2db7144a",
-    "personaje": "kapi",
-    "texto": "Recordá: buscamos a quien pueda subir, moverse por las ramas y agarrar con cuidado. ¿Seguimos eligiendo?"
   },
   {
     "id": "526a2632c14cadc2",
@@ -5322,36 +4987,6 @@
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
   },
   {
-    "id": "fdc7701661036e19",
-    "personaje": "yvoty",
-    "texto": "Una pista, una aventura. ¡El viento se llevó el morral de Kapi con su mapa adentro! Escuchá las pistas de Tatarendy, seguí las huellas y ayudalo a encontrarlo.",
-    "voz": "yvoty",
-    "origen": "mapas de 1.º y 2.º (9/12, herramientas/modulos-docentes-12-09/frases_sitio.js)",
-    "job_id": "fb7d945e-fbbb-49a6-b7c4-00e2fe6e478d",
-    "voice_id": "eba85120-4ed5-5202-a6f6-696e2c6fe2b6",
-    "variant": "elevenlabs",
-    "src": "arte/voces/fdc7701661036e19.mp3",
-    "duration": 11.68,
-    "status": "generated",
-    "generado_en": "2026-12-09",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
-  },
-  {
-    "id": "0f29060d68c28a26",
-    "personaje": "yvoty",
-    "texto": "Una pista, una aventura. ¡El viento se llevó el morral de Kapi con su mapa adentro! Escuchá las pistas de Tatarendy, seguí las huellas y ayudalo a encontrarlo. Tocá Entrar para jugar.",
-    "voz": "yvoty",
-    "origen": "mapas de 1.º y 2.º (9/12, herramientas/modulos-docentes-12-09/frases_sitio.js)",
-    "job_id": "c0294b5c-f8b3-4c6e-83b8-bf144cee58e3",
-    "voice_id": "eba85120-4ed5-5202-a6f6-696e2c6fe2b6",
-    "variant": "elevenlabs",
-    "src": "arte/voces/0f29060d68c28a26.mp3",
-    "duration": 13.68,
-    "status": "generated",
-    "generado_en": "2026-12-09",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
-  },
-  {
     "id": "9acbb8bb2ab8c637",
     "personaje": "kapi",
     "texto": "La laguna. Esta aventura está en proceso. Volvé pronto.",
@@ -5422,66 +5057,6 @@
     "referencia": "herramientas/voces/referencias/kapi.wav",
     "src": "arte/voces/1811235cfbd7d91c.mp3",
     "duration": 13.804,
-    "status": "generated",
-    "generado_en": "2026-12-09",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
-  },
-  {
-    "id": "bca6343823bc8539",
-    "personaje": "kapi",
-    "texto": "¡Cuidado con el tronco que respira!. Kapi llegó a la casa de Yrupe hecho una estatua de barro. ¡No sabés lo que le pasó en el camino! Escuchá su aventura y ayudalo a contarla bien.",
-    "voz": "kapi-juego",
-    "origen": "mapas de 1.º y 2.º (9/12, herramientas/modulos-docentes-12-09/frases_sitio.js)",
-    "job_id": "fa283660-5075-433a-92dc-3eded3a1ae54",
-    "modelo": "seed_audio_1_5",
-    "referencia": "herramientas/voces/referencias/kapi.wav",
-    "src": "arte/voces/bca6343823bc8539.mp3",
-    "duration": 15.101,
-    "status": "generated",
-    "generado_en": "2026-12-09",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
-  },
-  {
-    "id": "c36a66c041ce2ab4",
-    "personaje": "kapi",
-    "texto": "¡Cuidado con el tronco que respira!. Kapi llegó a la casa de Yrupe hecho una estatua de barro. ¡No sabés lo que le pasó en el camino! Escuchá su aventura y ayudalo a contarla bien. Tocá Entrar para jugar.",
-    "voz": "kapi-juego",
-    "origen": "mapas de 1.º y 2.º (9/12, herramientas/modulos-docentes-12-09/frases_sitio.js)",
-    "job_id": "79d5c0d4-7040-40f1-8961-46dc97859179",
-    "modelo": "seed_audio_1_5",
-    "referencia": "herramientas/voces/referencias/kapi.wav",
-    "src": "arte/voces/c36a66c041ce2ab4.mp3",
-    "duration": 14.942,
-    "status": "generated",
-    "generado_en": "2026-12-09",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
-  },
-  {
-    "id": "bdc35794fd232d50",
-    "personaje": "kapi",
-    "texto": "Misión en las alturas. ¡Yvytu, la mona carayá, tiene que trepar hasta la copa del ibapoy! Ayudala con sumas para que rescate otro pedazo del mensaje.",
-    "voz": "kapi-juego",
-    "origen": "mapas de 1.º y 2.º (9/12, herramientas/modulos-docentes-12-09/frases_sitio.js)",
-    "job_id": "ba70f072-eed2-4adb-8dcc-60b9c1c467a5",
-    "modelo": "seed_audio_1_5",
-    "referencia": "herramientas/voces/referencias/kapi.wav",
-    "src": "arte/voces/bdc35794fd232d50.mp3",
-    "duration": 11.484,
-    "status": "generated",
-    "generado_en": "2026-12-09",
-    "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
-  },
-  {
-    "id": "7e2f0ebf86896caf",
-    "personaje": "kapi",
-    "texto": "Misión en las alturas. ¡Yvytu, la mona carayá, tiene que trepar hasta la copa del ibapoy! Ayudala con sumas para que rescate otro pedazo del mensaje. Tocá Entrar para jugar.",
-    "voz": "kapi-juego",
-    "origen": "mapas de 1.º y 2.º (9/12, herramientas/modulos-docentes-12-09/frases_sitio.js)",
-    "job_id": "5ce93b49-7eb2-4a79-a6dd-38eb62b25e0e",
-    "modelo": "seed_audio_1_5",
-    "referencia": "herramientas/voces/referencias/kapi.wav",
-    "src": "arte/voces/7e2f0ebf86896caf.mp3",
-    "duration": 12.821,
     "status": "generated",
     "generado_en": "2026-12-09",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"

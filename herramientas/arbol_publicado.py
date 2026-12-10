@@ -5,7 +5,9 @@ Lo usan herramientas/publicar_pages.sh, herramientas/armar_zip.sh y herramientas
 índice. En la copia local se abren los módulos de js/modulos-abiertos.js; en lo publicado, sólo los de la sección
 [modulos-publicados] de herramientas/publicacion.txt. Este paso:
   - saca del índice los archivos de los módulos que no se publican ([modulos-archivos]): juego, recursos, datos,
-    materiales y arte propios; así no se puede llegar a ellos por dirección;
+    materiales y arte propios, y sus herramientas, capturas y archivos viejos; así no se puede llegar a ellos por
+    dirección ni quedan en el repo público;
+  - saca del banco común de voces (arte/voces) las frases y grabaciones que son sólo de esos módulos;
   - reescribe js/modulos-abiertos.js con la lista publicada;
   - saca de index.html los <script>/<link> que apuntan a archivos que ya no están y pone al día su ?v=;
   - deja en sw.js sólo las listas de precarga que existen y le da una VERSION propia;
@@ -55,9 +57,49 @@ def escribir(ruta, texto):
 # 1) los archivos de los módulos que no se publican
 # (un archivo de varios módulos, como js/motor-juego-2g.js, queda si alguno de ellos se publica)
 quitar = sorted({ruta for mod, ruta in archivos if mod not in publicados} - {ruta for mod, ruta in archivos if mod in publicados})
+# antes de sacarlos, las frases de esos módulos (para sacar sus voces del banco común, paso 6)
+CERRADOS_TXT = ''.join(leer(r) for r in sorted(set(git('ls-files', '-z', '--', *[r for m, r in archivos if m not in publicados]).decode().split('\0')) - {''})
+                       if re.search(r'\.(html|js)$', r)) if quitar else ''
 for ruta in quitar:
     git('rm', '-r', '-q', '--cached', '--ignore-unmatch', '--', ruta)
 hay = en_indice()
+
+# 6 (antes de las versiones) · voces del banco común (arte/voces) que son sólo de módulos que no se publican
+# (10/12: la presentación de cada módulo cerrado, frases de guiones viejos): fuera la entrada de audios.js y de
+# catalogo.json y su grabación. Una frase es de un módulo cerrado si contiene un texto de 30 o más caracteres de sus
+# archivos que no aparece en nada de lo publicado; las que usa lo publicado (p. ej. «… está en proceso») quedan.
+voces_fuera = []
+if CERRADOS_TXT and 'arte/voces/audios.js' in hay:
+    pub_txt = ''.join(leer(r) for r in sorted(hay) if re.search(r'\.(html|js|css)$', r) and r != 'arte/voces/audios.js')
+    trozos = {m.group(2) for m in re.finditer(r'"[a-zñ]+\|((?:[^"\\]|\\.){0,})"|\'([^\'\n]{30,})\'', CERRADOS_TXT) if m.group(2)}
+    trozos |= {m.group(1) for m in re.finditer(r'"[a-zñ]+\|([^"]{30,})"', CERRADOS_TXT)}
+    trozos |= {m.group(1) for m in re.finditer(r'"([^"\n]{30,})"', CERRADOS_TXT) if ' ' in m.group(1) and not re.search(r'[<>{}=;]', m.group(1))}
+    trozos = {t for t in trozos if len(t) >= 30 and re.search(r'[a-záéíóúñ]{3,} [a-záéíóúñ]{3,}', t) and t not in pub_txt}
+    def cerrada(texto):
+        return texto not in pub_txt and any(t in texto for t in trozos)
+    au = leer('arte/voces/audios.js').split('\n')
+    quedan, srcs_fuera = [], set()
+    for l in au:
+        m = re.match(r'\s*"[^"|]+\|((?:[^"\\]|\\.)*)":\s*"([^"]+)"', l)
+        if m and cerrada(m.group(1)):
+            srcs_fuera.add(m.group(2)); voces_fuera.append(m.group(1)); continue
+        quedan.append(l)
+    for i in range(len(quedan) - 1, 0, -1):   # la última entrada no lleva coma
+        if quedan[i].strip() == '};':
+            if quedan[i - 1].rstrip().endswith(','): quedan[i - 1] = quedan[i - 1].rstrip()[:-1]
+            break
+    escribir('arte/voces/audios.js', '\n'.join(quedan))
+    if 'arte/voces/catalogo.json' in hay:
+        cat = json.loads(leer('arte/voces/catalogo.json'))
+        nuevo = [e for e in cat if not cerrada(e.get('texto', ''))]
+        srcs_fuera |= {e['src'] for e in cat if e not in nuevo and e.get('src')}
+        voces_fuera += [e.get('texto', '') for e in cat if e not in nuevo]
+        escribir('arte/voces/catalogo.json', json.dumps(nuevo, ensure_ascii=False, indent=2) + '\n')
+    usados = '\n'.join(quedan) + (leer('arte/voces/catalogo.json') if 'arte/voces/catalogo.json' in hay else '') + pub_txt
+    for src in sorted(srcs_fuera):
+        if src in hay and src not in usados:
+            git('rm', '-q', '--cached', '--', src)
+    hay = en_indice()
 
 # 2) la lista de módulos abiertos
 LISTA = 'js/modulos-abiertos.js'
@@ -100,4 +142,4 @@ if 'sw.js' in hay:
     t = re.sub(r"const VERSION = '[^']+';", f"const VERSION = 'educaplay-pub-{huella}';", t, count=1)
     escribir('sw.js', t)
 
-print(f'Publicado: módulos {", ".join(publicados)}; fuera {len(quitar)} rutas de los demás módulos.', file=sys.stderr)
+print(f'Publicado: módulos {", ".join(publicados)}; fuera {len(quitar)} rutas de los demás módulos y {len(voces_fuera)} voces suyas del banco común.', file=sys.stderr)
