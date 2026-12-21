@@ -1,0 +1,193 @@
+/* La escena mantiene sus coordenadas de 1280. Los textos y controles se
+   distribuyen en el alto disponible, sin rotar el tablero ni reiniciarlo. */
+#stage:has(#mapa) .velo-pausa{position:absolute;inset:0;z-index:80;background:#153f4080;display:grid;place-items:center}
+#stage:has(#mapa) .hojaP{background:var(--papel);padding:36px 88px 76px;border-radius:30px;display:grid;justify-items:center;gap:64px}
+#stage:has(#mapa) .hojaP .fila{display:flex;gap:130px}
+.vertical #stage{
+  --escena:560px;--pie:clamp(180px,calc(var(--alto)*.125),330px);
+  --margen:calc(var(--alto) - var(--escena) - var(--pie));
+  --arriba:calc(var(--margen)*.59);--abajo:calc(var(--margen)*.41);
+  --boton:clamp(90px,calc(var(--alto)*.067),156px);
+  --letra:clamp(30px,calc(var(--alto)*.019),52px);
+  height:var(--alto)!important;background:linear-gradient(#c7f2ed,#effbe6 var(--arriba),#8ccdbd var(--arriba),#8ccdbd calc(var(--arriba) + var(--escena)),#d8f5ef calc(var(--arriba) + var(--escena)),#bde9dc);
+  border-radius:0;box-shadow:none
+}
+.vertical #stage:has(#mapa){--escena:640px}
+.vertical #stage #escena{top:var(--arriba)!important;overflow:visible}
+.vertical #stage #controles{height:0;overflow:visible;z-index:53}
+.vertical #stage :is(#btnPausa,#btnSonido,#btnVoz,#ayuda){position:absolute;top:30px!important;left:80px!important;bottom:auto;right:auto;
+  width:var(--boton)!important;height:var(--boton)!important}
+.vertical #stage #btnSonido{left:381px!important}
+.vertical #stage #btnVoz{left:auto!important;right:381px}
+.vertical #stage #ayuda{--boton:clamp(90px,calc(var(--alto)*.067),156px);left:auto!important;right:80px}
+.vertical #stage .b .etq{font-size:calc(.85 * var(--letra));line-height:1.1;top:calc(100% + 12px);bottom:auto;right:auto;left:50%;translate:-50% 0;padding:5px 14px}
+.vertical #stage :is(#mapa,#huellas){top:calc(var(--boton) + 119px);scale:1.6;transform-origin:50% 0;border-radius:18px;border:2px solid var(--marco);margin:0}
+.vertical #stage footer{overflow:visible;top:auto!important;bottom:0;height:var(--pie);width:1280px;display:grid!important;place-items:center;padding:0!important;background:var(--papel)!important;box-shadow:none}
+.vertical #stage footer #sub{position:static!important;width:1200px;max-width:none;font-size:var(--letra);line-height:1.24;text-wrap:balance;color:#153f40}
+/* item 242 (tanda 2): ADELANTAR, a la derecha de la franja, del tamaño de los botones de arriba (nunca menos de 46 px de
+   pantalla en un celular de 360); el subtítulo le deja su lugar mientras está a la vista */
+.vertical #stage footer .c-adel{--boton:clamp(120px,calc(var(--alto)*.067),164px);width:var(--boton)!important;height:var(--boton)!important;left:auto!important;right:56px!important;top:50%!important;bottom:auto!important;translate:0 -50%!important}
+.vertical #stage footer .c-adel .etq{display:none}
+/* loop de diseño, vuelta 1 (H003): en 2.º M3 el subtítulo quedaba centrado, debajo de ADELANTAR (margin:auto!important del juego y la columna centrada del pie) */
+.vertical #stage footer:has(.c-adel:not([hidden])),.vertical #stage footer.mide{justify-content:start}
+.vertical #stage footer:has(.c-adel:not([hidden])) #sub,.vertical #stage footer.mide #sub{justify-self:start;margin:0 0 0 44px!important;width:960px}
+.vertical #stage footer #ayuda{top:calc(30px + var(--pie) - var(--alto))!important}
+.vertical #stage #escena>:is(.consigna,.titulo-act,.cartel,.titulo,.portada-t,.etiqueta){
+  top:auto!important;bottom:calc(100% + 32px)!important;left:50%!important;transform:translateX(-50%)!important;
+  width:max-content;max-width:1190px!important;text-wrap:balance;white-space:normal;font-size:var(--letra)!important;line-height:1.2;padding:14px 26px
+}
+.vertical #stage #escena>.titulo-act{font-size:calc(1.3 * var(--letra))!important}
+.vertical #stage .consigna .parlante{width:100px;height:100px}
+.vertical #stage #escena>.titulo{font-size:clamp(74px,calc(var(--alto)*.05),120px)!important}
+.vertical #stage #escena>.etiqueta{bottom:calc(100% + clamp(174px,calc(var(--alto)*.076),230px))!important}
+.vertical #stage #escena>.portada-t{padding:24px 32px}
+.vertical #stage .portada-t h2{font-size:clamp(64px,calc(var(--alto)*.044),108px)}
+.vertical #stage .portada-t :is(.chip,p){font-size:calc(var(--letra)*.9)}
+.vertical #stage #escena>.accion.b,.vertical #stage footer .enPie{
+  --tam:clamp(98px,calc(var(--abajo)*.48),210px);
+  left:50%!important;right:auto!important;top:calc(100% + var(--abajo)*.42 - 16px)!important;
+  width:var(--tam)!important;height:var(--tam)!important;translate:-50% -50%!important
+}
+.vertical #stage footer .enPie{top:calc(var(--abajo)*-.58 - 16px)!important}
+.vertical #stage #escena:has(.portada-t)~footer:has(.enPie) .enPie{left:28%!important}
+.vertical #stage:has(footer .enPie) #escena>.accion.b{left:72%!important}
+/* item 237: parado, VOLVER AL MAPA a la izquierda y el otro botón a la derecha (antes encimados) */
+.vertical #stage #escena:has(>.accion.b[aria-label="VOLVER AL MAPA"])>.accion.b:not([aria-label="VOLVER AL MAPA"]){left:70%!important}
+.vertical #stage #escena>.accion.b[aria-label="VOLVER AL MAPA"]{left:30%!important}
+.vertical #stage #escena>.op{top:calc(100% + var(--abajo)*.48)!important;left:calc(310px + var(--pos)*330px)!important;width:200px;height:200px;font-size:96px}
+.vertical #stage .fila3{top:calc(100% + 50px)!important;max-width:1160px;flex-direction:column;gap:30px}
+.vertical #stage .fila3 .consigna{font-size:var(--letra);max-width:1140px}
+.vertical #stage .fila3 .escuchar{width:112px;height:112px}
+.vertical #stage .fila3 .escuchar .etq{top:50%;left:calc(100% + 12px);translate:0 -50%}
+.vertical #stage .fila3:has(.escuchar) .escuchar{margin-right:390px}
+.vertical #stage .velo-pausa .hojaP{scale:1.65;--boton:70px}
+.vertical #stage .velo-pausa .hojaP .etq{font-size:20px}
+.vertical #stage #bolsa{top:calc(var(--arriba) + var(--escena) + 32px);right:70px;scale:1.55;transform-origin:top right}
+.vertical #stage .fichas{left:640px!important;top:540px!important;gap:20px}
+.vertical #stage .ficha{width:122px;height:122px;font-size:70px}
+.vertical #stage .armar{left:640px!important;scale:1.5;transform-origin:0 0}
+.vertical #stage .camN .n{font-size:40px;width:64px;height:64px}
+.vertical #stage .flota .cuantas{font-size:40px}
+.vertical #stage .luci:not(.farol) .pal{font-size:30px}
+.vertical #stage .luci.farol .pal{font-size:20px;padding:0 4px}
+.vertical #stage .palabra3{font-size:43px}
+.vertical #stage .carta3{scale:1.09;transform-origin:0 0}
+.vertical #stage .bandeja3{width:610px!important;left:325px!important;top:12px!important;gap:10px!important}
+.vertical #stage .bandeja3+.bandeja3{left:955px!important}
+.vertical #stage .bandeja3 .pieza{font-size:32px!important;min-height:94px!important;line-height:1.1}
+.vertical #stage .bandeja3 .rotulo{white-space:nowrap}
+@media(max-aspect-ratio:2/3){
+ .vertical #stage #escena>.portada-t,.vertical #stage #escena>.titulo{bottom:calc(100% + var(--arriba)*.13)!important}
+ .vertical #stage #escena>.etiqueta{bottom:calc(100% + var(--arriba)*.13 + 196px)!important}
+ .vertical #stage #escena>.cartel{font-size:54px!important;padding:36px}
+ .vertical #stage #escena>.consigna{bottom:calc(100% + 90px)!important}
+ .vertical #stage .fila3{top:calc(100% + 100px)!important;gap:65px}
+ .vertical #stage .fila3 .escuchar{width:160px;height:160px}
+ .vertical #stage .bandeja3{width:1160px!important;left:640px!important;top:-280px!important;gap:8px!important;padding-top:47px!important}
+ .vertical #stage .bandeja3+.bandeja3{left:640px!important;top:315px!important}
+ .vertical #stage:has(.bandeja3) #escena>.consigna{bottom:calc(100% + 340px)!important}
+ .vertical #stage .bandeja3 .pieza{font-size:40px!important;min-height:92px!important}
+ .vertical #stage .bandeja3 .rotulo{font-size:36px}
+ .vertical #stage:has(.bandeja3) footer .enPie{top:-145px!important;--tam:156px}
+}
+@media(min-aspect-ratio:2/3){
+ .vertical #stage :is(#mapa,#huellas){display:none}
+ .vertical #stage #escena>.portada-t{padding:8px 28px;bottom:calc(100% + 10px)!important}
+ .vertical #stage #escena>.titulo{bottom:calc(100% + 6px)!important;padding:4px 20px;font-size:62px!important}
+ .vertical #stage #escena>.etiqueta{bottom:calc(100% + 100px)!important;padding:4px 20px;font-size:24px!important}
+ .vertical #stage .fila3{top:calc(100% + 18px)!important;flex-direction:row}
+ .vertical #stage .fila3 .escuchar{width:86px;height:86px;margin-right:0!important}
+ .vertical #stage .fila3 .escuchar .etq{top:100%;left:50%;translate:-50% 0;font-size:20px}
+}
+/* Al coexistir verso, consigna y repetición, dar una zona propia a cada uno. */
+.vertical #stage #escena:has(>.cartel)>.consigna{top:calc(100% + 20px)!important;bottom:auto!important}
+.vertical #stage #escena>.escuchar{left:27%!important;top:calc(100% + var(--abajo)*.48)!important;transform:translate(-50%,-50%)!important;translate:none}
+.vertical #stage #escena>.escuchar .etq{left:50%;top:calc(100% + 12px);translate:-50% 0}
+.vertical #stage:has(#escena>.escuchar) footer .enPie{left:75%!important}
+.vertical #stage #escena:has(>.consigna)>.escuchar{top:calc(100% + var(--abajo)*.64)!important;left:50%!important}
+.vertical #stage .clave3.versito3{left:50%!important;top:45%!important;scale:1.42;transform-origin:0 0}
+.vertical #stage .frutaMini.decide3{left:50%!important;top:120px!important;width:940px;max-width:940px;font-size:39px}
+.vertical #stage .idea.decide3{width:422px;height:220px;left:33%!important;top:420px!important}
+.vertical #stage .idea.decide3+.idea.decide3{left:69%!important}
+.vertical #stage .idea.decide3 b{font-size:30px}
+.vertical #stage .frutaMini .oirV .etq{display:none}
+.vertical #stage .frutaMini .oirV{width:102px;height:102px;right:-110px;bottom:10px}
+.vertical #stage #frente{overflow:hidden}
+.vertical #stage #escena:has(.orilla) #frente{display:none}
+.vertical #stage .flota .cuantas{line-height:1}
+@media(min-aspect-ratio:2/3){
+ .vertical #stage #escena:has(>.cartel)>.consigna{top:6px!important;font-size:30px!important}
+ .vertical #stage .fila3:has(.escuchar) .escuchar{margin-right:110px!important}
+ .vertical #stage .fila3{gap:55px}
+ .vertical #stage .bandeja3 .pieza{font-size:29px!important;min-height:84px!important}
+ .vertical #stage #escena>.cartel{font-size:clamp(29px,calc(var(--alto)*.021),38px)!important;bottom:calc(100% + 10px)!important}
+ .vertical #stage #escena>.op{width:146px;height:146px;font-size:76px}
+ .vertical #stage #bolsa{scale:1.1;top:calc(var(--arriba) + var(--escena) - 56px)}
+}
+#stage .menu-pausa{top:0;height:100%}
+#stage .menu-pausa .fila{margin-top:48px}
+.vertical #stage .menu-pausa .caja{scale:1.7}
+.vertical #stage .menu-pausa .caja .etq{font-size:23px}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:2/3){
+ .vertical #stage .bandeja3 .pieza{min-height:76px!important;font-size:38px!important}
+ .vertical #stage .bandeja3+.bandeja3{top:234px!important}
+}
+
+/* En los dos formatos, el paisaje de la portada se extiende hasta el pie. */
+#stage{border-radius:0;box-shadow:none}
+#stage:has(.ribera3){background:#d8f5ef linear-gradient(#c9afd6,#f6c0d6 22%,#ffd2b4 40%,#ffe2b8 52%,#8fc7a9 53%,#8fc7a9 66%,#a9d46a 67%,#b9dc7a) center top/100% 561px no-repeat}
+#stage:has(.ribera3) #escena{background:none}
+#stage:has(.ribera3) .pj::before,.orilla .viajero::before,.orilla .viajero+.itaG::before{
+  content:"";position:absolute;bottom:-5px;left:7%;width:86%;height:18px;border-radius:50%;background:#30693d47}
+.orilla .viajero.saltaO::before{display:none}
+.vertical #stage:has(.ribera3){background-size:100% calc(var(--alto) - var(--pie) + 1px);background-image:linear-gradient(#c9afd6,#f6c0d6 22%,#ffd2b4 40%,#ffe2b8 52%,#8fc7a9 53%,#8fc7a9 66%,#a9d46a 67%,#b9dc7a)}
+.vertical #stage:has(.ribera3) #escena>.pj{top:calc(100% + var(--abajo)*.66)!important}
+.vertical #stage:has(.ribera3) .portada-t{background:transparent;box-shadow:none}
+.vertical #stage:has(.ribera3) .portada-t h2{white-space:normal;max-width:870px;text-wrap:balance}
+.vertical #stage:has(.ribera3) .portada-t .chip,.vertical #stage:has(.ribera3) .portada-t p{background:var(--papel);border-radius:40px;padding:5px 23px}
+.vertical #stage:has(#mapa){background:linear-gradient(#d8f5ef,#9adbee var(--arriba),#9adbee calc(var(--arriba) + 321px),#cfedf1 calc(var(--arriba) + 322px),#93c7d2 calc(var(--arriba) + 640px),#70c7cf)}
+.vertical #stage:has(#mapa) #escena{background:none}
+.vertical #stage #cielo{mask-image:linear-gradient(transparent,#000 18%)}
+.vertical #stage #olas{height:calc(319px + var(--abajo))}
+.vertical #stage #frente{top:var(--abajo);height:640px}
+.vertical #stage:has(.orilla) #olas{display:none}
+.vertical #stage:has(#mapa):has(.orilla){background:linear-gradient(#d8f5ef,#b1d4d3 var(--arriba),#93b862 calc(var(--arriba) + 640px),#b7db77)}
+.vertical #stage .orilla{background-size:100% 100%;mask-image:linear-gradient(transparent,#000 12% 96%,transparent)}
+.vertical #stage #escena:has(.orilla) :is(#agua,#cielo,#mundo){visibility:hidden}
+.vertical #stage #escena:has(.titulo) #ita{left:450px;scale:1.42;transform-origin:0 0}
+.vertical #stage #escena:has(.titulo) #tata{width:248px}
+.vertical #stage #escena:has(.titulo) #mundo{opacity:.75}
+.vertical #stage #escena:has(.titulo) #frente .w{width:184px!important}
+#stage #escena .flota .base{background:transparent url(../arte/habitar/camalote.webp) center bottom/100% 90% no-repeat;box-shadow:none;border:none;border-radius:0}
+@media(min-aspect-ratio:2/3){
+ .vertical #stage:has(.ribera3) .portada-t h2{max-width:none}
+ .vertical #stage:has(.ribera3) .portada-t :is(.chip,p){font-size:24px}
+}
+/* En el teléfono las tres explicaciones se leen una debajo de otra. */
+@media(max-aspect-ratio:2/3){
+ .vertical #stage #escena:has(.carta[data-q])>.consigna{bottom:calc(100% + 232px)!important}
+ .vertical #stage .carta[data-q]{left:50%!important;top:-184px!important;width:1170px;height:314px;display:grid;grid-template-columns:225px 1fr 145px;align-items:center;padding:15px;gap:12px}
+ .vertical #stage .carta[data-q=tata]{top:150px!important}
+ .vertical #stage .carta[data-q=ita]{top:484px!important}
+ .vertical #stage .carta .cab{flex-direction:column;font-size:36px}
+ .vertical #stage .carta .cab img,.vertical #stage .carta .ver{margin:0;width:96px;height:96px}
+ .vertical #stage .carta .grupos{height:260px;margin:0}
+ .vertical #stage .carta .grupo{padding-top:60px;gap:10px}
+ .vertical #stage .carta .grupo small{font-size:32px!important}
+ .vertical #stage .carta .pat{width:80px;height:80px}
+ .vertical #stage .carta .pat b{width:46px;height:46px;font-size:36px}
+ .vertical #stage .carta .res{font-size:40px;display:grid;justify-items:center}
+ .vertical #stage .carta .res span{font-size:64px}
+ .vertical #stage:has(.carta[data-q]) #escena>.accion.b{top:calc(100% + var(--abajo)*.56)!important;--tam:158px}
+}
+/* En vertical continuar el cielo del atardecer y el suelo del ombú.
+   El sendero de la primera actividad tiene otro encuadre y otra luz. */
+.vertical #stage:has(.fondo3[src$="pajonal.svg"]){
+ background:linear-gradient(#ffddad,#d3a487 var(--arriba),#a9b96c calc(var(--arriba) + 560px),#c9d889)
+}
+.vertical #stage:has(.fondo3.pv){
+ background:linear-gradient(#ffdbb7,#ffe5b4 var(--arriba),#ae875c calc(var(--arriba) + 560px),#eacd8c)
+}
+.vertical #stage .fondo3:is(.pv,[src$="pajonal.svg"]){mask-image:linear-gradient(transparent,#000 8% 98%,transparent)}
+.vertical #stage #escena:has(.fondo3:is(.pv,[src$="pajonal.svg"])){background:none}
+.vertical #stage:has(.fondo3) #toast{top:calc(var(--boton) + 225px);font-size:calc(var(--letra)*.9);width:max-content;max-width:95%}

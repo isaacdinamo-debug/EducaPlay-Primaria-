@@ -1,0 +1,105 @@
+@font-face{font-family:Grandstander;font-weight:700;font-display:swap;src:url(modulos/recursos-1g-m01/fuentes/grandstander-700.woff2) format("woff2")}
+@font-face{font-family:Andika;font-weight:100 900;font-display:swap;src:url(fuentes/andika-700.woff2) format("woff2")}
+/* tokens.css · D-10 (auditoría 12/2026): los valores compartidos del sitio y el juego, en un solo lugar.
+   Lo cargan index.html (antes que los demás estilos) y el juego. Los colores propios del juego llevan
+   el prefijo --ibera-* en el juego; acá no se repite ningún nombre con otro valor. */
+:root{
+  color-scheme:light;
+
+  /* ---- paleta de Kapi ---- */
+  --papel:#fffbef;
+  --papel-sombra:#e8f4df;
+  --mesa:#f6ead4;            /* el papel de los videos de Kapi: no tocar */
+  --blanco:#ffffff;
+  --tinta:#153f40;
+  --tinta-suave:#365653;
+  --trazo:#153f40;
+  --marco:#a4cdbb;
+  --linea-fuerte:#759f94;
+  --oliva:#106760;
+  --oliva-canto:#153f40;
+  --oliva-suave:#d2edbc;
+  --estero:#237975;
+  --estero-oscuro:#106760;   /* el que lleva texto blanco encima (5,9:1) */
+  --estero-canto:#153f40;
+  --estero-suave:#d8f5ef;
+  --lapacho:#ffce54;
+  --lapacho-canto:#d89622;
+  --lapacho-suave:#fff1bc;
+  --pelaje:#d9904b;
+  --barro:#8a5a34;
+  --barro-canto:#6b4426;
+  --barro-suave:#f7e3c8;
+
+  /* ---- semánticos: verde = acción y "ya está"; azul = "tocaste esto" ---- */
+  --accion:var(--oliva);
+  --accion-canto:var(--oliva-canto);
+  --seleccion:var(--estero-oscuro);
+  --seleccion-fondo:var(--estero-suave);
+
+  /* ---- acento de zona (lo pisa cada zona más abajo) ---- */
+  --zona:var(--oliva);
+  --zona-canto:var(--oliva-canto);
+  --zona-suave:var(--oliva-suave);
+
+  /* ---- áreas curriculares: nunca coinciden con un color de zona ---- */
+  --area-mat:#d89622;
+  --area-len:#7a5fb0;
+  --area-cn:#5f8546;
+  --area-cs:#b8473a;
+  --area-ed:#4a5a78;
+
+  /* ---- forma ---- */
+  --radio:12px;
+  --radio-tarjeta:16px;
+  --radio-mesa:28px;
+  --canto:4px;
+  --canto-alto:6px;
+
+  /* ---- espaciado ---- */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px; --e7:48px;
+
+  /* ---- movimiento ---- */
+  --empuje:cubic-bezier(.34,1.56,.64,1);
+  --calma:cubic-bezier(.22,.61,.36,1);
+  --t-toque:140ms; --t-entrada:320ms; --t-festejo:520ms;
+
+  /* ---- tipografía ---- */
+  /* Luz de Sol del palmar sobre los dibujos de día del sitio (se multiplica sobre la orilla). */
+  --luz-palmar:linear-gradient(#edb7e6,#f6c0d6 20%,#ffd2b4 38%,#ffe2b8 50%,#f6efcc 66%,#eef3c8);
+  --cielo-palmar:#c9afd6;
+  /* Respaldo sin dibujo (item 244): cielo, agua y pasto del palmar en franjas, por si el lienzo del estero no se puede pintar. */
+  --respaldo-palmar:linear-gradient(#c9afd6,#f6c0d6 22%,#ffd2b4 40%,#ffe2b8 52%,#8fc7a9 53%,#8fc7a9 66%,#a9d46a 67%,#b9dc7a);
+  --fuente-titulo:Grandstander,ui-rounded,system-ui,sans-serif;   /* auditoría 234: los títulos del sitio, como los de los juegos (Fredoka ya no se usa) */
+  --fuente-texto:"Andika",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* ---- medidas de las pantallas de chicos ---- */
+  --toque:64px;              /* mínimo de todo lo que toca un chico */
+  --alto-barra:92px;
+  --alto-pie-mapa:96px;
+
+  /* alias que usan las actividades heredadas */
+  --surface:var(--blanco); --surface2:var(--papel-sombra); --line:var(--marco);
+  --accent:var(--lapacho); --ok:var(--oliva); --ink:var(--tinta); --muted:var(--tinta-suave);
+  --brand:var(--zona); --f-kid:var(--fuente-titulo); --f-body:var(--fuente-texto);
+
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* Paleta validada del moodboard del Iberá (19/11) */
+:root{
+  --ceibo:#C8312D; --ceibo-maduro:#A3262A; --papel-crudo:#F5EEDC; --tinta-ibera:#2B2A26;
+}
+
+/* A orillas del Iberá · Mañana */
+:root{
+  --ficha-marco:#153f40;
+  --ficha-base:#a4cdbb;
+  --ficha-sombra:#49332330;
+}
+
+/* Item 244: los compañeros ya no traen base ocre en el dibujo (acabado de la Yrupe H1): apoyan con la sombra de contacto del kit. */
+:is(.bienvenida-figura,.vecinos span,.comp-vivo.apoyo){isolation:isolate}
+:is(.bienvenida-figura,.vecinos span,.comp-vivo.apoyo)::after{
+  content:"";position:absolute;z-index:-1;left:4%;right:4%;bottom:-3.5%;height:12%;background:radial-gradient(closest-side,#25330fa8,#25330f5c 52%,#25330f00);pointer-events:none}

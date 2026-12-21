@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" fill="#b7db77" stroke="#153f40" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+<title>Los diez lugares de primero y segundo</title>
+<defs>
+ <g id="pasto"><ellipse cx="80" cy="92" rx="74" ry="21" fill="#71bb78"/><ellipse cx="80" cy="87" rx="74" ry="21"/><path d="m24 89-6-5m6 5 2-8m101 13 5-7m-5 7-2-6" stroke="#549756"/></g>
+ <g id="arbol"><path d="M59 94q15-8 13-27L48 50l6-8 24 12 24-16 6 9-19 21q-1 13 14 23l-19-2-7 8-6-8Z" fill="#c78851"/><path d="M54 61C17 68 18 30 44 30 42 10 65 4 78 16c16-18 40-5 39 13 27 4 21 35-3 31Q96 76 80 60q-13 15-26 1Z" fill="#68be78"/><path d="M47 43q3-11 14-9m25-6q8-9 16 1" stroke="#d7f48e" stroke-width="6" fill="none"/></g>
+ <g id="casa"><path d="M44 45h73v44H44Z" fill="#fffbef"/><path d="M36 51 56 19h48l21 32Z" fill="#ffb459"/><path d="M56 51l9-23m29 23-2-16M72 89V64h17v25" fill="#a86546"/></g>
+ <g id="hojas" fill="#69be76"><path d="M79 88Q45 94 36 50q41 0 43 38Z"/><path d="M77 92Q73 45 119 41q-7 46-42 51Z"/><path d="m55 66 24 26 20-31" fill="none"/></g>
+ <g id="agua"><ellipse cx="80" cy="91" rx="76" ry="22" fill="#5acfd3"/><path d="M19 90h23m56 10h25m-19-17h35M57 98h17" stroke="#fffbed"/></g>
+</defs>
+<use href="#pasto"/>
+<path d="M53 83Q37 46 72 36l-3-13h22l-3 13q29 10 20 47Z" fill="#b97745"/>
+<path d="M45 63q34 19 70 0v19q-34 23-70 0Z" fill="#ffbf62"/>
+<circle cx="59" cy="49" r="14" fill="#ff9263"/><circle cx="85" cy="56" r="15" fill="#ffd04f"/><circle cx="106" cy="43" r="12" fill="#ff9263"/>
+<path d="M84 41q-1-19 20-18-3 17-20 18Z"/>
+<g transform="translate(160)"><use href="#pasto"/><path fill="#dc9759" d="M47 50q0-35 32-35t32 35M41 50q0-11 13-11h54q12 0 12 11v31q0 12-12 12H53q-12 0-12-12Z"/><path fill="#ffcc67" d="M41 45h79v17l-40 8-39-8Z"/><rect x="73" y="59" width="14" height="18" rx="4" fill="#fffbef"/></g>
+<g transform="translate(320)"><use href="#agua"/><use href="#hojas"/><path d="M78 67V29"/><g fill="#caa5ef"><circle cx="78" cy="26" r="11"/><circle cx="69" cy="39" r="10"/><circle cx="88" cy="39" r="10"/><circle cx="78" cy="51" r="10"/></g></g>
+<g transform="translate(480)"><use href="#pasto"/><use href="#casa" transform="translate(57 16) scale(.72)"/><use href="#casa" transform="translate(-14)"/></g>
+<g transform="translate(640)"><use href="#pasto"/><path d="M79 88V17" stroke-width="9"/><path fill="#ffce54" d="M31 21h85l17 13-17 13H31Z"/><path fill="#fffbed" d="M124 51H44L28 63l16 12h80Z"/></g>
+<g transform="translate(0 120)"><use href="#agua"/><g transform="rotate(-13 80 64)"><path d="M31 44h48L70 25h13l15 19h33v42H31Z" fill="#b87953"/><ellipse cx="31" cy="65" rx="16" ry="21" fill="#ffca84"/><ellipse cx="31" cy="65" rx="7" ry="10" fill="none"/><path d="M65 58h28m-5 14h26" stroke="#794529"/></g></g>
+<g transform="translate(160 120)"><use href="#pasto"/><use href="#arbol"/></g>
+<g transform="translate(320 120)"><use href="#pasto"/><use href="#arbol" transform="translate(-7 16) scale(.75)"/><use href="#arbol" transform="translate(53 24) scale(.66)"/><use href="#hojas" transform="translate(10 32) scale(.72)"/></g>
+<g transform="translate(480 120)"><use href="#pasto"/><path fill="#ffcb7b" d="M38 46h84v45H38Z"/><path fill="#fffbed" d="M43 49h74v20H43ZM27 45l18-24h70l18 24Z"/><path fill="#ed9765" d="M27 45l18-24h15l-9 24Zm41 0 4-24h16l4 24Zm41 0-9-24h15l18 24Z"/><path d="M58 82h44"/></g>
+<g transform="translate(640 120)"><use href="#agua"/><use href="#pasto" transform="translate(24 19) scale(.7)"/><use href="#arbol" transform="translate(9 3) scale(.86)"/></g>
+</svg>

@@ -1,0 +1,103 @@
+/* La orilla y el lapacho están en lugares distintos en cada ilustración.
+   El encuadre conserva toda la franja de pastizal, incluso al girar. */
+.intro-ibera{
+  /* Si falta la ilustración al volver sin conexión, queda la orilla incluida
+     en la precarga común. Ningún grado descarga por adelantado los dos fondos. */
+  min-height:max(100dvh,320px);isolation:isolate;
+  /* Luz de Sol del palmar: el atardecer de los juegos tiñe la ilustración (cielo lila y durazno,
+     sol naranja); el pasto queda verde de estero. */
+  background:var(--respaldo-palmar)
+}
+.intro-ibera .intro-inst{position:absolute;inset:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) auto max(18px,env(safe-area-inset-left));align-items:start;justify-content:space-between;z-index:2;padding:0;pointer-events:none}
+.intro-gob{width:clamp(98px,14vw,190px);height:auto}
+#app .intro-inst .kb-btn.kb-voz{min-width:64px;min-height:64px;border-radius:50%;padding:0;pointer-events:auto}
+#app .intro-inst .kb-btn .bico{width:38px;height:38px}
+.intro-inst .kb-voz span{display:none}
+.intro-ibera .intro-c{position:absolute;inset:0;display:block;padding:0;margin:0}
+.bienvenida-cabecera{position:absolute;left:50%;top:7%;translate:-50% 0;width:min(40vw,67vh,580px);text-align:center}
+.intro-ibera .intro-wm,.intro-ibera .intro-primaria{height:auto;width:100%;animation:none}
+.intro-ibera .intro-wm{filter:brightness(.34);mix-blend-mode:multiply}
+.intro-ibera .intro-primaria{width:45%;margin:1% 0 3%}
+#app .intro-ibera .intro-go{font:600 clamp(22px,4.6vh,36px)/1.05 var(--fuente-titulo);padding:0 .95em 0 .65em;gap:.32em;min-height:clamp(54px,10vh,82px);border-radius:99px;animation:none}
+
+/* El botón incluye el nombre. Su ancho deja libre el de ambos vecinos. */
+.bienvenida-amigo{
+  --rotulo:clamp(21px,3.8vh,34px);
+  position:absolute;left:var(--x);bottom:max(3%,env(safe-area-inset-bottom));translate:-50% 0;
+  width:var(--w,13%);margin:0;display:grid;justify-items:center
+}
+.bienvenida-figura{position:relative;height:var(--h);width:max-content}
+.bienvenida-figura img{display:block;height:100%;width:auto;transform-origin:50% 93%}
+.bienvenida-amigo figcaption{
+  font:700 clamp(16px,min(2vw,2.6vh),22px)/1 var(--fuente-texto);
+  display:grid;place-items:center;height:var(--rotulo);margin-top:.2em;padding:0 .48em;border-radius:1em;
+  background:var(--papel);color:var(--tinta);box-shadow:0 2px 0 #153f4050
+}
+.amigo-toque{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;border:0;border-radius:18px;cursor:pointer}
+.amigo-toque:focus-visible{outline:3px solid var(--tinta);outline-offset:1px}
+.amigo-arandu{--x:9%;--h:min(25vh,14vw)}
+.amigo-tortuga{--x:22%;--h:min(19vh,13vw)}
+.amigo-garza{--x:35%;--h:min(26vh,16vw)}
+.amigo-kapi{--x:50%;--w:17%;--h:min(29vh,20vw)}
+.amigo-yarara{--x:65%;--h:min(18vh,12vw)}
+.amigo-caraya{--x:78%;--h:min(23vh,14vw)}
+.amigo-yabiru{--x:89.5%;--h:min(31vh,19vw)}
+.amigo-kapi .bienvenida-figura{bottom:.32em}
+.amigo-guacamayo{--x:78%;--w:15%;--h:min(19vh,11vw);bottom:49%}
+.amigo-guacamayo img{scale:-1 1}
+.amigo-guacamayo .bienvenida-figura::before{
+  content:"";position:absolute;z-index:-1;left:4%;bottom:-13%;width:32vw;height:42%;
+  background:url(arte/ibera/rama.svg) left bottom/100% 100% no-repeat
+}
+.amigo-guacamayo .bienvenida-figura::after{left:22%;right:30%;bottom:1%;height:6%}
+.amigo-guacamayo figcaption{margin-top:.5em}
+.bienvenida-amigo:is(:hover,:focus-within,.habla) figcaption{background:var(--lapacho);box-shadow:0 0 0 2px var(--tinta)}
+
+@media(prefers-reduced-motion:no-preference){
+ .bienvenida-figura img{animation:saludar .62s ease-out}
+ .bienvenida-amigo:nth-child(2n) img{animation-delay:.4s}
+ .bienvenida-amigo:nth-child(3n) img{animation-delay:.85s}
+ .amigo-kapi img{animation-delay:0s}
+ .bienvenida-amigo.habla img{animation:presentarse .55s ease-out}
+ @keyframes saludar{35%{rotate:-3deg}70%{rotate:1.5deg}}
+ @keyframes presentarse{35%{rotate:4deg;transform:scale(1.035)}70%{rotate:-2deg}}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .bienvenida-cabecera{width:min(37vw,61vh);top:4%}
+ .intro-ibera .intro-inst{top:8px;left:max(10px,env(safe-area-inset-left))}
+ .amigo-guacamayo{bottom:46%;--x:76%;--w:16%;--h:min(17.5vh,10.5vw)}
+ .bienvenida-amigo figcaption{padding:0 .25em}
+}
+@media(max-aspect-ratio:1/1){
+ .intro-ibera{
+   min-height:max(100dvh,550px)
+ }
+  .intro-gob{width:min(36vw,170px)}
+ .bienvenida-cabecera{top:max(11%,86px);width:min(76vw,38vh,480px)}
+ #app .intro-ibera .intro-go{font-size:clamp(22px,3.4vh,34px);min-height:clamp(54px,8vh,80px)}
+ .bienvenida-amigo{--w:24%;--rotulo:clamp(22px,3vh,32px);bottom:23%}
+ .bienvenida-amigo figcaption{font-size:clamp(16px,1.95vh,21px)}
+ .amigo-arandu{--x:13%;--h:min(15vh,26vw)}
+ .amigo-tortuga{--x:37%;--h:min(13vh,24vw)}
+ .amigo-caraya{--x:62%;--h:min(15vh,25vw)}
+ .amigo-yabiru{--x:86%;--h:min(17vh,30vw)}
+ .amigo-yarara,.amigo-kapi,.amigo-garza{bottom:max(1.5%,env(safe-area-inset-bottom));--w:30%}
+ .amigo-yarara{--x:18%;--h:min(13vh,25vw)}
+ .amigo-kapi{--x:50%;--h:min(16.5vh,34vw)}
+ .amigo-garza{--x:82%;--h:min(16vh,30vw)}
+ .amigo-guacamayo{--x:81%;--w:30%;--h:min(10.5vh,20vw);bottom:46%}
+ .amigo-guacamayo .bienvenida-figura::before{width:34vw}
+ .amigo-guacamayo figcaption{font-size:clamp(16px,3.6vw,21px)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:750px){
+ .bienvenida-cabecera{width:33vh;top:83px}
+ .amigo-guacamayo{--h:9.5vh;bottom:44%}
+ .bienvenida-amigo figcaption{margin-top:.08em;padding:0 .35em}
+ .amigo-guacamayo figcaption{margin-top:.38em}
+ .amigo-kapi{--h:15vh}
+}
+
+/* ---------- Item 244 (pasada de estética): la bienvenida en el estero «Sol del palmar» de los juegos ----------
+   El lienzo lo pinta js/palmar-sitio.js detrás de todo; acá, lo que se apoya sobre él. */
+body.con-palmar .intro-gob{padding:6px 10px;border-radius:16px;background:#fffbefd9;box-sizing:content-box}
+body.con-palmar .intro-ibera .intro-wm{filter:brightness(.3);mix-blend-mode:normal}

@@ -1,0 +1,176 @@
+/* A orillas del Iberá. La posición y escala de los controles son las del motor. */
+:root{--papel:#fffbef;--tinta:#153f40;--contorno:var(--tinta);--crema:var(--papel);--laguna:#106760;--ibera-tinta:var(--tinta)}
+html body,html #stage,html #sub,html[data-tipo] #sub,html[data-tipo] .fin p{font-family:"Cifras",var(--fuente-texto);color:var(--tinta)}
+html body :is(h1,h2,h3,.madera,.accion,.titulo-act,.cartel-fin),html[data-tipo] .titulo-act,html[data-tipo] .fin h2{font-family:var(--fuente-titulo)}
+html body .b,html body .b:not(.kapi),html body .madera,html body .accion{
+  --borde:#a4cdbb;--t:var(--tinta);background:var(--papel);color:var(--tinta);border:3px solid var(--tinta);
+  border-radius:99px;box-shadow:0 4px var(--borde),0 6px var(--tinta),inset 0 4px #fff8;filter:none;
+  transition:transform 110ms,box-shadow 110ms}
+html body .b{border-radius:50%}
+html body .b:is(.verde,.laguna,.grande):not(.dormido),html body .accion:not(.sec,.dormido){background:var(--lapacho);--borde:var(--lapacho-canto)}
+html body .b.dormido:not(.kapi){background:#e8f4df;filter:saturate(.45)}
+html body .b svg.sem,#controles .b svg.sem,footer .b svg.sem{width:72%;height:78%;inset:11% 14%;color:var(--tinta)}
+html body .b.llama{animation-iteration-count:1}
+html body .b:is(.apreta,:active):not(.kapi),html body :is(.madera,.accion):active{transform:translateY(4px);box-shadow:0 2px var(--tinta);filter:none}
+html body .b .etq,html[data-tipo] .b .etq{font-family:var(--fuente-titulo);color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);border-radius:20px;rotate:none;box-shadow:none}
+html body :is(.consigna,.titulo-act),html[data-tipo] :is(.consigna,.titulo-act){
+  background:var(--papel);color:var(--tinta);border-radius:22px;box-shadow:0 3px 0 #153f4038;text-shadow:none;rotate:none}
+html body .consigna,html[data-tipo] .consigna{font-family:"Cifras",var(--fuente-texto)}
+html body :is(.consigna,.titulo-act)::before,html[data-tipo] .consigna::before{display:none}
+html body .consigna .parlante{background:var(--estero-suave);color:var(--tinta);border:2px solid var(--tinta)}
+html body footer{background:var(--papel);box-shadow:none}
+#wrap{--paisaje:linear-gradient(#c9afd6,#f6c0d6 22%,#ffd2b4 40%,#ffe2b8 52%,#8fc7a9 53%,#8fc7a9 66%,#a9d46a 67%,#b9dc7a)}
+html.retrato #wrap{--paisaje:linear-gradient(#c9afd6,#f6c0d6 22%,#ffd2b4 40%,#ffe2b8 52%,#8fc7a9 53%,#8fc7a9 66%,#a9d46a 67%,#b9dc7a)}
+#escena>.fondo.dia{background:#d8f5ef var(--paisaje) center/100% 100% no-repeat}
+/* Cuando el alto limita el juego, continuar el paisaje hasta ambos bordes. */
+#wrap.panoramica:has(.fondo.dia){background:var(--paisaje) center top/100% calc(100% - var(--franja)) no-repeat}
+html.retrato #wrap.panoramica:has(.fondo.dia){background-position:center 52px;background-size:100% calc(100% - var(--franja) - 136px)}
+#wrap.panoramica #escena>.fondo.dia{background-size:calc(100vw / var(--s)) 100%}
+.vecinos{position:absolute;bottom:9%;right:27%;display:flex;align-items:flex-end;gap:12px;pointer-events:none}
+.vecinos span{position:relative;display:grid;justify-items:center}
+.vecinos span::before{content:"";position:absolute;bottom:-2px;width:90%;height:13px;background:#659e51;border-radius:50%}
+.vecinos img{position:relative;height:114px}
+.vecinos span:first-child img{height:172px}
+.vecinos span:nth-child(2) img{height:80px}
+html.retrato .vecinos{bottom:12%;right:8%}
+@media(prefers-reduced-motion:reduce){
+  html body .b,html body .cuenta-b,html body .accion{animation:none!important;transition:none!important}
+}
+/* El pastizal se adelanta en los tableros para que los objetos queden en tierra. */
+#wrap:not(:has(.vecinos)){--paisaje:url(../arte/ibera/pastizal.svg)}
+html.retrato #wrap:not(:has(.vecinos)){--paisaje:url(../arte/ibera/pastizal-v.svg)}
+.vecinos.centro{left:47%;right:auto;translate:-50% 0;scale:.83;transform-origin:center bottom}
+html.retrato .vecinos.centro{left:50%;right:auto;bottom:39%;scale:.85}
+html.retrato .vecinos.centro::before{content:"";position:absolute;inset:auto -18% -9%;height:30%;background:#b7db77;border-bottom:10px solid #76b862;border-radius:50%}
+html.retrato .vecinos.derecha{bottom:12%}
+html.retrato .rama::before{content:"";position:absolute;height:16px;width:490px;right:73%;bottom:0;border-radius:20px;background:#aa7756;border:3px solid #5b422e;z-index:-1}
+html body .b:is(.kapi,.verde,.grande,.laguna),html body .b:not(.kapi){border-radius:50%}
+/* Pantallas apaisadas bajas. Reservar una fila para las huellas sobre la consigna. */
+@media(max-height:500px) and (orientation:landscape){
+ html[data-tipo] #huellas{top:2px;scale:.56;transform-origin:top center}
+ html[data-tipo] #huellas svg.actual{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html body #huellas svg.actual,html body .b.kapi.trabado .pregunta{animation:none}
+}
+
+/* En la portada de Lengua, la orilla del SVG es el apoyo de Kapi y Yrupe. */
+.portada-estero{position:absolute;inset:0;background:#d8f5ef linear-gradient(#c9afd6,#f6c0d6 22%,#ffd2b4 40%,#ffe2b8 52%,#8fc7a9 53%,#8fc7a9 66%,#a9d46a 67%,#b9dc7a) center/100% 100% no-repeat}
+html.retrato .portada-estero{background-image:linear-gradient(#c9afd6,#f6c0d6 22%,#ffd2b4 40%,#ffe2b8 52%,#8fc7a9 53%,#8fc7a9 66%,#a9d46a 67%,#b9dc7a)}
+html.retrato .portada-estero~.pj{top:91%!important}
+html.retrato .portada-estero~.pj[data-tipo=yrupe]{left:77%!important}
+/* El escenario de 1280 × 560 o 960 × 1200 recorta la rama en los bordes.
+   Continuar el tronco en el margen que queda al centrarlo en pantallas anchas. */
+#wrap.panoramica:has(.rama)::before{
+ content:"";position:absolute;right:0;width:50%;background:#aa7756;border-block:2px solid #5b422e;
+ top:calc((100% - var(--franja)) * .596);height:calc((100% - var(--franja)) * .044);pointer-events:none}
+html.retrato #wrap.panoramica:has(.rama)::before{
+ left:0;top:calc(52px + (100% - var(--franja) - 136px) * .383);
+ height:calc((100% - var(--franja) - 136px) * .018)}
+/* Dejar aire entre el título, la acción y el botón AYUDA en teléfonos chicos. */
+html.retrato .portada-t~.pj[data-tipo=kapi]{left:21%!important}
+html.retrato .portada-estero~.pj[data-tipo=kapi]{left:31%!important}
+html.retrato .portada-t~.pj[data-tipo=yvytu]{left:81%!important}
+@media(max-height:700px){
+ html.retrato .portada-t~.accion[aria-label="COMENZAR"]{top:54%!important}
+ html.retrato .portada-t h2{font-size:calc(24px / var(--s))!important}
+ html.retrato .portada-t p{font-size:calc(14px / var(--s))}
+}
+/* En Tesoros el título vive dentro del escenario y los botones fuera. */
+html.retrato #escena:has(.fondo.dia) .portada-t{width:94%;top:max(115px, calc(65px / var(--s)))}
+html.retrato #escena:has(.fondo.dia) .portada-t .chip{font-size:calc(12px / var(--s))}
+html.retrato #escena:has(.fondo.dia) .portada-t p{font-size:calc(15px / var(--s));line-height:1.2}
+@media(max-height:610px){
+ html.retrato #escena:has(.fondo.dia) .portada-t p{font-size:calc(13px / var(--s))}
+ html.retrato .portadaA .chip{font-size:calc(11px / var(--s))}
+ html.retrato body:has(.portada-t) .slot-centro{top:calc(51% - var(--ibera-accion)/2)}
+}
+html.retrato #escena:has(.fondo.dia) .portada-t~.pj[data-tipo=tata]{left:81%!important}
+@media(max-height:500px) and (orientation:landscape){
+ #escena:has(.fondo.dia) .portada-t~.pj[data-tipo=tata]{left:77%!important}
+}
+@media(max-width:700px) and (orientation:landscape){
+ #escena:has(.fondo.dia) .portada-t{left:57%}
+}
+/* Con el nido a la derecha, VOZ y su nombre van juntos arriba de los pichones. */
+@media(max-height:500px) and (orientation:landscape){
+ body:has(#escena .rama) #controles .c-oir{top:max(5px,env(safe-area-inset-top));width:50px;height:50px}
+ body:has(#escena .rama) #controles .c-oir .etq{left:auto;right:calc(100% + 8px);top:50%;translate:0 -50%}
+}
+
+/* Extender el amanecer por encima del horizonte en el morral. */
+html.retrato .albaMorral{mask:url(#fundidoMorral)}
+/* La primera búsqueda revela el mensaje. Mantener libre el título del ibapoy. */
+#escena:has(.portada-t) .papelMsg{display:none}
+#escena:has(.portada-t):has([data-cam]) .pj[data-tipo=kapi]{scale:.85;transform-origin:0 0}
+html:not(.retrato) #escena:has(.portada-t):has([data-cam]) .pj[data-tipo=yvytu]{top:94%!important}
+/* Tatarendy ya arranca al costado. Evitar cruzar el título al montar la escena. */
+#escena:has(.titulo) #tata{transition:none}
+
+/* Títulos recortados como las figuras del estero. El filete queda afuera
+   del glifo para dejar abiertas las letras incluso sobre la copa del árbol. */
+html #escena .portada-t,html #escena:has(#ita)>.titulo{
+ background:none;box-shadow:none;border:none
+}
+html #escena .portada-t h2,html #escena:has(#ita)>.titulo{
+ font-family:var(--fuente-titulo);color:#095950;letter-spacing:.006em;
+ text-wrap:balance;paint-order:stroke fill;-webkit-text-stroke:.15em #fffbee;
+ text-shadow:none;filter:drop-shadow(0 .055em 0 #376e6380);
+}
+html #escena .portada-t h2{margin-block:.14em .18em}
+html #stage #escena .portada-t .chip,html #escena:has(#ita)>.etiqueta{
+ display:inline-block;color:#fffbee;background:#106760;border:0;border-radius:2em;
+ padding:.16em .9em;letter-spacing:.018em;line-height:1.28;text-shadow:none;
+ box-shadow:0 .1em 0 #073d38
+}
+html #escena .portada-t p{color:#153f40;text-wrap:balance}
+@media(max-width:360px){
+ html.retrato #escena .portada-t .chip{letter-spacing:0;padding-inline:.5em}
+ html.retrato #escena .portada-t h2{letter-spacing:0}
+}
+
+/* Música y voz. El trazo de silencio sigue perteneciendo al SVG del motor. */
+html body .b svg.sem:has(use[href="#i-musica"]){
+ background:center/94% auto no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%23ffbf42' stroke='%23153f40' stroke-linecap='round' stroke-linejoin='round' stroke-width='3.5'%3E%3Cpath d='M16 35V12L40 6V29M16 20L40 14V6L16 12Z'/%3E%3Cellipse cx='10.5' cy='36' rx='6.5' ry='5.5'/%3E%3Cellipse cx='34.5' cy='30' rx='6.5' ry='5.5'/%3E%3C/g%3E%3C/svg%3E")
+}
+.b svg.sem:has(use[href="#i-musica"]) use[href="#i-musica"]{visibility:hidden}
+html body #btnVoz.b{background:#d9f8f4;--borde:#63c3bc}
+html body #btnSonido.b:not(.off){background:#fff4ce;--borde:#f1ba52}
+/* El botón conserva la caja, la zona de toque ampliada y el foco originales. */
+html body .b.grande:is([aria-label="COMENZAR"],[aria-label="JUGAR"]):not(.dormido,:disabled){
+ background:radial-gradient(ellipse 11% 5% at 34% 13%,#fffde4 70%,transparent 86%),
+ linear-gradient(#ffe783 0%,#ffcf42 50%,#ffbc30 85%);
+ border-color:#123e3c;box-shadow:inset 0 4px #fff5b3,inset 0 -5px #f2a636,0 4px #bd6d25,0 7px #123e3c
+}
+html body .b.grande:is([aria-label="COMENZAR"],[aria-label="JUGAR"])::before{
+ content:"";position:absolute;pointer-events:none;inset:5% -33% 32%;
+ background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 60'%3E%3Cpath stroke='%23fffbed' stroke-width='9' stroke-linecap='round' d='M20 22 9 11M16 39H4M140 22l11-11m-7 28h12'/%3E%3Cpath stroke='%23106760' stroke-width='5' stroke-linecap='round' d='M20 22 9 11M16 39H4M140 22l11-11m-7 28h12'/%3E%3C/svg%3E")
+}
+html body .b.grande:is([aria-label="COMENZAR"],[aria-label="JUGAR"]):is(:active,.apreta){box-shadow:inset 0 4px #f2a636,0 2px #123e3c}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .b.grande:is([aria-label="COMENZAR"],[aria-label="JUGAR"]):hover svg{translate:4% 0}
+}
+
+html:not(.vertical) #escena .ribera3~.portada-t p{background:#fffbee;border-radius:1em;padding:.08em .6em}
+
+/* ===== Loop de diseño, vuelta 1 (21/12): arreglos comunes a los seis juegos ===== */
+/* H016 · cambio de pantalla: el fundido pasa por un tono cálido del cielo de Sol del palmar (antes, crema casi blanco:
+   entre dos atardeceres se veía un destello) y queda debajo de los botones y de la franja, que no se mueven. */
+html body #velo{background:#f4b58a;z-index:29}
+/* H009 · el «?» de AYUDA con el celular parado: 16 px reales como mínimo (medía entre 4,9 y 8,7 px). El globito crece con él. */
+html:is(.retrato,.vertical) #stage .b.kapi .pregunta{--q:calc(16.5px / var(--e,var(--s,1)));font-size:var(--q);width:calc(var(--q)*1.3);height:calc(var(--q)*1.3);
+ right:calc(var(--q)*-.5);top:calc(var(--q)*-.12);border-width:max(3px,calc(var(--q)*.1))}
+/* H010 · cuando Kapi habla desde AYUDA el botón crece apenas (antes 1,38: pisaba a VOZ y tapaba la consigna) y su nombre
+   no crece: lo que avisa que habla es el brillo y la boca. */
+html body #ayuda.kapiHabla{scale:1.12}
+html body #ayuda.kapiHabla .etq{scale:.893;transform-origin:50% 0}
+/* H012 · presentación de los botones: el resalte late en el lugar (en 2.º M1 el botón saltaba hacia arriba, se cortaba
+   contra el borde y pisaba a PAUSAR, porque la animación «llama» ahí mueve otra pieza). */
+html body :is(#controles,header) .b.resalta{animation:resaltaBoton 1s ease-in-out 3}
+@keyframes resaltaBoton{50%{outline-offset:10px}}
+@media(prefers-reduced-motion:reduce){html body :is(#controles,header) .b.resalta{animation:none}}
+/* H017 · COMENZAR y JUGAR miden lo mismo en las seis portadas con el celular parado (96 px; en 1.º M3 medía 64 y en 2.º M3, 76) */
+.vertical #stage #escena:has(.portada-t,>.titulo)>.accion.b:is([aria-label="COMENZAR"],[aria-label="JUGAR"]){--tam:calc(96px / var(--e,var(--s,.305)))}
+html:not(.vertical,.acostado) #stage #escena:has(>.titulo) .accion[aria-label="JUGAR"]{--accion:110px}
+/* H009 · también en tablet acostada, donde el escenario queda a menos de su tamaño */
+html.alta #stage .b.kapi .pregunta{--q:max(16px,calc(16.5px / var(--s,1)));font-size:var(--q);width:max(28px,calc(var(--q)*1.3));height:max(28px,calc(var(--q)*1.3))}

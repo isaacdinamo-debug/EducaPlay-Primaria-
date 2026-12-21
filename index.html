@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Educaplay Primaria</title>
+<link rel="icon" href="arte/marca/icono.png">
+<script>/* F-07: la letra se precarga sólo servida por http(s); abierta con doble clic (file://) el preload con
+   crossorigin falla por CORS y ensucia la consola (la @font-face la carga igual) */
+if(/^https?:$/.test(location.protocol)){var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.href='modulos/recursos-1g-m01/fuentes/grandstander-700.woff2';f.crossOrigin='anonymous';document.head.appendChild(f);}</script>
+<link rel="stylesheet" href="tokens.css?v=597fb60d">
+<link rel="stylesheet" href="estilos.css?v=ebd8dea5">
+<link rel="stylesheet" href="botones.css?v=ad32d0f6">
+<link rel="stylesheet" href="habitar.css?v=c97df346">
+<link rel="stylesheet" href="bienvenida.css?v=1464b9f2">
+</head>
+<body>
+<div id="app" data-zone="home"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- Las fichas y la guía se descargan al salir de la bienvenida.
+     El orden importa: el arte primero, después los datos que lo nombran,
+     las actividades, las vistas y por último el arranque. -->
+<script defer src="js/arte.js?v=c8d9830a"></script>
+<script defer src="js/datos.js?v=aec55f73"></script>
+<script type="application/x-recorrido" data-src="js/modulo-1g-m01.js?v=1b4950f0"></script>
+<script type="application/x-recorrido" data-src="js/modulo-1g-m02.js?v=4e5fdb30"></script>
+<script type="application/x-recorrido" data-src="js/modulo-1g-m03.js?v=b0231214"></script>
+<script type="application/x-recorrido" data-src="js/modulo-2g-m03.js?v=15b64af1"></script>
+<script type="application/x-recorrido" data-src="js/modulo-2g-m01.js?v=2becfb93"></script>
+<script type="application/x-recorrido" data-src="js/modulo-2g-m02.js?v=cbfe3df0"></script>
+<script defer src="js/escenario-camalotal.js?v=d0675601"></script>
+<script defer src="js/palmar-sitio.js?v=e7ad30da"></script>
+<script defer src="js/mddi.js?v=53a1ffe4"></script>
+<!-- 15/12 (item 199, peso del inicio): el índice de voces se baja con el primer toque (js/sonido.js), no al abrir -->
+<script type="application/x-indice-voz" data-src="arte/voces/audios.js?v=24d9a94f"></script>
+<script defer src="js/voz-comun.js?v=54bb61e9"></script>
+<script defer src="js/sonido.js?v=f3bc7f34"></script>
+<script defer src="js/modulos-abiertos.js?v=150dedc3"></script>
+<script defer src="js/vistas.js?v=335fcfcc"></script>
+<script type="application/x-recorrido" data-src="js/guia_docentes_1g01.js?v=8d5694ac"></script>
+<script defer src="js/app.js?v=6a01a957"></script>
+</body>
+</html>

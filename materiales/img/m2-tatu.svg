@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" width="400" height="283.3333333333333" overflow="visible">
+    <ellipse cx="120" cy="160" rx="96" ry="8" fill="#6B4E37" opacity=".2"/>
+    <path d="M196 120 Q226 126 232 150" stroke="#3A2418" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M196 120 Q226 126 232 150" stroke="#B88A64" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M40 130 Q40 40 120 36 Q200 40 200 130Z" fill="#A87D5C" stroke="#3A2418" stroke-width="5"/>
+    <path d="M70 56.5 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M95 50.25 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M120 44 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M145 50.25 V130" stroke="#3A2418" stroke-width="3.5"/><path d="M170 56.5 V130" stroke="#3A2418" stroke-width="3.5"/>
+    <path d="M44 100 H196" stroke="#3A2418" stroke-width="3"/>
+    <path d="M54 118 Q20 112 10 122 Q8 136 40 136Z" fill="#C49A76" stroke="#3A2418" stroke-width="4"/>
+    <path d="M40 104 l-4 -22 l12 16Z" fill="#C49A76" stroke="#3A2418" stroke-width="3"/>
+    <circle cx="30" cy="120" r="4" fill="#2B2A26"/>
+    <path d="M70 130 v18 M100 130 v18 M150 130 v18 M180 130 v18" stroke="#3A2418" stroke-width="9" stroke-linecap="round"/></svg>
