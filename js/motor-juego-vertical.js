@@ -122,11 +122,74 @@ function grillaV(el, i, n, cols, w, h, gap=20, top=TOPV(), hasta=VISTA.BASE-200)
   const f=Math.min(1.3, (hasta-top)/alto, (VISTA.W-40)/ancho);   // parado, un poco más grandes si entran
   const enFila = Math.min(cols, n - Math.floor(i/cols)*cols), c=i%cols, r=Math.floor(i/cols);
   const x0 = VISTA.W/2 - (enFila*w+(enFila-1)*gap)*f/2;
-  el.style.transformOrigin='0 0'; el.style.scale = Math.abs(f-1)>.01 ? f.toFixed(3) : '';
+  el.style.transformOrigin='0 0'; el.style.scale = Math.abs(f-1)>.01 ? f.toFixed(3) : ''; el._escalaV=true;   // retAplicar la deshace al acostar
   return [Math.round(x0 + c*(w+gap)*f), Math.round(top + r*(h+gap)*f)];
 }
 function relativoV(ref, x, y){ const [rx,ry]=mapV(ref, LX(ref), LY(ref)); return [Math.round(rx + (x-LX(ref))), Math.round(ry + (y-LY(ref)))]; }
 function retProcesar(){ if(window.RET_MO) retMutaciones(RET_MO.takeRecords()); }
+/* 18/12 (item 234): lo que necesita la tablet acostada. El escenario baja lo que sobra arriba (--extra) y esa franja sigue
+   el cielo de la escena: toma el color del borde de arriba del lienzo pintado y lo oscurece apenas hacia arriba, con nubes
+   de Sol del palmar (la misma forma y colores del escenario) (sólo si la
+   escena tiene su lienzo; 1G-M02 pinta el paisaje detrás, a pantalla completa). Los
+   botones de arriba (PAUSAR, SONIDO, VOZ y las huellas) quedan en el borde de la pantalla; AYUDA, sobre el suelo. */
+function altaEstilo(){ if(document.getElementById('estiloAlta')) return; const e=document.createElement('style'); e.id='estiloAlta';
+  e.textContent=`html.alta #stage{height:calc(640px + var(--extra))!important}
+html.alta #stage.cielo-alto{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='300' viewBox='0 0 1280 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff0b2'/%3E%3Cstop offset='.55' stop-color='%23ffbe71'/%3E%3Cstop offset='1' stop-color='%23ec8470'/%3E%3C/linearGradient%3E%3Cpath id='n' d='M-102 -12Q-76 -28 -54 -19Q-27 -62 14 -32Q49 -65 84 -37Q104 -21 126 -17Q40 -21 -15 -8Z' fill='url%28%23g%29' opacity='.8'/%3E%3C/defs%3E%3Cuse href='%23n' transform='translate%28170 210%29 scale%281.15%29'/%3E%3Cuse href='%23n' transform='translate%28520 120%29 scale%280.8%29'/%3E%3Cuse href='%23n' transform='translate%28930 230%29 scale%281.3%29'/%3E%3Cuse href='%23n' transform='translate%281160 90%29 scale%280.7%29'/%3E%3Cuse href='%23n' transform='translate%28760 40%29 scale%280.6%29'/%3E%3C/svg%3E") 50% calc(var(--extra) - 330px)/1280px 300px no-repeat,linear-gradient(color-mix(in srgb,var(--cielo-alto,#a178ae) 62%,#3d3370),var(--cielo-alto,#a178ae) var(--extra),var(--papel,#F5EEDC) var(--extra))}
+html.alta #stage>#escena{top:var(--extra)!important}
+html.alta #stage.cielo-alto>#escena::before{content:"";position:absolute;left:0;right:0;top:0;height:110px;z-index:1;pointer-events:none;background:linear-gradient(var(--cielo-alto,#a178ae),color-mix(in srgb,var(--cielo-alto,#a178ae) 60%,transparent) 35%,transparent)}
+html.alta #stage>#controles{top:0!important;height:calc(560px + var(--extra))!important}
+html.alta #stage>footer{top:calc(560px + var(--extra))!important}
+html.alta #stage .b .etq{font-size:max(16px,calc(16.5px / var(--s,1)))}
+html.alta #stage #huellas{scale:max(1,calc(1.33 / var(--s,1)));transform-origin:50% 0}
+html.alta #stage .consigna .parlante{scale:max(1,calc(1 / var(--s,1)))}`;
+  document.head.appendChild(e); }
+/* Loop de diseño, vuelta 1 (H015): con el celular acostado el escenario (2:1) no llena el ancho y quedaban bandas verde
+   oscuro a los lados. El marco sigue ahora el paisaje: cada banda toma los colores del borde del lienzo pintado (cielo,
+   agua y suelo, promediados) y, a la altura de la franja de subtítulos, el papel de la franja. Si la escena no tiene
+   lienzo, el marco queda como estaba. Se vuelve a medir sólo cuando cambia la pantalla, el lienzo o el tamaño. */
+const Marco = { clave:'', cv:null, t:[] };
+function marcoQuitar(){ Marco.t.forEach(clearTimeout); Marco.t=[]; if(Marco.clave){ Marco.clave=''; Marco.cv=null; document.documentElement.classList.remove('marco-paisaje'); } }
+function marcoPintar(st, es, cv){
+  const D=document.documentElement, pie=st.querySelector('footer');
+  try{
+    /* de noche (2.º M3) el lienzo va oscurecido con un filtro: ahí el marco queda como estaba, oscuro */
+    for(let p=cv.parentElement; p && p!==es; p=p.parentElement){ const e=getComputedStyle(p); if((e.filter && e.filter!=='none') || +e.opacity<.95){ D.classList.remove('marco-paisaje'); return; } }
+    const rc=cv.getBoundingClientRect(), rp=pie ? pie.getBoundingClientRect() : null, H=innerHeight;
+    const abajo=rp ? Math.min(rc.bottom, rp.top) : rc.bottom, frac=Math.max(.2, Math.min(1, (abajo-rc.top)/rc.height));
+    const ctx=cv.getContext('2d'), N=9, b=Math.max(4, Math.round(cv.width*.014)), alto=Math.round(cv.height*frac);
+    const lado=x0=>{ const out=[];
+      for(let i=0;i<N;i++){ const y=Math.min(alto-b, Math.round(i*(alto-b)/(N-1))), d=ctx.getImageData(x0, Math.max(0,y), b, b).data; let R=0,G=0,B=0,A=0;
+        for(let k=0;k<d.length;k+=4){ R+=d[k]; G+=d[k+1]; B+=d[k+2]; A+=d[k+3]; } const n=d.length/4; if(A/n<200) return null;
+        out.push(`rgb(${Math.round(R/n)},${Math.round(G/n)},${Math.round(B/n)}) ${((rc.top+(abajo-rc.top)*i/(N-1))/H*100).toFixed(1)}%`); }
+      const papel=getComputedStyle(pie||st).backgroundColor, corte=(abajo/H*100).toFixed(1)+'%';
+      return `linear-gradient(${out.join(',')}${rp ? ','+papel+' '+corte+','+papel+' 100%' : ''})`; };
+    const izq=lado(0), der=lado(cv.width-b);
+    if(!izq || !der){ D.classList.remove('marco-paisaje'); return; }
+    D.style.setProperty('--marco-izq', izq); D.style.setProperty('--marco-der', der); D.classList.add('marco-paisaje');
+  }catch(e){ D.classList.remove('marco-paisaje'); }
+}
+function marcoPaisaje(st, es){
+  const D=document.documentElement, r=st.getBoundingClientRect();
+  if(D.classList.contains('retrato') || D.classList.contains('vertical') || r.left<10){ marcoQuitar(); return; }
+  if(!document.getElementById('estiloMarco')) document.head.insertAdjacentHTML('beforeend', '<style id="estiloMarco">html.marco-paisaje body{background:var(--marco-izq) 0 0/50.5% 100% no-repeat,var(--marco-der) 100% 0/50.5% 100% no-repeat!important}</style>');
+  const tope=es.getBoundingClientRect().top, cv=[...es.querySelectorAll('canvas')].find(c=>c.width>=600 && Math.abs(c.getBoundingClientRect().top-tope)<6);
+  const clave=(es.dataset.pantalla||'')+'|'+innerWidth+'x'+innerHeight+'|'+(cv ? cv.width+'x'+cv.height : '');
+  if(clave===Marco.clave && cv===Marco.cv) return;
+  Marco.t.forEach(clearTimeout); Marco.t=[]; Marco.clave=clave; Marco.cv=cv||null;
+  if(!cv){ D.classList.remove('marco-paisaje'); return; }
+  Marco.t=[0, 400, 1700].map(ms=>setTimeout(()=>{ if(Marco.cv===cv && cv.isConnected) marcoPintar(st, es, cv); }, ms));   /* el lienzo se pinta cuando cargan sus imágenes */
+}
+function cieloAlto(){ const st=document.getElementById('stage'), es=document.getElementById('escena'); if(!st || !es) return;
+  marcoPaisaje(st, es); if(!document.documentElement.classList.contains('alta')) return;
+  let col=''; const tope=es.getBoundingClientRect().top;
+  try{ const cv=[...es.querySelectorAll('canvas')].find(c=>c.width>=600 && Math.abs(c.getBoundingClientRect().top-tope)<6);
+    if(cv){ const d=cv.getContext('2d').getImageData(Math.floor(cv.width/2),0,1,1).data; if(d[3]>200) col=`rgb(${d[0]},${d[1]},${d[2]})`; } }catch(e){}
+  if(col) st.style.setProperty('--cielo-alto', col); else st.style.removeProperty('--cielo-alto'); st.classList.toggle('cielo-alto', !!col); }
+/* Loop de diseño, vuelta 1 (H014): también la computadora de 16:9 (1366 × 768, 1920 × 1080) llena el alto, sin las bandas de
+   arriba y abajo: es el mismo caso que la tablet, con menos cielo de más. El celular acostado (menos de 922 px de ancho,
+   donde el escenario queda a menos de 0,72) sigue como estaba. */
+function tabletAcostada(w,h){ return w>h*1.05 && (w/h<1.6 || (w/h<2 && w>=922)) ? Math.max(0, Math.round(h*1280/w - 640)) : 0; }
+if(typeof MutationObserver!=='undefined') addEventListener('DOMContentLoaded',()=>{ const e=document.getElementById('escena'); if(e){ let t=0; new MutationObserver(()=>{ cancelAnimationFrame(t); t=requestAnimationFrame(cieloAlto); }).observe(e,{childList:true,subtree:true}); } });
 function ajustar(){
   const w=innerWidth, h=innerHeight, ret = h > w*1.05, antes=VISTA.ret+'|'+VISTA.W+'|'+VISTA.EH;
   const st=$('#stage'), D=document.documentElement;
@@ -142,11 +205,17 @@ function ajustar(){
     st.style.setProperty('--W', W+'px'); st.style.setProperty('--EH', VISTA.EH+'px'); st.style.setProperty('--FR', FR+'px');
     st.style.transform=`translate(-50%,-50%) scale(${s})`;
   } else {
-    const s=Math.min(w/1280, h/640);
+    /* 18/12 (item 234): tablet acostada (4:3, 16:10). El escenario toma todo el ancho y el cielo sigue hacia arriba hasta
+       el borde (como 1G-M01 y 1G-M03), sin franjas; los nombres de los botones no bajan de 16 px reales. */
+    const extra = tabletAcostada(w,h);
+    const s = extra ? w/1280 : Math.min(w/1280, h/640);
     Object.assign(VISTA, {W:1280, H:640, FR:80, EH:560, s, KB:1, X0:0, BASE:560, PIE:0});
     D.style.removeProperty('--boton'); D.style.removeProperty('--accion');
-    st.style.width=''; st.style.height=''; st.style.transform=`translate(-50%,-50%) scale(${s})`;
+    st.style.width=''; st.style.height=extra ? (640+extra)+'px' : ''; st.style.transform=`translate(-50%,-50%) scale(${s})`;
+    st.style.setProperty('--extra', extra+'px');
   }
+  altaEstilo(); D.classList.toggle('alta', !ret && parseFloat(st.style.getPropertyValue('--extra'))>0); requestAnimationFrame(cieloAlto);
+  D.classList.toggle('acostado', !ret && VISTA.s<.72);   // 20/12: celular acostado (el escenario queda a menos de 0,72): cada juego agranda ahí lo que baja de 16 px
   st.style.transformOrigin='50% 50%';
   D.style.setProperty('--s', VISTA.s.toFixed(4)); st.style.setProperty('--s', VISTA.s.toFixed(4));
   if(antes!==VISTA.ret+'|'+VISTA.W+'|'+VISTA.EH) reacomodarVista();

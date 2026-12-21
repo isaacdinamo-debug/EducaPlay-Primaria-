@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetas para imprimir · Adivina adivinador</title>
+<style>
+/* Materiales del módulo 3 de 2.º grado (Adivina adivinador): tarjetas de personajes,
+   cartas de desafío, tarjetas de versos para “Pasamona” y la ficha para el cuaderno. */
+@font-face{font-family:"Playpen Sans";font-weight:700 900;src:url(../fuentes/playpen-sans-700.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:700;src:url(../fuentes/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:600;src:url(../fuentes/nunito-latin-600-normal.woff2) format("woff2")}
+:root{--papel:#F5EEDC;--crema:#FFFBF2;--arena:#D9C4A0;--adobe:#9C7A57;--barro:#6B4E37;--tinta:#2B2A26;--verde:#2F5D50;--paja:#C8642E;--mburu:#E9A23B}
+*{box-sizing:border-box}
+@page{size:A4;margin:0}
+body{margin:0;background:#e9e0cf;color:var(--tinta);font:600 15px/1.45 "Nunito",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playpen Sans",system-ui,sans-serif;font-weight:700;margin:0;line-height:1.15}
+.barra{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;background:var(--papel);border-bottom:3px solid var(--arena)}
+.barra b{flex:1;min-width:220px;font-family:"Playpen Sans";font-size:1.25rem}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;border:2px solid #1f4339;background:var(--verde);color:#fff;font:800 1rem "Nunito";text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #1f4339;margin-bottom:4px}
+.btn.claro{background:#fff;color:var(--tinta);border-color:#cbbbad;box-shadow:0 4px 0 #cbbbad}
+.hoja{width:210mm;height:297mm;margin:14px auto;background:#fff;position:relative;box-shadow:0 2px 12px #0002;break-after:page;page-break-after:always;overflow:hidden;padding:12mm 12mm 16mm}
+.hoja:last-child{break-after:auto;page-break-after:auto}
+.hoja>footer{position:absolute;left:12mm;right:12mm;bottom:6mm;font-size:8pt;color:#8a7a68;border-top:1px solid var(--arena);padding-top:2mm}
+.titulo{display:flex;align-items:baseline;gap:4mm;margin-bottom:4mm}
+.titulo h2{font-size:15pt;color:var(--verde)} .titulo p{margin:0;font-size:9.5pt;color:var(--barro)}
+/* portada */
+.portada{display:flex;flex-direction:column;gap:4mm;font-size:10.5pt}
+.cab{display:flex;gap:6mm;align-items:center}
+.cab img{height:36mm}
+.portada h1{font-size:25pt} .portada>.cab h2{font-size:13pt;color:var(--barro);margin-top:1mm}
+.portada h3{font-size:12pt;color:var(--verde);margin-bottom:1mm}
+.portada ol,.portada ul{margin:0;padding-left:6mm} .portada li{margin:1mm 0}
+.recuadro{border:2px solid var(--arena);background:var(--crema);border-radius:4mm;padding:3.5mm 5mm}
+/* tarjetas de personajes: 2 × 3 */
+.grilla6{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:0;height:250mm;border:1px dashed #b9a98f}
+.pj{border:1px dashed #b9a98f;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5mm 5mm 4mm}
+.pj .marco{flex:1;width:100%;display:flex;align-items:center;justify-content:center;border-radius:5mm;background:radial-gradient(circle at 50% 60%,#fff 0,#fbf3df 70%);border:2.5px solid var(--arena)}
+.pj img{max-width:82%;max-height:62mm;object-fit:contain}
+.pj b{font-family:"Playpen Sans";font-size:15pt;margin-top:3mm;text-align:center}
+.pj.vacio .marco{background:#fff;border-style:dashed;color:#b6a58c;font:700 12pt "Playpen Sans";text-align:center;padding:6mm}
+/* naipes 3 × 3 */
+.grilla9{display:grid;grid-template-columns:repeat(3,62mm);grid-template-rows:repeat(3,86mm);justify-content:center;border:1px dashed #b9a98f;width:max-content;margin:0 auto}
+.naipe{border:1px dashed #b9a98f;padding:3.5mm;display:flex}
+.naipe .in{flex:1;border-radius:4mm;border:2.5px solid var(--c,#2F5D50);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4mm;gap:3mm;background:var(--f,#fff)}
+.naipe .sello{width:20mm;height:20mm;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:700 15pt "Playpen Sans"}
+.naipe h3{font-size:14pt;color:var(--c)} .naipe p{margin:0;font-size:10pt;line-height:1.35}
+.verso .in{justify-content:space-between;--c:#9C7A57;background:#fffdf7}
+.verso q{quotes:"“" "”";font:700 12.5pt/1.4 "Playpen Sans";color:var(--tinta);display:block;margin:auto 0}
+.verso .marca{align-self:flex-end;font:700 8pt "Nunito";color:#a7937a;border:1.5px solid #d9c4a0;border-radius:3mm;padding:.5mm 2mm}
+.verso .num{align-self:flex-start;font:700 9pt "Nunito";color:#a7937a}
+/* ficha del cuaderno, 2 por hoja */
+.ficha{height:128mm;border:1px dashed #b9a98f;padding:6mm 8mm;display:grid;grid-template-columns:1fr 62mm;gap:6mm;margin-bottom:6mm}
+.ficha h3{font-size:13pt;color:var(--verde);margin-bottom:2mm}
+.ficha .adiv{font:700 14pt/1.55 "Playpen Sans";border:2.5px solid var(--arena);border-radius:4mm;padding:4mm 5mm;background:var(--crema)}
+.ficha ol{margin:3mm 0 0;padding-left:6mm;font-size:10.5pt} .ficha li{margin:1.2mm 0}
+.ficha .colores{display:flex;gap:3mm;margin-top:2mm;font-size:9.5pt}
+.ficha .colores span{display:inline-flex;align-items:center;gap:1.5mm} .ficha .colores i{width:7mm;height:4mm;border:1.5px solid #8a7a68;border-radius:1mm;display:inline-block}
+.ficha .dibujo{border:2.5px dashed var(--arena);border-radius:4mm;display:flex;flex-direction:column;justify-content:space-between;padding:3mm;font-size:9.5pt;color:#8a7a68}
+.ficha .linea{border-bottom:1.5px solid #cdbfa8;height:8mm}
+@media print{body{background:#fff}.barra{display:none}.hoja{margin:0;box-shadow:none}}
+</style></head>
+<body>
+<div class="barra"><b>Tarjetas para imprimir · Adivina adivinador</b>
+  <a class="btn" href="tarjetas-adivina-adivinador.pdf" target="_blank" rel="noopener">Abrir el PDF para imprimir</a>
+  <a class="btn claro" href="../index.html#/proyectar/guias/2g-03?tab=materiales">Volver a la guía</a>
+</div>
+
+<section class="hoja portada" id="portada">
+  <div class="cab"><img src="img/2g03/moroti.webp" alt=""><div><h1>Adivina adivinador</h1><h2>Módulo 3 · 2.º grado · Lengua</h2><p>Tarjetas para jugar a inventar y resolver adivinanzas sin pantalla.</p></div></div>
+  <div class="recuadro"><h3>Qué hay en este cuadernillo</h3>
+    <ul><li><b>Tarjetas de personajes</b> (hojas 2 y 3): los animales del monte que aparecen en el juego, Kapi, Yvy y Tatarendy, y dos tarjetas en blanco para dibujar un animal nuevo.</li>
+      <li><b>Cartas de desafío</b> (hoja 4): “Con rima”, “Con 4 pistas”, “Con pregunta”, “Con el nombre escondido” y un comodín.</li>
+      <li><b>Tarjetas de versos para “Pasamona”</b> (hoja 5): seis adivinanzas y tres versitos “tramposos” que ya dicen el nombre.</li>
+      <li><b>Ficha para el cuaderno</b> (hoja 6): la adivinanza de Mbyja para copiar, marcar y dibujar. Son dos por hoja.</li></ul></div>
+  <div class="recuadro"><h3>Para el inicio: “Escuchá, escuchá”</h3>
+    <ol><li>Mezclá las tarjetas de personajes boca abajo. Elegí una sin mostrarla e inventá una adivinanza para el grupo: das pistas, no decís el nombre y terminás con “¿Quién soy?”.</li>
+      <li>Después se invierten los roles: un chico o una chica saca una tarjeta y arma su adivinanza; el resto intenta adivinar.</li>
+      <li>Para hacerlo más difícil, sumá una carta de desafío: la adivinanza tiene que cumplir lo que pide la carta.</li></ol></div>
+  <div class="recuadro"><h3>Para la actividad sin pantalla: “Pasamona”</h3>
+    <ul><li>Marcá una línea de partida (“la orilla”) y una de llegada (“el monte”). Los grupos avanzan saltando en un pie.</li>
+      <li>Un chico de cada grupo lee o recita una tarjeta de versos. Si tiene pistas y pregunta, el grupo da dos saltos gigantes. Si ya dice el nombre del animal, todos se quedan quietos como estatuas; el que se mueve retrocede un paso.</li>
+      <li>En la esquina de cada tarjeta hay una marca para el docente: “adivinanza” o “versito”. Conviene recortarla si los chicos leen solos.</li></ul></div>
+  <div class="recuadro"><h3>Cómo imprimir</h3>
+    <ul><li>En hoja A4 al 100 % (sin ajustar a la página). Las tarjetas y las cartas duran más en cartulina.</li>
+      <li>Recortá por las líneas punteadas. Si no se puede imprimir, las tarjetas se hacen a mano con el nombre o un dibujo del animal.</li></ul></div>
+  <footer>EducaPlay Primaria · Ministerio de Educación de la Provincia de Corrientes · Módulo 3 · Adivina adivinador · Hoja 1</footer>
+</section>
+
+<section class="hoja" id="personajes-1">
+  <div class="titulo"><h2>Tarjetas de personajes</h2><p>Para el inicio “Escuchá, escuchá” y el cofre de adivinanzas.</p></div>
+  <div class="grilla6">
+    <div class="pj"><div class="marco"><img src="img/2g03/moroti.webp" alt=""></div><b>Morotí, el oso hormiguero</b></div>
+    <div class="pj"><div class="marco"><img src="img/2g03/aguara.webp" alt=""></div><b>La aguará guazú</b></div>
+    <div class="pj"><div class="marco"><img src="img/2g03/yacare.webp" alt=""></div><b>El yacaré</b></div>
+    <div class="pj"><div class="marco"><img src="img/2g03/mona.webp" alt=""></div><b>La mona carayá</b></div>
+    <div class="pj"><div class="marco"><img src="img/2g03/yarara.webp" alt=""></div><b>Mbyja, la yarará</b></div>
+    <div class="pj"><div class="marco"><img src="img/2g03/garza.webp" alt=""></div><b>La garza</b></div>
+  </div>
+  <footer>EducaPlay Primaria · Módulo 3 · Adivina adivinador · Hoja 2</footer>
+</section>
+
+<section class="hoja" id="personajes-2">
+  <div class="titulo"><h2>Tarjetas de personajes</h2><p>Las dos últimas quedan en blanco para dibujar un animal del monte.</p></div>
+  <div class="grilla6">
+    <div class="pj"><div class="marco"><img src="img/2g03/tero.webp" alt=""></div><b>El tero</b></div>
+    <div class="pj"><div class="marco"><img src="img/2g03/kapi.webp" alt=""></div><b>Kapi, el carpincho</b></div>
+    <div class="pj"><div class="marco"><img src="img/2g03/yvy.webp" alt=""></div><b>Yvy, la tortuga</b></div>
+    <div class="pj"><div class="marco"><img src="img/2g03/tatarendy.webp" alt=""></div><b>Tatarendy, la guacamaya</b></div>
+    <div class="pj vacio"><div class="marco">Dibujá acá<br>un animal del monte</div><b>__________________</b></div>
+    <div class="pj vacio"><div class="marco">Dibujá acá<br>un animal del monte</div><b>__________________</b></div>
+  </div>
+  <footer>EducaPlay Primaria · Módulo 3 · Adivina adivinador · Hoja 3</footer>
+</section>
+
+<section class="hoja" id="desafios">
+  <div class="titulo"><h2>Cartas de desafío</h2><p>Se suman a una tarjeta de personaje: la adivinanza tiene que cumplir lo que pide la carta.</p></div>
+  <div class="grilla9">
+    <div class="naipe" style="--c:#C8642E;--f:#fff7f0"><div class="in"><div class="sello">♪</div><h3>Con rima</h3><p>Dos palabras de tu adivinanza tienen que sonar parecido al final, como flaquito y apetito.</p></div></div>
+    <div class="naipe" style="--c:#2F5D50;--f:#f1f8f4"><div class="in"><div class="sello">4</div><h3>Con 4 pistas</h3><p>Da cuatro pistas: cómo es, dónde vive, qué come o qué hace.</p></div></div>
+    <div class="naipe" style="--c:#3F6FA8;--f:#f0f5fb"><div class="in"><div class="sello">?</div><h3>Con pregunta</h3><p>Terminá con una pregunta, como “¿Quién soy?” o “¿Qué animal es?”.</p></div></div>
+    <div class="naipe" style="--c:#7A4E9C;--f:#f7f1fb"><div class="in"><div class="sello">…</div><h3>Con el nombre escondido</h3><p>El nombre del animal está escondido adentro de la adivinanza. ¿Quién lo encuentra?</p></div></div>
+    <div class="naipe" style="--c:#C8642E;--f:#fff7f0"><div class="in"><div class="sello">♪</div><h3>Con rima</h3><p>Dos palabras de tu adivinanza tienen que sonar parecido al final, como dura y figura.</p></div></div>
+    <div class="naipe" style="--c:#2F5D50;--f:#f1f8f4"><div class="in"><div class="sello">4</div><h3>Con 4 pistas</h3><p>Da cuatro pistas sin decir el nombre. Podés usar ruidos o gestos del animal.</p></div></div>
+    <div class="naipe" style="--c:#3F6FA8;--f:#f0f5fb"><div class="in"><div class="sello">?</div><h3>Con pregunta</h3><p>Terminá con una pregunta para que los demás se animen a adivinar.</p></div></div>
+    <div class="naipe" style="--c:#7A4E9C;--f:#f7f1fb"><div class="in"><div class="sello">…</div><h3>Con el nombre escondido</h3><p>Escondé el nombre en tu adivinanza, como en “Agua pasa por mi casa…”.</p></div></div>
+    <div class="naipe" style="--c:#9C7A57;--f:#fbf6ec"><div class="in"><div class="sello">★</div><h3>Comodín</h3><p>Elegí vos qué desafío cumplir. Si te animás, ¡cumplí dos!</p></div></div>
+  </div>
+  <footer>EducaPlay Primaria · Módulo 3 · Adivina adivinador · Hoja 4</footer>
+</section>
+
+<section class="hoja" id="pasamona">
+  <div class="titulo"><h2>Tarjetas de versos para “Pasamona”</h2><p>Con pistas y pregunta: dos saltos gigantes. Si ya dice el nombre: ¡estatuas!</p></div>
+  <div class="grilla9">
+    <div class="naipe verso"><div class="in"><span class="num">1</span><q>De rama en rama voy saltando, con mi colita me voy colgando. ¿Quién soy?</q><span class="marca">adivinanza</span></div></div>
+    <div class="naipe verso"><div class="in"><span class="num">2</span><q>¡Mona, monita carayá, qué contenta que está!</q><span class="marca">versito</span></div></div>
+    <div class="naipe verso"><div class="in"><span class="num">3</span><q>Vivo arriba, entre las hojas, como un acróbata sin red. ¿Quién soy?</q><span class="marca">adivinanza</span></div></div>
+    <div class="naipe verso"><div class="in"><span class="num">4</span><q>Tengo hocico muy flaquito, busco hormigas, ¡qué apetito! ¿Quién soy?</q><span class="marca">adivinanza</span></div></div>
+    <div class="naipe verso"><div class="in"><span class="num">5</span><q>¡Oso hormiguero, oso hormiguero, de las hormigas sos el primero!</q><span class="marca">versito</span></div></div>
+    <div class="naipe verso"><div class="in"><span class="num">6</span><q>Mi boca es grande y mi piel muy dura, asusto a todos con mi figura. ¿Quién soy?</q><span class="marca">adivinanza</span></div></div>
+    <div class="naipe verso"><div class="in"><span class="num">7</span><q>¡Yacaré, yacaré, en la orilla te encontré!</q><span class="marca">versito</span></div></div>
+    <div class="naipe verso"><div class="in"><span class="num">8</span><q>Con mis patas largas pesco en la laguna, y tengo plumas blancas como la luna. ¿Quién soy?</q><span class="marca">adivinanza</span></div></div>
+    <div class="naipe verso"><div class="in"><span class="num">9</span><q>Soy silenciosa y paciente, me enrosco al sol como un caracol. ¿Quién soy?</q><span class="marca">adivinanza</span></div></div>
+  </div>
+  <footer>EducaPlay Primaria · Módulo 3 · Adivina adivinador · Hoja 5</footer>
+</section>
+
+<section class="hoja" id="cuaderno">
+  <div class="ficha"><div><h3>La adivinanza para Mbyja</h3>
+      <div class="adiv">Soy silenciosa y paciente,<br>me enrosco al sol<br>como un caracol.<br>¿Quién soy?</div>
+      <ol><li>Copiala en tu cuaderno.</li><li>Marcá las pistas con un color y las palabras que riman con otro.</li><li>Escribí cómo hace el animal: su sonido.</li></ol>
+      <div class="colores"><span><i></i> pistas</span><span><i></i> rima</span></div>
+      <div class="linea"></div></div>
+    <div class="dibujo"><span>Dibujá la respuesta</span><span>Es ______________________</span></div></div>
+  <div class="ficha"><div><h3>La adivinanza para Mbyja</h3>
+      <div class="adiv">Soy silenciosa y paciente,<br>me enrosco al sol<br>como un caracol.<br>¿Quién soy?</div>
+      <ol><li>Copiala en tu cuaderno.</li><li>Marcá las pistas con un color y las palabras que riman con otro.</li><li>Escribí cómo hace el animal: su sonido.</li></ol>
+      <div class="colores"><span><i></i> pistas</span><span><i></i> rima</span></div>
+      <div class="linea"></div></div>
+    <div class="dibujo"><span>Dibujá la respuesta</span><span>Es ______________________</span></div></div>
+  <footer>EducaPlay Primaria · Módulo 3 · Adivina adivinador · Hoja 6 · Para la familia: “Hoy jugamos a los secretos del monte. ¿Se animan a resolver mi adivinanza sin mirar el dibujo?”</footer>
+</section>
+</body></html>

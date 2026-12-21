@@ -1,0 +1,1163 @@
+{
+ "modulo": "1G-M02",
+ "titulo": "Una pista, una aventura",
+ "grado": "1.º",
+ "area": "Lengua",
+ "registrado_el": "2026-12-19",
+ "docente": {
+  "ruta": "/Users/isaac/Documents/EducaPlay/Educaplay Primaria 2/02_DOCENTES_Y_MINISTERIO/prototipos_de_los_docentes/2026-12-14_version_vigente/1er_Grado_Módulo_2/EducaPlay-Primaria/modulos/G1-M02-una-pista-una-aventura.html",
+  "fecha_archivo": "2026-12-14 17:58",
+  "version": "Entrega de los docentes del 14/12/2026 (2026-12-14_version_vigente)"
+ },
+ "nuestro": {
+  "commit": "f08701b",
+  "rama": "main local",
+  "comparado_en": "66a9441",
+  "nota": "La comparación se ejecutó sobre 66a9441. El 19/12/2026 (item 253) se volvió a lo de los docentes en lo que Isaac decidió; lo que cambió se revisó pantalla por pantalla, ejecutándola, contra este registro (método del LEEME). El 20/12/2026 (item 256) la apertura pasó a ser un cortometraje por planos: sólo cambia la imagen (diferencia 1G-M02-a15). El 20/12/2026 (pendientes chicos) los textos pasan a 16 px o más con el celular acostado: sólo estética (diferencia 1G-M02-a16). El 21/12/2026 (loop de diseño, vuelta 1, motor común) se pulieron la franja de subtítulos, la botonera, el marco, el fundido y la portada: sólo estética (diferencia 1G-M02-a17). El 21/12/2026 (loop de diseño, vuelta 1, grupo 1g-m02) se acomodaron personajes, tarjetas y botones para que nada se tape, y se pulieron la vista desde arriba, la silueta de la palmera y los carteles: sólo estética (diferencia 1G-M02-a18). El 21/12/2026 (loop de diseño, vuelta 1, propuestas P02 y P03 aprobadas por Isaac) se pintaron con el trazo del kit el suelo de la vista desde arriba, las tres piezas del lugar y la isla de la palmera: sólo estética (diferencia 1G-M02-a19). La apertura sigue con luz de mañana, como dice el relato (P01 se volvió atrás el mismo día).",
+  "archivos": [
+   "modulos/1G-M02-una-pista-una-aventura.html",
+   "js/escenario-camalotal.js",
+   "js/motor-juego-caminata.js",
+   "js/motor-juego-vertical.js",
+   "js/motor-juego.js",
+   "js/voz-comun.js",
+   "modulos/recursos-1g-m01/",
+   "modulos/recursos-1g-m02/",
+   "js/apertura.js",
+   "js/apertura-1g-m02.js"
+  ]
+ },
+ "fidelidad": {
+  "unidad": "pantalla del juego de los docentes",
+  "pantallas": 19,
+  "estructura_fiel": 19,
+  "estructura_pct": 100,
+  "narrativa_fiel": 19,
+  "narrativa_pct": 100,
+  "textos": null,
+  "voces": null
+ },
+ "orden_pantallas": [
+  "portada",
+  "P1-01",
+  "P1-03",
+  "P1-04",
+  "P2-01",
+  "P2-02",
+  "P2-03",
+  "P2-04",
+  "P3-01",
+  "P3-02",
+  "P4-01",
+  "P4-02",
+  "P4-03",
+  "P4-04",
+  "P5-01",
+  "P5-02",
+  "P5-03",
+  "P5-04",
+  "fin"
+ ],
+ "pantallas": [
+  {
+   "id": "portada",
+   "mecanica": "Mira la portada y toca COMENZAR. Siempre empieza de cero (COMENZAR borra el progreso guardado). También dentro del sitio se muestra la portada.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Tocá COMENZAR para empezar.».",
+   "salida": "COMENZAR → P1-01.",
+   "textos_clave": [
+    {
+     "quien": "pantalla",
+     "texto": "Primer grado · Lengua · Módulo 2 · Actividad 1"
+    },
+    {
+     "quien": "pantalla",
+     "texto": "El morral perdido"
+    },
+    {
+     "quien": "pantalla",
+     "texto": "Kapi perdió su morral… ¡y adentro está el mapa! Ayudalo a encontrarlo."
+    },
+    {
+     "quien": "narrador",
+     "texto": "El morral perdido. Tocá COMENZAR para empezar."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P1-01",
+   "mecanica": "Escucha el cuento de apertura (actividad 1, «El morral perdido»): Kapi cuelga el morral, el viento se lo lleva y llega Tatarendy. No toca nada hasta el final. En la barra de los docentes hay, además de PAUSAR, SONIDO, VOZ y AYUDA: REINICIAR ACTIVIDAD (vuelve a la primera pantalla de la actividad en curso), PARA CASA (sólo con el juego abierto suelto, fuera del sitio) y ADELANTAR (corta la frase que está sonando, sea relato o consigna, y sigue con la que viene).",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá la historia de Kapi. Cuando termine, tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P1-03 (no existe P1-02).",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Una mañana, Kapi sale a pasear por los Esteros del Iberá. Mientras camina tranquilamente, ve algo brillante."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¿Qué es eso?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Kapi deja su morral colgado en una rama y se acerca para mirar mejor."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Pero mientras Kapi investiga aquel misterioso brillo, el viento comienza a soplar cada vez más fuerte."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Las ramas se mueven, las hojas vuelan y, de repente…"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡El viento desprende el morral de la rama y se lo lleva!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡¿Y mi morral?!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "En ese momento, Tatarendy, la guacamaya roja, baja rápidamente para ayudarlo."
+    },
+    {
+     "quien": "tata",
+     "texto": "¿Qué te pasó, Kapi?"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡El viento se llevó mi morral! Y adentro está mi mapa. ¡Necesito encontrarlo para no perderme!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Tranquilo. Desde arriba yo puedo ver mucho mejor. Vamos a buscarlo juntos."
+    },
+    {
+     "quien": "tata",
+     "texto": "Desde acá arriba veo algunas cosas que se pueden confundir con tu morral. Yo te voy diciendo cómo son y vos me ayudás a identificar cuál es el morral."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P1-03",
+   "mecanica": "Vista desde el aire. Toca un elemento del paisaje; Tatarendy lo describe y aparece un panel con ELEGIR (creo que es el morral), REPETIR (oír otra vez la descripción) y VER OTRO (cerrar y seguir mirando).",
+   "rondas_items": "Una ronda con 4 elementos. 1: caja («es grande, marrón y cuadrado»). 2: tronco («es largo, con ramas y de color marrón»). 3: tatú mulita («es marrón, con rayas y parece una pelota»). 4: el morral («es redondo, con una cola larga, de color marrón»), el correcto.",
+   "acierto": "ELEGIR sobre el elemento 4: Tatarendy «Ahora que veo bien, este elemento que está entre unos pastizales y es redondo, con una cola larga, de color marrón, ¡es el morral! ¡Vení a buscarlo, Kapi!», Kapi «¡Lo encontraste! Seguiste muy bien las palabras de Tatarendy y nos ayudaste con el morral.» y aparece CONTINUAR.",
+   "error": "ELEGIR sobre 1, 2 o 3: Tatarendy revela qué era («…¡es una caja!», «…¡es un tronco!», «…¡es un tatú mulita!») y el narrador dice «Seguí mirando… hay algo más que descubrir.». Sin límite de intentos.",
+   "pistas": "A los 20 s sin tocar: «Mirá bien la escena y tocá lo que creas que es el morral de Kapi.». Además, cada 3 s se resalta por turno un elemento. AYUDA hace latir los cuatro elementos y dice «Tocá un elemento del paisaje y escuchá lo que dice Tatarendy.» y «Si creés que es el morral, tocá ELEGIR. Si no, tocá VER OTRO.».",
+   "salida": "CONTINUAR → P1-04.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "¡Ayudá a Kapi!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá sobre un elemento del paisaje y escuchá lo que dice Tatarendy para descubrir cuál es el morral de Kapi."
+    },
+    {
+     "quien": "tata",
+     "texto": "Veo algo en el barro; es grande, marrón y cuadrado. ¿Será este el morral?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá ELEGIR si creés que es el morral, o VER OTRO para seguir buscando."
+    },
+    {
+     "quien": "tata",
+     "texto": "Veo algo en la laguna, cerca de unas flores; es largo, con ramas y de color marrón. ¿Será este el morral?"
+    },
+    {
+     "quien": "tata",
+     "texto": "Ahora que veo bien, este elemento largo, con ramas y marrón, ¡es un tronco!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Seguí mirando… hay algo más que descubrir."
+    },
+    {
+     "quien": "tata",
+     "texto": "Debajo de unas matas, veo algo marrón, con rayas, que parece una pelota. ¿Será este el morral?"
+    },
+    {
+     "quien": "tata",
+     "texto": "Ahora que veo bien, este elemento marrón, con rayas que parece una pelota, ¡es un tatú mulita!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Entre unos pastizales, veo algo redondo, con una cola larga, de color marrón. ¿Será este el morral?"
+    },
+    {
+     "quien": "tata",
+     "texto": "Ahora que veo bien, este elemento que está entre unos pastizales y es redondo, con una cola larga, de color marrón, ¡es el morral! ¡Vení a buscarlo, Kapi!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Lo encontraste! Seguiste muy bien las palabras de Tatarendy y nos ayudaste con el morral."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Mirá bien la escena y tocá lo que creas que es el morral de Kapi."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P1-04",
+   "mecanica": "Escucha el cierre de la actividad 1: aparece el morral, pero el mapa no está; hay huellas.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Mirá lo que pasó con el morral. Después tocá CONTINUAR para seguir.».",
+   "salida": "CONTINUAR → P2-01.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Finalmente, lo que estaba entre los pastizales ¡era el morral de Kapi!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Pero al abrirlo descubre que adentro ¡ya no está el mapa!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "Pero… el mapa no está."
+    },
+    {
+     "quien": "tata",
+     "texto": "Esperá, Kapi… hay huellas cerca del morral."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Una nueva pista espera."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-01",
+   "mecanica": "Escucha la presentación de la actividad 2 («Siguiendo las huellas»).",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Kapi y a Tatarendy. Después tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P2-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Kapi y Tatarendy encontraron unas huellas al lado del morral. ¿Podrán descubrir de qué animal es?"
+    },
+    {
+     "quien": "tata",
+     "texto": "Este animal abrió tu morral, Kapi, quizá en busca de comida. Seguramente se llevó el mapa. Debemos encontrarlo."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¿De qué animal serán estas huellas?"
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Usemos la memoria para recordar cómo son las patas de los animales de la zona!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-02",
+   "mecanica": "Juego de la memoria: toca dos tarjetas para darlas vuelta y busca cada huella con su descripción (la descripción se lee en voz alta al darla vuelta).",
+   "rondas_items": "3 pares (6 tarjetas mezcladas al azar). Garza: «Tiene tres dedos largos y finos hacia adelante y uno hacia atrás.». Ciervo de los pantanos: «Son como dos gotas largas y finas.». Aguará guazú: «Tiene cuatro dedos redondos con uñas.».",
+   "acierto": "Huella con su descripción: quedan dadas vuelta y se oye «¡Es la huella de la garza!», «¡Es la huella del ciervo de los pantanos!» o «¡Es la huella del aguará guazú!». Con los tres pares: Kapi «¡Encontramos todos los pares! Ahora conocemos tres huellas.» y aparece CONTINUAR.",
+   "error": "Dos huellas: «Esas dos son huellas. Buscá una huella y una descripción.». Dos descripciones: «Esas dos son descripciones. Buscá una huella y una descripción.». Huella y descripción que no van juntas: Tatarendy alterna «Todavía no. Fijate si la huella tiene lo que dice la descripción.» con «Mmm… no van juntas. Mirá bien la huella y escuchá otra vez.». Las tarjetas se vuelven a tapar.",
+   "pistas": "A los 20 s: repite la consigna («Tocá dos tarjetas para darlas vuelta. Buscá cada huella con su descripción.») o, si ya hay una tarjeta abierta, la guía que corresponde («Ahora buscá la descripción de esta huella.» o «Ahora buscá la huella que va con esta descripción.»). AYUDA dice «Tocá dos tarjetas para darlas vuelta. Si son una huella y su descripción, quedan dadas vuelta.».",
+   "salida": "CONTINUAR («Tocá CONTINUAR para mirar la huella que estaba junto al morral y cuál es la que coincide.») → P2-03.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Kapi y Tatarendy deben recordar de qué animal es cada huella. Ayudalos con el juego de la memoria."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá dos tarjetas para darlas vuelta. Buscá cada huella con su descripción."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Ahora buscá la descripción de esta huella."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Esas dos son huellas. Buscá una huella y una descripción."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tiene cuatro dedos redondos con uñas."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Son como dos gotas largas y finas."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Esas dos son descripciones. Buscá una huella y una descripción."
+    },
+    {
+     "quien": "tata",
+     "texto": "Mmm… no van juntas. Mirá bien la huella y escuchá otra vez."
+    },
+    {
+     "quien": "tata",
+     "texto": "Todavía no. Fijate si la huella tiene lo que dice la descripción."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tiene tres dedos largos y finos hacia adelante y uno hacia atrás."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Es la huella de la garza!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Es la huella del ciervo de los pantanos!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Es la huella del aguará guazú!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Encontramos todos los pares! Ahora conocemos tres huellas."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá CONTINUAR para mirar la huella que estaba junto al morral y cuál es la que coincide."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-03",
+   "mecanica": "Mira la huella encontrada junto al morral y toca, entre tres animales, el que tiene una huella igual.",
+   "rondas_items": "Una ronda con 3 opciones en orden al azar: Garza, Ciervo de los pantanos (correcta), Aguará guazú.",
+   "acierto": "Ciervo de los pantanos: Tatarendy «¡Coincide! La forma y las partes nos dieron una pista.» y Kapi «Es de un ciervo de los pantanos. ¡Vayamos a buscarlo!»; aparece CONTINUAR.",
+   "error": "Garza o aguará guazú: Tatarendy «Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?». Sin límite de intentos.",
+   "pistas": "A los 20 s: «¿Seguimos buscando? Mirá nuevamente las huellas.». AYUDA dice «Mirá la forma y las partes de la huella. Tocá el animal que tiene una huella igual.».",
+   "salida": "CONTINUAR → P2-04.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "De estas tres, ¿cuál te parece que es como la que encontraron cerca del morral?"
+    },
+    {
+     "quien": "tata",
+     "texto": "Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?"
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Coincide! La forma y las partes nos dieron una pista."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Es de un ciervo de los pantanos. ¡Vayamos a buscarlo!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Seguimos buscando? Mirá nuevamente las huellas."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-04",
+   "mecanica": "Escucha el cierre de la actividad 2: las huellas llevan hasta una sombra.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice la ayuda general: «Escuchá con atención. Cuando aparezca CONTINUAR, tocalo para seguir.».",
+   "salida": "CONTINUAR → P3-01.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Las huellas nos llevaron hasta acá."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¿Quién será ese extraño personaje?"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P3-01",
+   "mecanica": "Escucha la presentación de la actividad 3 («La pista escondida»): aparece Yvoty, el ciervo de los pantanos, que cuenta que el viento se llevó el papel.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Yvoty, a Kapi y a Tatarendy. Después tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P3-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Kapi y Tatarendy siguen el rastro de huellas y ven una sombra que es de…"
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Hola, Yvoty, el ciervo de los pantanos! ¿Viste un morral?"
+    },
+    {
+     "quien": "yvoty",
+     "texto": "¡Sí!, pero ¿saben qué?, no tenía nada de comida."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¿Había algún papel dentro?"
+    },
+    {
+     "quien": "yvoty",
+     "texto": "¿Papel? Ah, sí, pero como no parecía muy rico lo dejé. Se lo llevó el viento. ¡Ay! y cuando el viento lleva algo… puede terminar en el agua, enganchado en alguna rama de un árbol o entre pastizales…"
+    },
+    {
+     "quien": "yvoty",
+     "texto": "¿Dónde lo vi?"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P3-02",
+   "mecanica": "Escucha lo que recuerda Yvoty y toca, entre tres piezas, la que describe; la pieza correcta completa la silueta de la palmera. REPETIR vuelve a decir la descripción (y corta la que esté sonando).",
+   "rondas_items": "4 rondas de 3 piezas. 1 (lugar): «Estaba en una isla, con agua alrededor y muchos pastizales.» → isla con pastizales / orilla con juncos / camalote flotando. 2 (tronco): «Tenía un tronco muy largo y finito, con rayitas.» → largo, finito y con rayitas / grueso y torcido / corto con espinas. 3 (hojas): «Arriba de todo tenía hojas muy largas y finas, como plumas verdes.» → largas como plumas / chiquitas y redondas / anchas y grandes. 4 (frutos): «Debajo de las hojas colgaban muchas frutitas redondas y anaranjadas.» → racimo de frutitas anaranjadas / flores rojas / chauchas marrones.",
+   "acierto": "Cada ronda tiene su frase: «¡Sí! Era una isla, con agua alrededor y pastizales.», «¡Muy bien! El tronco era largo, finito y con rayitas.», «¡Eso es! Las hojas eran largas, como plumas.», «¡Sí! Tenía frutitas anaranjadas debajo de las hojas.». Al final: Yvoty «¡Ahora me acuerdo! Es una palmera pindó. ¡Ahí vi el papel!» y Kapi «¡Vamos a la isla a buscar mi mapa!».",
+   "error": "Cada pieza equivocada tiene su frase: «Eso es una orilla. Yo recuerdo una isla, con agua alrededor.», «Eso flota en el agua. Buscá una isla con pastizales.», «Ese tronco es grueso y torcido. El que vi era largo y finito.», «Ese tronco es corto. El que vi era muy largo.», «Esas hojas son chiquitas. Buscá hojas largas, como plumas.», «Esas hojas son anchas. Las que vi eran largas, como plumas.», «Esas son flores rojas. Yo vi frutitas anaranjadas.», «Esas son chauchas marrones. Buscá frutitas redondas y anaranjadas.». Sin límite de intentos.",
+   "pistas": "A los 20 s: «Escuchá otra vez a Yvoty y tocá una pieza.» y se repite la descripción. AYUDA dice «Tocá la pieza que tiene lo que dice Yvoty.».",
+   "salida": "CONTINUAR («Tocá CONTINUAR para ir a la isla.») → P4-01.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Escuchá lo que recuerda Yvoty y tocá la pieza que describe."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "Estaba en una isla, con agua alrededor y muchos pastizales."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "Eso es una orilla. Yo recuerdo una isla, con agua alrededor."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "¡Sí! Era una isla, con agua alrededor y pastizales."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "Tenía un tronco muy largo y finito, con rayitas."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "Ese tronco es grueso y torcido. El que vi era largo y finito."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "¡Muy bien! El tronco era largo, finito y con rayitas."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "Arriba de todo tenía hojas muy largas y finas, como plumas verdes."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "Esas hojas son chiquitas. Buscá hojas largas, como plumas."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "¡Eso es! Las hojas eran largas, como plumas."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "Debajo de las hojas colgaban muchas frutitas redondas y anaranjadas."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "Esas son flores rojas. Yo vi frutitas anaranjadas."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "¡Sí! Tenía frutitas anaranjadas debajo de las hojas."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "¡Ahora me acuerdo! Es una palmera pindó. ¡Ahí vi el papel!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Vamos a la isla a buscar mi mapa!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá CONTINUAR para ir a la isla."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escuchá otra vez a Yvoty y tocá una pieza."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-01",
+   "mecanica": "Escucha a Tatarendy, que propone un alto para recordar las preguntas que ayudaron (actividad 4, «El morral de las pistas»).",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Tatarendy. Después tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P4-02.",
+   "textos_clave": [
+    {
+     "quien": "tata",
+     "texto": "Hagamos un alto en el camino. ¡Ya seguimos muchas pistas! Vamos a recordar qué preguntas nos ayudaron a descubrir cuál era el morral, de quién era la huella y dónde podría estar el mapa."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-02",
+   "mecanica": "Toca una tarjeta para escuchar la pregunta y, si cree que ayudó en la aventura, toca ELEGIR; las elegidas bien se guardan en el morral.",
+   "rondas_items": "Una ronda con 7 tarjetas en orden al azar. Correctas (4): «¿Qué forma tiene?», «¿Qué tamaño tiene?», «¿Qué partes tiene?», «¿Dónde está?». Distractoras (3): «¿Qué come?», «¿Cuántos años tiene?», «¿Cómo es su casa?». Termina al guardar las cuatro correctas.",
+   "acierto": "«¿Qué forma tiene?»: «¡Excelente! Esa pregunta nos ayudó a encontrar el morral.». «¿Qué tamaño tiene?»: «¡Muy bien! Esa pregunta nos ayudó con la palmera.». «¿Qué partes tiene?»: «¡Así es! Esa pregunta nos ayudó con las huellas y la palmera.». «¿Dónde está?»: «¡Excelente! Esa pregunta nos ayudó con el morral y el mapa en la isla.».",
+   "error": "«¿Qué come?»: «Parece que esa no la usamos: no hablamos de comida. Probá con otra.». «¿Cuántos años tiene?»: «Parece que esa no la usamos: no hablamos de la edad. Probá con otra.». «¿Cómo es su casa?»: «Parece que esa no la usamos: no hablamos de una casa. Probá con otra.».",
+   "pistas": "A los 10 s sin tocar: «¿Viste las tarjetas? Tocá una tarjeta para escuchar la pregunta.». A los 30 s: «Escuchá cada pregunta. Si nos ayudó a encontrar el morral, la huella o el mapa, tocá ELEGIR.». AYUDA dice esta última frase.",
+   "salida": "CONTINUAR → P4-03.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Seleccioná las preguntas que nos ayudaron en la aventura."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Qué come?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Parece que esa no la usamos: no hablamos de comida. Probá con otra."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Viste las tarjetas? Tocá una tarjeta para escuchar la pregunta."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Qué forma tiene?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Excelente! Esa pregunta nos ayudó a encontrar el morral."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Qué tamaño tiene?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Muy bien! Esa pregunta nos ayudó con la palmera."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Qué partes tiene?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Así es! Esa pregunta nos ayudó con las huellas y la palmera."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Dónde está?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Excelente! Esa pregunta nos ayudó con el morral y el mapa en la isla."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escuchá cada pregunta. Si nos ayudó a encontrar el morral, la huella o el mapa, tocá ELEGIR."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-03",
+   "mecanica": "Escucha la sistematización de Tatarendy con las cuatro preguntas a la vista.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Tatarendy. Después tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P4-04.",
+   "textos_clave": [
+    {
+     "quien": "tata",
+     "texto": "Cuando describimos algo, podemos preguntar: ¿Qué forma tiene? ¿Qué tamaño tiene? ¿Qué partes tiene? ¿Dónde está? Cuantas más pistas damos, más fácil es reconocerlo."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-04",
+   "mecanica": "Escucha el cierre de la actividad 4.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Tatarendy y a Yvoty. Después tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P5-01.",
+   "textos_clave": [
+    {
+     "quien": "tata",
+     "texto": "¡Ya tenemos todo lo necesario! Ahora sí, vamos a recuperar el mapa."
+    },
+    {
+     "quien": "yvoty",
+     "texto": "¡Sí! Les voy a mostrar dónde está la palmera con el mapa."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-01",
+   "mecanica": "Escucha la presentación de la actividad 5 («La palmera más alta»): el mapa está muy alto y hay que buscar a alguien que pueda subir.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Kapi y a sus amigos. Después tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P5-02.",
+   "textos_clave": [
+    {
+     "quien": "yvoty",
+     "texto": "¡Llegamos! Esta es la isla de las palmeras."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Cuántas palmeras! ¿En cuál estará mi mapa?"
+    },
+    {
+     "quien": "yvoty",
+     "texto": "En la más alta del estero. ¡Miren arriba!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Está muy alto, entre las hojas. Yo puedo volar hasta ahí, pero con mis garras y mi pico lo puedo romper."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¿Y ahora? ¿Quién nos puede ayudar?"
+    },
+    {
+     "quien": "yvoty",
+     "texto": "Yo no puedo trepar. Busquemos a alguien que pueda subir, sea rápido, se mueva por las ramas y agarre con cuidado."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-02",
+   "mecanica": "Toca la tarjeta de un amigo para escuchar cómo es y, si cree que es el que puede subir, toca ELEGIR.",
+   "rondas_items": "Una ronda con 3 candidatos en orden al azar. Yrupe, la garza: «Tiene alas muy grandes y un pico largo. Entre tantas hojas y racimos, se enreda.». Yvytu, la mona carayá (correcta): «Tiene manos y una cola larga. Trepa rápido entre las ramas y agarra con cuidado.». Mbyja, la serpiente: «Tiene el cuerpo largo y no tiene patas. Sube enroscándose, pero no tiene manos.».",
+   "acierto": "Yvytu: «¡Yo subo! Me encanta trepar.»; después Yrupe «Yo tengo muy buena vista. Desde acá abajo te digo qué hay en cada camino.», Mbyja «Y yo me enrosco en el tronco y te hago de escalón para subir.» y Kapi «¡Entre todos lo vamos a lograr!»; aparece CONTINUAR.",
+   "error": "Yrupe: «Me encantaría, pero mis alas son grandes y me enredo entre tantas hojas.». Mbyja: «Yo puedo subir, pero no tengo manos para agarrar el papel.». Sin límite de intentos.",
+   "pistas": "A los 20 s: «Buscá al que puede subir entre las ramas y agarrar con cuidado.». AYUDA dice lo mismo.",
+   "salida": "CONTINUAR → P5-03.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Elegí al amigo de los esteros que pueda subir mejor a la palmera y agarrar con cuidado el mapa."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Yrupe, la garza. Tiene alas muy grandes y un pico largo. Entre tantas hojas y racimos, se enreda."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "Me encantaría, pero mis alas son grandes y me enredo entre tantas hojas."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Mbyja, la serpiente. Tiene el cuerpo largo y no tiene patas. Sube enroscándose, pero no tiene manos."
+    },
+    {
+     "quien": "mbyja",
+     "texto": "Yo puedo subir, pero no tengo manos para agarrar el papel."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Yvytu, la mona carayá. Tiene manos y una cola larga. Trepa rápido entre las ramas y agarra con cuidado."
+    },
+    {
+     "quien": "yvyty",
+     "texto": "¡Yo subo! Me encanta trepar."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "Yo tengo muy buena vista. Desde acá abajo te digo qué hay en cada camino."
+    },
+    {
+     "quien": "mbyja",
+     "texto": "Y yo me enrosco en el tronco y te hago de escalón para subir."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Entre todos lo vamos a lograr!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Buscá al que puede subir entre las ramas y agarrar con cuidado."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-03",
+   "mecanica": "Yvytu sube la palmera. En cada cruce, Yrupe describe los dos caminos y el chico toca la flecha del más despejado (izquierda o derecha).",
+   "rondas_items": "5 cruces, en orden fijo. 1: «De un lado hay enredaderas que se enroscan. Del otro, el tronco está libre.» (derecha). 2: «Veo hojas secas colgando de un lado. Del otro, hojas verdes y firmes.» (izquierda). 3: «De un lado hay un nido con pichones. Del otro, el camino está libre.» (izquierda). 4: «¡Cuidado! De un lado hay un nido de avispas. Del otro, solo hojas.» (derecha). 5: «De un lado hay una telaraña grande con su araña. Del otro, solo una ramita.» (izquierda).",
+   "acierto": "Por cruce: «¡Bien! Por el tronco libre subo rapidísimo.», «¡Bien! Las hojas verdes son firmes.», «¡Bien! Así no molestamos a los pichones.», «¡Uf! Lejos de las avispas.», «¡Bien! Paso por arriba de la ramita.». Arriba: Mbyja «Yo sostengo las hojas para que puedas agarrar mejor el mapa.» e Yvytu «Despacito… ¡Lo tengo!».",
+   "error": "Por cruce: «Esas enredaderas te atrapan. Buscá el tronco libre.», «Las hojas secas se quiebran. Buscá las hojas verdes.», «Shh… ahí hay pichones. Mejor no molestarlos. Buscá otro camino.», «¡Las avispas! Volvé y buscá el camino con solo hojas.», «¡La telaraña es pegajosa! Buscá el camino con la ramita.». Yvytu vuelve al cruce y se elige otra vez.",
+   "pistas": "A los 20 s: «Escuchá otra vez a Yrupe y tocá el camino más despejado.» y se repite la descripción. AYUDA dice «Mirá qué hay en cada camino. Tocá el que no tiene cosas que molesten a Yvytu.».",
+   "salida": "CONTINUAR → P5-04.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Escuchá a Yrupe, mirá los dos caminos y tocá el más despejado para que Yvytu suba."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "De un lado hay enredaderas que se enroscan. Del otro, el tronco está libre."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "Esas enredaderas te atrapan. Buscá el tronco libre."
+    },
+    {
+     "quien": "yvyty",
+     "texto": "¡Bien! Por el tronco libre subo rapidísimo."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "Veo hojas secas colgando de un lado. Del otro, hojas verdes y firmes."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "Las hojas secas se quiebran. Buscá las hojas verdes."
+    },
+    {
+     "quien": "yvyty",
+     "texto": "¡Bien! Las hojas verdes son firmes."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "De un lado hay un nido con pichones. Del otro, el camino está libre."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "Shh… ahí hay pichones. Mejor no molestarlos. Buscá otro camino."
+    },
+    {
+     "quien": "yvyty",
+     "texto": "¡Bien! Así no molestamos a los pichones."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "¡Cuidado! De un lado hay un nido de avispas. Del otro, solo hojas."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "¡Las avispas! Volvé y buscá el camino con solo hojas."
+    },
+    {
+     "quien": "yvyty",
+     "texto": "¡Uf! Lejos de las avispas."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "De un lado hay una telaraña grande con su araña. Del otro, solo una ramita."
+    },
+    {
+     "quien": "yrupe",
+     "texto": "¡La telaraña es pegajosa! Buscá el camino con la ramita."
+    },
+    {
+     "quien": "yvyty",
+     "texto": "¡Bien! Paso por arriba de la ramita."
+    },
+    {
+     "quien": "mbyja",
+     "texto": "Yo sostengo las hojas para que puedas agarrar mejor el mapa."
+    },
+    {
+     "quien": "yvyty",
+     "texto": "Despacito… ¡Lo tengo!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escuchá otra vez a Yrupe y tocá el camino más despejado."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-04",
+   "mecanica": "Escucha el cierre: Yvytu baja con el pedazo de mapa y Kapi agradece.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Kapi. Después tocá CONTINUAR.».",
+   "salida": "CONTINUAR → fin.",
+   "textos_clave": [
+    {
+     "quien": "yvyty",
+     "texto": "Mirá, Kapi, aquí tengo tu mapa, pero está incompleto, solo recuperamos una parte."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Con ayuda de todos y lo que aprendimos describiendo, recuperamos una parte. Describir nos ayuda a conocer bien y a elegir mejor. ¡Gracias a todos! ¡La aventura continúa!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "fin",
+   "nombre": "Final",
+   "mecanica": "Pantalla «fin»: cartel «¡Actividad completada!» con «Kapi recuperó una parte de su mapa. ¡La aventura continúa!»; Kapi dice «¡Gracias por ayudarnos!». Botones: REINICIAR (borra el progreso y vuelve a la portada) y, con el juego abierto suelto, PARA CASA en la barra. Dentro del sitio no hay VOLVER AL MAPA.",
+   "rondas_items": "No tiene.",
+   "acierto": "No aplica.",
+   "error": "No aplica.",
+   "pistas": "",
+   "salida": "",
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  }
+ ],
+ "final": "Pantalla «fin»: cartel «¡Actividad completada!» con «Kapi recuperó una parte de su mapa. ¡La aventura continúa!»; Kapi dice «¡Gracias por ayudarnos!». Botones: REINICIAR (borra el progreso y vuelve a la portada) y, con el juego abierto suelto, PARA CASA en la barra. Dentro del sitio no hay VOLVER AL MAPA.",
+ "pendientes_de_decision": [],
+ "diferencias_aceptadas": [
+  {
+   "id": "1G-M02-b6",
+   "pantalla": "portada",
+   "categoria": "b",
+   "docente": "Sólo COMENZAR; siempre empieza de cero (borra el progreso).",
+   "nuestro": "Si hay una partida guardada aparecen CONTINUAR y REINICIAR, con una frase nueva del narrador: «Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.» (misma grabación que 1.º M1). Sin partida guardada, igual que los docentes.",
+   "donde": "main y rama de estética",
+   "motivo": "Retomar el progreso (item 237), como ya hace 1.º M1 en la versión de los docentes.",
+   "como_volver": "En modulos/1G-M02-una-pista-una-aventura.html, PANTALLAS.portada: dejar sólo COMENZAR.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-b7",
+   "pantalla": "fin",
+   "categoria": "b",
+   "docente": "Sólo REINICIAR (vuelve a la portada). Dentro del sitio no hay forma de volver al mapa desde el final.",
+   "nuestro": "Dentro del sitio se suma VOLVER AL MAPA. Los botones aparecen recién cuando Kapi termina de decir «¡Gracias por ayudarnos!», y AYUDA en el final repite el agradecimiento.",
+   "donde": "main y rama de estética",
+   "motivo": "Navegación del sitio y regla «voces siempre enteras».",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a8",
+   "pantalla": "P1-01, P1-04 y P5-01",
+   "categoria": "a",
+   "docente": "Kapi pone cara triste cuando pierde el morral («¡¿Y mi morral?!»), cuando ve que el mapa no está («Pero… el mapa no está.») y cuando no sabe quién puede subir.",
+   "nuestro": "En esos tres momentos Kapi queda pensativo o con duda, nunca triste. El texto y la voz son los mismos.",
+   "donde": "main y rama de estética",
+   "motivo": "Regla de Isaac: «Kapi nunca triste». Es estética, pero toca la emoción del personaje en el relato.",
+   "como_volver": "En modulos/1G-M02-una-pista-una-aventura.html: volver expr:'pensativo' a 'triste' y emocion 'duda' a 'tristeza' en esas tres pantallas, y quitar el filtro de emocion().",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-b9",
+   "pantalla": "P3-02",
+   "categoria": "b",
+   "docente": "REPETIR está desde el principio y, si se toca mientras Yvoty habla, corta la descripción y la empieza de nuevo.",
+   "nuestro": "REPETIR aparece después de la primera descripción y no corta la que está sonando (la repite cuando termina).",
+   "donde": "main y rama de estética",
+   "motivo": "Regla de Isaac «voces siempre enteras».",
+   "como_volver": "En modulos/1G-M02-una-pista-una-aventura.html, PANTALLAS['P3-02']: volver a crear REPETIR antes de la primera descripción con Voz.detener().",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-b10",
+   "pantalla": "P5-02, P5-03 y otras",
+   "categoria": "b",
+   "docente": "24 frases que el juego dice no tienen grabación en la entrega y salen con la voz sintética del dispositivo (por ejemplo «¡Yo subo! Me encanta trepar.», «Despacito… ¡Lo tengo!», «Mirá, Kapi, aquí tengo tu mapa, pero está incompleto, solo recuperamos una parte.», las descripciones, aciertos y errores de los cinco cruces, y la ayuda general).",
+   "nuestro": "Esas 24 frases están grabadas con nuestro banco de voces (commits 536f290, 14f9fa7 y f81f85e del 9/12). El texto es el mismo.",
+   "donde": "main y rama de estética",
+   "motivo": "Regla de Isaac: voz siempre activa y grabada. Jugando comprobé una de las 24 (la de Yvytu en P5-04: en la versión de los docentes sale por la voz sintética del navegador; en la nuestra suena la grabación); las otras 23 las conté en el código.",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-b11",
+   "pantalla": "todas (voces)",
+   "categoria": "b",
+   "docente": "139 frases grabadas, incrustadas en el archivo.",
+   "nuestro": "Las mismas grabaciones, recomprimidas y con el volumen igualado: 136 con la misma duración y 3 con una diferencia chica (frases del narrador que nombran a Yvytu y a Yrupe). El texto es el mismo.",
+   "donde": "main y rama de estética",
+   "motivo": "Peso del sitio y volumen parejo entre personajes. No pude determinar si las 3 de duración distinta son otra toma o la misma con el silencio recortado.",
+   "como_volver": "Volver a tomar los audios incrustados en el archivo de la entrega.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-b12",
+   "pantalla": "tabla de nombres (no se oye en el juego)",
+   "categoria": "b",
+   "docente": "En la tabla de voces figuran «Arandú», «Yrupé» y «Ñasaindy, el jabirú» (frases de presentación que este juego no llega a decir).",
+   "nuestro": "«Arandu», «Yrupe» y «Ñasaindy, la jabirú».",
+   "donde": "main y rama de estética",
+   "motivo": "Nombres sin tilde según los prototipos de los docentes del 9/12 (commit f6ed06a) y «la jabirú», confirmado por Isaac. Sin efecto en la partida: lo revisé en las 141 frases de la partida completa.",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-b13",
+   "pantalla": "todas",
+   "categoria": "b",
+   "docente": "El juego en tablet parada se ve girado; la música de fondo suena muy baja (nivel 0,05).",
+   "nuestro": "Composición propia para tablet parada; música a nivel 0,2; menú de PAUSAR con Seguir jugando, Empezar de nuevo, Música y Volver al mapa; etiquetas para lector de pantalla; código del módulo «1G» en vez de «G1».",
+   "donde": "main y rama de estética",
+   "motivo": "Usabilidad y accesibilidad (auditorías del 16 al 19/12).",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a14",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Acuarela de los docentes: laguna con irupés, timbó en P1-01, piedras marrones en la vista aérea de P1-03, botones de madera.",
+   "nuestro": "Escenario «Sol del palmar», personajes y botones del kit; el árbol de P1-01 es el ceibo del kit en lugar del timbó; camalotes en lugar de irupés en el decorado; en P1-03 las piedras son grises (en la versión de los docentes hay dos manchas marrones que se pueden confundir con el morral; los cuatro elementos que se tocan son los mismos y están en el mismo lugar). En la rama de estética, además: dibujos nuevos de Mbyja e Yvytu, boca que se mueve, cielo de P5-03. El 20/12/2026 (item 258) las tres poses de Kapi que faltaban (señala con morral y dos de reposo) también mueven la boca.",
+   "donde": "main y rama de estética",
+   "motivo": "Decisión de Isaac (escenario C, kit, «nada de irupé»).",
+   "como_volver": "Es el rediseño visual: habría que volver al archivo de la entrega.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a15",
+   "pantalla": "P1-01",
+   "categoria": "a",
+   "docente": "Cuento de apertura sobre una acuarela fija con el timbó: Kapi cuelga el morral, el viento se lo lleva, llega Tatarendy. Tres tramos con su ADELANTAR.",
+   "nuestro": "P1-01 es la apertura como cortometraje (item 256, 20/12/2026): diecisiete planos de un mismo lugar pintado por capas, con el timbó (vuelve el árbol de los docentes: el morral cuelga de su rama), el viento hecho con capas (nubes que entran, copa que se mece, hojas, agua picada; brisa, viento y ráfaga) y un cierre desde el aire. No cambian los textos, su orden, las voces, los tres tramos con su ADELANTAR, AYUDA ni el CONTINUAR final. El plano 17 es una vista aérea propia de la apertura, no el tablero de P1-03. Con «reducir movimiento» cada plano queda quieto.",
+   "donde": "main local (item 256)",
+   "motivo": "Decisión de Isaac: aperturas como cortometraje con la técnica aprobada (láminas en aperturas-cortometraje-2026-12-19/, fuera del repo).",
+   "como_volver": "Volver a poner el disparador anterior de esa pantalla (está en el historial de git, commit f08701b); las voces y los textos son los mismos.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a16",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Escenario de 1280 px que se achica entero para entrar en la pantalla; con el celular acostado varios textos quedaban por debajo de 16 px.",
+   "nuestro": "Con el celular acostado (pantalla baja: el escenario queda a menos de 0,72 de su tamaño; clase «acostado»), todos los textos se ven a 16 px o más: consigna, subtítulo, etiquetas de los botones, el signo de AYUDA y los rótulos y tarjetas de cada pantalla. Para que entren, se reacomodan sin cambiar qué hay ni en qué orden se juega. No cambian textos, voces, mecánica ni las vistas de escritorio y celular parado. En el panel de las pistas, la memoria y las tarjetas se separan un poco más las filas.",
+   "donde": "main local (pendientes chicos, 20/12/2026)",
+   "motivo": "Regla del kit: nada menor a 16 px. Aprobado por Isaac el 20/12/2026 (pendientes chicos de animación y estética).",
+   "como_volver": "Quitar los bloques «html.acostado» del final de la hoja de estilos del módulo (y, en 1.º M3, las reglas de .c-kapi y .c-oir de la barra de arriba). No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a17",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Franja de subtítulos con saltos de línea fijos, botonera, barra de avance, marco, fundido entre pantallas y portada como estaban al 20/12/2026.",
+   "nuestro": "El cambio de pantalla funde por un tono cálido del cielo, debajo de los botones y de la franja. El «?» de AYUDA mide 16 px o más con el celular parado. En computadora de 16:9 el juego llena el alto de la ventana (el cielo sigue hacia arriba, como ya pasaba en tablet). No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo motor común: hallazgos H001 a H018 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "Quitar de modulos/manana.css el bloque «Loop de diseño, vuelta 1»; en js/motor-juego-vertical.js, volver tabletAcostada() a «w/h<1.6». No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a18",
+   "pantalla": "P1-03, P2-02, P2-03, P3-02, P4-02, P4-04, P5-02, P5-03, P5-04, fin y botones en todas",
+   "categoria": "a",
+   "docente": "Ubicación de personajes, tarjetas, consigna y botones, suelo liso de la vista desde arriba, silueta blanca de la palmera y carteles como estaban al 20/12/2026.",
+   "nuestro": "Con la computadora y el celular acostado, REINICIAR va encima de AYUDA y ya no tapa a Kapi. Las tarjetas de la memoria, de las huellas, de las preguntas y de los tres amigos se acomodan debajo de la consigna. La vista desde arriba tiene el suelo con la textura de estero del kit, la laguna sin recorte, los elementos fuera de los botones y Tatarendy volando a la vista. La silueta de la palmera es un hueco con contorno punteado y sombra. En P4-04 la palmera del mapa queda a la izquierda de CONTINUAR. Los carteles de actividad llevan letras crema y «¡Gracias a todos!» va en verde petróleo. Kapi mueve la boca en el cierre. ADELANTAR y el parlante de la consigna miden 44 px o más con el celular acostado. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo 1g-m02: hallazgos H007 y H029 a H045 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "Quitar de modulos/1G-M02-una-pista-una-aventura.html el bloque de estilos «Loop de diseño, vuelta 1 (21/12) · grupo 1g-m02» y los cambios marcados «loop de diseño, vuelta 1» en el código de las pantallas (están en el historial de git). No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a19",
+   "pantalla": "P1-03, P3-02 y la palmera armada (P4-04)",
+   "categoria": "a",
+   "docente": "La vista desde arriba tenía un suelo verde con manchas hecho con código, y las tres piezas del lugar (isla, orilla, camalote) y la isla de la palmera eran dibujos planos hechos con código.",
+   "nuestro": "La vista desde arriba (P1-03) tiene el estero pintado con el trazo del kit (canales, lagunas, embalsado, pajonal, barro y piedras), con la caja, el tronco, el tatú y el morral en los mismos lugares y con los mismos escondites (barro, laguna, matas, pastizal). En P3-02, las tres piezas del lugar y la isla donde se arma la palmera están pintadas con el trazo del kit; muestran lo mismo (isla con pastizales, orilla con juncos, camalote flotando). La apertura sigue con luz de mañana, como dice el relato («Una mañana, Kapi sale a pasear…»): la propuesta P01 de pasarla a atardecer se probó y se volvió atrás el mismo 21/12/2026 porque Isaac decidió que manda el texto de los docentes; sus capas pintadas sólo se exportaron más livianas. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, propuestas aprobadas, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1: propuestas P02 y P03 de loop-diseno-2026-12-20/vuelta-1/propuestas.json, aprobadas por Isaac el 21/12/2026. Las láminas nuevas se pintaron con Higgsfield (Nano Banana 3) dentro de la estética aprobada. P01 (apertura al atardecer) quedó sin efecto por decisión de Isaac del mismo día.",
+   "como_volver": "Volver vistaAerea(), PAL y siluetaPalmera() de modulos/1G-M02-una-pista-una-aventura.html al commit f1104ac. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a20",
+   "pantalla": "todas, celular acostado",
+   "categoria": "a",
+   "titulo": "Peso y pendientes comunes del loop de diseño (vuelta 1)",
+   "docente": "La barra de botones de los docentes, con el tamaño que da el escenario achicado.",
+   "nuestro": "Con el celular acostado, PAUSAR, SONIDO, VOZ, AYUDA y REINICIAR miden 46 px reales (antes 39); sus nombres y lugares no cambian. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo peso y pendientes comunes: pendiente común de la botonera (hallazgo H028 de peso, sin cambios en el juego) de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido y peso, dentro de la estética aprobada.",
+   "como_volver": "En modulos/1G-M02-una-pista-una-aventura.html, quitar la regla «html.acostado .b:is(.c-pausa,…){--boton:…}».",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  }
+ ],
+ "vueltos_a_docentes": [
+  {
+   "id": "1G-M02-c1",
+   "pantalla": "fin",
+   "categoria": "c",
+   "docente": "Cartel final: «¡Actividad completada!» y debajo «Kapi recuperó una parte de su mapa. ¡La aventura continúa!».",
+   "donde": "main y rama de estética",
+   "motivo": "Segunda auditoría, tanda medios (item 237, commit 48e5526 del 19/12): se igualó el final al de los otros juegos («¡Módulo completado!» con VOLVER AL MAPA).",
+   "como_volver": "En modulos/1G-M02-una-pista-una-aventura.html, PANTALLAS.fin: volver a `<h2>¡Actividad completada!</h2><p>Kapi recuperó una parte de su mapa. ¡La aventura continúa!</p>`. Es texto en pantalla, sin voz.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "Cartel final: «¡Módulo completado!» y debajo «Kapi recuperó una parte de su mapa.» (se perdió «¡La aventura continúa!» del cartel; Kapi lo sigue diciendo en P5-04).",
+   "nuestro": "El cartel final vuelve a decir «¡Actividad completada!» y «Kapi recuperó una parte de su mapa. ¡La aventura continúa!».",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "El cartel final vuelve a decir «¡Actividad completada!» y «Kapi recuperó una parte de su mapa. ¡La aventura continúa!»."
+   }
+  },
+  {
+   "id": "1G-M02-c2",
+   "pantalla": "todas las pantallas de juego (barra)",
+   "categoria": "c",
+   "docente": "Los docentes traen su propio ADELANTAR, visible en todas las pantallas P: al tocarlo corta la frase que está sonando (sea relato o consigna) y sigue con la que viene.",
+   "donde": "sólo main local",
+   "motivo": "Item 242, tanda 2 (commit 66a9441): un solo ADELANTAR para los seis juegos, con la regla de Isaac «voces siempre enteras» (ninguna consigna cortada).",
+   "como_volver": "En modulos/1G-M02-una-pista-una-aventura.html: restaurar el botón #pieAdelantar y su onclick (Voz.detener()) como están en la rama de estética, y quitar las llamadas Adelantar.*. Choca con la regla «voces siempre enteras». Comprobado con la voz real (silenciada) en P2-01 y P2-02: docentes y rama de estética cortan la consigna «Tocá dos tarjetas para darlas vuelta…» al tocar ADELANTAR; en main el botón no está mientras suena esa consigna, y en un relato saltea el diálogo entero.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "En main se reemplazó por el ADELANTAR común: sólo aparece mientras suena un relato, saltea todo el relato hasta la próxima consigna y nunca corta una consigna. En la rama de estética sigue el de los docentes, con otro dibujo.",
+   "nuestro": "Vuelve el ADELANTAR de los docentes (#pieAdelantar): está en todas las pantallas P, corta la frase que suena (relato o consigna) y sigue con la que viene. El ADELANTAR común (js/adelantar.js) queda en los otros cinco juegos. Es un corte que el chico pide con un botón, como VOZ. Prueba: herramientas/probar_adelantar.js 1g-m02.",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "Vuelve el ADELANTAR de los docentes (#pieAdelantar): está en todas las pantallas P, corta la frase que suena (relato o consigna) y sigue con la que viene. El ADELANTAR común (js/adelantar.js) queda en los otros cinco juegos. Es un corte que el chico pide con un botón, como VOZ. Prueba: herramientas/probar_adelantar.js 1g-m02."
+   }
+  },
+  {
+   "id": "1G-M02-c3",
+   "pantalla": "todas (barra, juego abierto suelto)",
+   "categoria": "c",
+   "docente": "Botón PARA CASA en la barra (sólo fuera del sitio): abre la ficha «Para casa: Una pista, una aventura» con la consigna para la familia.",
+   "donde": "main y rama de estética",
+   "motivo": "Rediseño de la barra del 9/12 (piel_semilla_1g02.py decía «MAPA, REINICIAR ACTIVIDAD y PARA CASA pasan al menú de pausa»); PARA CASA nunca llegó al menú de pausa.",
+   "como_volver": "En modulos/1G-M02-una-pista-una-aventura.html: sumar PARA CASA al menú de pausa (cuando no está EN_MARCO) con onclick=paraCasa, o volver a mostrar #btnCasa en la barra. No toca textos ni voces.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": true,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "El botón quedó dentro de un encabezado oculto: no se ve ni abierto suelto. La función paraCasa() y su texto siguen en el archivo, sin forma de llegar. Dentro del sitio no cambia nada: los docentes también lo esconden ahí.",
+   "nuestro": "PARA CASA vuelve a la barra, al lado de VOZ, sólo con el juego abierto fuera del sitio (dentro del sitio se esconde, igual que en los docentes). Abre la misma ficha.",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "PARA CASA vuelve a la barra, al lado de VOZ, sólo con el juego abierto fuera del sitio (dentro del sitio se esconde, igual que en los docentes). Abre la misma ficha."
+   }
+  },
+  {
+   "id": "1G-M02-c4",
+   "pantalla": "todas las pantallas de juego (barra)",
+   "categoria": "c",
+   "docente": "Botón REINICIAR ACTIVIDAD en la barra: vuelve a la primera pantalla de la actividad en curso.",
+   "donde": "main y rama de estética",
+   "motivo": "Rediseño de la barra del 9/12 (barra con cuatro botones iguales en todos los juegos).",
+   "como_volver": "En modulos/1G-M02-una-pista-una-aventura.html: volver a mostrar #btnReiniciar en la barra (hoy queda oculto).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "No está en la barra: la misma acción está en el menú de PAUSAR como «Empezar de nuevo». Dentro del sitio, en la pantalla final, REINICIAR lleva a P1-01 en vez de a la portada.",
+   "nuestro": "REINICIAR ACTIVIDAD vuelve a la barra, al lado de AYUDA, en las pantallas de actividad, y lleva a la primera pantalla de la actividad en curso. REINICIAR del final lleva a la portada también dentro del sitio. «Empezar de nuevo» sigue además en el menú de PAUSAR.",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "REINICIAR ACTIVIDAD vuelve a la barra, al lado de AYUDA, en las pantallas de actividad, y lleva a la primera pantalla de la actividad en curso. REINICIAR del final lleva a la portada también dentro del sitio. «Empezar de nuevo» sigue además en el menú de PAUSAR."
+   }
+  },
+  {
+   "id": "1G-M02-c5",
+   "pantalla": "portada (dentro del sitio)",
+   "categoria": "c",
+   "docente": "Abierto desde el mapa del sitio, el juego muestra su portada («Primer grado · Lengua · Módulo 2 · Actividad 1», «El morral perdido», «Kapi perdió su morral… ¡y adentro está el mapa! Ayudalo a encontrarlo.») y dice «El morral perdido. Tocá COMENZAR para empezar.».",
+   "donde": "main y rama de estética",
+   "motivo": "Regla del sitio (fase A, G-4): el toque en el mapa ya es «empezar». Los docentes la tienen aplicada en 1.º M1 pero no en M2 ni M3.",
+   "como_volver": "En modulos/1G-M02-una-pista-una-aventura.html, en el arranque: no saltear la portada cuando EN_MARCO.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "Abierto desde el mapa, arranca directo en P1-01: la portada y su frase no se ven ni se oyen. Abierto suelto, la portada es la misma.",
+   "nuestro": "Dentro del sitio el juego vuelve a mostrar su portada. Si hay una partida guardada, la portada ofrece CONTINUAR y REINICIAR (diferencia aceptada 1G-M02-b6).",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "Dentro del sitio el juego vuelve a mostrar su portada. Si hay una partida guardada, la portada ofrece CONTINUAR y REINICIAR (diferencia aceptada 1G-M02-b6)."
+   }
+  }
+ ]
+}

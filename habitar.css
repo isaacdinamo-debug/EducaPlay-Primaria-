@@ -242,3 +242,6 @@
   .hab-jugar,.hab-globo,.hab-res{animation:none}
   .hab-tab,.hab-tab-pj,.esc-b,.hj-esc-b,.hj-cara,.hj-truco{transition:none}
 }
+
+/* Item 244 (pasada de estética): nada menor a 16 px */
+.hab-grupo,.hab-tab small,.hab-sc summary small{font-size:1.02rem}

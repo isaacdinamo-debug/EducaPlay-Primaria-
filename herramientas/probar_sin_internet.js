@@ -41,7 +41,7 @@ const ok = (c, t) => { console.log((c ? 'ok   ' : 'FALLA') + ' ' + t); if (!c) f
   const cache = await page.evaluate(async () => { const ks = await caches.keys(); const o = {}; for (const k of ks) { const ls = await (await caches.open(k)).keys(); o[k] = { n: ls.length, videosExtra: k.endsWith('-extra') ? ls.filter(q => /\.(webm|mp4)$/.test(q.url)).length : undefined }; } return o; });
   const extra = Object.entries(cache).find(([k]) => k.endsWith('-extra')), nucleo = Object.entries(cache).find(([k]) => k.endsWith('-nucleo'));
   ok(extra && extra[1].n <= 40 && !extra[1].videosExtra, `caché «extra» con ${extra ? extra[1].n : '?'} entradas (tope 40), sin videos; «núcleo» con ${nucleo ? nucleo[1].n : '?'}`);
-  const voz = JSON.parse(fs.readFileSync(path.join(__dirname, '../modulos/recursos-1g-m01/precarga.json'))).rutas.find(r => /voces\/.*\.mp3$/.test(r));
+  const voz = JSON.parse(fs.readFileSync(path.join(__dirname, '../modulos/recursos-1g-m01/precarga.json'))).rutas.find(r => /voces[^/]*\/.*\.mp3$/.test(r));
   const rango = await page.evaluate(async u => { const r = await fetch(u, { headers: { Range: 'bytes=0-1' } }); return { s: r.status, n: (await r.arrayBuffer()).byteLength, cr: r.headers.get('content-range') }; }, BASE + voz);
   ok(rango.s === 206 && rango.n === 2, `Range bytes=0-1 a una voz guardada → ${rango.s} (${rango.n} bytes, ${rango.cr})`);
 

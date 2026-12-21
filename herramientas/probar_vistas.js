@@ -7,7 +7,9 @@ const el=()=>({classList:{add(){},remove(){},toggle(){},contains(){return false}
 global.window={matchMedia:q=>({matches:q.includes('min-width: 900px')}),addEventListener(){},scrollTo(){}};
 global.document={querySelector:()=>el(),querySelectorAll:()=>[],addEventListener(){},createElement:el,body:el(),title:''};
 global.location={hash:'',replace(h){location.redirigido=h;}};global.localStorage={getItem:()=>null,setItem(){}};global.requestAnimationFrame=()=>{};
-let src=['arte','datos','habitar-datos','modulo-1g-m01','modulo-1g-m02','modulo-2g-m01','modulo-2g-m02','modulos-abiertos','mddi','mddi-fichas/1g-01','mddi-fichas/1g-02','mddi-fichas/2g-01','mddi-fichas/2g-02','voz-comun','sonido','vistas','habjuegos','guia_docentes_1g01','app'].filter(f=>fs.existsSync(path.join(raiz,'js',f+'.js'))).map(f=>fs.readFileSync(path.join(raiz,'js',f+'.js'),'utf8')).join('\n').replace(/'use strict';/g,'');
+// 16/12 (item 203): los js de módulos (js/modulo-*.js) y las fichas de los módulos abiertos (js/modulos-abiertos.js) se toman solos
+const ABIERTOS_JS=(fs.readFileSync(path.join(raiz,'js','modulos-abiertos.js'),'utf8').match(/MODULOS_ABIERTOS = \[([^\]]*)\]/)||['',''])[1].match(/\dg-\d\d/g)||[];
+let src=['arte','datos','habitar-datos',...fs.readdirSync(path.join(raiz,'js')).filter(f=>/^modulo-\dg-m\d\d\.js$/.test(f)).sort().map(f=>f.slice(0,-3)),'modulos-abiertos','mddi',...ABIERTOS_JS.map(id=>'mddi-fichas/'+id),'voz-comun','sonido','vistas','habjuegos','guia_docentes_1g01','app'].filter(f=>fs.existsSync(path.join(raiz,'js',f+'.js'))).map(f=>fs.readFileSync(path.join(raiz,'js',f+'.js'),'utf8')).join('\n').replace(/'use strict';/g,'');
 src+=`
 state.me='garza';
 const vistas={intro:()=>vIntro(),inicio:()=>vInicio(),equipo:()=>vEquipo(),elegir:()=>vElegir(),explorar:()=>vExplorar(),w1:()=>vWorld(1),w2:()=>vWorld(2),w3:()=>vWorld(3),
@@ -78,14 +80,14 @@ for(const m of modulosAbiertos()){ const h=vGuiaMddi(m.id,{}); const n=(h.match(
   const vis=vVisor('1g-01','3',{g:'1'});
   if(!vis.includes('src="modulos/1G-M01-tesoros-en-el-ibera.html?p=P3-01"')) falla('el visor no abre la actividad 3 del juego');
   if(!vVisor('1g-01','',{}).includes('src="modulos/1G-M01-tesoros-en-el-ibera.html"')) falla('el visor no abre el módulo completo');
-  if(vVisor('1g-03','1',{})!==null) falla('el visor abre módulos sin juego de los docentes');
+  { const sinJuego=MDDI_MODULES.find(m=>!docentesDe(m.id)); if(sinJuego && vVisor(sinJuego.id,'1',{})!==null) falla('el visor abre módulos sin juego de los docentes'); }
   // 9/12: los módulos nuevos de los docentes (1G-M02, 2G-M01, 2G-M02) tienen guía, visor y Estar cerca propios
-  for(const [mid,html,g] of [['1g-02','modulos/1G-M02-una-pista-una-aventura.html','1'],['2g-01','modulos/2G-M01-cuidado-con-el-tronco-que-respira.html','2'],['2g-02','modulos/2G-M02-mision-en-las-alturas.html','2']].filter(([mid])=>moduloAbierto(mid))){
+  for(const [mid,html,g] of modulosAbiertos().filter(m=>m.id!=='1g-01').map(m=>[m.id,(docentesDe(m.id)||{}).html,String(m.grade)])){
     const dm=docentesDe(mid); if(!dm){ falla('falta el módulo de los docentes '+mid); continue; }
-    if(!(vVisor(mid,'2',{g})||'').includes('src="'+html+'?p=P2-01"')) falla('el visor de '+mid+' no abre la actividad 2');
+    if(!(vVisor(mid,'2',{g})||'').includes('src="'+html+'?p='+dm.stations[1].p+'"')) falla('el visor de '+mid+' no abre la actividad 2');
     if(!vGuiaMddi(mid,{g}).includes(dm.title)) falla('la guía de '+mid+' no es la de los docentes');
     if(!vMddiFamily(mid).includes(dm.card.consigna)) falla('Estar cerca '+mid+' no es la de los docentes');
-    if(!vModuloHTML(+g,dm,1).includes(html+'?p=P1-01&marco=descubrir"')) falla('Descubrir no abre el juego '+mid);
+    if(!vModuloHTML(+g,dm,1).includes(html+'?p='+dm.stations[0].p+'&marco=descubrir"')) falla('Descubrir no abre el juego '+mid);
     if(dm.imprimibles && !fs.existsSync(path.join(raiz,dm.imprimibles.pdf))) falla('falta el PDF de '+mid); }
   state.volverA=null;
   const jd=vModuloHTML(1,d,5);
@@ -123,7 +125,7 @@ for(const m of modulosAbiertos()){ const h=vGuiaMddi(m.id,{}); const n=(h.match(
   if(!openPop.toString().includes('frase del desafío') || openPop.toString().includes("location.hash=m.href")) falla('tocar el módulo 1 no muestra la frase del desafío');
   if(!['Tesoros en el Iberá','Una pista, una aventura','La laguna','La comunidad','Los senderos'].every(z=>mapa.includes('>'+z+'<'))) falla('el mapa no usa los lugares de los docentes');
   state.done={'mddi-1g-01':true};
-  if(nodeStatus(w1,w1.nodes[0])!=='hecho' || nodeStatus(w1,w1.nodes[2])!=='pronto') falla('el mapa no refleja el avance de las aventuras');
+  if(nodeStatus(w1,w1.nodes[0])!=='hecho' || w1.nodes.some(n=>!abiertoN(n) && nodeStatus(w1,n)!=='pronto')) falla('el mapa no refleja el avance de las aventuras');
   state.done={};
   if(!ZONAS.descubrir.reglas.some(([,v])=>v.toString().includes('{html:vWorld(g)'))) falla('#/descubrir/1 no muestra el mapa');   // C-09: router en tabla
 }
@@ -135,10 +137,10 @@ if(/Ideas de los módulos MDDI|acompanar\\/tarjeta/.test(cerca) || (cerca.match(
 // cambios 2/12 (12): Guías docentes y Aprendizajes en acción, sólo el módulo 1
 { const g=vGuias({}), v=vVerbos('proyectar')+vVerbos('proyectar',null,{ver:'modulo'});
   if((g.match(/mddi-guia-card/g)||[]).length!==MODULOS_ABIERTOS.length || !modulosAbiertos().every(m=>g.includes(docentesDe(m.id)?docentesDe(m.id).title:m.title)) || !/En proceso/.test(g) || !g.includes('Probar el módulo')) falla('Guías docentes no quedó con los módulos abiertos');
-  { const cerrados=['1g-02','2g-01','2g-02'].filter(id=>!moduloAbierto(id)).map(id=>mddiModule(id).title); if(cerrados.some(t=>(g+v+vEstarCerca()).includes(t))) falla('Proyectar o Estar cerca muestran un módulo cerrado'); }
-  if(/1G-M03|2G-L03|2G-M03|2G-M04|En el camalotal/.test(g+v)) falla('Proyectar todavía muestra módulos en proceso');
+  { const cerrados=MDDI_MODULES.filter(m=>!moduloAbierto(m.id)).map(m=>m.title); if(cerrados.some(t=>(g+v+vEstarCerca()).includes(t))) falla('Proyectar o Estar cerca muestran un módulo cerrado'); }
+  if(new RegExp(['2G-L03',...MDDI_MODULES.filter(m=>!moduloAbierto(m.id)).map(m=>m.code)].join('|')).test(g+v) || MDDI_MODULES.some(m=>!moduloAbierto(m.id) && (g+v).includes(m.title))) falla('Proyectar todavía muestra módulos en proceso');
   const appFijo=el(), qs0=document.querySelector; document.querySelector=s=>s==='#app'?appFijo:qs0(s);
-  for(const h of ['#/descubrir/1/mddi/1g-03','#/descubrir/3','#/proyectar/guias/2g-03','#/acompanar/mddi/1g-03','#/proyectar/actividad/1g-04/2',...['1g-02','2g-01','2g-02'].filter(id=>!moduloAbierto(id)).flatMap(id=>['#/descubrir/'+id[0]+'/mddi/'+id,'#/proyectar/guias/'+id,'#/proyectar/actividad/'+id+'/1','#/acompanar/mddi/'+id])]){ appFijo.innerHTML=''; location.hash=h; route(); if(!/En proceso/.test(appFijo.innerHTML||'')) falla('la ruta '+h+' no muestra «En proceso»'); }
+  for(const h of ['#/descubrir/3',...MDDI_MODULES.map(m=>m.id).filter(id=>!moduloAbierto(id)).flatMap(id=>['#/descubrir/'+id[0]+'/mddi/'+id,'#/proyectar/guias/'+id,'#/proyectar/actividad/'+id+'/1','#/acompanar/mddi/'+id])]){ appFijo.innerHTML=''; location.hash=h; route(); if(!/En proceso/.test(appFijo.innerHTML||'')) falla('la ruta '+h+' no muestra «En proceso»'); }
   document.querySelector=qs0; }
 const bus=vSearch({q:'conteo',g:'1',a:'mat'});
 if(!bus.includes('href="#/proyectar/guias?g=1&a=mat"')) falla('la búsqueda no vuelve a Guías docentes con sus filtros');
@@ -160,7 +162,7 @@ if(/<video/.test(introMovil)){__r.mal++;console.log('ERROR, la bienvenida móvil
 __r.html+=introMovil;
 function sonidoInicio(){ return orientarVoz.toString(); }
 // lo que dibujan las actividades y las ventanas
-__r.html+=FRUIT+['pichon','pasajero','lancha'].map(objeto).join('')+Object.values(MODS).map(m=>hallazgo(m.reward.icon)+glifo(m.icon)).join('')+COMPANEROS.map(c=>companero(c[0])).join('')
+__r.html+=FRUIT+['pichon','pasajero','lancha'].map(objeto).join('')+Object.values(MODS).filter(m=>!m.enProceso).map(m=>hallazgo(m.reward.icon)+glifo(m.icon)).join('')+COMPANEROS.map(c=>companero(c[0])).join('')
  +Object.values(MODS).flatMap(m=>m.stations).flatMap(st=>[...(st.items||[]).map(i=>dib(i.em)),...(st.bins||[]).map(b=>dib(b.em)),...(st.pairs||[]).map(p=>dib(p.a)),st.media?dib(st.media):'']).join('')
  +['reposo','saluda','senala','celebra','piensa','anima'].map(p=>kapiPose(p)).join('')
  +['volver','mapa','casa','voz','seguir','jugar','cerrar'].map(b=>boton(b)).join('')

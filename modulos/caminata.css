@@ -1,0 +1,23 @@
+/* La misma tira 2b para todas las caminatas con morral. Se parte del
+   cuadro 4 (un tercio de ciclo) y se completa un número entero de ciclos. */
+/* 2-12 · Kapi quieto nuevo (mismo trazo que la caminata): respira siempre y parpadea cada 4,6 s */
+.ksp.kquieta{background-image:var(--sp-kquieta);--n:3;transform-origin:50% 100%;animation:kparpadeo 4.6s steps(1,end) infinite,krespira 3.4s ease-in-out infinite}
+@keyframes kparpadeo{0%,88%{background-position:0 0}89.5%{background-position:50% 0}91%{background-position:100% 0}93.5%{background-position:50% 0}95%,100%{background-position:0 0}}
+@keyframes krespira{50%{scale:1.008 1.017}}
+.ksp.kcamina{
+  background-image:var(--sp-kcamina);--n:12;opacity:0;animation:none;
+  background-position:36.363636% 0;transition:none
+}
+.pj.camina[data-tipo=kapi]:not([data-barro]){
+  transition-timing-function:var(--avance-kapi,linear)!important
+}
+.pj.camina[data-tipo=kapi]:not([data-barro])>.in,
+.pj.camina[data-tipo=kapi]:not([data-barro])>.in>.kbox{animation:none!important}
+.pj.camina[data-tipo=kapi]:not([data-barro]) .kbox>*{transition:none}
+.pj.camina .ksp.kcamina{
+  animation:sprite var(--ciclo-kapi,1s) steps(12,jump-none) infinite;
+  animation-delay:calc(var(--ciclo-kapi,1s) / -3)
+}
+@media(prefers-reduced-motion:reduce){
+  .pj.camina .ksp.kcamina,.ksp.kquieta{animation:none}
+}

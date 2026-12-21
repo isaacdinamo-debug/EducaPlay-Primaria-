@@ -2,7 +2,7 @@
    Educaplay Primaria · sistema visual
    ======================================================================
    Un sistema, tres registros. La base es la de Kapi (kapi-app/src/index.css):
-   papel crema, tinta castaña, verde oliva para la acción, azul del estero
+   papel crema, tinta de monte, lapacho para la acción, azul del estero
    para lo elegido, canto opaco en lugar de sombra.
 
    · Descubrir (chicos) usa esa base tal cual.
@@ -12,26 +12,17 @@
    Sólo modo claro: la marca y las ilustraciones de Kapi están pensadas
    sobre crema.                                                          */
 
-/* 2/12: Isaac elige Playpen Sans (dirección D, «Cuaderno de Tatarendy»): letra de mano escolar para títulos y botones;
-   Nunito sigue para el texto. Subconjunto del español (herramientas/tipografia/armar_fuentes.py), SIL OFL.
-   E-06: sin Baloo 2 (nunca se pedía) y con unicode-range del subconjunto latino. */
-@font-face{font-family:"Playpen Sans";font-weight:400 600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/playpen-sans-500.woff2) format("woff2")}
-@font-face{font-family:"Playpen Sans";font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/playpen-sans-700.woff2) format("woff2")}
 /* D-11: Andika Edu para las cantidades (la grafía escolar acordada: 4 abierto, 7 barrado, 9 de asta recta). Son los
    mismos archivos del juego (ya están en su precarga): no se copian. */
 @font-face{font-family:"Andika Edu";font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(modulos/recursos-1g-m01/fuentes/andika-edu-400.woff2) format("woff2")}
 @font-face{font-family:"Andika Edu";font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(modulos/recursos-1g-m01/fuentes/andika-edu-700.woff2) format("woff2")}
-@font-face{font-family:"Nunito";font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/nunito-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito";font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/nunito-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito";font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/nunito-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito";font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;src:url(fuentes/nunito-latin-800-normal.woff2) format("woff2")}
 
 #app[data-zone="proyectar"]{--zona:var(--estero-oscuro);--zona-canto:var(--estero-canto);--zona-suave:var(--estero-suave)}
 #app[data-zone="acompanar"]{--zona:var(--barro);--zona-canto:var(--barro-canto);--zona-suave:var(--barro-suave)}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--alto-barra) + 12px)}
-body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fuente-texto);font-size:17px;font-weight:600;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fuente-texto);font-size:17px;font-weight:600;line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:manipulation}   /* 19/12 (item 237): dos toques seguidos no agrandan la página (como en los juegos) */
 #app{min-height:100dvh;display:flex;flex-direction:column}
 #app[data-zone="descubrir"]{font-size:19px}
 h1,h2,h3,h4{margin:0;line-height:1.15;font-family:var(--fuente-titulo);font-weight:800;text-wrap:balance;overflow-wrap:break-word}
@@ -61,7 +52,7 @@ main:focus,h1[tabindex="-1"]:focus{outline:none}   /* F-05: el foco va al títul
 .marca{display:inline-flex;align-items:center;gap:10px;line-height:1}
 .marca-logo{display:inline-block}
 .marca-img{height:26px;width:auto;display:block}
-.marca-s{font-family:var(--fuente-titulo);font-weight:800;font-size:.95rem;color:var(--tinta);background:var(--lapacho);border:2px solid var(--trazo);border-radius:999px;padding:.2em .7em .15em}
+.marca-s{font-family:var(--fuente-titulo);font-weight:800;font-size:1rem;color:var(--tinta);background:var(--lapacho);border:2px solid var(--trazo);border-radius:999px;padding:.2em .7em .15em}
 .marca.grande{flex-direction:column;gap:10px}
 .marca.grande .marca-img{height:clamp(46px,7vw,86px)}
 .marca.grande .marca-s{font-size:clamp(1.2rem,3vw,1.8rem);transform:rotate(-2deg)}
@@ -95,7 +86,7 @@ main:focus,h1[tabindex="-1"]:focus{outline:none}   /* F-05: el foco va al títul
 .fruit .obj{width:100%;height:100%}
 .fam h2{display:flex;align-items:center;gap:10px}
 .fam-ico{width:52px;height:52px;border-radius:50%}
-.comp small{font-family:var(--fuente-texto);font-weight:700;font-size:.95rem;color:var(--tinta-suave)}
+.comp small{font-family:var(--fuente-texto);font-weight:700;font-size:1rem;color:var(--tinta-suave)}
 
 /* ---------- botones ----------
    La profundidad es el canto: opaco, sin desenfoque, y se hunde al tocar. */
@@ -140,7 +131,7 @@ main:focus,h1[tabindex="-1"]:focus{outline:none}   /* F-05: el foco va al títul
 .intro{position:relative;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#fbf3df url(arte/esteros.webp) center bottom/cover no-repeat}
 .intro-arte{position:absolute;left:0;right:0;bottom:0;height:40%}
 .intro-inst{position:relative;display:flex;flex-wrap:wrap;gap:8px 20px;padding:16px 22px}
-.pie-logo{font-size:.875rem;font-weight:800;color:var(--tinta-suave);text-transform:uppercase;letter-spacing:.05em;border-left:3px solid var(--marco);padding-left:10px}
+.pie-logo{font-size:1rem;font-weight:800;color:var(--tinta-suave);text-transform:uppercase;letter-spacing:.05em;border-left:3px solid var(--marco);padding-left:10px}
 @keyframes llamar{0%,60%,100%{transform:none}30%{transform:scale(1.07)}}
 .intro-kapi{position:absolute;left:clamp(8px,7vw,130px);bottom:clamp(4px,2vh,26px);width:clamp(130px,17vw,250px);animation:llegar var(--t-festejo) var(--empuje) .3s both}
 @keyframes llegar{from{transform:translateY(30%);opacity:0}}
@@ -157,17 +148,19 @@ main:focus,h1[tabindex="-1"]:focus{outline:none}   /* F-05: el foco va al títul
 .door{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:22px;border-radius:var(--radio-mesa);border:3px solid var(--marco);background:var(--blanco);text-decoration:none;box-shadow:0 var(--canto-alto) 0 var(--marco);overflow:hidden}
 .door-w,.door-t,.door-d{max-width:100%;overflow-wrap:anywhere}
 .door:active{transform:translateY(var(--canto-alto));box-shadow:none}
-.door-w{display:inline-flex;align-items:center;gap:.4em;font-weight:800;font-size:.95rem;color:var(--tinta-suave)}
+.door-w{display:inline-flex;align-items:center;gap:.4em;font-weight:800;font-size:1rem;color:var(--tinta-suave)}
 .door-t{font-size:2rem}
 .door-d{max-width:34ch}
 .door-go{margin-top:auto}
 .door.descubrir{grid-row:1/3;background:#fbf2e4;min-height:420px;padding:28px}
 .door.descubrir .door-t{font-size:clamp(2.6rem,6vw,3.8rem)}
 .door.descubrir .door-d{font-size:1.2rem;margin-bottom:8px;max-width:36ch}
-.descubrir-grupo{position:relative;display:block;align-self:stretch;aspect-ratio:1122/660;overflow:hidden;margin:auto -14px;flex-shrink:0;
-  -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
-.descubrir-grupo picture{display:contents}
-.descubrir-grupo img{display:block;width:100%;height:auto;transform:translateY(-31%)}
+.descubrir-grupo{position:relative;display:flex;align-items:flex-end;justify-content:center;align-self:stretch;aspect-ratio:2;overflow:hidden;flex-shrink:0;
+  background:var(--respaldo-palmar);border-radius:20px}
+.descubrir-grupo img{position:relative;bottom:6%;width:10%;height:44%;object-fit:contain;object-position:center bottom}
+.descubrir-grupo .grupo-kapi{width:16%;height:52%}
+.descubrir-grupo .grupo-guacamayo{width:17%;height:43%;transform:scaleX(-1)}
+.descubrir-grupo .grupo-yabiru{width:13%;height:54%}
 .door.descubrir .door-go{align-self:flex-start;margin-top:0}
 @media(max-width:560px){.door.descubrir{padding:22px}.door.descubrir .door-d{font-size:1.05rem}.descubrir-grupo{margin:4px -12px 14px}}
 .door-art{position:absolute;right:2%;bottom:0;width:min(54%,380px);aspect-ratio:3/4;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(ellipse closest-side,#000 74%,transparent 100%)}
@@ -294,6 +287,7 @@ h1.kb-title{font-size:1.5rem;line-height:normal;text-wrap:nowrap}
 .pop-guia{float:right;margin:0 54px 6px 10px}
 .pop-guia .comp-vivo{height:138px;animation:asoma var(--t-festejo) var(--empuje) .1s backwards}
 .pop h3{font-size:1.6rem;margin-right:66px}
+.pop .pop-lugar{font-size:1rem;font-weight:700;margin:0 66px -4px 0;justify-self:start}   /* 20/12: el nombre del lugar del mapa, cuando no es el del módulo */
 .pop p{font-size:1.1rem}
 .pop-btns{display:flex;gap:14px;align-items:center;margin-top:6px}
 .pop-btns .btn-big{flex:1}
@@ -343,7 +337,7 @@ h1.kb-title{font-size:1.5rem;line-height:normal;text-wrap:nowrap}
 .znav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px 20px;background:var(--papel);border-bottom:3px solid var(--marco);box-shadow:inset 0 6px 0 var(--zona)}
 .znav{padding-top:16px}
 .znav-marca{text-decoration:none}
-.znav-zona{font-weight:800;font-size:.88rem;color:var(--zona);text-transform:uppercase;letter-spacing:.05em}
+.znav-zona{font-weight:800;font-size:1rem;color:var(--zona);text-transform:uppercase;letter-spacing:.05em}
 .ztabs{display:flex;gap:4px;margin-left:auto}
 .ztabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--radio);text-decoration:none;font-weight:800;color:var(--tinta-suave)}
 .ztabs a[aria-current="page"]{background:var(--zona);color:var(--papel)}
@@ -675,45 +669,8 @@ a.chip.verbo{transition:transform var(--t-toque) var(--empuje)}
 .intro-c{position:relative;display:grid;justify-items:center;gap:clamp(12px,2.2vh,24px);text-align:center;padding:clamp(4px,2vh,32px) 22px 0;margin-left:clamp(0px,6vw,110px)}
 .intro-marca{display:grid;justify-items:center;margin:0;line-height:0}
 .intro-wm{height:clamp(48px,7vw,96px);width:auto;max-width:86vw;display:block;animation:asoma var(--t-festejo) var(--empuje) .1s backwards}
-.intro-prim{position:relative;display:grid;place-items:center;margin-top:4px}
-.intro-pincel{grid-area:1/1;width:clamp(170px,22vw,300px);height:auto;translate:0 14%;
-  -webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 50%);mask-image:linear-gradient(90deg,#000 50%,transparent 50%);
-  -webkit-mask-size:200% 100%;mask-size:200% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:pintar .7s var(--calma) .45s forwards}
-@keyframes pintar{to{-webkit-mask-position:0 0;mask-position:0 0}}
-.intro-primaria{grid-area:1/1;position:relative;width:clamp(140px,18vw,240px);height:auto;rotate:-3deg;animation:asoma var(--t-festejo) var(--empuje) .75s backwards}
-.intro-tag{font:700 clamp(1.3rem,2.6vw,2rem)/1.35 var(--fuente-titulo);color:var(--tinta);max-width:22ch;background:none;border:0;padding:0;cursor:pointer;text-wrap:balance}
-.ip{position:relative;display:inline-block;white-space:nowrap;font-weight:800;animation:entrar var(--t-entrada) var(--calma) backwards}
-.ip img{position:absolute;left:-4%;bottom:-.24em;width:108%;height:.42em;object-fit:fill;pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 50%);mask-image:linear-gradient(90deg,#000 50%,transparent 50%);
-  -webkit-mask-size:200% 100%;mask-size:200% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:pintar .45s var(--calma) forwards}
-.ip1{color:var(--estero-oscuro);animation-delay:1s}.ip1 img{animation-delay:1.15s}
-.ip2{color:var(--oliva);animation-delay:1.15s}.ip2 img{animation-delay:1.3s}
-.ip3{color:#b9651f;animation-delay:1.3s}.ip3 img{animation-delay:1.45s}
-@media (hover:hover){.intro-tag:hover .ip{transform:translateY(-2px)}}
-.ip-par{white-space:nowrap}
-/* Botón de aventura: una ficha dorada con canto y luz propios. */
-.intro-go{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:16px;
-  padding:10px 24px 10px 12px;min-height:86px;max-width:100%;border-radius:28px;
-  background:linear-gradient(180deg,#ffe68b 0%,#ffd15a 48%,#f6b83e 100%);border:3px solid #68401f;
-  box-shadow:inset 0 3px 0 #fff2bd,inset 0 -3px 0 #eaa134,0 7px 0 #895027,0 12px 0 -2px #68401f,0 17px 24px -10px #52321e66;
-  margin:4px 0 14px;color:#4b2d19;text-decoration:none;
-  font:800 clamp(1.55rem,2.4vw,1.9rem)/1 var(--fuente-titulo);letter-spacing:.015em;
-  animation:asoma var(--t-festejo) var(--empuje) 1.6s backwards;
-  transition:transform 160ms var(--empuje),box-shadow 160ms,filter 160ms}
-.intro-go-ico{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border-radius:20px;
-  background:#fff7da;border:2px solid #895027;box-shadow:0 3px 0 #d28b31,inset 0 2px 0 #fff;
-  transition:transform 180ms var(--empuje)}
-.intro-go-ico svg{width:27px;height:30px;margin-left:4px;fill:#658148;stroke:#41572e;stroke-width:2.5;stroke-linejoin:round}
-.intro-go-arrow{width:22px;height:22px;margin-left:4px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform 180ms var(--empuje)}
-@media (hover:hover){.intro-go:hover{transform:translateY(-3px) rotate(-1deg);filter:brightness(1.04);
-  box-shadow:inset 0 3px 0 #fff2bd,inset 0 -3px 0 #eaa134,0 10px 0 #895027,0 15px 0 -2px #68401f,0 21px 28px -10px #52321e66}}
-@media (hover:hover){.intro-go:hover .intro-go-ico{transform:rotate(-7deg)}}
-@media (hover:hover){.intro-go:hover .intro-go-arrow{transform:translateX(4px)}}
-.intro-go:focus-visible{outline:4px solid #fffaf0;outline-offset:5px}
-.intro-go:active{transform:translateY(7px);box-shadow:inset 0 2px 0 #fff2bd,0 2px 0 #68401f;filter:brightness(.98)}
-@media (prefers-reduced-motion:reduce){.intro-go{animation:none;transition:none}.intro-go-ico,.intro-go-arrow{transition:none}.intro-go:hover{transform:none}}
-@media (max-width:900px){.intro-c{margin-left:0;padding-top:8px}.intro-kapi{width:96px}}
-@media (prefers-reduced-motion:reduce){.intro-pincel,.ip img{animation:none!important;-webkit-mask-position:0 0!important;mask-position:0 0!important}}
+.intro-go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
 
 /* ---------- pantallas chicas ---------- */
 @media (max-width:900px){
@@ -721,7 +678,7 @@ a.chip.verbo{transition:transform var(--t-toque) var(--empuje)}
   .door.descubrir{grid-row:auto;min-height:340px}
   .zhero.con-arte{padding-right:28px;padding-bottom:150px;background-image:var(--arte);background-size:auto 150px;background-position:right bottom;min-height:0}
   .intro-c{margin-left:0}
-  .intro{background-position:6% bottom}
+
   .tours,.twocol,.pgrid{grid-template-columns:1fr}
   .filters{position:static}
   .mc{grid-template-columns:auto 1fr}
@@ -729,7 +686,7 @@ a.chip.verbo{transition:transform var(--t-toque) var(--empuje)}
   .dl,.linkcard{grid-template-columns:1fr}
   .ztabs{margin-left:0;width:100%}
   .ztabs a{flex:1;justify-content:center;padding:0 8px}
-  .kb-btn>span:not(.badge){display:none}
+  .kb-btn>span:not(.badge,.comp-vivo){display:none}
   .kb-btn{padding:0 10px}
   .kb-title{font-size:1.2rem}
   .scene{grid-template-columns:1fr;padding-left:14px;padding-bottom:110px;align-items:center}
@@ -756,7 +713,7 @@ a.chip.verbo{transition:transform var(--t-toque) var(--empuje)}
   .paso-tilde{position:absolute;right:-8px;top:-8px;width:28px;height:28px;border-radius:50%;background:var(--oliva);color:var(--papel);display:grid;place-items:center;font-size:.8rem;border:2px solid var(--papel)}
   .paso-txt{display:grid;font-family:var(--fuente-titulo)}
   .paso-txt b{font-size:1.4rem;line-height:1.1}
-  .paso-txt small{font-family:var(--fuente-texto);font-size:.95rem;color:var(--tinta-suave)}
+  .paso-txt small{font-family:var(--fuente-texto);font-size:1rem;color:var(--tinta-suave)}
   .paso.actual{border-color:var(--lapacho-canto);box-shadow:0 var(--canto-alto) 0 var(--lapacho-canto);background:var(--lapacho-suave)}
   .paso.hecho{border-color:var(--oliva);box-shadow:0 var(--canto-alto) 0 var(--oliva-canto)}
   .paso.pronto{border-style:dashed;box-shadow:none;background:var(--papel-sombra)}
@@ -839,7 +796,7 @@ a.chip.verbo{transition:transform var(--t-toque) var(--empuje)}
  .voz-controles{gap:4px}
  .voz-accion{font-size:1rem;padding:5px 7px}   /* D-07: ≥ 16 px (los usan los chicos en la bienvenida) */
  .intro-inst .voz-controles{position:static;max-width:none;justify-content:center;width:100%}
- .intro-ibera .bienvenida-cabecera{top:18%}
+
  .kbar .voz-controles{justify-content:flex-end}
  /* T-4 · en pantallas angostas los controles de voz bajan a una segunda fila de la barra, que crece, y ya no tapan el texto */
  .kbar:has(.voz-controles){height:auto;min-height:var(--alto-barra)}
@@ -878,8 +835,7 @@ a.chip.verbo{transition:transform var(--t-toque) var(--empuje)}
   .door{min-height:0}
   .door-foto{min-height:clamp(90px,17vh,190px)}
   .door.descubrir .descubrir-grupo{flex:1 1 auto;min-height:0;aspect-ratio:auto}
-  .door.descubrir .descubrir-grupo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:none}
-  .door.descubrir .descubrir-grupo{margin:0 -22px 10px}
+  .door.descubrir .descubrir-grupo{margin:0 -14px 10px}
 }
 @media (min-width:901px) and (max-height:700px){
   .home-cabeza h1{font-size:1.7rem}
@@ -1072,7 +1028,9 @@ button.gcard{width:100%;text-align:left;color:inherit;font:inherit;font-family:v
 }
 
 /* tanda 2 · R19: banner del módulo arriba de la guía docente y del visor */
-.banner-mod{display:block;margin:4px 0 14px}.banner-mod img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:18px}
+.banner-mod{display:block;margin:4px 0 14px;position:relative}
+/* Luz de Sol del palmar sólo en el cielo del banner: los personajes conservan sus colores. */
+.banner-mod::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(#edb7e6,#f6c0d6 9%,#ffd2b4 19%,#ffe2b800 27%);mix-blend-mode:multiply;pointer-events:none}.banner-mod img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:18px}
 @media print{.banner-mod{display:none}}
 
 /* ===== Cambios de los docentes · 2/12/2026 ===== */
@@ -1137,3 +1095,28 @@ button.gcard{width:100%;text-align:left;color:inherit;font:inherit;font-family:v
 .pop.compacta{display:block}
 .pop.compacta>.pop-x{position:static!important;float:right;margin:0 0 6px 10px}
 .pop.compacta h3{margin-right:0}
+
+/* En celulares acostados la entrada y el grupo se ven en la misma fila. */
+@media(min-width:540px) and (max-width:900px) and (orientation:landscape){
+ .door.descubrir{display:grid;grid-template-columns:43% 1fr;gap:2px 14px;min-height:0;padding:12px 16px 18px}
+ .door.descubrir .descubrir-grupo{grid-column:2;grid-row:1/5;aspect-ratio:auto;margin:0}
+ .door.descubrir .door-t{font-size:1.95rem}
+ .door.descubrir .door-d{font-size:1rem;line-height:1.25}
+ #app .door.descubrir .door-go{justify-self:start;min-height:50px;font-size:20px}
+}
+@media(min-width:540px) and (max-width:700px) and (orientation:landscape){
+ .inicio .home{padding:4px 12px}
+ .home-cabeza{column-gap:12px;margin-bottom:8px}
+ .home-cabeza h1{font-size:1.48rem}
+ .home-cabeza .guia-voz{padding:0 4px 6px}
+ .home-cabeza .guia-voz p{font-size:15px;line-height:1.25}
+ .door.descubrir .door-t{font-size:1.65rem}
+}
+
+/* ---------- Item 244 (pasada de estética): nada menor a 16 px y toda área de toque de 46 px o más, también en las zonas de adultos ---------- */
+.marca-s{font-size:1.02rem}
+.chip,.ayuda,.crumbs,.seg a,.seg span{font-size:1.02rem}
+.chip.verbo b{font-size:1rem}
+.ztabs a,.subtabs a,.seg a,.seg span,.chip.verbo,.voz-accion,.home-marca,.znav-marca,.enlace,.znav input,.znav button{min-height:46px}
+.crumbs a{padding:12px 0;margin:-12px 0}
+@media(max-width:1100px){.ztabs a{min-height:46px}}

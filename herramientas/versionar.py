@@ -23,8 +23,8 @@ def seccion(nombre):
 
 INCLUIR = seccion('sitio')
 EXCLUIR = seccion('sitio-excluir')
-ARCHIVOS = ['js/app.js', 'modulos/1G-M01-tesoros-en-el-ibera.html', 'modulos/1G-M02-una-pista-una-aventura.html',
-            'modulos/2G-M01-cuidado-con-el-tronco-que-respira.html', 'modulos/2G-M02-mision-en-las-alturas.html', 'index.html']
+ARCHIVOS = ['js/app.js', 'modulos/1G-M01-tesoros-en-el-ibera.html', 'modulos/1G-M02-una-pista-una-aventura.html', 'modulos/1G-M03-en-el-camalotal.html', 'modulos/2G-M03-adivina-adivinador.html',
+            'modulos/2G-M01-cuidado-con-el-tronco-que-respira.html', 'modulos/2G-M02-mision-en-las-alturas.html', 'modulos/1G-M04-a-mover-el-nido.html', 'modulos/1G-M05-el-camino-de-las-huellas.html', 'modulos/2G-M04-los-vecinos-del-timbo.html', 'modulos/2G-M05-palabras-del-ibera.html', 'index.html']
 fallos = []
 
 

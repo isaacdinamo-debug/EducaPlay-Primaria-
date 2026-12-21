@@ -1,0 +1,813 @@
+{
+ "modulo": "2G-M02",
+ "titulo": "Misión en las alturas",
+ "grado": "2.º",
+ "area": "Matemática",
+ "registrado_el": "2026-12-19",
+ "docente": {
+  "version": "Entrega de los docentes del 14/12/2026 (2026-12-14_version_vigente)",
+  "ruta": "/Users/isaac/Documents/EducaPlay/Educaplay Primaria 2/02_DOCENTES_Y_MINISTERIO/prototipos_de_los_docentes/2026-12-14_version_vigente/2do_Grado_Módulo_2/EducaPlay-Primaria/modulos/2G-M02-mision-en-las-alturas.html",
+  "fecha_archivo": "2026-12-14 18:18"
+ },
+ "nuestro": {
+  "commit": "f08701b",
+  "rama": "main local",
+  "comparado_en": "66a9441",
+  "nota": "La comparación se ejecutó sobre 66a9441. El 19/12/2026 (item 253) se volvió a lo de los docentes en lo que Isaac decidió; lo que cambió se revisó pantalla por pantalla, ejecutándola, contra este registro (método del LEEME). El 20/12/2026 (item 256) la apertura pasó a ser un cortometraje por planos: sólo cambia la imagen (diferencia 2G-M02-a8). El 20/12/2026 (pendientes chicos) los textos pasan a 16 px o más con el celular acostado: sólo estética (diferencia 2G-M02-a9). El 21/12/2026 (loop de diseño, vuelta 1, motor común) se pulieron la franja de subtítulos, la botonera, el marco, el fundido y la portada: sólo estética y la invitación escrita en la franja de la portada (diferencias 2G-M02-a10 y 2G-M02-b11). El 21/12/2026 (loop de diseño, vuelta 1, grupo 2g-m02) se pulieron tamaños y lugares de piezas y botones en el celular: sólo estética (diferencia 2G-M02-a12). El 21/12/2026 (loop de diseño, propuestas aprobadas) la apertura pasó a luz de atardecer (2G-M02-a13): sólo luz.",
+  "archivos": [
+   "modulos/2G-M02-mision-en-las-alturas.html",
+   "js/adelantar.js",
+   "js/escenario-camalotal.js",
+   "js/ibapoy.js",
+   "js/motor-juego-2g.js",
+   "js/motor-juego-vertical.js",
+   "js/motor-juego.js",
+   "js/voz-comun.js",
+   "modulos/recursos-1g-m01/",
+   "modulos/recursos-2g-m02/",
+   "js/apertura.js",
+   "js/apertura-2g-m02.js"
+  ]
+ },
+ "fidelidad": {
+  "unidad": "pantalla del juego de los docentes",
+  "pantallas": 15,
+  "estructura_fiel": 14,
+  "estructura_pct": 93,
+  "narrativa_fiel": 15,
+  "narrativa_pct": 100,
+  "textos": {
+   "total": 205,
+   "identicos": 204,
+   "nota": "216 cadenas menos 10 nombres técnicos y 1 rótulo duplicado sin uso. Cambia: el rótulo «Salir» del menú de pausa."
+  },
+  "voces": {
+   "total": 132,
+   "identicas": 132,
+   "nota": "Las 132 frases con voz de los docentes están idénticas."
+  }
+ },
+ "orden_pantallas": [
+  "portada",
+  "P1-01",
+  "P2-01",
+  "P2-02",
+  "P3-01",
+  "P3-02",
+  "P3-04",
+  "P4-01",
+  "P4-02",
+  "P4-04",
+  "P5-01",
+  "P5-02",
+  "P5-03",
+  "P5-04",
+  "P5-05"
+ ],
+ "reglas_generales": {
+  "avance": "Cinco desafíos; cada uno marca una huella al terminar. El avance se guarda (pantalla, parejas, alguaciles, caminos, sumas): la portada ofrece CONTINUAR y REINICIAR si hay avance.",
+  "botonera": "PAUSAR, SONIDO, VOZ y AYUDA. El higo de energía de Yvytu madura con cada acierto y, al completarse, Yvytu lo come y salta más arriba en el ibapoy.",
+  "pistas": "Pista por inactividad a los 20 segundos (en P2-02 también a los 10 s; en P3-02 y P4 una segunda a los 40 s).",
+  "errores": "Devolución no punitiva: la pieza vuelve a su lugar y el narrador prueba la cuenta en voz alta; no hay puntaje ni límite de intentos."
+ },
+ "pantallas": [
+  {
+   "id": "portada",
+   "actividad": 0,
+   "nombre": "Portada",
+   "mecanica": "Tocar COMENZAR; con avance guardado, CONTINUAR o REINICIAR.",
+   "rondas_items": "No tiene.",
+   "acierto": "No aplica.",
+   "error": "No aplica.",
+   "pistas": "AYUDA: «Tocá COMENZAR para empezar la aventura.» o «Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.». VOZ: «Segundo grado. Matemática. Módulo 2. Misión en las alturas.»",
+   "salida": "COMENZAR → P1-01 (borra el avance). CONTINUAR → pantalla guardada.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Segundo grado. Matemática. Módulo 2. Misión en las alturas."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P1-01",
+   "actividad": 1,
+   "nombre": "Sumas que dan 10 · presentación y tablero",
+   "mecanica": "Primero la presentación (botonera la primera vez, relato del narrador, Kapi le pide ayuda a Yvytu, que entra trepando). Después, en un tablero de 5 × 5 números, unir dos casilleros pegados (arriba, abajo o al costado, no en diagonal) que sumen 10: se toca uno y después el otro, o se arrastra de uno al otro.",
+   "rondas_items": "Tablero fijo: 7 3 5 2 6 / 4 8 1 9 4 / 6 2 5 5 3 / 3 4 1 7 8 / 9 1 2 6 4. Hay que formar 4 parejas; cada una se anota en el panel «Dieces» (por ejemplo «7 + 3 = 10»).",
+   "acierto": "La pareja se rompe como un higo, el «10» vuela al panel, el higo de energía madura un cuarto y el narrador dice «¡Muy bien! ¡Esa pareja suma diez y hace madurar al higo!». Con 4 parejas, Yvytu come el higo, dice «¡Mmm, qué rico! ¡Ya tengo energía para saltar!» y salta; aparece CONTINUAR.",
+   "error": "Dos pegados que no suman 10: los casilleros se mecen y el narrador cuenta desde el mayor («Probemos si juntos suman 10. Siete, ocho, nueve… Necesitamos que juntos sumen 10. Probá con otra pareja.»). Dos que suman 10 pero no están pegados: «Esos dos suman diez, pero tienen que estar juntos, uno al lado del otro. ¿Encontrás dos números que estén juntos?»",
+   "pistas": "A los 20 s y con AYUDA: demostración, una manito une dos casilleros libres que suman 10 (sin palabras). VOZ repite la consigna.",
+   "salida": "CONTINUAR → P2-01 (marca el desafío 1).",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Kapi sigue el rastro de otro pedazo del mensaje. Está enganchado en la copa de un ibapoy enorme."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Yvytu, la mona carayá, baja atraída por los higos dulces del ibapoy."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Yvytu! Allá arriba, en la copa, quedó enganchado un pedazo del mensaje. ¿Me ayudás a buscarlo?"
+    },
+    {
+     "quien": "yvytu",
+     "texto": "¡Claro, Kapi!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Cada cálculo correcto hace madurar un higo que le da energía a Yvytu para el siguiente salto."
+    },
+    {
+     "quien": "cartel",
+     "texto": "Sumas que dan 10"
+    },
+    {
+     "quien": "consigna",
+     "texto": "Buscá casilleros pegados que sumen 10."
+    },
+    {
+     "quien": "narrador (consigna dicha)",
+     "texto": "Buscá casilleros que están pegados y que juntos sumen 10."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P2-01",
+   "actividad": 2,
+   "nombre": "Los alguaciles, el 10 y los dobles · presentación",
+   "mecanica": "Escuchar el cartel y el relato; se ven los alguaciles volando.",
+   "rondas_items": "No tiene.",
+   "acierto": "No aplica.",
+   "error": "No aplica.",
+   "pistas": "AYUDA: «Tocá COMENZAR para empezar.». VOZ repite el relato.",
+   "salida": "COMENZAR → P2-02. En la entrega del 14/12 el botón está en el pie, a la derecha, «para no tapar a los alguaciles».",
+   "textos_clave": [
+    {
+     "quien": "cartel",
+     "texto": "Los alguaciles, el 10 y los dobles"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Yvytu llegó a una rama a media altura. A su alrededor vuela una nube de alguaciles: cada uno lleva una cuenta en sus alas."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P2-02",
+   "actividad": 2,
+   "nombre": "Los alguaciles, el 10 y los dobles",
+   "mecanica": "Tocar un alguacil (lleva una suma en las alas) y después tocar la rama cuya cuenta resuelta ayuda a resolverla; también se puede arrastrar. Al final, LISTO.",
+   "rondas_items": "Seis alguaciles: 6 + 3 y 7 + 4 (van a la rama «6 + 4 = 10»), 6 + 7 y 6 + 8 (van a «6 + 6 = 12»), 6 + 5 y 5 + 6 (valen en cualquiera de las dos). Dos ramas con cartel: «6 + 4 = 10» y «6 + 6 = 12».",
+   "acierto": "El alguacil se posa en la rama, el cartel brilla, sus alas muestran la cuenta resuelta (por ejemplo «6 + 3 = 9») y el narrador explica el apoyo («Como 6 + 4 = 10, entonces 6 + 3 da 9.»). Con los seis ubicados: «Cuando ubiques todos los alguaciles, tocá LISTO.»; con LISTO, el cierre y CONTINUAR.",
+   "error": "Rama que no sirve de apoyo: el alguacil gira y vuelve a su lugar, sin palabras. Al segundo error titilan los números que tiene en común con la rama correcta; al tercero, Kapi da la pista y una manito muestra el camino.",
+   "pistas": "Al entrar: consigna dicha y «Mirá bien los números de cada ala antes de elegir su rama.». A los 10 s titilan los números en común de un alguacil sin ubicar; a los 20 s, la pista de Kapi con la manito. AYUDA: la misma pista. VOZ: la consigna.",
+   "salida": "LISTO y después CONTINUAR → P3-01 (marca el desafío 2).",
+   "textos_clave": [
+    {
+     "quien": "consigna",
+     "texto": "Tocá un alguacil y después tocá la cuenta resuelta que te ayuda a resolver la suya."
+    },
+    {
+     "quien": "narrador (consigna dicha)",
+     "texto": "Las cuentas de los carteles ya están resueltas. Tocá un alguacil y después tocá la cuenta resuelta que te ayuda a resolver la suya."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Mirá los números del alguacil: ¿están más cerquita de sumar 10 o del doble 12? ¿Cuál te ayuda más a calcular?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Exacto! Apoyarse en el 10 y en los dobles le dio a Yvytu la energía justa. ¡El higo maduró por completo!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P3-01",
+   "actividad": 3,
+   "nombre": "Distintos caminos para una misma cuenta · presentación",
+   "mecanica": "Escuchar el diálogo: Kapi ya no ve a Yvytu y Tatarendy se ofrece a contarle.",
+   "rondas_items": "Un diálogo de cuatro frases.",
+   "acierto": "No aplica.",
+   "error": "No aplica.",
+   "pistas": "AYUDA: «Tocá CONTINUAR para seguir.». VOZ vuelve a pasar la pantalla.",
+   "salida": "CONTINUAR → P3-02.",
+   "textos_clave": [
+    {
+     "quien": "cartel",
+     "texto": "Distintos caminos para una misma cuenta"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Yvytu llegó a una horqueta del ibapoy, bien arriba."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Yvytu! ¿Me escuchás? ¡Las hojas me tapan la vista!"
+    },
+    {
+     "quien": "tatarendy",
+     "texto": "¡Acá estoy, Kapi! Soy Tatarendy, yo te cuento lo que pasa acá arriba."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Qué suerte, Tatarendy! Yo te espero acá abajo."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P3-02",
+   "actividad": 3,
+   "nombre": "Tres caminos para 8 + 5",
+   "mecanica": "Tres viñetas muestran cómo saltó Yvytu para resolver 8 + 5. Se toca una tarjeta (se escucha) y después la viñeta o el encastre del camino que explica. Tocar una viñeta sin tarjeta la anima con la explicación del narrador.",
+   "rondas_items": "Tres viñetas: de uno en uno (9, 10, 11, 12, 13); 8 + 2 = 10 y 10 + 3 = 13; 8 como 5 + 3, 5 + 5 = 10 y 10 + 3 = 13. Cuatro tarjetas en orden al azar: «A partir del 8, contó 5 más.» (viñeta 1), «Al 8, le sumó 2 y al resultado le sumó 3.» (viñeta 2), «Pensó el 8 como 5 + 3, sumó los dos 5 y los 3 que quedaron.» (viñeta 3) y «Pensó el 5 como 4 + 1.» (no va en ninguna).",
+   "acierto": "La tarjeta queda fija en su viñeta y la viñeta se anima con la explicación. Con las tres, pasa sola a P3-04.",
+   "error": "La tarjeta va y vuelve sola a la bandeja, sin sonido ni mensaje. Al tercer error seguido aparece Kapi en su ventanita y dice «¡Podés tocar las tarjetas!»; desde ahí, tocar la ventanita de Kapi repite su último consejo.",
+   "pistas": "A los 20 s: laten las viñetas y se repite la consigna corta. A los 40 s: Kapi dice «Tocá un dibujo para ver qué hizo Yvytu.». AYUDA: «Tocá un dibujo para ver qué hizo Yvytu.» (o «¡Podés tocar las tarjetas!» si ya se habilitó la ayuda).",
+   "salida": "Sola al completar → P3-04.",
+   "textos_clave": [
+    {
+     "quien": "consigna",
+     "texto": "Para resolver 8 + 5, aparecieron tres caminos distintos. Descubrí cuál es cuál."
+    },
+    {
+     "quien": "narrador (consigna dicha)",
+     "texto": "Para resolver 8 + 5, aparecieron tres caminos distintos. Descubrí cuál es cuál. Tocá un cartel para escucharlo y después tocá el camino que explica."
+    },
+    {
+     "quien": "narrador",
+     "texto": "A partir del 8, Yvytu salta de uno en uno: 9, 10, 11, 12 y 13."
+    },
+    {
+     "quien": "narrador",
+     "texto": "A partir del 8, Yvytu salta dos casilleros y llega al 10."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Después salta tres casilleros más y llega al 13."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Yvytu piensa el 8 como 5 + 3."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Junta el 5 con el 5, y llega al 10."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Al 10 le suma los 3 que quedaron, y llega al 13."
+    }
+   ],
+   "fiel_estructura": false,
+   "fiel_narrativa": true,
+   "diferencias_c": [
+    "2G-M02-c3"
+   ]
+  },
+  {
+   "id": "P3-04",
+   "actividad": 3,
+   "nombre": "Los tres caminos llegan al trece",
+   "mecanica": "Escuchar el cierre de Tatarendy e Yvytu.",
+   "rondas_items": "No tiene.",
+   "acierto": "No aplica.",
+   "error": "No aplica.",
+   "pistas": "AYUDA: «Tocá CONTINUAR para seguir.». VOZ repite el diálogo.",
+   "salida": "CONTINUAR → P4-01 (marca el desafío 3).",
+   "textos_clave": [
+    {
+     "quien": "tatarendy",
+     "texto": "¡Mirá, Yvytu! Tres caminos distintos, y los tres llegan al trece."
+    },
+    {
+     "quien": "yvytu",
+     "texto": "¡Qué divertido! Por cualquiera de los tres caminos llegué al trece."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P4-01",
+   "actividad": 4,
+   "nombre": "Sumas que ayudan a sumar · presentación",
+   "mecanica": "Escuchar el cartel y el relato; pasa sola a P4-02.",
+   "rondas_items": "No tiene.",
+   "acierto": "No aplica.",
+   "error": "No aplica.",
+   "pistas": "No tiene propias.",
+   "salida": "Sola → P4-02.",
+   "textos_clave": [
+    {
+     "quien": "cartel",
+     "texto": "Sumas que ayudan a sumar"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tatarendy vuela junto a Yvytu hasta la rama más alta que alcanzan."
+    },
+    {
+     "quien": "tatarendy",
+     "texto": "Yvytu encuentra una rama con dos cálculos conocidos: seis más cuatro, y seis más seis."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P4-02",
+   "actividad": 4,
+   "nombre": "6 + 5 con una suma conocida",
+   "mecanica": "Elegir una suma conocida (cartel) y después el ajuste que lleva al resultado. La cadena muestra el camino.",
+   "rondas_items": "Ronda 1: 6 + 5 = ?. Sumas conocidas: «6 + 4 = 10» y «6 + 6 = 12». Ajustes: «sumar 1», «restar 1», «sumar 3». Valen 6 + 4 con «sumar 1» y 6 + 6 con «restar 1».",
+   "acierto": "La cadena se completa (por ejemplo «6 + 4 = 10 ➜ 10 + 1 = 11»), el cartel muestra «6 + 5 = 11» y el higo madura a la mitad; pasa sola a P4-04.",
+   "error": "Ajuste que no llega: la cadena muestra a dónde lleva y el narrador lo prueba en voz alta («¿Lo probamos juntos? Seis más cuatro es igual a diez, y diez más tres es igual a trece. Probá con otra opción.»). Se puede cambiar de suma conocida.",
+   "pistas": "Al elegir una suma conocida, el narrador pregunta «¿Qué hay que hacerle a la suma conocida 6 + 4 para obtener 6 + 5?». A los 20 s se repite la consigna; a los 40 s y con AYUDA, Tatarendy: «Compará la suma nueva con la que elegiste: ¿tiene uno más, uno menos o tres más?»",
+   "salida": "Sola → P4-04.",
+   "textos_clave": [
+    {
+     "quien": "consigna",
+     "texto": "Elegí qué suma ya conocida puede ayudarte a resolver 6 + 5."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P4-04",
+   "actividad": 4,
+   "nombre": "6 + 7 con una suma conocida y cierre",
+   "mecanica": "La misma mecánica con 6 + 7; después el resumen de las dos cuentas y el saber.",
+   "rondas_items": "Ronda 2: 6 + 7 = ?. Valen 6 + 6 con «sumar 1» y 6 + 4 con «sumar 3».",
+   "acierto": "Se completa la cadena, el higo madura entero, se muestran las dos cuentas resueltas y Tatarendy dice el saber; aparece CONTINUAR.",
+   "error": "Igual que en P4-02.",
+   "pistas": "Igual que en P4-02, con la consigna de 6 + 7. Al final, AYUDA: «Tocá CONTINUAR para seguir.»",
+   "salida": "CONTINUAR → P5-01 (marca el desafío 4).",
+   "textos_clave": [
+    {
+     "quien": "tatarendy",
+     "texto": "Ese mismo truco también te puede servir para seis más siete. ¿Lo probamos?"
+    },
+    {
+     "quien": "consigna",
+     "texto": "Elegí qué suma ya conocida puede ayudarte a resolver 6 + 7."
+    },
+    {
+     "quien": "tatarendy",
+     "texto": "Hay sumas que ya conocemos que nos ayudan a resolver otras sumas."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P5-01",
+   "actividad": 5,
+   "nombre": "La copa del ibapoy · presentación",
+   "mecanica": "Escuchar el cartel y el relato.",
+   "rondas_items": "No tiene.",
+   "acierto": "No aplica.",
+   "error": "No aplica.",
+   "pistas": "AYUDA: «Tocá COMENZAR para empezar.»",
+   "salida": "COMENZAR → P5-02.",
+   "textos_clave": [
+    {
+     "quien": "cartel",
+     "texto": "La copa del ibapoy y el mensaje recuperado"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Yvytu ya se encuentra en lo más alto del ibapoy. ¡Casi puede alcanzar el fragmento del mensaje!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P5-02",
+   "actividad": 5,
+   "nombre": "Salto 1: 16 + 8 pasando por 20",
+   "mecanica": "Tocar un número y después el lugar vacío de la cadena para completar el salto.",
+   "rondas_items": "16 + 8: «16 + 4 = 20 ➜ 20 + □ = □». Números: 4, 1, 5. Correcto: 4 (resultado 24).",
+   "acierto": "El lugar se completa, el narrador dice «¡Muy bien! Apoyarse en la decena hace más fácil el salto.» y pasa a P5-03.",
+   "error": "El narrador explica por qué no completa el 8 (por ejemplo «Como ya se sumó cuatro al dieciséis, y uno más cuatro es igual a cinco, no alcanza para completar el salto. Probá con otra opción.»).",
+   "pistas": "Al entrar, sólo en este salto: «Tocá un número y después tocá el lugar vacío.». A los 20 s y con AYUDA: titila el lugar vacío y Kapi dice «¡Fijate en el número! ¿Cuánto necesita para llegar al número redondo? Esa parte se la pedimos al otro número, y después sumamos lo que quedó.»",
+   "salida": "Sola al acertar → P5-03.",
+   "textos_clave": [
+    {
+     "quien": "consigna",
+     "texto": "16 + 4 te lleva a 20. ¿Qué parte del 8 falta sumar?"
+    },
+    {
+     "quien": "narrador (consigna dicha)",
+     "texto": "16 + 4 te lleva justo a 20. Si de los 8 ya sumaste 4... ¿Qué falta agregar al 20 para terminar la cuenta?"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P5-03",
+   "actividad": 5,
+   "nombre": "Salto 2: 9 + 8 pasando por 10",
+   "mecanica": "La misma que en P5-02.",
+   "rondas_items": "9 + 8: «9 + 1 = 10 ➜ 10 + □ = □». Números: 7, 2, 6. Correcto: 7 (resultado 17).",
+   "acierto": "Igual que en P5-02; pasa a P5-04.",
+   "error": "Igual que en P5-02 («…no alcanza para completar el salto» o «…se pasa del ocho»).",
+   "pistas": "Igual que en P5-02.",
+   "salida": "Sola al acertar → P5-04.",
+   "textos_clave": [
+    {
+     "quien": "consigna",
+     "texto": "9 + 1 te lleva a 10. ¿Qué parte del 8 falta sumar?"
+    },
+    {
+     "quien": "narrador (consigna dicha)",
+     "texto": "9 + 1 te lleva a 10. Si del 8 ya sumaste 1... ¿Qué falta agregar al 10 para terminar la cuenta?"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P5-04",
+   "actividad": 5,
+   "nombre": "Salto 3: 17 + 6 desarmando el 6",
+   "mecanica": "Tocar números y después el lugar de la cadena para armar los dos saltos; se pueden sacar tocándolos. Al final, LISTO.",
+   "rondas_items": "17 + 6 = ?: «17 + □ = 20 ➜ 20 + □ = □». Números disponibles: 1, 2, 3, 4, 5. Hay que juntar 3 en el primer lugar y 3 en el segundo (con una o varias piezas).",
+   "acierto": "Con 3 y 3 y LISTO: el cartel muestra «17 + 6 = 23», el higo madura entero, «¡Muy bien! Apoyarse en la decena hace más fácil el salto.», Yvytu come el higo y salta; pasa a P5-05.",
+   "error": "LISTO sin los dos saltos completos: titila el lugar que falta y Kapi da la pista. No hay mensaje de error por pieza.",
+   "pistas": "Al entrar: «Tocá un número y después tocá el lugar vacío.». Al completar el primer salto: «¡Llegaste a 20! Ya usaste 3 de los 6. ¿Cuánto falta usar del 6 para llegar al resultado final?». A los 20 s y con AYUDA: «¡Fijate en el diecisiete! ¿Cómo te conviene desarmar al seis para llegar primero al veinte y después sumar lo que sobra?» o, con el primer salto hecho, «¡Llegamos a 20! Ahora falta sumar lo que queda del 6.»",
+   "salida": "LISTO correcto → P5-05.",
+   "textos_clave": [
+    {
+     "quien": "consigna",
+     "texto": "Desarmá el 6 para llegar primero al 20 y encontrar el resultado."
+    },
+    {
+     "quien": "narrador (consigna dicha)",
+     "texto": "Desarmá el 6 para llegar primero al 20 y encontrar el resultado final."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  },
+  {
+   "id": "P5-05",
+   "actividad": 5,
+   "nombre": "El mensaje recuperado · final",
+   "mecanica": "Escuchar: se abre el pedazo del mensaje, Kapi lo lee y el narrador cierra.",
+   "rondas_items": "No tiene.",
+   "acierto": "No aplica.",
+   "error": "No aplica.",
+   "pistas": "AYUDA: «Si querés jugar otra vez, tocá REINICIAR.». VOZ repite la lectura del mensaje. Cartel en pantalla: «¡Misión cumplida! Con la ayuda de las sumas conocidas recuperamos el mensaje.»",
+   "salida": "REINICIAR → portada (borra el avance). Dentro del sitio, además VOLVER AL MAPA (secundario, arriba de REINICIAR, con ícono de salir).",
+   "textos_clave": [
+    {
+     "quien": "kapi",
+     "texto": "¡Qué alegría! Gracias a los saltos exactos recuperamos este pedazo del mensaje. Escuchá bien lo que avisa: ¡Atención! La gran crecida comenzó a llegar."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Misión cumplida en el ibapoy! Guardá este aviso para ayudar a todo el estero."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Misión cumplida! Con la ayuda de las sumas conocidas recuperamos el mensaje."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Gracias por ayudarnos!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true,
+   "diferencias_c": []
+  }
+ ],
+ "final": "P5-05 es el final (no hay pantalla «fin»): Kapi lee el mensaje («¡Atención! La gran crecida comenzó a llegar.»), el narrador cierra y quedan REINICIAR y, dentro del sitio, VOLVER AL MAPA.",
+ "pendientes_de_decision": [
+  {
+   "id": "2G-M02-c3",
+   "pantalla": "P3-02",
+   "categoria": "c",
+   "titulo": "Ya no se puede tocar la ventanita de Kapi para repetir su consejo",
+   "docente": "Cuando Kapi aparece en su ventanita (al tercer error), la ventanita queda tocable: al tocarla repite su último consejo («¡Podés tocar las tarjetas!» o «Tocá un dibujo para ver qué hizo Yvytu.»).",
+   "nuestro": "La ventanita no se toca. El consejo se repite con el botón AYUDA (que ahora dice el último consejo de Kapi) y el botón AYUDA late cuando se habilita.",
+   "donde": "main y rama de estética",
+   "motivo": "Pulido del rearmado (item 207, commit 17903a8, 17/12: «una sola presencia de Kapi»).",
+   "como_volver": "En modulos/2G-M02-mision-en-las-alturas.html, P3-02: reponer «kv.v.classList.add('toca')» y su escucha de click, y volver S.ayuda a «decir('kapi', A3T.ayuda)». Sin voces.",
+   "regrabar_voces": false,
+   "verificado": "código y jugando",
+   "perdido": true,
+   "estado": "pendiente de decisión",
+   "nota_253": "Para Isaac (item 253, no se tocó): no es clara. La ventanita de Kapi no se dibuja en ninguna pantalla desde el pulido de estética del 17/12 (item 207, «una sola presencia de Kapi»: el botón AYUDA es la cara de Kapi). Volver pide dibujar otra vez la ventanita al lado de AYUDA. Hoy, tocar AYUDA repite el último consejo de Kapi."
+  }
+ ],
+ "diferencias_aceptadas": [
+  {
+   "id": "2G-M02-b1",
+   "pantalla": "todas",
+   "categoria": "b",
+   "titulo": "Ninguna frase se corta: los toques ya no interrumpen la voz",
+   "docente": "Cada toque corta la frase que suena (tablero, alguaciles, tarjetas, sumas conocidas, piezas, AYUDA); VOZ reinicia la frase.",
+   "nuestro": "La frase termina siempre; lo tocado entra en cola y lo último tocado reemplaza a lo que esperaba. VOZ, AYUDA y el cambio de pantalla esperan.",
+   "donde": "main y rama de estética",
+   "motivo": "Regla de Isaac «voces siempre enteras» y auditorías 234, 237 y 242. Decisión de Isaac del 19/12/2026 (item 253): queda como diferencia aceptada por la regla «voces siempre enteras». Se buscó dónde reponer la respuesta inmediata sin romperla y no hay: lo que hacen los docentes es justamente cortar la frase que suena. Lo que no es voz (el sonido del toque, la marca de lo elegido) no espera.",
+   "como_volver": "Reponer Voz.detener() en modulos/2G-M02-mision-en-las-alturas.html (P1-01, P2-02, P3-02, P4-01, P5-01, P5-04) y en VOZ y AYUDA; toca el motor común.",
+   "regrabar_voces": false,
+   "verificado": "código y jugando",
+   "perdido": true,
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-b2",
+   "pantalla": "todas",
+   "categoria": "b",
+   "titulo": "ADELANTAR",
+   "docente": "No existe en este juego.",
+   "nuestro": "Botón ADELANTAR durante los relatos (las presentaciones de los desafíos 2 y 5, «¡Mmm, qué rico!…», el cierre y el agradecimiento). No corta consignas.",
+   "donde": "sólo main (la rama de estética no lo tiene)",
+   "motivo": "Item 242, tanda 2 (commit 66a9441, 19/12).",
+   "como_volver": "Sacar js/adelantar.js y la línea Adelantar.marcar(…) de modulos/2G-M02-mision-en-las-alturas.html.",
+   "regrabar_voces": false,
+   "verificado": "código y jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-b3",
+   "pantalla": "P5-05",
+   "categoria": "b",
+   "titulo": "Final: VOLVER AL MAPA pasa a ser el botón principal",
+   "docente": "REINICIAR abajo a la derecha (1105, 505) y, dentro del sitio, VOLVER AL MAPA arriba de él, como secundario y con ícono de salir.",
+   "nuestro": "Los dos abajo al centro: VOLVER AL MAPA principal (550, 484) y REINICIAR al lado (730, 484). Fuera del sitio, sólo REINICIAR al centro.",
+   "donde": "main y rama de estética",
+   "motivo": "Item 237 (commit d4d2535, 19/12).",
+   "como_volver": "En modulos/2G-M02-mision-en-las-alturas.html, P5-05: volver a las posiciones 1105, 505 y 1105, 425 y a las opciones {sec:true, icono:'salir'}.",
+   "regrabar_voces": false,
+   "verificado": "código y jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-b4",
+   "pantalla": "pausa",
+   "categoria": "b",
+   "titulo": "Menú de pausa: «Salir» pasó a «Ir a la portada»",
+   "docente": "«Seguir jugando», «Empezar de nuevo», «Música», «Salir» y, en el sitio, «Volver al mapa».",
+   "nuestro": "Los mismos, con «Ir a la portada» en lugar de «Salir».",
+   "donde": "main y rama de estética",
+   "motivo": "Item 237 (commit d4d2535, 19/12).",
+   "como_volver": "En js/motor-juego-2g.js, pausar(): volver el rótulo a «Salir».",
+   "regrabar_voces": false,
+   "verificado": "código y jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-b5",
+   "pantalla": "P4-04",
+   "categoria": "b",
+   "titulo": "Abrir P4-04 directo ya no da error",
+   "docente": "Abierta directo (?p=P4-04, sin respuestas guardadas) tira un error de JavaScript («Cannot read properties of null (reading 'apoyo')») y la pantalla queda vacía. Jugando en orden no pasa.",
+   "nuestro": "Abierta directo arranca la segunda cuenta (6 + 7).",
+   "donde": "main y rama de estética",
+   "motivo": "Arreglo del 9/12 en nuestro lado (comentario en el código).",
+   "como_volver": "No aplica.",
+   "regrabar_voces": false,
+   "verificado": "código y jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-b6",
+   "pantalla": "todas",
+   "categoria": "b",
+   "titulo": "Diseño vertical propio, teclado, lectores de pantalla, reducir movimiento y uso sin internet",
+   "docente": "Con el celular parado, el escenario se gira 90°.",
+   "nuestro": "Diseño vertical por pantalla, teclado, nombres accesibles («Rama 6 más 4 igual a 10», «Suma conocida: 6 + 4 = 10», «Número 4», «Lugar para el número»), «reducir movimiento», service worker y precarga.",
+   "donde": "main y rama de estética",
+   "motivo": "Auditorías técnicas y de accesibilidad (items 207, 234 y 237).",
+   "como_volver": "No se recomienda volver.",
+   "regrabar_voces": false,
+   "verificado": "código y jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a1",
+   "pantalla": "todas",
+   "categoria": "a",
+   "titulo": "Estética y animación (resumen)",
+   "docente": "Ibapoy y fondos pintados; Yvytu con tiras animadas (trepa, salta a derecha e izquierda, habla y mira hacia arriba); entra en P1-01 trepando el tronco; alguaciles con alas y cuerpo separados; gestos automáticos al hablar.",
+   "nuestro": "Ibapoy dibujado con «Sol del palmar» y personajes del kit; Yvytu entra de un salto y en las viñetas de P3-02 es una imagen fija; alguaciles de una sola imagen; posiciones corridas (por ejemplo la cadena de P5-03); el mensaje final se acomoda al centro.",
+   "donde": "main y rama de estética",
+   "motivo": "Rearmado con el kit (item 207, commits 6158c7f y 17903a8), auditorías 234 y 237.",
+   "como_volver": "No corresponde para esta pregunta.",
+   "regrabar_voces": false,
+   "verificado": "código y jugando",
+   "estado": "aceptada",
+   "perdido": true
+  },
+  {
+   "id": "2G-M02-a8",
+   "pantalla": "P1-01 (presentación)",
+   "categoria": "a",
+   "docente": "Presentación sobre el ibapoy pintado: relato del narrador, Kapi le pide ayuda a Yvytu, que entra trepando el tronco; después aparece el tablero.",
+   "nuestro": "La presentación es la apertura como cortometraje (item 256, 20/12/2026): siete planos de un ibapoy pintado de cuerpo entero (el abierto, la subida hasta la copa con el papel entre las hojas, Yvytu en la copa, que baja de un salto a la rama, Kapi, el plano de los dos, Yvytu de cerca y el higo), con luz de media mañana; un fundido lleva al tablero, que sigue con el «Sol del palmar» de siempre. No cambian los textos, su orden ni las voces, y el tablero y todo lo que sigue quedan igual. Habla un solo personaje por vez y sólo mientras suena su voz. Con «reducir movimiento» cada plano queda quieto.",
+   "donde": "main local (item 256)",
+   "motivo": "Decisión de Isaac: aperturas como cortometraje con la técnica aprobada (láminas en aperturas-cortometraje-2026-12-19/, fuera del repo).",
+   "como_volver": "Volver a poner el disparador anterior de esa pantalla (está en el historial de git, commit d083890); las voces y los textos son los mismos.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a9",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Escenario de 1280 px que se achica entero para entrar en la pantalla; con el celular acostado varios textos quedaban por debajo de 16 px.",
+   "nuestro": "Con el celular acostado (pantalla baja: el escenario queda a menos de 0,72 de su tamaño; clase «acostado»), todos los textos se ven a 16 px o más: consigna, subtítulo, etiquetas de los botones, el signo de AYUDA y los rótulos y tarjetas de cada pantalla. Para que entren, se reacomodan sin cambiar qué hay ni en qué orden se juega. No cambian textos, voces, mecánica ni las vistas de escritorio y celular parado. El panel «Dieces» se ensancha para que cada cuenta entre en una línea, y el pedazo de mensaje del cierre agranda su letra.",
+   "donde": "main local (pendientes chicos, 20/12/2026)",
+   "motivo": "Regla del kit: nada menor a 16 px. Aprobado por Isaac el 20/12/2026 (pendientes chicos de animación y estética).",
+   "como_volver": "Quitar los bloques «html.acostado» del final de la hoja de estilos del módulo (y, en 1.º M3, las reglas de .c-kapi y .c-oir de la barra de arriba). No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a10",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Franja de subtítulos con saltos de línea fijos, botonera, barra de avance, marco, fundido entre pantallas y portada como estaban al 20/12/2026.",
+   "nuestro": "Los subtítulos se envuelven al ancho real de la franja (sin saltos fijos) y se paginan a 3 líneas como mucho (2 con el celular acostado); mientras ADELANTAR está a la vista tiene su lugar reservado. El «?» de AYUDA mide 16 px o más con el celular parado. Cuando Kapi habla desde AYUDA el botón crece apenas (1,12 en lugar de 1,38) y ya no pisa a VOZ ni tapa la consigna. Los higos de la barra de avance ya no llevan número (medía 6 px): el color dice por dónde va. El cambio de pantalla funde por un tono cálido del cielo, debajo de los botones y de la franja. En computadora de 16:9 el juego llena el alto, y con el celular acostado las bandas de los lados toman los colores del paisaje. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo motor común: hallazgos H001 a H018 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "En js/motor-juego-2g.js, volver subtitulo() y trozos() al envoltorio por caracteres; en js/motor-juego-vertical.js, tabletAcostada() a «w/h<1.6» y quitar marcoPaisaje(); quitar de modulos/manana.css el bloque «Loop de diseño, vuelta 1»; en el módulo, huellas(): pasarle otra vez el número a higoSVG(). No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a12",
+   "pantalla": "P1-01, P2-01, P3-02, P4-01 a P4-04, P5-01 a P5-05",
+   "categoria": "a",
+   "docente": "Casilleros del tablero de 70 px del escenario y ranuras de número de 74 × 66 (en el celular quedan por debajo de 46 px). COMENZAR de P2-01 en el pie, a la derecha, chico; COMENZAR de P5-01 en la escena, al centro (640, 470). REINICIAR del cierre en (640, 484).",
+   "nuestro": "En el celular, los casilleros del tablero (P1-01) y las ranuras de número (P5-02 a P5-04) miden 46 px reales, parado y acostado. El COMENZAR de P2-01 sigue en el pie, a la derecha, como lo pusieron los docentes, y acostado y en computadora tiene el tamaño de CONTINUAR. En P5-01, con el celular parado, COMENZAR va al pie como en P2-01 (no tapa la rama ni a Yvytu y Tatarendy); acostado y en computadora sigue al centro. En el cierre (P5-05), parado, Kapi y Tatarendy están un poco más arriba en el pasto y REINICIAR queda debajo de sus pies; acostado, el cartel «¡Misión cumplida!» se corre para no tapar a Yvytu. En P3-02, acostado, las tarjetas ganan alto para que el texto no toque el borde y el parlante de cada tarjeta se ve más grande en el celular. Las cuentas de la consigna («6 + 5») no se parten entre dos líneas. No cambian textos, voces, mecánica, salidas ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo 2g-m02: hallazgos H070, H071, H072, H073, H075, H076 y H077 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "En modulos/2G-M02-mision-en-las-alturas.html, quitar el bloque de estilos «21/12 · loop de diseño de Isaac, vuelta 1 (grupo 2g-m02)», sacar «pie:VISTA.ret» del COMENZAR de P5-01 y volver REINICIAR a «V.EH-V.bot/2-70»; en js/ibapoy.js, P5-05: kapi y tata otra vez en «b». No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a13",
+   "pantalla": "P1-01",
+   "categoria": "a",
+   "docente": "La apertura de los docentes es un fondo propio con el relato; el relato no dice a qué hora del día pasa. La nuestra (2G-M02-a8, item 256) era un cortometraje por planos con luz de media mañana: cielo celeste, pasto verde claro y sol blanco entre las hojas.",
+   "nuestro": "La misma apertura por planos (mismos planos, relato, textos, voces y tiempos) con la luz de atardecer de «Sol del palmar», la del tablero y la portada: cielo violeta que baja a rosa y naranja, franja lejana y pasto tibios, manchas de sol y rayos dorados, y un velo cálido sobre todo el cuadro. Ya no hay salto de luz al pasar de la portada a la apertura ni de la apertura al tablero.",
+   "donde": "main local (loop de diseño, vuelta 1, propuestas aprobadas, 21/12/2026)",
+   "motivo": "Propuesta P01 del loop de diseño (loop-diseno-2026-12-20/vuelta-1/propuestas.json), aprobada por Isaac el 21/12/2026. Es sólo luz: no cambia ningún texto ni voz (el relato de 2.º M2 no nombra la mañana).",
+   "como_volver": "En js/apertura-2g-m02.js, volver los colores del cielo (.ap-cielo-i), de .ap-bajo-i, .ap-suelo-i, .ap-mancha, .ap-solcopa, .ap-rayos y del velo «filtrada», el filtro de la franja lejana y el nombre de la luz de los planos («manana») a los del commit f1104ac.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a14",
+   "pantalla": "todas, celular acostado; portada",
+   "categoria": "a",
+   "titulo": "Peso y pendientes comunes del loop de diseño (vuelta 1)",
+   "docente": "La barra de botones de los docentes, con el tamaño que da el escenario achicado.",
+   "nuestro": "Con el celular acostado, PAUSAR, SONIDO, VOZ, AYUDA y REINICIAR miden 46 px reales (antes 39); sus nombres y lugares no cambian. Las tiras de habla y los dibujos que la portada no muestra (137 KB) se piden cuando la portada ya está en pantalla, no antes del primer botón. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo peso y pendientes comunes: hallazgo H074 y pendiente común de la botonera de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido y peso, dentro de la estética aprobada.",
+   "como_volver": "En modulos/2G-M02-mision-en-las-alturas.html, quitar la regla «html.acostado .b:is(.c-pausa,…){--boton:…}» y volver a pedir las tiras al cargar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a15",
+   "pantalla": "P1-01, P2-02, P3-02, P3-04, P5-05",
+   "categoria": "a",
+   "titulo": "Pulido de la vuelta 2 del loop de diseño",
+   "docente": "Lo de los docentes no fija la puesta en escena de estos detalles: la cámara que sube al terminar los desafíos 1 y 2, el velo de la pista de la manito, los encuadres de la apertura, el lugar de los higos dentro de la viñeta 3, el higo de energía y el cierre.",
+   "nuestro": "Pulido de la vuelta 2 del loop de diseño, sin tocar textos, voces, mecánica ni orden: en computadora la franja de cielo de arriba ya no queda crema al terminar los desafíos 1 y 2 ni marca una costura durante la pista de la manito; con el celular parado, los planos de la apertura en que habla Kapi y en que contesta Yvytu muestran sólo al que habla; en la viñeta 3 los higos (5 y 10) quedan fuera de la tilde; el higo de energía de P2-02 cuelga de la rama alta; en el cierre con el celular acostado Yvytu no toca los nombres PAUSAR y SONIDO, y la lluvia de higos cae detrás de los personajes y de REINICIAR.",
+   "donde": "main local (loop de diseño, vuelta 2, 21/12/2026)",
+   "motivo": "Hallazgos de estética de la vuelta 2 del loop de diseño (loop-diseno-2026-12-20/vuelta-2/2g-m02/hallazgos.json). Es estética (tipo a).",
+   "como_volver": "Revertir el commit de la vuelta 2 de 2.º M2 (modulos/2G-M02-mision-en-las-alturas.html y js/apertura-2g-m02.js): subirCamara(), el bloque de estilos «Loop de diseño, vuelta 2», los left de .h5, .h10, .h5b y .h3 en la viñeta 3, la posición de higoEnergia() en P2-02 y camV de los planos 4 y 6.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  }
+ ],
+ "vueltos_a_docentes": [
+  {
+   "id": "2G-M02-c1",
+   "pantalla": "P1-01",
+   "categoria": "c",
+   "titulo": "AYUDA del tablero: ahora repite la consigna antes de la demostración",
+   "docente": "AYUDA (y la pista a los 20 s) muestran sólo la demostración: una manito une dos casilleros que suman 10, sin palabras.",
+   "donde": "main y rama de estética",
+   "motivo": "Item 144, «gestos, pistas y entrega 14/12» (commit e6a0907, 16/12).",
+   "como_volver": "En modulos/2G-M02-mision-en-las-alturas.html, P1-01: volver a «S.ayuda=demo;». Sin voces.",
+   "regrabar_voces": false,
+   "verificado": "código y jugando",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "AYUDA vuelve a decir la consigna («Buscá casilleros que están pegados y que juntos sumen 10.») y después hace la demostración. La pista a los 20 s sigue siendo sólo la demostración, como en los docentes.",
+   "nuestro": "AYUDA del tablero vuelve a mostrar sólo la demostración, sin palabras, igual que la pista de los 20 s.",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "AYUDA del tablero vuelve a mostrar sólo la demostración, sin palabras, igual que la pista de los 20 s."
+   }
+  },
+  {
+   "id": "2G-M02-c2",
+   "pantalla": "P2-01",
+   "categoria": "c",
+   "titulo": "COMENZAR en la escena y no en el pie",
+   "docente": "En la entrega del 14/12 los docentes pasaron COMENZAR al pie, a la derecha, «para no tapar a los alguaciles» (boton('COMENZAR', 640, 505, …, {icono:'play', pie:true})).",
+   "donde": "main y rama de estética",
+   "motivo": "Quedó pendiente del análisis del 14/12 (MODIFICACIONES, fila 15: «verificar primero si tapa»); el rearmado con el kit (item 207, commit 2f0fd04) lo dejó en la escena. Sin decisión registrada de no aplicarlo.",
+   "como_volver": "En modulos/2G-M02-mision-en-las-alturas.html, P2-01: boton('COMENZAR', 640, 505, …, {icono:'play', pie:true}) y sumar a boton() de js/motor-juego-2g.js la opción «pie» de los docentes (su línea 1655). Sin voces.",
+   "regrabar_voces": false,
+   "verificado": "código y jugando",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "COMENZAR está en la escena, al centro (640, 298).",
+   "nuestro": "COMENZAR de P2-01 vuelve al pie, a la derecha, con la opción «pie» de los docentes en boton(): no tapa a los alguaciles. Verificado a 390 y 1366 px.",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "COMENZAR de P2-01 vuelve al pie, a la derecha, con la opción «pie» de los docentes en boton(): no tapa a los alguaciles. Verificado a 390 y 1366 px."
+   }
+  },
+  {
+   "id": "2G-M02-c4",
+   "pantalla": "P1-01",
+   "categoria": "c",
+   "titulo": "Presentación de los botones: en vertical no se nombra SONIDO",
+   "docente": "Las cuatro frases de la presentación se dicen siempre.",
+   "nuestro": "Las cuatro frases se dicen siempre, también con el celular parado: la barra vertical ahora tiene el botón SONIDO.",
+   "donde": "main y rama de estética",
+   "motivo": "Auditoría 234 (commit a6259bf, 18/12).",
+   "como_volver": "En modulos/2G-M02-mision-en-las-alturas.html, presentarCabecera(): sacar la condición «VISTA.ret». Sin voces.",
+   "regrabar_voces": false,
+   "verificado": "código y jugando (celular parado de 390 × 844 y apaisado, los dos lados)",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "Con el celular parado se saltea «Con SONIDO, apagás o prendés la música.». En apaisado, igual que los docentes.",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 20/12/2026 (item 244)",
+    "commit": "arreglos de estética del 20/12 (item 244)",
+    "que_se_hizo": "Decisión de Isaac del 20/12/2026 (item 244): con el celular parado la barra de arriba suma el botón SONIDO (PAUSAR, SONIDO, las huellas o el higo, VOZ y AYUDA) y la frase «Con SONIDO, apagás o prendés la música.» se vuelve a decir siempre, marcando el botón. Verificado a 390 × 844, 844 × 390 y 1366 × 768."
+   }
+  },
+  {
+   "id": "2G-M02-b11",
+   "pantalla": "portada",
+   "categoria": "b",
+   "titulo": "La franja de la portada muestra la invitación",
+   "docente": "La franja de subtítulos de la portada está vacía hasta que el chico toca AYUDA o VOZ. AYUDA dice «Tocá COMENZAR para empezar la aventura.» (con avance guardado, «Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.»).",
+   "nuestro": "La franja de la portada está vacía hasta que suena AYUDA o VOZ, igual que en la entrega de los docentes.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Hallazgo H018 del loop de diseño (franja vacía de unos 90 px al pie de la portada con el celular parado). Agregado de usabilidad; queda a la vista de Isaac en la revisión de la vuelta 1.",
+   "como_volver": "En js/motor-juego-2g.js, quitar del estilo «estilo-sub» las dos reglas de «#sub:empty::before» de la portada.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "Mientras nadie habla, la franja de la portada muestra escrita esa misma frase de AYUDA, como invitación (igual que en 1.º M2 y 1.º M3). No se agrega ninguna voz ni cambia lo que dicen AYUDA y VOZ; cuando suena una frase, la franja muestra su subtítulo como siempre.",
+   "perdido": false,
+   "resuelto": {
+    "decision": "Regla de Isaac del 21/12/2026 (loop de diseño, vuelta 1)",
+    "commit": "loop de diseño, vuelta 1, grupo peso (21/12/2026)",
+    "que_se_hizo": "Regla de Isaac del 21/12/2026 (todo texto narrativo que agregamos nosotros vuelve a lo de los docentes): se quitaron de js/motor-juego-2g.js las dos reglas «#sub:empty::before» de la portada. La franja vuelve a estar vacía hasta que suena AYUDA o VOZ, como en la entrega. AYUDA y VOZ dicen lo mismo que antes. Verificado jugando la portada a 390 × 844, 844 × 390 y 1366 × 768."
+   }
+  }
+ ]
+}

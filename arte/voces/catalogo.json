@@ -244,7 +244,7 @@
     "job_id": "f5f1de4a-cadb-425e-af7e-2c4335fbb23f",
     "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
     "variant": "elevenlabs",
-    "src": "arte/voces/b9641aefbfb71952.mp3",
+    "src": "arte/voces-niveladas/b9641aefbfb71952.mp3",
     "duration": 7.36,
     "status": "generated",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
@@ -405,7 +405,7 @@
     "job_id": "7d134853-8aa8-4cc4-82fc-679b52f143aa",
     "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
     "variant": "elevenlabs",
-    "src": "arte/voces/898af8a9c60d4faa.mp3",
+    "src": "arte/voces-niveladas/898af8a9c60d4faa.mp3",
     "duration": 8.64,
     "status": "generated",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
@@ -453,7 +453,7 @@
     "job_id": "4fbc54a8-805c-48d5-b8b1-245d8a54c7c1",
     "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
     "variant": "elevenlabs",
-    "src": "arte/voces/7e5d2d50247fec27.mp3",
+    "src": "arte/voces-niveladas/7e5d2d50247fec27.mp3",
     "duration": 2,
     "status": "generated",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
@@ -681,7 +681,7 @@
     "job_id": "40a67bd5-575e-4ef9-b2c7-232e9f79ec57",
     "voice_id": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346",
     "variant": "elevenlabs",
-    "src": "arte/voces/198dcad02d241530.mp3",
+    "src": "arte/voces-niveladas/198dcad02d241530.mp3",
     "duration": 7.44,
     "status": "generated",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
@@ -1137,7 +1137,7 @@
     "job_id": "de465b17-f612-4494-aa85-907919586b2f",
     "voice_id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
     "variant": "elevenlabs",
-    "src": "arte/voces/bcceb3607f5c402e.mp3",
+    "src": "arte/voces-niveladas/bcceb3607f5c402e.mp3",
     "duration": 1.36,
     "status": "generated",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
@@ -2116,7 +2116,7 @@
     "job_id": "1f03e4a8-6288-4105-91eb-42f31d5e0b1f",
     "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
     "variant": "elevenlabs",
-    "src": "arte/voces/09174c95a85a83cb.mp3",
+    "src": "arte/voces-niveladas/09174c95a85a83cb.mp3",
     "duration": 6.88,
     "status": "generated",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
@@ -3449,7 +3449,7 @@
     "job_id": "ccc7d663-5558-4201-b208-0bba5c310b4c",
     "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
     "variant": "elevenlabs",
-    "src": "arte/voces/aafe3e72e6e8967d.mp3",
+    "src": "arte/voces-niveladas/aafe3e72e6e8967d.mp3",
     "duration": 5.2,
     "status": "generated",
     "qa": "Pendiente de escucha editorial y validación de acento/pronunciación"
@@ -4455,7 +4455,7 @@
     "job_id": "fe004186-0754-4d91-a62e-54c466523db3",
     "modelo": "seed_audio_1_5",
     "referencia": "herramientas/voces/referencias/kapi.wav",
-    "src": "arte/voces/a50f3a9bbc0834fc.mp3",
+    "src": "arte/voces-niveladas/a50f3a9bbc0834fc.mp3",
     "duration": 1.423,
     "status": "generated",
     "generado_en": "2026-12-01",
@@ -5540,7 +5540,7 @@
     "job_id": "e8b568f2-f154-4476-b741-39530aaea1ce",
     "voice_id": "eba85120-4ed5-5202-a6f6-696e2c6fe2b6",
     "variant": "elevenlabs",
-    "src": "arte/voces/ee131ea55fff9277.mp3",
+    "src": "arte/voces-niveladas/ee131ea55fff9277.mp3",
     "duration": 6.72,
     "status": "generated",
     "generado_en": "2026-12-09",

@@ -16,6 +16,9 @@ Reglas:
   cerrar_colas.py se conserva. Si no, falla y deja el original.
 - Si el original ya es mono, ≤ 24 kHz y ≤ 34 kbps, se copia tal cual (convertirlo otra vez sólo lo empeora).
 - Si el convertido pesara más que el original, queda el original.
+- Perfil por carpeta (PERFILES): 2G-M03 va a 16 kHz y 16 kbps (MPEG-2 capa III, la reproduce cualquier iOS) para
+  entrar en 5 MB sin red; medido con whisper-cli (large-v3-turbo) contra el texto del guion: 5,0 % de palabras
+  distintas con el original y 5,1 % con el convertido, las diferencias son tildes y nombres en guaraní.
 Después: herramientas/versionar.py (versiones, precarga y service worker) y herramientas/probar_voces.js.
 """
 import json
@@ -41,12 +44,20 @@ def sonda(f):
             'dur': float(d['format']['duration']), 'kbps': int(d['format'].get('bit_rate', 0)) / 1000}
 
 
-def liviana(p):
-    return p['ch'] == 1 and p['sr'] <= 24000 and p['kbps'] <= 34
+PERFILES = {'modulos/recursos-2g-m03/voces': (16000, 16)}  # carpeta → (Hz, kbps); el resto, 24 kHz y 32 kbps
+
+
+def perfil(carpeta):
+    return PERFILES.get(str(carpeta.relative_to(RAIZ)), (24000, 32))
+
+
+def liviana(p, hz=24000, kbps=32):
+    return p['ch'] == 1 and p['sr'] <= hz and p['kbps'] <= kbps + 2
 
 
 resumen = {'convertidas': 0, 'copiadas': 0, 'ya': 0, 'fallas': [], 'antes': 0, 'despues': 0, 'largas': []}
 for carpeta in carpetas:
+    hz, kbps = perfil(carpeta)
     for f in sorted(carpeta.glob('*.mp3')):
         rel = f.relative_to(RAIZ)
         o = ORIG / rel
@@ -62,11 +73,11 @@ for carpeta in carpetas:
             resumen['largas'].append(f'{rel} ({po["dur"]:.1f} s)')
         if REVISAR:
             pf = sonda(f)
-            if not liviana(pf):
+            if not liviana(pf, hz, kbps):
                 print('falta convertir:', rel, pf)
             resumen['despues'] += f.stat().st_size
             continue
-        if liviana(po):
+        if liviana(po, hz, kbps):
             if f.read_bytes() != o.read_bytes():
                 shutil.copy2(o, f)
             resumen['copiadas'] += 1
@@ -74,8 +85,8 @@ for carpeta in carpetas:
             continue
         tmp = f.with_suffix('.parcial')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(o), '-map_metadata', '-1', '-vn',
-                        '-af', 'aresample=filter_size=64:cutoff=0.97', '-ac', '1', '-ar', '24000',
-                        '-c:a', 'libmp3lame', '-b:a', '32k', '-write_xing', '1', '-id3v2_version', '0',
+                        '-af', 'aresample=filter_size=64:cutoff=0.97', '-ac', '1', '-ar', str(hz),
+                        '-c:a', 'libmp3lame', '-b:a', f'{kbps}k', '-write_xing', '1', '-id3v2_version', '0',
                         '-f', 'mp3', str(tmp)], check=True)
         pn = sonda(tmp)
         if abs(pn['dur'] - po['dur']) > 0.06:

@@ -31,7 +31,7 @@ const espera=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
   fs.mkdirSync(SALIDA,{recursive:true});
   const perfil=fs.mkdtempSync(path.join(os.tmpdir(),'hab-chrome-'));
-  const ch=spawn(CHROME,['--headless=new','--remote-debugging-port=9333','--user-data-dir='+perfil,'--no-first-run','--hide-scrollbars','--autoplay-policy=no-user-gesture-required','about:blank'],{stdio:'ignore'});
+  const ch=spawn(CHROME,['--headless=new','--mute-audio','--remote-debugging-port=9333','--user-data-dir='+perfil,'--no-first-run','--hide-scrollbars','--autoplay-policy=no-user-gesture-required','about:blank'],{stdio:'ignore'});
   let ws; for(let i=0;i<40 && !ws;i++){ await espera(250); try{ const l=await (await fetch('http://127.0.0.1:9333/json')).json(); const p=l.find(x=>x.type==='page'); if(p) ws=p.webSocketDebuggerUrl; }catch(e){} }
   const sock=new WebSocket(ws); await new Promise(r=>sock.onopen=r);
   let id=0; const pend={}, errores=[];

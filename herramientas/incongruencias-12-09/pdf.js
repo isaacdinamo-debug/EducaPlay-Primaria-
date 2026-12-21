@@ -3,7 +3,7 @@
 const puppeteer = require('puppeteer-core'), path = require('path');
 const BASE = process.env.MEDIR_BASE || 'http://localhost:8791/';
 (async () => {
-  const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
+  const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--mute-audio'] });
   const p = await b.newPage(); await p.goto(BASE + 'herramientas/incongruencias-12-09/LISTADO.html', { waitUntil: 'networkidle0' });
   await p.evaluateHandle('document.fonts.ready');
   await p.pdf({ path: path.join(__dirname, 'LISTADO.pdf'), printBackground: true, preferCSSPageSize: true,

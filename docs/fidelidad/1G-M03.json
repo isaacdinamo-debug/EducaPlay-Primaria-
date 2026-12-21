@@ -1,0 +1,901 @@
+{
+ "modulo": "1G-M03",
+ "titulo": "En el camalotal",
+ "grado": "1.º",
+ "area": "Matemática",
+ "registrado_el": "2026-12-19",
+ "docente": {
+  "ruta": "/Users/isaac/Documents/EducaPlay/Educaplay Primaria 2/02_DOCENTES_Y_MINISTERIO/prototipos_de_los_docentes/2026-12-14_version_vigente/1er_Grado_Módulo_3/EducaPlay-Primaria/modulos/1G-M03-en-el-camalotal.html",
+  "fecha_archivo": "2026-12-11 21:38 (dentro de la entrega del 14/12)",
+  "version": "Entrega de los docentes del 14/12/2026 (2026-12-14_version_vigente)"
+ },
+ "nuestro": {
+  "commit": "f08701b",
+  "rama": "main local",
+  "comparado_en": "66a9441",
+  "nota": "La comparación se ejecutó sobre 66a9441. El 19/12/2026 (item 253) se volvió a lo de los docentes en lo que Isaac decidió; lo que cambió se revisó pantalla por pantalla, ejecutándola, contra este registro (método del LEEME). El 20/12/2026 (item 256) la apertura pasó a ser un cortometraje por planos: sólo cambia la imagen (diferencia 1G-M03-a11). El 20/12/2026 (pendientes chicos) los textos pasan a 16 px o más con el celular acostado: sólo estética (diferencia 1G-M03-a12). El 21/12/2026 (loop de diseño, vuelta 1, motor común) se pulieron la franja de subtítulos, la botonera, el marco, el fundido y la portada: sólo estética (diferencia 1G-M03-a13). El 21/12/2026 (loop de diseño, vuelta 1, grupo 1g-m03) se pulió el juego: encuadre con el celular parado, paisaje al ancho real con el celular acostado, toques de 46 px, hoja de pausa, Tatarendy a la vista en los cuadros y títulos sin rojo: sólo estética (diferencia 1G-M03-a14). El 21/12/2026 (item 261, propuestas P01 y P06 aprobadas por Isaac) la apertura pasó a la luz de atardecer de «Sol del palmar» y Tatarendy se ve hablar en los cuadros también con la tablet parada: sólo estética (diferencia 1G-M03-a15).",
+  "archivos": [
+   "modulos/1G-M03-en-el-camalotal.html",
+   "js/adelantar.js",
+   "js/escenario-camalotal.js",
+   "js/motor-juego-caminata.js",
+   "modulos/recursos-1g-m01/",
+   "modulos/recursos-1g-m02/",
+   "modulos/recursos-1g-m03/",
+   "modulos/recursos-2g-m02/",
+   "js/apertura.js",
+   "js/apertura-1g-m03.js"
+  ]
+ },
+ "fidelidad": {
+  "unidad": "pantalla del juego de los docentes",
+  "pantallas": 10,
+  "estructura_fiel": 10,
+  "estructura_pct": 100,
+  "narrativa_fiel": 8,
+  "narrativa_pct": 80,
+  "textos": null,
+  "voces": null
+ },
+ "orden_pantallas": [
+  "portada",
+  "orilla",
+  "peces",
+  "ranitas",
+  "patitos",
+  "estrategias",
+  "libreta",
+  "mariposas",
+  "niebla",
+  "final"
+ ],
+ "pantallas": [
+  {
+   "id": "portada",
+   "mecanica": "Mira la portada y toca JUGAR. También dentro del sitio se muestra la portada.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (tramo de relato).",
+   "error": "No hay respuesta que evaluar (tramo de relato).",
+   "pistas": "No hay pista por inactividad en este juego (no tiene temporizador de espera). AYUDA repite la última frase («El viaje de Itá. Tocá JUGAR.»).",
+   "salida": "JUGAR → viaje (orilla). Si hay progreso guardado, el viaje sigue en la etapa donde quedó, con Kapi diciendo «¡Seguimos viaje!».",
+   "textos_clave": [
+    {
+     "quien": "pantalla",
+     "texto": "Primer grado · Matemática"
+    },
+    {
+     "quien": "pantalla",
+     "texto": "El viaje de Itá"
+    },
+    {
+     "quien": "narrador",
+     "texto": "El viaje de Itá. Tocá JUGAR."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "orilla",
+   "mecanica": "Escucha la apertura: Kapi tiene que cruzar la laguna, se sube al lomo de Itá (el yacaré) y Tatarendy los guía. No toca nada.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (tramo de relato).",
+   "error": "No hay respuesta que evaluar (tramo de relato).",
+   "pistas": "No hay pista por inactividad en este juego (no tiene temporizador de espera). AYUDA repite la última frase dicha.",
+   "salida": "Pasa sola a la etapa de los peces.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Kapi tiene que cruzar la laguna para llegar a una botella con un pedazo de su mapa."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Pero yo todavía no nado muy bien!"
+    },
+    {
+     "quien": "ita",
+     "texto": "¡Hola, Kapi! Soy Itá. Subite a mi lomo, que yo te llevo nadando."
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Yo los guío desde el aire! ¡Vamos!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "peces",
+   "mecanica": "1) Cuenta los peces (puede tocarlos: cada toque les pone un número) y elige entre tres opciones cuántas semillas hay que juntar. 2) Junta esa cantidad justa tocando grupitos de semillas que flotan. 3) Se reparte una a cada pez. Para juntar: por el agua pasan grupitos flotantes con su cantidad a la vista; al tocar uno, va a la bolsita, que muestra cuadraditos vacíos por lo que falta. Si el grupito hace pasarse de lo pedido, no entra y Kapi dice «¡Con esas nos pasamos! Buscá otras.».",
+   "rondas_items": "Una ronda. 5 peces y llegan 3 más: 8 en total. Opciones (en orden al azar): 8, 5 y 7. Grupitos de 1, 2 o 3 semillas. Suma: 5 + 3 = 8.",
+   "acierto": "Si juntó 8: se reparten y Tatarendy dice «Cinco peces y tres peces más: cinco más tres es igual a ocho.»; los peces agradecen y se pasa a las ranitas. (La opción elegida no se corrige en el momento: se comprueba al repartir.)",
+   "error": "Si eligió y juntó menos de 8: Kapi «¡Faltaron semillas! Hay peces que se quedaron sin la suya.», pregunta «¿Cuántas semillas más hay que juntar?» con tres opciones (lo que falta, uno más y uno menos) y se juntan «las que faltan». Si eligió más de 8 no puede ocurrir con estas opciones (8, 5, 7); la frase «¡Sobraron semillas! Las que quedan se las damos a Tatarendy.» existe para cuando, al completar, se junta de más.",
+   "pistas": "No hay pista por inactividad en este juego (no tiene temporizador de espera). AYUDA, al contar: Tatarendy «Hay peces de este lado y peces del otro lado. Tocalos y contalos de a uno.». Al juntar: resalta un grupito que sirve y dice «Mirá la bolsita: los cuadraditos vacíos son los que faltan.». En «¿cuántas más?»: «Contá los que tienen un signo de pregunta.».",
+   "salida": "Pasa sola a las ranitas.",
+   "textos_clave": [
+    {
+     "quien": "pez",
+     "texto": "¡Hola! Conocemos el camino. Esperen, que ya vienen nuestros amigos."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Gracias, peces! Les vamos a regalar semillas de irupé, una para cada uno."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Cuántas semillas hay que juntar? Una para cada pez."
+    },
+    {
+     "quien": "ita",
+     "texto": "¡A juntar semillas! Están flotando en el agua."
+    },
+    {
+     "quien": "tata",
+     "texto": "Mirá la bolsita: los cuadraditos vacíos son los que faltan."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Una semilla para cada pez."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Faltaron semillas! Hay peces que se quedaron sin la suya."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Cuántas semillas más hay que juntar?"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Sobraron semillas! Las que quedan se las damos a Tatarendy."
+    },
+    {
+     "quien": "tata",
+     "texto": "Cinco peces y tres peces más: cinco más tres es igual a ocho."
+    },
+    {
+     "quien": "pez",
+     "texto": "¡Qué ricas! ¡Gracias! Síganos, que les mostramos el camino."
+    },
+    {
+     "quien": "tata",
+     "texto": "Hay peces de este lado y peces del otro lado. Tocalos y contalos de a uno."
+    },
+    {
+     "quien": "tata",
+     "texto": "Contá los que tienen un signo de pregunta."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Con esas nos pasamos! Buscá otras."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": false
+  },
+  {
+   "id": "ranitas",
+   "mecanica": "Igual que con los peces, con flores: cuenta las ranitas que se ven y las burbujas (cada burbuja es una ranita escondida bajo el agua), elige cuántas flores juntar, las junta y se reparten. Para juntar: por el agua pasan grupitos flotantes con su cantidad a la vista; al tocar uno, va a la bolsita, que muestra cuadraditos vacíos por lo que falta. Si el grupito hace pasarse de lo pedido, no entra y Kapi dice «¡Con esas nos pasamos! Buscá otras.».",
+   "rondas_items": "Una ronda. 6 ranitas sobre la hoja y 3 burbujas: 9 en total. Opciones: 9, 6 y 8. Grupitos de 1, 2 o 3 flores. Suma: 6 + 3 = 9.",
+   "acierto": "Con 9 flores: Tatarendy «Seis ranitas arriba y tres escondidas: seis más tres es igual a nueve.» y las ranitas «¡Gracias por las flores! Por aquí se llega a la botella.».",
+   "error": "Con menos: Kapi «¡Faltaron flores! Hay ranitas escondidas que se quedaron sin la suya.» y se pregunta «¿Cuántas flores más hay que juntar?». Con más: «¡Sobraron flores! Esta se la regalamos a mamá pata.».",
+   "pistas": "No hay pista por inactividad en este juego (no tiene temporizador de espera). AYUDA, al contar: «Contá las ranitas que se ven y las burbujas. Tocalas de a una.». Al juntar: «Mirá la bolsita: los cuadraditos vacíos son los que faltan.».",
+   "salida": "Pasa sola a los patitos.",
+   "textos_clave": [
+    {
+     "quien": "rana",
+     "texto": "¡Hola! Somos las ranitas del irupé. ¡Algunas están jugando abajo del agua!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Cada burbuja es una ranita escondida."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Les regalamos una flor de irupé a cada una!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Cuántas flores hay que juntar? Una para cada ranita, también para las escondidas."
+    },
+    {
+     "quien": "ita",
+     "texto": "¡A juntar flores! Las ranitas nos esperan en su hoja."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Con esas nos pasamos! Buscá otras."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Una flor para cada ranita."
+    },
+    {
+     "quien": "tata",
+     "texto": "Seis ranitas arriba y tres escondidas: seis más tres es igual a nueve."
+    },
+    {
+     "quien": "rana",
+     "texto": "¡Gracias por las flores! Por aquí se llega a la botella."
+    },
+    {
+     "quien": "tata",
+     "texto": "Contá las ranitas que se ven y las burbujas. Tocalas de a una."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Sobraron flores! Esta se la regalamos a mamá pata."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": false
+  },
+  {
+   "id": "patitos",
+   "mecanica": "Igual, con lentejitas de agua: mamá pata tiene 4 patitos a la vista y 7 se fueron a explorar (quedan sus lugares con signo de pregunta). Cuenta, elige cuántas juntar, las junta, vuelven los patitos y se reparten. Para juntar: por el agua pasan grupitos flotantes con su cantidad a la vista; al tocar uno, va a la bolsita, que muestra cuadraditos vacíos por lo que falta. Si el grupito hace pasarse de lo pedido, no entra y Kapi dice «¡Con esas nos pasamos! Buscá otras.».",
+   "rondas_items": "Una ronda. 4 que se quedaron y 7 que se fueron: 11 en total. Opciones: 11, 4 y 7. Grupitos de 1, 2, 3 o 5 lentejitas. Suma: 4 + 7 = 11.",
+   "acierto": "Con 11: Tatarendy «Cuatro que se quedaron y siete que se fueron: cuatro más siete es igual a once.» y mamá pata «¡Gracias! Mis once patitos merendaron juntos.».",
+   "error": "Con menos: Kapi «¡Faltaron lentejitas! Nos olvidamos de algunos patitos.» y «¿Cuántas lentejitas más hay que juntar?». Con más: «¡Sobraron lentejitas! Las guardamos para mañana.».",
+   "pistas": "No hay pista por inactividad en este juego (no tiene temporizador de espera). AYUDA, al contar: «Se quedaron cuatro y se fueron siete. ¡Contá todos!». Al juntar: «Mirá la bolsita: los cuadraditos vacíos son los que faltan.». En «¿cuántas más?»: «Contá los que tienen un signo de pregunta.».",
+   "salida": "Pasa sola a «¿cómo pensó cada uno?» (estrategias).",
+   "textos_clave": [
+    {
+     "quien": "pata",
+     "texto": "¡Hola! Soy la mamá de estos patitos. Ya es la hora de su merienda."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Uy! Siete patitos se fueron a explorar."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Les juntamos lentejitas de agua! Una para cada patito, también para los que se fueron."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Cuántas lentejitas hay que juntar? Una para cada patito, también para los que se fueron."
+    },
+    {
+     "quien": "ita",
+     "texto": "¡A juntar lentejitas! Mamá pata nos espera."
+    },
+    {
+     "quien": "pata",
+     "texto": "¡Volvieron todos mis patitos!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Una lentejita para cada patito."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Faltaron lentejitas! Nos olvidamos de algunos patitos."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Cuántas lentejitas más hay que juntar?"
+    },
+    {
+     "quien": "tata",
+     "texto": "Cuatro que se quedaron y siete que se fueron: cuatro más siete es igual a once."
+    },
+    {
+     "quien": "pata",
+     "texto": "¡Gracias! Mis once patitos merendaron juntos."
+    },
+    {
+     "quien": "tata",
+     "texto": "Se quedaron cuatro y se fueron siete. ¡Contá todos!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Sobraron lentejitas! Las guardamos para mañana."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "estrategias",
+   "mecanica": "Mamá pata pregunta cómo supieron cuántas lentejitas traer. Se muestran tres explicaciones (Kapi, Tatarendy e Itá), cada una contada en voz alta. El chico toca las que le sirven a mamá pata y toca LISTO.",
+   "rondas_items": "Una ronda con 3 tarjetas. Kapi: cuenta todos de a uno, del 1 al 11 (sirve). Tatarendy: se guarda el 7 y sigue contando 8, 9, 10, 11 (sirve). Itá: empieza en el 7 y lo vuelve a decir, llega a 10 (no sirve).",
+   "acierto": "Kapi y Tatarendy elegidas, Itá no: mamá pata «¡Ahora entiendo! Puedo contar todos de a uno, o guardarme el siete y seguir contando. ¡Gracias!» y Tatarendy «Guardarse el número más grande y seguir contando es más rápido.».",
+   "error": "Si eligió la de Itá: Kapi «Mirá lo que hizo Itá: el siete ya estaba contado y lo volvió a decir. ¡Contó el siete dos veces!» e Itá «¡Uy, es cierto! Tendría que haber empezado en el ocho.» (se desmarca). Si eligió una sola de las buenas: «Hay otra explicación que también le sirve a mamá pata. ¡Mirala otra vez!». Si no eligió ninguna: «Tocá las explicaciones que le sirven a mamá pata.».",
+   "pistas": "No hay pista por inactividad en este juego (no tiene temporizador de espera). AYUDA: Tatarendy «Mirá cada explicación otra vez. ¿Cuántos patitos tiene mamá pata en total?».",
+   "salida": "Pasa sola a la libreta.",
+   "textos_clave": [
+    {
+     "quien": "pata",
+     "texto": "¿Cómo supieron cuántas lentejitas traer? Quiero aprender, así mañana lo hago yo sola."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Mirá cómo pensó cada uno."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Yo conté todos los patitos de a uno."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Uno."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Dos."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Tres."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Cuatro."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Cinco."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Seis."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Siete."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Ocho."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Nueve."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Diez."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Once."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Son once!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Yo me guardé el siete en la cabeza, porque se fueron siete."
+    },
+    {
+     "quien": "tata",
+     "texto": "Y seguí contando los que se quedaron."
+    },
+    {
+     "quien": "tata",
+     "texto": "Ocho."
+    },
+    {
+     "quien": "tata",
+     "texto": "Nueve."
+    },
+    {
+     "quien": "tata",
+     "texto": "Diez."
+    },
+    {
+     "quien": "tata",
+     "texto": "Once."
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Son once!"
+    },
+    {
+     "quien": "ita",
+     "texto": "Yo empecé en el siete y conté los que se quedaron."
+    },
+    {
+     "quien": "ita",
+     "texto": "Siete."
+    },
+    {
+     "quien": "ita",
+     "texto": "Ocho."
+    },
+    {
+     "quien": "ita",
+     "texto": "Nueve."
+    },
+    {
+     "quien": "ita",
+     "texto": "Diez."
+    },
+    {
+     "quien": "ita",
+     "texto": "¡Son diez!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá las explicaciones que le sirven a mamá pata. Después, tocá LISTO."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Mirá lo que hizo Itá: el siete ya estaba contado y lo volvió a decir. ¡Contó el siete dos veces!"
+    },
+    {
+     "quien": "ita",
+     "texto": "¡Uy, es cierto! Tendría que haber empezado en el ocho."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Hay otra explicación que también le sirve a mamá pata. ¡Mirala otra vez!"
+    },
+    {
+     "quien": "pata",
+     "texto": "¡Ahora entiendo! Puedo contar todos de a uno, o guardarme el siete y seguir contando. ¡Gracias!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Guardarse el número más grande y seguir contando es más rápido."
+    },
+    {
+     "quien": "tata",
+     "texto": "Mirá cada explicación otra vez. ¿Cuántos patitos tiene mamá pata en total?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá las explicaciones que le sirven a mamá pata."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "libreta",
+   "mecanica": "Aparecen tres cuadros (los peces, las ranitas, los patitos). Tatarendy presenta la suma y los signos + e =. Para cada cuadro, el chico arma el mensaje de números tocando fichas que van ocupando cinco casilleros, y toca LISTO.",
+   "rondas_items": "3 rondas. Peces: fichas 5, 8, +, 3, =, 6; valen «5 + 3 = 8» y «3 + 5 = 8». Ranitas: fichas 9, 6, +, 4, =, 3; valen «6 + 3 = 9» y «3 + 6 = 9». Patitos: fichas 7, 11, +, 4, =, 3; valen «4 + 7 = 11» y «7 + 4 = 11».",
+   "acierto": "Tatarendy «¡Lo escribiste!» y lee la suma («Cinco más tres es igual a ocho.», etc.). Al terminar los tres: Kapi «¡Mi libreta ya tiene un mensaje para cada amigo!».",
+   "error": "LISTO con casilleros vacíos: Kapi «Faltan casilleros. ¡Completalos todos!». Suma equivocada con los signos en su lugar: Tatarendy «Volvamos a mirar el cuadro: ¿cuántos había en cada grupo y cuántos son en total?». Con los signos mal ubicados: «Revisá el orden: la cantidad de un grupo, el signo más, la cantidad del otro grupo, el signo igual y el total. Probá de nuevo.». Se vacían los casilleros; al segundo error se da sola la ayuda.",
+   "pistas": "No hay pista por inactividad en este juego (no tiene temporizador de espera). AYUDA: resalta los casilleros de los signos y Kapi dice «Primero va un grupo, después el signo más, el otro grupo, el signo igual y el total.».",
+   "salida": "Pasa sola a las mariposas.",
+   "textos_clave": [
+    {
+     "quien": "kapi",
+     "texto": "¡Quiero guardar en mi libreta lo que pasó con cada amigo!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Cada cuadro se puede contar con un mensaje de números: una suma. Para escribirla usamos dos signos."
+    },
+    {
+     "quien": "tata",
+     "texto": "El signo más quiere decir que juntamos dos grupos."
+    },
+    {
+     "quien": "tata",
+     "texto": "Y después del signo igual va cuántos son en total."
+    },
+    {
+     "quien": "tata",
+     "texto": "Cinco peces y tres peces más."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escribí el mensaje de números de los peces."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Faltan casilleros. ¡Completalos todos!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Volvamos a mirar el cuadro: ¿cuántos había en cada grupo y cuántos son en total?"
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Lo escribiste! Cinco más tres es igual a ocho."
+    },
+    {
+     "quien": "tata",
+     "texto": "Seis ranitas arriba y tres escondidas."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escribí el mensaje de números de las ranitas."
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Lo escribiste! Seis más tres es igual a nueve."
+    },
+    {
+     "quien": "tata",
+     "texto": "Cuatro que se quedaron y siete que se fueron."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escribí el mensaje de números de los patitos."
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Lo escribiste! Siete más cuatro es igual a once."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Mi libreta ya tiene un mensaje para cada amigo!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Revisá el orden: la cantidad de un grupo, el signo más, la cantidad del otro grupo, el signo igual y el total. Probá de nuevo."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Primero va un grupo, después el signo más, el otro grupo, el signo igual y el total."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "mariposas",
+   "mecanica": "1) Escribe en la libreta la suma de las mariposas (3 de un lado y 6 del otro). 2) Desafío: las mariposas cambian de lugar; responde sin contar cuántas hay ahora eligiendo entre tres números. 3) Otro desafío: «Si cuatro más siete es once, ¿cuánto da siete más cuatro?».",
+   "rondas_items": "3 rondas. Suma: fichas 3, 9, +, 6, =, 8 (3 + 6 = 9). Desafío 1: opciones 9, 10 y 8 (correcta 9). Desafío 2: opciones 11, 12 y 10 (correcta 11).",
+   "acierto": "Suma: «¡Lo escribiste! Tres más seis es igual a nueve.». Desafío 1: Tatarendy «¡Sí! Siguen siendo nueve. Tres más seis es nueve, y seis más tres también es nueve.» e Itá «Si cambiamos de lugar los números de una suma, el total no cambia.». Desafío 2: Tatarendy «¡Muy bien! ¡Ya casi llegamos! ¡A la misión final!».",
+   "error": "Suma: los mismos mensajes de la libreta. Desafío 1: Kapi «Volvamos a mirar: son las mismas mariposas. Ninguna llegó y ninguna se fue, solo se cambiaron de lugar.». Desafío 2: Kapi «Mmm… son los mismos números, solo cambiaron de lugar. ¡Probá otra vez!». Sin límite de intentos.",
+   "pistas": "No hay pista por inactividad en este juego (no tiene temporizador de espera). AYUDA en la suma: la de la libreta. En el desafío 1: hace latir la libreta y Tatarendy dice «Mirá lo que escribiste en la libreta. ¿Llegó o se fue alguna mariposa?». En el desafío 2: Tatarendy «Acordate de los patitos: cuatro se quedaron y siete se fueron. Son los mismos números, cambiados de lugar.».",
+   "salida": "Pasa sola a la niebla.",
+   "textos_clave": [
+    {
+     "quien": "tata",
+     "texto": "¡Miren! Mariposas en los camalotes. Tres de un lado y seis del otro."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escribí la suma de las mariposas."
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Lo escribiste! Tres más seis es igual a nueve."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Uy! Las mariposas se están cambiando de lugar."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Desafío! Las mariposas se cambiaron de lugar. ¿Cuántas hay ahora? Respondé sin contar."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Volvamos a mirar: son las mismas mariposas. Ninguna llegó y ninguna se fue, solo se cambiaron de lugar."
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Sí! Siguen siendo nueve. Tres más seis es nueve, y seis más tres también es nueve."
+    },
+    {
+     "quien": "ita",
+     "texto": "Si cambiamos de lugar los números de una suma, el total no cambia."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Otro desafío. Si cuatro más siete es once, ¿cuánto da siete más cuatro?"
+    },
+    {
+     "quien": "kapi",
+     "texto": "Mmm… son los mismos números, solo cambiaron de lugar. ¡Probá otra vez!"
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Muy bien! ¡Ya casi llegamos! ¡A la misión final!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Acordate de los patitos: cuatro se quedaron y siete se fueron. Son los mismos números, cambiados de lugar."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "niebla",
+   "mecanica": "1) Toca el camalote que sigue para que Itá salte, de a uno, hasta el 9. 2) Responde cuánto falta para llegar a la botella, que está en el 15, eligiendo entre tres opciones.",
+   "rondas_items": "Fila de 15 camalotes numerados. 9 saltos de a uno. Pregunta: «Estamos en el 9 y la botella está en el 15. ¿Cuánto falta?»; opciones 6, 7 y 5 (correcta 6).",
+   "acierto": "Itá «¡Seis saltos! ¡Allá vamos!», salta hasta el 15 y Kapi dice «¡Llegamos! Nueve más seis es igual a quince.».",
+   "error": "Con 7: Kapi «Mmm… con siete saltos nos pasamos de la botella. ¡Probá otra vez!». Con 5: Kapi «Mmm… con cinco saltos no llegamos a la botella. ¡Probá otra vez!». Después de cada error se da sola la ayuda (brillan los camalotes del 10 al 15). Tocar un camalote que no es el que sigue no hace nada.",
+   "pistas": "No hay pista por inactividad en este juego (no tiene temporizador de espera). AYUDA en los saltos: hace brillar el camalote que sigue y dice «Tocá el camalote que brilla.». En la pregunta: hace brillar los camalotes del 10 al 15 y Tatarendy dice «Contá los camalotes que brillan, desde el diez hasta el quince.».",
+   "salida": "Pasa sola al final.",
+   "textos_clave": [
+    {
+     "quien": "tata",
+     "texto": "Con esta niebla casi no se ve… ¡Pero veo la botella! Está en el camalote quince."
+    },
+    {
+     "quien": "ita",
+     "texto": "Vamos saltando de camalote en camalote. ¡Tocá el que sigue!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "Ya estamos en el nueve. Tatarendy, ¿cuánto falta para llegar a la botella?"
+    },
+    {
+     "quien": "tata",
+     "texto": "La niebla no me deja ver bien… Parece que faltan seis… o siete… o cinco."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Estamos en el nueve y la botella está en el quince. ¿Cuánto falta para llegar? Elegí la opción correcta."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Mmm… con siete saltos nos pasamos de la botella. ¡Probá otra vez!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Contá los camalotes que brillan, desde el diez hasta el quince."
+    },
+    {
+     "quien": "ita",
+     "texto": "¡Seis saltos! ¡Allá vamos!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Llegamos! Nueve más seis es igual a quince."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá el camalote que sigue para que Itá salte."
+    },
+    {
+     "quien": "tata",
+     "texto": "Tocá el camalote que brilla."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "final",
+   "nombre": "Final",
+   "mecanica": "Pantalla «final»: cartel «¡Llegaste a la botella!», el pedazo de mapa y la lista «Las sumas que escribiste» (las de la libreta). Kapi dice «¡Es un pedazo de mi mapa! ¡Gracias por acompañarnos!» y el narrador «Mirá todas las sumas que escribiste en la libreta de Kapi.». Botón: VIAJAR OTRA VEZ (borra el progreso y vuelve a empezar el viaje). Dentro del sitio no hay VOLVER AL MAPA.",
+   "rondas_items": "No tiene.",
+   "acierto": "No aplica.",
+   "error": "No aplica.",
+   "pistas": "",
+   "salida": "",
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  }
+ ],
+ "final": "Pantalla «final»: cartel «¡Llegaste a la botella!», el pedazo de mapa y la lista «Las sumas que escribiste» (las de la libreta). Kapi dice «¡Es un pedazo de mi mapa! ¡Gracias por acompañarnos!» y el narrador «Mirá todas las sumas que escribiste en la libreta de Kapi.». Botón: VIAJAR OTRA VEZ (borra el progreso y vuelve a empezar el viaje). Dentro del sitio no hay VOLVER AL MAPA.",
+ "pendientes_de_decision": [],
+ "diferencias_aceptadas": [
+  {
+   "id": "1G-M03-c1",
+   "pantalla": "peces y ranitas",
+   "categoria": "c",
+   "docente": "Tres frases nombran el irupé: Kapi «¡Gracias, peces! Les vamos a regalar semillas de irupé, una para cada uno.»; ranita «¡Hola! Somos las ranitas del irupé. ¡Algunas están jugando abajo del agua!»; Kapi «¡Les regalamos una flor de irupé a cada una!». Las ranitas están sobre una hoja grande de irupé.",
+   "nuestro": "Las tres dicen «camalote»: «…semillas de camalote, una para cada uno.», «¡Hola! Somos las ranitas del camalote…», «¡Les regalamos una flor de camalote a cada una!». Las ranitas están sobre un embalsado de camalotes.",
+   "donde": "main y rama de estética",
+   "motivo": "Decisión de Isaac del 16/12 (item 144, commit 7aaac59): «el irupé no es propio del Iberá». Decisión de Isaac del 19/12/2026 (item 253): queda como diferencia aceptada por la regla «camalote, nunca irupé».",
+   "como_volver": "En modulos/1G-M03-en-el-camalotal.html: volver «camalote» a «irupé» en esas tres frases y en la tabla de voces, y regrabar las tres con nuestro banco (o usar las tres grabaciones de la entrega, que tienen otra voz que el resto). Volver al dibujo de la hoja es aparte.",
+   "regrabar_voces": true,
+   "verificado": "jugando",
+   "perdido": false,
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a4",
+   "pantalla": "todas (voces)",
+   "categoria": "a",
+   "docente": "171 frases grabadas con las voces de los docentes, incrustadas en el archivo.",
+   "nuestro": "Las frases se regrabaron con nuestro banco de voces (commit 36168ba del 14/12: «168 voces regrabadas con nuestro banco», con voces fijas nuevas para el pez, la rana y mamá pata). De las 168 frases comunes, 138 tienen otra duración; el texto es idéntico salvo las tres de irupé.",
+   "donde": "main y rama de estética",
+   "motivo": "Que los personajes suenen igual en todos los juegos (Kapi, Tatarendy y el narrador con la misma voz que en M1 y M2).",
+   "como_volver": "Volver a tomar los 171 audios incrustados en el archivo de la entrega.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-b5",
+   "pantalla": "peces, ranitas y patitos (juntar)",
+   "categoria": "b",
+   "docente": "Con dos toques muy seguidos sobre dos grupitos, la bolsita se pasa de lo pedido (en mi partida: 9 semillas con 7 pedidas). Es un error del juego, no una regla.",
+   "nuestro": "Corregido: lo que está volando a la bolsita ya cuenta, y el segundo grupito no entra («¡Con esas nos pasamos! Buscá otras.»).",
+   "donde": "main y rama de estética",
+   "motivo": "Arreglo de un error que encontraron las pruebas de partida (commit 67ad5d1 del 15/12, item 144).",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-b6",
+   "pantalla": "ranitas",
+   "categoria": "b",
+   "docente": "Si faltan flores y se vuelve a juntar, las ranitas que ya tenían flor la conservan a la vista.",
+   "nuestro": "Al volver a juntar se les saca la flor a todas, como pasa con los peces.",
+   "donde": "main y rama de estética",
+   "motivo": "Coherencia entre las tres etapas.",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-b7",
+   "pantalla": "todas",
+   "categoria": "b",
+   "docente": "No hay ADELANTAR.",
+   "nuestro": "En main aparece ADELANTAR durante los relatos; no corta consignas y deja fijas las frases que enseñan. En la rama de estética no existe.",
+   "donde": "sólo main local",
+   "motivo": "Item 242, tanda 2 (commit 66a9441).",
+   "como_volver": "Quitar adelantar.js y las llamadas Adelantar.* de modulos/1G-M03-en-el-camalotal.html.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-b8",
+   "pantalla": "final",
+   "categoria": "b",
+   "docente": "Botón VIAJAR OTRA VEZ. Dentro del sitio no hay forma de volver al mapa.",
+   "nuestro": "Dentro del sitio se suma VOLVER AL MAPA. «Empezar de nuevo» del menú de pausa lleva al comienzo del viaje.",
+   "donde": "main y rama de estética",
+   "motivo": "Navegación del sitio.",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-b9",
+   "pantalla": "todas",
+   "categoria": "b",
+   "docente": "En tablet parada el juego entero se gira 90°. Los botones se anuncian «Música» y «Volver a escuchar».",
+   "nuestro": "Composición propia para tablet parada (con acercamiento al grupo); aro que marca LISTO; se puede jugar con teclado; los botones se anuncian «Sonido: música» y «Voz: escuchar otra vez»; al cambiar de pantalla espera a que termine la frase.",
+   "donde": "main y rama de estética",
+   "motivo": "Usabilidad, accesibilidad y «voces siempre enteras».",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a10",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Laguna celeste con monte al fondo, irupés y camalotes sueltos, dibujos propios del pez, la rana y los patitos; ranitas en dos filas de 4 y 2; grupitos flotantes en toda la altura del agua.",
+   "nuestro": "Escenario «Sol del palmar», personajes del kit; ranitas en dos filas de 3 y 3 (siguen siendo 6 a la vista y 3 burbujas); el pez que comió y la rana con flor se muestran con un efecto sobre el dibujo del kit en lugar de otro dibujo; los grupitos flotan en una franja más baja. En la rama de estética, además: boca que se mueve y parlante de 46 px. El 20/12/2026 (item 258) el recorte de Kapi sobre Itá de la apertura quedó con la tira de bocas del viaje (hoy ninguna frase suena en esos planos).",
+   "donde": "main y rama de estética",
+   "motivo": "Decisión de Isaac (escenario C, kit).",
+   "como_volver": "Es el rediseño visual: habría que volver al archivo de la entrega.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a11",
+   "pantalla": "orilla",
+   "categoria": "a",
+   "docente": "Kapi en la orilla, saludando; Itá espera en la orilla con la laguna a sus espaldas; Tatarendy, en el aire. Itá habla, se da vuelta y se zambulle (3 s), asoma (1,3 s), Kapi salta a su lomo (0,75 s) y salen nadando (2 s).",
+   "nuestro": "La orilla es la apertura como cortometraje (item 256, 20/12/2026): nueve planos de una laguna ancha pintada por capas, en una mañana despejada (la luz de este tramo no es la del «Sol del palmar»; el viaje sigue con el escenario de siempre después del fundido). La puesta en escena vuelve a ser la de los docentes: Itá espera en la orilla desde el plano 1 y Tatarendy ya está en el aire; la orilla es de estero (pasto, barro y juncos), no arena. No cambian los textos, su orden, las voces ni los tiempos de la zambullida, el salto y la salida. Con «reducir movimiento» cada plano queda quieto.",
+   "donde": "main local (item 256)",
+   "motivo": "Decisión de Isaac: aperturas como cortometraje con la técnica aprobada (láminas en aperturas-cortometraje-2026-12-19/, fuera del repo).",
+   "como_volver": "Volver a poner el disparador anterior de esa pantalla (está en el historial de git, commit f08701b); las voces y los textos son los mismos.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a12",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Escenario de 1280 px que se achica entero para entrar en la pantalla; con el celular acostado varios textos quedaban por debajo de 16 px.",
+   "nuestro": "Con el celular acostado (pantalla baja: el escenario queda a menos de 0,72 de su tamaño; clase «acostado»), todos los textos se ven a 16 px o más: consigna, subtítulo, etiquetas de los botones, el signo de AYUDA y los rótulos y tarjetas de cada pantalla. Para que entren, se reacomodan sin cambiar qué hay ni en qué orden se juega. No cambian textos, voces, mecánica ni las vistas de escritorio y celular parado. En los patitos, los grupos de cada carta van uno arriba del otro; en la libreta, los rótulos de los cuadros van en dos líneas. Además, AYUDA sube a la barra de arriba (escritorio y celular acostado), junto a VOZ, como en los otros juegos; antes quedaba abajo a la izquierda.",
+   "donde": "main local (pendientes chicos, 20/12/2026)",
+   "motivo": "Regla del kit: nada menor a 16 px. Aprobado por Isaac el 20/12/2026 (pendientes chicos de animación y estética).",
+   "como_volver": "Quitar los bloques «html.acostado» del final de la hoja de estilos del módulo (y, en 1.º M3, las reglas de .c-kapi y .c-oir de la barra de arriba). No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a13",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Franja de subtítulos con saltos de línea fijos, botonera, barra de avance, marco, fundido entre pantallas y portada como estaban al 20/12/2026.",
+   "nuestro": "El «?» de AYUDA mide 16 px o más con el celular parado. En la portada, JUGAR mide lo mismo que COMENZAR en los otros juegos (96 px con el celular parado). No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo motor común: hallazgos H001 a H018 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "Quitar de modulos/manana.css el bloque «Loop de diseño, vuelta 1». No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a14",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Escenario de 1280 px que se achica entero: con el celular parado la acción quedaba en una franja de unos 130 px y con el celular acostado quedaba una banda a cada lado. Títulos de los cuadros y signo resaltado en rojo. En los cuadros Tatarendy habla sin verse.",
+   "nuestro": "Con el celular parado el encuadre se acerca: la laguna se agranda (hasta 1,75 veces) y baja a una fila propia debajo de Itá, así los amigos, lo que flota y las mariposas se ven y se tocan más grandes; las opciones bajan y la bolsita sube al cielo; en la niebla no se acerca. Con el celular acostado el paisaje se pinta al ancho real (sin bandas a los lados) y todo lo que se toca responde en 46 px o más. En los cuadros de la libreta Tatarendy asoma abajo a la izquierda y mueve el pico mientras habla (antes hablaba sin verse). Los títulos de los cuadros y de la libreta van en verde petróleo y el signo que se nombra se resalta en dorado (antes, rojo). La hoja de pausa muestra los mismos nombres en mayúsculas y a 16 px. En el final Tatarendy queda entera al lado de la libreta. No cambian textos, voces, mecánica, respuestas ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo 1g-m03: hallazgos H004 y H046 a H058 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido dentro de la estética aprobada y de las reglas del kit (botones sin rojo, 16 px, 46 px de toque, el que suena es el que habla).",
+   "como_volver": "Quitar de modulos/1G-M03-en-el-camalotal.html el bloque de estilos «Loop de diseño de Isaac, vuelta 1 · grupo 1g-m03» y, en ajustar(), el cálculo de CERCA y de --lado. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a15",
+   "pantalla": "orilla (apertura) y cuadros",
+   "categoria": "a",
+   "docente": "En los cuadros Tatarendy habla sin verse. La imagen de la apertura es nuestra (diferencia 1G-M03-a11).",
+   "nuestro": "La apertura se ve con la luz de atardecer de «Sol del palmar», la misma de la portada y del viaje (antes, mañana despejada). El relato de la orilla no nombra la hora del día (regla de Isaac: la luz no puede contradecir el texto; más adelante mamá pata dice «Ya es la hora de su merienda»): cielo lila, durazno y dorado, sol bajo detrás de la otra orilla, agua que repite el cielo y los dibujos apenas dorados con un filtro; los dibujos, los planos y los tiempos no cambian. En los cuadros Tatarendy se ve mientras habla y mueve el pico (sólo ella, y sólo mientras suena) en todos los tamaños: en pantalla ancha y con el celular acostado, abajo a la izquierda; con el celular parado, al lado de los signos (un poco más a la izquierda, para que el resalte del signo no le tape el pico); con la tablet parada, donde antes no se veía, al costado de los cuadros, y arriba del cuadro cuando uno se agranda para escribirlo. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, propuestas aprobadas, 21/12/2026)",
+   "motivo": "Propuestas P01 y P06 de loop-diseno-2026-12-20/vuelta-1/propuestas.json, aprobadas por Isaac el 21/12/2026 (item 261). P06 completa el hallazgo H051 (diferencia 1G-M03-a14) con la tablet parada.",
+   "como_volver": "En js/apertura-1g-m03.js, volver el bloque css a los valores anteriores a la propuesta P01. En el módulo, quitar las reglas marcadas «Propuesta P06». No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a16",
+   "pantalla": "todas (barra de avance)",
+   "categoria": "a",
+   "titulo": "Peso y pendientes comunes del loop de diseño (vuelta 1)",
+   "docente": "La barra de avance muestra un dibujo por actividad.",
+   "nuestro": "Los siete hitos de la barra de avance usan miniaturas propias (unos 5 KB cada una) en lugar del dibujo entero de cada actividad (95 KB antes del primer botón). El pez y la rana, que usaban la tira de habla y no se veían, ahora se ven en su círculo. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo peso y pendientes comunes: hallazgo H056 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido y peso, dentro de la estética aprobada.",
+   "como_volver": "En modulos/1G-M03-en-el-camalotal.html, quitar HITO_IMG y volver a «el(im(k),'hito',…)».",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  }
+ ],
+ "vueltos_a_docentes": [
+  {
+   "id": "1G-M03-c2",
+   "pantalla": "ranitas y libreta",
+   "categoria": "c",
+   "docente": "Itá dice «¡A juntar flores! Las ranitas nos esperan en su hoja.» y el cuadro de la libreta dice «Sobre la hoja»: en la escena hay una hoja de irupé.",
+   "donde": "main y rama de estética",
+   "motivo": "Efecto del cambio de irupé a camalote (regla del 14/12 «nada de irupé»); estas dos frases no se tocaron.",
+   "como_volver": "Dos caminos, a decidir: volver a dibujar la hoja (fiel a los docentes), o cambiar «su hoja» y «Sobre la hoja» (se aleja más del texto de los docentes y pide regrabar una frase).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "Las dos frases siguen iguales, pero ya no hay hoja: las ranitas están sobre un embalsado de camalotes. Quedó una diferencia entre lo que se dice y lo que se ve.",
+   "nuestro": "Se ajustó el dibujo y no el texto: las ranitas están sobre una hoja grande de camalote (antes, un embalsado sin hoja a la vista). «Las ranitas nos esperan en su hoja.» y «Sobre la hoja» quedan palabra por palabra como en los docentes. La hoja es de camalote y no de irupé (1G-M03-c1, aceptada).",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "Se ajustó el dibujo y no el texto: las ranitas están sobre una hoja grande de camalote (antes, un embalsado sin hoja a la vista). «Las ranitas nos esperan en su hoja.» y «Sobre la hoja» quedan palabra por palabra como en los docentes. La hoja es de camalote y no de irupé (1G-M03-c1, aceptada)."
+   }
+  },
+  {
+   "id": "1G-M03-c3",
+   "pantalla": "portada (dentro del sitio)",
+   "categoria": "c",
+   "docente": "Abierto desde el mapa, el juego muestra su portada («Primer grado · Matemática», «El viaje de Itá», botón JUGAR) y dice «El viaje de Itá. Tocá JUGAR.».",
+   "donde": "main y rama de estética",
+   "motivo": "Regla del sitio (fase A, G-4): el toque en el mapa ya es «empezar».",
+   "como_volver": "En modulos/1G-M03-en-el-camalotal.html, en el arranque: no saltear la portada cuando está dentro del sitio.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "Abierto desde el mapa, arranca directo en la orilla: la portada y su frase no se ven ni se oyen. Abierto suelto, la portada es la misma.",
+   "nuestro": "Dentro del sitio el juego vuelve a mostrar su portada («El viaje de Itá», botón JUGAR). «Empezar de nuevo» lleva a la portada también dentro del sitio.",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "Dentro del sitio el juego vuelve a mostrar su portada («El viaje de Itá», botón JUGAR). «Empezar de nuevo» lleva a la portada también dentro del sitio."
+   }
+  }
+ ]
+}

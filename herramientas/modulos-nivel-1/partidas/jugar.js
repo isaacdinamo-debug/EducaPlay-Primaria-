@@ -5,7 +5,7 @@
 //   NODE_PATH=node_modules node herramientas/modulos-nivel-1/partidas/jugar.js <1g-m02|2g-m01|2g-m02> [WxH]
 const puppeteer = require('puppeteer-core'), fs = require('fs'), path = require('path');
 const BASE = process.env.MEDIR_BASE || 'http://localhost:8791/';
-const JUEGOS = { '1g-m02': '1G-M02-una-pista-una-aventura', '2g-m01': '2G-M01-cuidado-con-el-tronco-que-respira', '2g-m02': '2G-M02-mision-en-las-alturas' };
+const JUEGOS = { '1g-m02': '1G-M02-una-pista-una-aventura', '2g-m01': '2G-M01-cuidado-con-el-tronco-que-respira', '2g-m02': '2G-M02-mision-en-las-alturas', '2g-m03': '2G-M03-adivina-adivinador' };
 const j = process.argv[2], [W, H] = (process.argv[3] || '1366x768').split('x').map(Number);
 const guion = require('./guion-' + j + '.js');
 const OUT = path.join(__dirname, 'resultados'); fs.mkdirSync(OUT, { recursive: true });
@@ -39,10 +39,10 @@ const OUT = path.join(__dirname, 'resultados'); fs.mkdirSync(OUT, { recursive: t
     window.T = {
       z: ms => new Promise(r => setTimeout(r, ms)),
       async hasta(fn, ms = 25000, que = '') { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const v = fn(); if (v) return v; } catch (e) { } await T.z(80); } throw new Error('no llegó: ' + (que || fn.toString().slice(0, 90)) + ' (en ' + S.id + ')'); },
-      boton(txt) { return [...document.querySelectorAll('#escena button, #escena .accion')].find(b => (b.dataset.boton === txt || b.getAttribute('aria-label') === txt) && !b.disabled && b.isConnected && getComputedStyle(b).visibility !== 'hidden'); },
-      async tocar(txt) { const b = await T.hasta(() => T.boton(txt), 30000, 'botón ' + txt); await T.z(150); b.click(); await T.z(250); },
+      boton(txt) { return [...document.querySelectorAll('#escena button, #escena .accion, footer button.accion')].find(b => (b.dataset.boton === txt || b.getAttribute('aria-label') === txt) && !b.disabled && b.isConnected && getComputedStyle(b).visibility !== 'hidden'); },
+      async tocar(txt, ms = 30000) { const b = await T.hasta(() => T.boton(txt), ms, 'botón ' + txt); await T.z(150); b.click(); await T.z(250); },
       async quieto(extra = 250) { await T.z(120); await T.hasta(() => !Voz.hablando && !(Voz.n > 0), 40000, 'que termine la voz'); await T.z(extra); },
-      async pantalla(id) { await T.hasta(() => S.id === id, 30000, 'pantalla ' + id); await T.z(300); },
+      async pantalla(id, ms = 30000) { await T.hasta(() => S.id === id, ms, 'pantalla ' + id); await T.z(300); },
       ev(el, tipo) { el.dispatchEvent(new PointerEvent(tipo, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true })); },
       dijo(txt) { return window.__dichos.some(d => d[2].includes(txt)); },
       async seguir(id) { await T.pantalla(id); const b = await T.hasta(() => S.id !== id ? 'sigue' : T.boton('CONTINUAR'), 60000, 'CONTINUAR o pantalla siguiente'); if (b !== 'sigue') { await T.z(150); b.click(); await T.z(250); } }

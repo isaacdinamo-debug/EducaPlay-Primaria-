@@ -3,7 +3,7 @@ const puppeteer = require('puppeteer-core'), path = require('path'), fs = requir
 const BASE = process.env.MEDIR_BASE || 'http://localhost:8791/';
 const OUT = process.argv[2] || path.join(__dirname, 'mapa'); fs.mkdirSync(OUT, { recursive: true });
 (async () => {
-  const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
+  const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--mute-audio'] });
   for (const [W, H] of [[1366, 768], [390, 844]]) {
     const p = await b.newPage(); const err = [];
     p.on('pageerror', e => err.push(e.message));

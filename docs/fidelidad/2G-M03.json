@@ -1,0 +1,1196 @@
+{
+ "modulo": "2G-M03",
+ "titulo": "Adiviná, adivinador",
+ "grado": "2.º",
+ "area": "Lengua",
+ "registrado_el": "2026-12-19",
+ "docente": {
+  "ruta": "/Users/isaac/Documents/EducaPlay/Educaplay Primaria 2/02_DOCENTES_Y_MINISTERIO/prototipos_de_los_docentes/2026-12-14_version_vigente/2do_Grado_Módulo_3/EducaPlay-Primaria/modulos/2G-M03-adivina-adivinador.html",
+  "fecha_archivo": "2026-12-14 18:35",
+  "version": "Entrega de los docentes del 14/12/2026 (2026-12-14_version_vigente)"
+ },
+ "nuestro": {
+  "commit": "f08701b",
+  "rama": "main local",
+  "comparado_en": "66a9441",
+  "nota": "La comparación se ejecutó sobre 66a9441. El 19/12/2026 (item 253) se volvió a lo de los docentes en lo que Isaac decidió; lo que cambió se revisó pantalla por pantalla, ejecutándola, contra este registro (método del LEEME). El 20/12/2026 (item 256) la apertura pasó a ser un cortometraje por planos: sólo cambia la imagen (diferencia 2G-M03-a17). El 20/12/2026 (pendientes chicos) los textos pasan a 16 px o más con el celular acostado: sólo estética (diferencia 2G-M03-a18). El 21/12/2026 (loop de diseño, vuelta 1, motor común) se pulieron la franja de subtítulos, la botonera, el marco, el fundido y la portada: sólo estética y la invitación escrita en la franja de la portada (diferencias 2G-M03-a19 y 2G-M03-b20). El 21/12/2026 (loop de diseño, vuelta 1, grupo 2g-m03) se pulieron ubicaciones y zonas de toque de las actividades 2 a 5: sólo estética (diferencia 2G-M03-a21). El 21/12/2026 (loop de diseño, propuestas aprobadas) cambiaron el árbol de la mona, que es un timbó como en los docentes (2G-M03-a22), el ombú y su noche (2G-M03-a23) y, con el celular acostado, la fila de VOZ y AYUDA (2G-M03-a24): sólo estética.",
+  "archivos": [
+   "modulos/2G-M03-adivina-adivinador.html",
+   "js/adelantar.js",
+   "js/escenario-camalotal.js",
+   "js/motor-juego-2g.js",
+   "js/motor-juego-caminata.js",
+   "js/motor-juego-vertical.js",
+   "js/motor-juego.js",
+   "js/voz-comun.js",
+   "modulos/recursos-1g-m01/",
+   "modulos/recursos-2g-m02/",
+   "modulos/recursos-2g-m03/",
+   "js/apertura.js",
+   "js/apertura-2g-m03.js"
+  ]
+ },
+ "fidelidad": {
+  "unidad": "pantalla del juego de los docentes",
+  "pantallas": 25,
+  "estructura_fiel": 25,
+  "estructura_pct": 100,
+  "narrativa_fiel": 24,
+  "narrativa_pct": 96,
+  "textos": null,
+  "voces": null
+ },
+ "orden_pantallas": [
+  "portada",
+  "P1-01",
+  "P1-02",
+  "P1-03",
+  "P1-04",
+  "P2-01",
+  "P2-02",
+  "P2-03",
+  "P2-04",
+  "P3-01",
+  "P3-02",
+  "P3-06",
+  "P3-07",
+  "P4-01",
+  "P4-02",
+  "P4-03",
+  "P4-04",
+  "P4-05",
+  "P4-07",
+  "P5-01",
+  "P5-02",
+  "P5-03",
+  "P5-04",
+  "P5-05",
+  "fin"
+ ],
+ "pantallas": [
+  {
+   "id": "portada",
+   "mecanica": "Tocar COMENZAR para empezar.",
+   "rondas_items": "Sin rondas. Título «Adivina adivinador», subtítulo «Las adivinanzas del monte», chip «Segundo grado · Lengua · Módulo 3»; Kapi e Yvy.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: narrador «Tocá COMENZAR para empezar la aventura.» (o «Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.» si hay avance). VOZ: «Segundo grado. Lengua. Módulo 3. Adivina adivinador.» y «Las adivinanzas del monte.».",
+   "salida": "COMENZAR → P1-01 (borra el avance). Al cargar el juego el avance siempre se borra, así que tras recargar solo hay COMENZAR; CONTINUAR (→ pantalla guardada, con «Seguimos donde estábamos.») y REINICIAR solo aparecen si se vuelve a la portada con SALIR sin recargar.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Tocá COMENZAR para empezar la aventura."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Segundo grado. Lengua. Módulo 3. Adivina adivinador."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Las adivinanzas del monte."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Seguimos donde estábamos."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P1-01",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. La primera vez se presentan los botones de arriba; después el título de la actividad 1. Kapi e Yvy avanzan por el sendero y las pajas coloradas les cierran el camino; Kapi intenta apartarlas y no ceden.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: narrador repite «Kapi e Yvy buscan un pedacito del mensaje perdido.». VOZ: las dos frases del relato.",
+   "salida": "Pasa sola a P1-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Arriba tenés PAUSAR, SONIDO, VOZ y AYUDA."
+    },
+    {
+     "quien": "narrador",
+     "texto": "La adivinanza de las pajas coloradas"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Kapi e Yvy buscan un pedacito del mensaje perdido."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Pero las pajas coloradas les cierran el camino! Para abrirlas, hay que adivinar."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P1-02",
+   "mecanica": "Escuchar la adivinanza (cartel con «flaquito» y «apetito» resaltadas) y tocar la tarjeta del animal. Botón ESCUCHAR DE NUEVO junto a la consigna.",
+   "rondas_items": "1 ronda. 4 tarjetas en orden al azar: Morotí el oso hormiguero (correcta), aguará guazú, yacaré, mona carayá (Yvytu).",
+   "acierto": "Tocar Morotí: la tarjeta se marca y pasa a P1-03. Guarda la cantidad de intentos.",
+   "error": "La tarjeta tiembla, Kapi se rasca la cabeza, las pajas se mecen y el animal tocado contesta con su voz por qué no es. Cada 3 errores: narrador «Escuchemos la adivinanza otra vez.» y se vuelve a leer. No hay límite de intentos.",
+   "pistas": "A los 20 s sin tocar (y cada 20 s mientras siga sin tocar): narrador «¿Querés escuchar de nuevo?». AYUDA: la misma frase. VOZ: vuelve a leer la adivinanza.",
+   "salida": "Acierto → P1-03.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Tengo hocico muy flaquito, busco hormigas, ¡qué apetito! ¿Quién soy?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escuchá y elegí."
+    },
+    {
+     "quien": "aguará guazú",
+     "texto": "Yo también tengo hocico largo, pero no busco hormigas."
+    },
+    {
+     "quien": "yacaré",
+     "texto": "¡Mi hocico no es flaquito!"
+    },
+    {
+     "quien": "mona carayá (Yvytu)",
+     "texto": "Tengo hocico, pero es redondeado."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escuchemos la adivinanza otra vez."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Querés escuchar de nuevo?"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P1-03",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Morotí aparece y festeja, las pajas se abren, Morotí va al tacurú a comer hormigas; se enciende la tortuguita 1 del avance y aparece la clave 1 («PISTAS · 1 Da pistas.») sobre un velo.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: narrador «Tiene el hocico flaquito y busca hormigas. ¡Qué genial! ¿Viste? Nunca dijo su nombre, solo dio pistas.». VOZ: repite toda la secuencia.",
+   "salida": "Pasa sola a P1-04.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Tengo hocico muy flaquito, busco hormigas, ¡qué apetito! ¿Quién soy?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Eso es! Es Morotí, el oso hormiguero."
+    },
+    {
+     "quien": "Morotí",
+     "texto": "¡Sí, soy yo! ¡Me encantan las hormigas!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tiene el hocico flaquito y busca hormigas. ¡Qué genial! ¿Viste? Nunca dijo su nombre, solo dio pistas."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Primera clave para armar una adivinanza: da pistas."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P1-04",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Kapi e Yvy pasan entre las pajas abiertas y se alejan.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA y VOZ: repiten la frase del narrador.",
+   "salida": "Pasa sola a P2-01.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Kapi e Yvy siguen caminando. El monte todavía guarda más adivinanzas."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-01",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Título de la actividad 2; Kapi entra a la orilla en sombras y mira alrededor.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA y VOZ: repiten la frase del narrador.",
+   "salida": "Pasa sola a P2-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Lo que se esconde entre las sombras"
+    },
+    {
+     "quien": "narrador",
+     "texto": "El camino sigue, pero hay muchas sombras. Algo se esconde acá. Escuchá bien para poder descubrirlo."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-02",
+   "mecanica": "Escuchar la adivinanza (cartel con «dura» y «figura» resaltadas) y tocar en el paisaje la forma donde se esconde el animal. Botón ESCUCHAR DE NUEVO.",
+   "rondas_items": "1 ronda. 6 formas: yacaré semiescondido entre matas (correcta), garza, tronco, piedra, carpincho y tronco rugoso.",
+   "acierto": "Tocar el yacaré → P2-03. Guarda las formas exploradas.",
+   "error": "Cada forma reacciona sin voz (el tronco y la piedra se mueven, el carpincho mastica, la garza se estira, del tronco rugoso cae corteza) y Kapi se rasca la cabeza. Cada 3 errores: narrador «Escuchemos la adivinanza otra vez.» y se vuelve a leer.",
+   "pistas": "A los 20 s sin tocar (y cada 20 s mientras siga sin tocar): narrador «¿Querés escuchar la adivinanza otra vez?». AYUDA: la misma frase. VOZ: vuelve a leer la adivinanza.",
+   "salida": "Acierto → P2-03.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Mi boca es grande y mi piel muy dura, asusto a todos con mi figura. ¿Quién soy?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá donde se esconde."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escuchemos la adivinanza otra vez."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Querés escuchar la adivinanza otra vez?"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-03",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Las matas se abren y el yacaré queda a la vista; Kapi e Yvy se asustan (animación) y se calman; el yacaré se da vuelta y se mete en el agua; se enciende la tortuguita 2 y aparece la clave 2 («PREGUNTA · 2 Termina con una pregunta: ¿Quién soy?»).",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA y VOZ: repiten la frase del narrador.",
+   "salida": "Pasa sola a P2-04.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "¡Ahí está! El yacaré se escondía en la orilla del agua. No quiere asustar a nadie."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Segunda clave: termina con una pregunta. ¿Quién soy?"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": false
+  },
+  {
+   "id": "P2-04",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Kapi e Yvy caminan frente a la enredadera de mburucuyá y Tatarendy llega volando y se posa cerca.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA y VOZ: repiten la frase del narrador.",
+   "salida": "Pasa sola a P3-01.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Kapi e Yvy dejan atrás al yacaré. El camino se pone más enredado. Pero esta vez, Kapi e Yvy no están solos."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P3-01",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Título de la actividad 3; Tatarendy presenta la enredadera con tres frutas.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: la frase de Tatarendy, dicha por el narrador. VOZ: la repite Tatarendy.",
+   "salida": "Pasa sola a P3-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "¿Te deja adivinar?"
+    },
+    {
+     "quien": "Tatarendy",
+     "texto": "En la enredadera de mburucuyá, cada fruta guarda pistas sobre una amiga del monte: dos son adivinanzas y una es solo un versito."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P3-02",
+   "mecanica": "Tocar una fruta numerada, escuchar su versito (se lee palabra por palabra, con ESCUCHAR DE NUEVO) y decidir con dos botones: «ES UNA ADIVINANZA» o «ES SOLO UN VERSITO».",
+   "rondas_items": "3 rondas, una por fruta, en el orden que elija el chico. Fruta 1 «De rama en rama voy saltando, con mi colita me voy colgando. ¿Quién soy?» = adivinanza; fruta 2 «¡Mona, monita carayá, qué contenta que está!» = versito; fruta 3 «Vivo arriba, entre las hojas, como un acróbata sin red. ¿Quién soy?» = adivinanza.",
+   "acierto": "Devolución de Tatarendy que explica por qué; la fruta queda marcada con su rótulo («Es una adivinanza» / «Es solo un versito»). Con las tres resueltas → P3-06.",
+   "error": "Tatarendy: «Volvamos a escuchar. ¿Nos pide que adivinemos o ya nos dice de quién se trata?», se vuelve a leer el versito y se repite la pregunta. Sin límite de intentos.",
+   "pistas": "A los 20 s sin tocar (y cada 20 s mientras siga sin tocar): Tatarendy «Tocá una fruta y escuchá su versito.». AYUDA: la misma consigna (con una fruta abierta: «¿Es una adivinanza o es solo un versito?»). VOZ: repite la consigna.",
+   "salida": "Tres frutas resueltas → P3-06.",
+   "textos_clave": [
+    {
+     "quien": "Tatarendy",
+     "texto": "Tocá una fruta y escuchá su versito."
+    },
+    {
+     "quien": "Tatarendy",
+     "texto": "De rama en rama voy saltando, con mi colita me voy colgando. ¿Quién soy?"
+    },
+    {
+     "quien": "Tatarendy",
+     "texto": "¿Es una adivinanza o es solo un versito?"
+    },
+    {
+     "quien": "Tatarendy",
+     "texto": "Volvamos a escuchar. ¿Nos pide que adivinemos o ya nos dice de quién se trata?"
+    },
+    {
+     "quien": "Tatarendy",
+     "texto": "¡Sí! Da pistas: salta de rama en rama y se cuelga con la cola. No dice el nombre y termina preguntando: ¿Quién soy?"
+    },
+    {
+     "quien": "Tatarendy",
+     "texto": "¡Mona, monita carayá, qué contenta que está!"
+    },
+    {
+     "quien": "Tatarendy",
+     "texto": "¡Muy bien! Dice “Mona Carayá”: ya nos cuenta de quién se trata. Es solo un versito, no una adivinanza."
+    },
+    {
+     "quien": "Tatarendy",
+     "texto": "Vivo arriba, entre las hojas, como un acróbata sin red. ¿Quién soy?"
+    },
+    {
+     "quien": "Tatarendy",
+     "texto": "¡Sí! Da pistas: vive arriba, entre las hojas. No dice el nombre y termina con una pregunta."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P3-06",
+   "mecanica": "Cierre de la actividad 3: la enredadera se corre, aparece la mona carayá en el timbó y un cuadro «¡Es la mona carayá!» con «ADIVINANZA: Da pistas y termina con una pregunta.» y «VERSITO: Ya dice quién es.». Se enciende la tortuguita 3.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: la frase de Tatarendy, dicha por el narrador. VOZ: la repite Tatarendy. Botón ESCUCHAR DE NUEVO.",
+   "salida": "Botón CONTINUAR → P3-07.",
+   "textos_clave": [
+    {
+     "quien": "Tatarendy",
+     "texto": "¡Es la mona carayá! Las adivinanzas dan pistas y terminan con una pregunta. El versito de la mona ya dice quién es: por eso no es una adivinanza."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P3-07",
+   "mecanica": "Transición sin texto ni voz: anochece sobre el tronco y aparecen seis luciérnagas.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "No tiene",
+   "salida": "Pasa sola a P4-01 (3,6 s).",
+   "textos_clave": [],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-01",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Título de la actividad 4; se vuelve a leer en un cartel la adivinanza de Morotí y se marcan «flaquito» y «apetito».",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: narrador «El sol ya empieza a esconderse. Hay un tronco para cruzar, pero está muy oscuro.». VOZ: repite el comienzo.",
+   "salida": "Pasa sola a P4-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "El puente de las palabras que suenan parecido"
+    },
+    {
+     "quien": "narrador",
+     "texto": "El sol ya empieza a esconderse. Hay un tronco para cruzar, pero está muy oscuro."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Las luciérnagas pueden iluminar el paso si escuchamos las palabras que esconden."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Te acordás de la adivinanza del oso hormiguero, Morotí?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escuchá cómo termina cada palabra."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tengo hocico muy flaquito, busco hormigas, ¡qué apetito! ¿Quién soy?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Flaquito y apetito suenan parecido al final."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Las luciérnagas guardan las palabras de las adivinanzas que ya escuchaste."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-02",
+   "mecanica": "Tocar las luciérnagas para oír y leer su palabra y elegir dos que rimen: el par se posa sobre el tronco e ilumina un tramo. Tocar otra vez la misma la apaga.",
+   "rondas_items": "3 pares con 6 luciérnagas en lugares al azar (las que riman nunca quedan pegadas): flaquito–apetito, dura–figura, saltando–colgando. Cualquier orden.",
+   "acierto": "El par baja al tronco y enciende un tramo; el narrador festeja los dos primeros. Con el tercero → P4-03. Guarda los pares hechos.",
+   "error": "Las dos luciérnagas se apagan sin voz. Al tercer par errado seguido titilan como pista las dos del primer par que falta.",
+   "pistas": "A los 20 s sin tocar (y cada 20 s mientras siga sin tocar): narrador «Tocá una luciérnaga y escuchá su palabra.». AYUDA: la misma frase. VOZ: repite la consigna.",
+   "salida": "Tres pares → P4-03.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Tocá las luciérnagas y escuchá las palabras. Después elegí dos que suenen parecido al final para que iluminen el camino."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Flaquito"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Dura"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Saltando"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Figura"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Apetito"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Colgando"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá una luciérnaga y escuchá su palabra."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Dos palabras que suenan parecido. ¡Mirá cómo se ilumina el tronco!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Otro tramo con luz. Ya se ve mejor dónde pisar."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-03",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Kapi e Yvy cruzan el tronco iluminado; se resalta cada par mientras se lo nombra; aparece la clave 3 («RIMA · 3 Muchas riman: suenan lindo y se recuerdan fácil.»).",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: narrador «¡Lo lograron! El tronco brilla de punta a punta.». VOZ: repite toda la secuencia.",
+   "salida": "Botón CONTINUAR → P4-04.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "¡Lo lograron! El tronco brilla de punta a punta."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Las palabras que lo iluminaron suenan parecido al final:"
+    },
+    {
+     "quien": "narrador",
+     "texto": "flaquito y apetito,"
+    },
+    {
+     "quien": "narrador",
+     "texto": "dura y figura,"
+    },
+    {
+     "quien": "narrador",
+     "texto": "saltando y colgando."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Cuando las palabras suenan parecido al final, decimos que riman."
+    },
+    {
+     "quien": "narrador",
+     "texto": "La rima hace que las adivinanzas suenen lindo y se recuerden fácil."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tercera clave: muchas adivinanzas riman. Así suenan lindo y se recuerdan fácil."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-04",
+   "mecanica": "Dos pasos en la misma pantalla. 1) Completar la adivinanza con la palabra que rima con «laguna». 2) Tocar quién es. Botón ESCUCHAR DE NUEVO.",
+   "rondas_items": "Paso 1: 3 palabras en orden al azar: nube, luna (correcta), leche. Paso 2: 3 respuestas en orden al azar: GARZA (correcta), CARPINCHO, YACARÉ. Adivinanza: «Con mis patas largas pesco en la laguna, y tengo plumas blancas como la… ¿Quién soy?».",
+   "acierto": "Paso 1: al tocar cualquier palabra se oye «Escuchemos si suenan parecido: laguna… <palabra>.»; con «luna» se completa el hueco y se marcan las dos rimas. Paso 2: con la garza suena la guitarra, se enciende la tortuguita 4 y aparece CONTINUAR.",
+   "error": "Paso 1: «Laguna y nube (o leche) no suenan parecido al final. Elegí otra palabra.» y esa palabra queda apagada. Paso 2: «Volvamos a escuchar las pistas: patas largas, pesca en la laguna, plumas blancas. ¿Quién puede ser?». Sin límite de intentos.",
+   "pistas": "Sin pista por inactividad. AYUDA: repite la consigna del paso. VOZ: vuelve a leer la adivinanza.",
+   "salida": "Botón CONTINUAR → P4-05.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Escuchá esta adivinanza. Le falta una palabra."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Con mis patas largas pesco en la laguna, y tengo plumas blancas como la… ¿Quién soy?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Las tres palabras son blancas. Elegí la que rima con laguna."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escuchemos si suenan parecido: laguna… nube."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Laguna y nube no suenan parecido al final. Elegí otra palabra."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escuchemos si suenan parecido: laguna… leche."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Laguna y leche no suenan parecido al final. Elegí otra palabra."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Escuchemos si suenan parecido: laguna… luna."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Luna! Laguna y luna riman. Ahora sí suena como una adivinanza."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Quién soy? Tocá la respuesta."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Volvamos a escuchar las pistas: patas largas, pesca en la laguna, plumas blancas. ¿Quién puede ser?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¡Es la garza! Esta adivinanza tiene pistas, una pregunta y rima."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-05",
+   "mecanica": "Resumen: cuadro «Cómo se arma una adivinanza» con las tres claves (1 Da pistas. 2 Termina con una pregunta: ¿Quién soy? 3 Muchas riman: suenan lindo y se recuerdan fácil.).",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: narrador «Ahora te toca a vos. Vas a armar una adivinanza con pistas, con rima y con pregunta.». VOZ y ESCUCHAR DE NUEVO: las dos frases.",
+   "salida": "Botón CONTINUAR → P4-07. (P4-06 no existe como pantalla: redirige a P4-05.)",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Ya conocés las tres claves para armar una adivinanza: pistas que no dicen el nombre, una pregunta al final y, si querés, rima."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Ahora te toca a vos. Vas a armar una adivinanza con pistas, con rima y con pregunta."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-07",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Kapi e Yvy llegan al ombú.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA y VOZ: repiten la frase del narrador.",
+   "salida": "Pasa sola a P5-01.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Al otro lado, el sendero sube hasta un ombú muy grande. En el hueco de la base hay alguien esperándolos. Se llama Mbyja."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-01",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Título de la actividad 5; Mbyja, la yarará, enroscada en el hueco del ombú, pide una adivinanza.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: la frase de Mbyja, dicha por el narrador. VOZ y ESCUCHAR DE NUEVO: la repite Mbyja.",
+   "salida": "Botón CONTINUAR → P5-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Una adivinanza para Mbyja"
+    },
+    {
+     "quien": "Mbyja",
+     "texto": "Yo soy Mbyja, la yarará, y cuido este lugar. Para dejarte pasar, deben decirme una adivinanza en la que la respuesta sea yo. Pero no digan mi nombre."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-02",
+   "mecanica": "Armar la adivinanza: tocar y escuchar opciones de dos listas y dejar elegida una de cada una. Tocar otra vez la elegida la deselecciona.",
+   "rondas_items": "1 ronda, 2 listas de 5 opciones en orden al azar. PISTAS: «gruesa y parda», «manchada y atenta», «silenciosa y paciente» (válidas) y «peluda y saltarina», «verde y voladora» (distractores). CIERRE QUE RIMA: «me deslizo como un rizo», «me enrosco al sol como un caracol», «me escondo en un hueco hondo» (válidos) y «me arrastro entre las hojas», «vuelo bajito como un pajarito» (distractores). 9 adivinanzas posibles, todas correctas.",
+   "acierto": "Con la primera parte elegida: «Muy bien. Ahora elegí la otra parte.». Con una de cada lista aparece LISTO y se oye «Ya tenés tu adivinanza. Cuando quieras, tocá LISTO.».",
+   "error": "Un distractor no se puede elegir: se lee y el narrador explica por qué no sirve («Mbyja no tiene pelos y no salta…», «Mbyja no es verde y no vuela…», «Ese cierre no rima: arrastro y hojas…», «Ese cierre rima, pero Mbyja no vuela…»).",
+   "pistas": "A los 5 s sin tocar nada, el narrador lee solas todas las opciones, una por una. Después, a los 20 s sin tocar (y cada 20 s mientras siga sin tocar): la consigna. AYUDA: la consigna en dos partes, iluminando cada lista. VOZ: «Mbyja quiere una adivinanza sobre ella. Vamos a armarla.» y la consigna.",
+   "salida": "Botón LISTO → P5-03.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Mbyja quiere una adivinanza sobre ella. Vamos a armarla."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Primero tocá y escuchá una opción de la lista de Pistas"
+    },
+    {
+     "quien": "narrador",
+     "texto": "y de la lista Cierre con rima."
+    },
+    {
+     "quien": "narrador",
+     "texto": "manchada y atenta"
+    },
+    {
+     "quien": "narrador",
+     "texto": "peluda y saltarina"
+    },
+    {
+     "quien": "narrador",
+     "texto": "gruesa y parda"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Mbyja no tiene pelos y no salta. Elegí una pista que sirva para ella."
+    },
+    {
+     "quien": "narrador",
+     "texto": "verde y voladora"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Mbyja no es verde y no vuela. Elegí una pista que sirva para ella."
+    },
+    {
+     "quien": "narrador",
+     "texto": "me arrastro entre las hojas"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Ese cierre no rima: arrastro y hojas no suenan parecido. Elegí un cierre que rime."
+    },
+    {
+     "quien": "narrador",
+     "texto": "vuelo bajito como un pajarito"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Ese cierre rima, pero Mbyja no vuela. Elegí un cierre que sirva para ella."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Muy bien. Ahora elegí la otra parte."
+    },
+    {
+     "quien": "narrador",
+     "texto": "me deslizo como un rizo"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Ya tenés tu adivinanza. Cuando quieras, tocá LISTO."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-03",
+   "mecanica": "Se lee en un cartel la adivinanza armada («Soy <pista>, <cierre>. ¿Quién soy?») y la pregunta final se agranda. Botón ESCUCHAR DE NUEVO.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: narrador «¿Querés escuchar tu adivinanza otra vez?». VOZ: la vuelve a leer.",
+   "salida": "Pasa sola a P5-04.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Soy gruesa y parda, me deslizo como un rizo. ¿Quién soy?"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-04",
+   "mecanica": "Tocar en el cartel las dos palabras de la adivinanza que riman. Botón ESCUCHAR DE NUEVO.",
+   "rondas_items": "1 ronda. El par depende del cierre elegido: deslizo–rizo, sol–caracol o escondo–hondo. Se puede tocar cualquier palabra del cartel.",
+   "acierto": "Las dos palabras quedan resaltadas y pasa a P5-05.",
+   "error": "Las dos palabras tocadas se apagan sin voz. Al tercer par errado las dos correctas laten como pista.",
+   "pistas": "A los 20 s sin tocar (y cada 20 s mientras siga sin tocar): narrador «¿Querés escuchar tu adivinanza otra vez?». AYUDA: la misma frase. VOZ: vuelve a leer la adivinanza.",
+   "salida": "Acierto → P5-05.",
+   "textos_clave": [
+    {
+     "quien": "Mbyja",
+     "texto": "Me gustó. ¿Cuáles son las dos palabras que suenan parecido?"
+    },
+    {
+     "quien": "Mbyja",
+     "texto": "Tocá las dos palabras que riman."
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Querés escuchar tu adivinanza otra vez?"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-05",
+   "mecanica": "Relato: el chico mira y escucha; no hay nada para tocar. Tatarendy adivina, Mbyja acepta y deja libre el hueco; Kapi entra y sale con el papel, que se despliega: «EL AGUA SUBE POR EL BAÑADO». Se enciende la tortuguita 5.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: narrador «Kapi encuentra el pedacito del mensaje. Escuchá lo que dice.». VOZ: esa frase y el mensaje.",
+   "salida": "Pasa sola a fin.",
+   "textos_clave": [
+    {
+     "quien": "Tatarendy",
+     "texto": "¡La respuesta es la yarará!"
+    },
+    {
+     "quien": "Mbyja",
+     "texto": "Soy yo. Ya tengo tu adivinanza. Me la quedo para siempre. Pasen, pasen."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Kapi encuentra el pedacito del mensaje. Escuchá lo que dice."
+    },
+    {
+     "quien": "narrador",
+     "texto": "El agua sube por el bañado."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "fin",
+   "mecanica": "Final: cartel «¡Módulo completado!», collar de las adivinanzas, confeti, Kapi e Yvy.",
+   "rondas_items": "Sin ítems.",
+   "acierto": "No tiene",
+   "error": "No tiene",
+   "pistas": "Sin pista por inactividad. AYUDA: narrador «Si querés jugar otra vez, tocá REINICIAR.». VOZ: «¡Módulo completado! Ganaste el collar de las adivinanzas.».",
+   "salida": "Botón REINICIAR → portada (borra el avance).",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "¡Módulo completado! Ganaste el collar de las adivinanzas."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Si querés jugar otra vez, tocá REINICIAR."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  }
+ ],
+ "final": "Cartel «¡Módulo completado!», el collar de las adivinanzas, confeti, Kapi e Yvy; el narrador dice «¡Módulo completado! Ganaste el collar de las adivinanzas.» y «Si querés jugar otra vez, tocá REINICIAR.». Un solo botón: REINICIAR (vuelve a la portada y borra el avance). Arriba siguen PAUSAR, SONIDO y VOZ, y abajo AYUDA.",
+ "pendientes_de_decision": [],
+ "diferencias_aceptadas": [
+  {
+   "id": "2G-M03-c2",
+   "pantalla": "P2-03 (aparece el yacaré)",
+   "categoria": "c",
+   "docente": "Kapi e Yvy se asustan: dos animaciones de la docente («gifs 05-12», clases ksusto3 e ysusto3) que se reproducen una vez y los dejan con cara de susto mientras el narrador dice «¡Ahí está! El yacaré se escondía en la orilla del agua. No quiere asustar a nadie.». Después vuelven a su postura.",
+   "nuestro": "Kapi queda con la pose «sorprendido» del kit e Yvy retrocede un paso (Gesto «retrocede»); el texto del narrador es el mismo. No hay cara de susto.",
+   "donde": "main y rama de estética",
+   "motivo": "Regla de Isaac «Kapi nunca triste»: MODIFICACIONES.html del 14/12, punto M5 («cambiar el susto por sorpresa o curiosidad»), y DUDAS-DISENO.html del 16/12. Nota del commit 36168ba: «Kapi sorprendido, no triste, con el yacaré». Decisión de Isaac del 19/12/2026 (item 253): queda como diferencia aceptada por la regla «Kapi nunca triste»: el susto queda como sorpresa.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, pantalla P2-03: reponer las tiras kapi_susto e yvy_susto de la entrega (están embebidas en el HTML de los docentes, tabla ART2_B64; yvy_susto pesa 389 KB) en modulos/recursos-2g-m03/img/, con sus clases CSS ksusto3 e ysusto3, y volver al código de los docentes para esa pantalla. Las tiras están dibujadas con el arte de los docentes, no con el kit: para que no desentonen habría que redibujar un Kapi y una Yvy «asustados» con el kit. Sin voces.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": true,
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-b3",
+   "pantalla": "Todas las pantallas con toque (P1-02, P2-02, P3-02, P4-02, P4-04, P5-02, P5-04) y todos los cambios de pantalla",
+   "categoria": "b",
+   "docente": "Cada toque del chico corta la frase que está sonando (Voz.detener() al tocar una tarjeta, una forma, una fruta, una luciérnaga, una palabra o una pieza) y la devolución empieza enseguida. El cambio de pantalla no espera a la voz. VOZ, si hay una frase sonando, la reinicia.",
+   "nuestro": "Ninguna frase se corta: lo que el chico toca entra en una cola y suena cuando termina la frase en curso (0,4 s de aire cuando cambia el que habla); la pantalla siguiente espera el final de la frase; tocar otra luciérnaga u otra pieza reemplaza la que estaba en cola. VOZ espera y repite. Se pierde la respuesta inmediata del docente.",
+   "donde": "main y rama de estética",
+   "motivo": "Regla de Isaac «voces siempre enteras» (item 144, 15/12; memoria del proyecto): voz siempre activa y ninguna frase cortada. Decisión de Isaac del 19/12/2026 (item 253): queda como diferencia aceptada por la regla «voces siempre enteras». Se buscó dónde reponer la respuesta inmediata sin romperla y no hay: lo que hacen los docentes es justamente cortar la frase que suena. Lo que no es voz (el sonido del toque, la marca de lo elegido) no espera.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html: reponer Voz.detener() en los siete manejadores de toque y sacar la opción reemplaza; en ir() sacar la espera de vozLibre(); en decir() (motor js/motor-juego-2g.js, enCola) volver a cortar la frase anterior. Rompe la regla «voces siempre enteras» y las pruebas probar_voces*.js.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "perdido": true,
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-b8",
+   "pantalla": "Todas (voces)",
+   "categoria": "b",
+   "docente": "Voces grabadas por los docentes (carpeta modulos/arte/voces/ de la entrega, 232 archivos). Algunas frases no tienen grabación y las dice la voz sintética del dispositivo: en la muestra de 10 frases que probé faltaban «Arriba tenés PAUSAR, SONIDO, VOZ y AYUDA.» y «Primera clave para armar una adivinanza: da pistas.». En P5-04, al tocar una palabra de la adivinanza no se oye nada (espera 0,5 s).",
+   "nuestro": "Todas las frases regrabadas con nuestro banco de voces (catálogo de 186 voces, una voz fija por personaje: narrador, Tatarendy, Mbyja, Morotí, aguará, yacaré, mona carayá). Las dos frases de la muestra ya tienen grabación. En P5-04 cada palabra tocada se oye («gruesa», «parda», «deslizo», «rizo»…). Los textos son los mismos.",
+   "donde": "main y rama de estética",
+   "motivo": "Pedido de Chris del 09/12 («hay que unificar personajes y narrador») y nota del commit 36168ba (14/12): «215 voces con nuestro banco (las 119 de la entrega y 96 frases que el juego decía sin grabación)». Item 237: «voces de personajes igualadas al narrador». Decisión de Isaac del 19/12/2026 (item 253): queda como diferencia aceptada: las voces son siempre las de Isaac, una por personaje.",
+   "como_volver": "Copiar arte/voces/2g03-*.mp3 de la entrega a modulos/recursos-2g-m03/voces/ y apuntar AUDIOS_VOZ a esos archivos (catalogo.json guarda en el campo «docentes» qué grabación corresponde a cada frase). No hay que regrabar nada, pero se pierde la voz única por personaje entre módulos y vuelven las frases sin grabación.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": true,
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-b4",
+   "pantalla": "Tramos de relato de todas las actividades",
+   "categoria": "b",
+   "docente": "No existe: el relato se escucha entero.",
+   "nuestro": "Botón ADELANTAR (abajo a la derecha) mientras suena un relato: título de la actividad, presentación de los botones, narración del camino, tres frases de personajes (Morotí: «¡Sí, soy yo! ¡Me encantan las hormigas!»; Tatarendy: «¡La respuesta es la yarará!»; Mbyja: «Soy yo. Ya tengo tu adivinanza…») y el cierre del narrador, incluido el mensaje «El agua sube por el bañado.». Saltea la voz hasta la próxima consigna (la escena se sigue viendo y el mensaje queda escrito en el papel); no saltea consignas, adivinanzas, devoluciones ni las tres claves. Jugando: en P1-01 aparece y, al tocarlo, P1-02 llega sin decir el relato que faltaba; durante la consigna no está. Desde el 19/12 (item 253) el mensaje «El agua sube por el bañado.» no se saltea: se oye siempre.",
+   "donde": "sólo main local",
+   "motivo": "Item 242, tanda 2 (commit 66a9441), a partir de la auditoría profunda del 18/12 («sólo 1.º M2 deja adelantar el cuento»). No está en la rama de estética porque esa rama salió de la tanda 1 (061a3da).",
+   "como_volver": "Sacar <script src=\"../js/adelantar.js\"> y las llamadas Adelantar.* de modulos/2G-M03-adivina-adivinador.html y de js/motor-juego-2g.js (o revertir 66a9441 para este juego).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-b5",
+   "pantalla": "Menú de PAUSAR",
+   "categoria": "b",
+   "docente": "Dos botones: «REINICIAR» (reinicia la actividad en curso) y «SALIR» (va a la portada). Para seguir hay que tocar PAUSAR otra vez.",
+   "nuestro": "Cuatro botones: «Seguir jugando», «Empezar de nuevo» (pide dos toques), «Música» e «Ir a la portada»; dentro del sitio se suma «Volver al mapa». Tocar fuera del menú también sigue.",
+   "donde": "main y rama de estética",
+   "motivo": "Auditoría de juego y estética, item 234 (18/12): el mismo menú del motor común que 2.º M1 y M2. Item 237 (19/12): «Salir» pasó a «Ir a la portada» porque se confundía con «Volver al mapa».",
+   "como_volver": "En js/motor-juego-2g.js, función pausar(): volver a los dos botones REINICIAR y SALIR del docente (afecta también a 2.º M1 y M2, que comparten el motor).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-b6",
+   "pantalla": "portada (al volver a entrar)",
+   "categoria": "b",
+   "docente": "Al abrir el juego siempre borra el avance (iniciar(): Estado.borrar(); ir('portada')) y la portada muestra solo COMENZAR. CONTINUAR y REINICIAR solo aparecen si se vuelve a la portada con SALIR sin cerrar la página. Jugando: llegué a P2-02, recargué y la portada ofreció solo COMENZAR, con el guardado vacío.",
+   "nuestro": "Al abrir conserva el avance: la portada ofrece CONTINUAR y REINICIAR; CONTINUAR vuelve a la pantalla guardada y el narrador dice «Seguimos donde estábamos.» (la misma frase que el docente tiene para su CONTINUAR). Jugando: recargué en P2-02 y CONTINUAR me llevó a P2-02.",
+   "donde": "main y rama de estética",
+   "motivo": "Segunda auditoría, tanda graves, item 237 (commit c275578, 19/12): «1.º M2 y 2.º M3 retoman el avance al volver a entrar», como 2.º M1 y M2.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, iniciar(): volver a «Estado.borrar(); ir('portada')» al cargar (revertir la parte de 2G-M03 de c275578).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-b7",
+   "pantalla": "fin",
+   "categoria": "b",
+   "docente": "Cartel «¡Módulo completado!», el collar, confeti y un solo botón: REINICIAR. La pantalla guardada queda en la última (P5-05).",
+   "nuestro": "Lo mismo y, cuando el juego corre dentro del sitio, un segundo botón «VOLVER AL MAPA» como principal (REINICIAR queda al lado). Al llegar al final se limpia la pantalla guardada: la próxima vez la portada ofrece COMENZAR. Abierto suelto (doble clic) solo muestra REINICIAR, igual que el docente.",
+   "donde": "main y rama de estética",
+   "motivo": "Item 237 (18–19/12): «VOLVER AL MAPA es el principal dentro del sitio» y «terminado, al volver la portada ofrece COMENZAR y no CONTINUAR (como 2G-M01)».",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, PANTALLAS.fin: sacar la línea «if(EN_MARCO) boton('VOLVER AL MAPA' …)» y «Estado.d.pantalla=null».",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-b9",
+   "pantalla": "Todas (celular parado)",
+   "categoria": "b",
+   "docente": "Con la pantalla vertical gira todo el escenario 90° (transform: matrix(0, .61, -.61, 0 …)): hay que girar el celular para leer.",
+   "nuestro": "Diseño vertical propio (clase «vertical»): la escena se reacomoda y se lee con el celular parado.",
+   "donde": "main y rama de estética",
+   "motivo": "Rearmado del item 207 (16–18/12) y ajustes del item 237 (19/12) para vertical.",
+   "como_volver": "Quitar modulos/retrato-m3.css y la clase «vertical» del juego y reponer el giro del escenario de ajustar() del docente.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-b10",
+   "pantalla": "Todo el archivo",
+   "categoria": "b",
+   "docente": "Un solo HTML de 12,8 MB con imágenes y parte de las voces embebidas, con código que el juego ya no usa: P3-0X, PANTALLAS_VIEJAS (P3-03, P3-04, P3-05, P4-04, P4-05, P4-06 viejas), las tablas LOCUCION y TRAMOS de una versión anterior («El secreto entre las pajas coloradas», «Tres maneras de contar el mismo secreto»…) y datos de 2.º M1. P3-03, P3-04 y P3-05 redirigen a P3-02 y P4-06 a P4-05.",
+   "nuestro": "HTML de 0,27 MB con los recursos en modulos/recursos-2g-m03/ y el motor común (js/motor-juego-2g.js, js/voz-comun.js). El código muerto no está; P4-06 sigue redirigiendo a P4-05. Lo que el chico juega no cambia.",
+   "donde": "main y rama de estética",
+   "motivo": "Integración del 14/12 (commit 36168ba): «juego pasado al motor común, recursos fuera del HTML (12,2 MB → 0,3 MB)»; tope de peso de 5 MB por módulo.",
+   "como_volver": "No hace falta volver: no cambia el juego.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a11",
+   "pantalla": "Todas",
+   "categoria": "a",
+   "docente": "Arte propio de los docentes: fondos pintados (pajonal, estero al atardecer, desnivel de noche, ombú de día), Yvy como tortuga realista, tarjetas con marco blanco, cartel de madera, collar oscuro de semillas. Animaciones hechas por la docente (comentarios «gif de la docente, 05-12 / 06-12»): Kapi e Yvy de espaldas caminando hacia el fondo entre las pajas (pajas en video), Morotí parado en dos patas sacando la lengua y después caminando al tacurú, el yacaré que se da vuelta y se sumerge, la mona que trepa al timbó, Mbyja que mueve la boca y la lengua al hablar, Tatarendy que llega volando.",
+   "nuestro": "Todo redibujado con el kit y el escenario «Sol del palmar»: personajes de costado sobre la orilla, tarjetas en forma de claro, cartel blanco, collar de cuentas de colores; las mismas acciones contadas con poses del kit (Morotí salta y camina al tacurú, el yacaré gira y se hunde con ondas, la mona saluda sentada en la rama, Tatarendy aparece posada en su tronco). En la rama de estética además cambia el dibujo de Yvy (yvy.webp, yvy-espaldas.webp) y se suman las tiras de boca animada del kit.",
+   "donde": "main y rama de estética",
+   "motivo": "Decisión de Isaac: escenario C «Sol del palmar» para toda Primaria (17/12) y rearmado con el kit (item 207, 16–18/12); pulidos de los items 234, 237 y 244. Peso: la entrega traía 8,9 MB de imágenes y el tope es 5 MB por módulo.",
+   "como_volver": "Extraer las imágenes de ART2_B64 del HTML de los docentes a modulos/recursos-2g-m03/img/ y reponer en modulos/2G-M03-adivina-adivinador.html las funciones de los docentes (pajasVideo, espalda, fondoImg, escenaSombras, escenaEnredadera, desnivelSVG, ombu) y sus pantallas tal cual. Equivale a volver al estado del commit 36168ba (integración del 14/12, antes del rearmado). Sin voces.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada",
+   "perdido": true
+  },
+  {
+   "id": "2G-M03-a12",
+   "pantalla": "Todas (gestos y cámara)",
+   "categoria": "a",
+   "docente": "«Actúan como en una película»: la cámara se acerca a quien habla (escala 1,04), los que dialogan se giran para mirarse, el que escucha asiente cada 2 a 3,5 s, Tatarendy aletea en las exclamaciones y en las pausas los personajes siguen «vivos» (miran alrededor, se balancean).",
+   "nuestro": "Gestos más simples: el que habla se hamaca apenas, Kapi mira al centro o hacia donde camina; no hay cámara ni asentimientos automáticos. Quedan los gestos puntuales que el docente pone en cada pantalla (Kapi duda ante un error, Tatarendy aletea en los aciertos, Yvy asiente).",
+   "donde": "main y rama de estética",
+   "motivo": "Rearmado con el kit (item 207): «las poses del kit son fijas» (comentario del Gesto en el juego). Sin decisión registrada específica sobre la cámara.",
+   "como_volver": "Copiar los objetos Camara y Gesto del HTML de los docentes a modulos/2G-M03-adivina-adivinador.html (pisan los del motor común) y revisar que las poses del kit soporten los giros.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada",
+   "perdido": true
+  },
+  {
+   "id": "2G-M03-a13",
+   "pantalla": "P1-01 y P1-04",
+   "categoria": "a",
+   "docente": "Cámara detrás de Kapi e Yvy: se alejan hacia el fondo por un sendero en perspectiva; las pajas (video) se cierran como una cortina delante de ellos.",
+   "nuestro": "Vista de costado: llegan caminando por la orilla hasta el pajonal, las pajas se cierran y, al abrirse, pasan por el claro y se alejan de espaldas.",
+   "donde": "main y rama de estética",
+   "motivo": "Rearmado con el kit y «Sol del palmar» (item 207).",
+   "como_volver": "Ver la fila de arte y animaciones.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a14",
+   "pantalla": "P2-02",
+   "categoria": "a",
+   "docente": "El yacaré escondido se ve bastante: cabeza y lomo oscuros detrás de una mata rojiza. Las otras cinco formas: garza, tronco, piedra, carpincho y tronco rugoso.",
+   "nuestro": "Del yacaré solo asoman los ojos y el hocico entre los juncos. Las mismas cinco formas, con las mismas reacciones al tocarlas. Puede resultar un poco más difícil de encontrar; la pista (repetir la adivinanza cada tres errores) es la misma.",
+   "donde": "main y rama de estética",
+   "motivo": "Rearmado con el kit (item 207) y «la Yrupe nueva en la escena del yacaré» (item 237).",
+   "como_volver": "Agrandar la parte visible del yacaré en escenaSombras() (imagen «asoma»).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a15",
+   "pantalla": "P2-04, P4-01 a P4-03 y P4-07",
+   "categoria": "a",
+   "docente": "Tatarendy llega volando y se posa en el suelo (P2-04); en el puente sobrevuela a Kapi e Yvy (P4-01 a P4-03) y vuela con ellos hacia el ombú (P4-07).",
+   "nuestro": "Tatarendy aparece posada en su tronco (P2-04), espera en la otra orilla del arroyo (P4) y en el ombú está en la rama baja. Se agregan luciérnagas de ambiente.",
+   "donde": "main y rama de estética",
+   "motivo": "Rearmado con el kit: no hay pose de vuelo de Tatarendy en este juego (item 207).",
+   "como_volver": "Ver la fila de arte y animaciones (sprites de vuelo de Tatarendy).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a16",
+   "pantalla": "P4-07 a P5-05",
+   "categoria": "a",
+   "docente": "El ombú se ve de día, sobre el fondo de pajonal. En P5-05 Mbyja se desenrosca y sale de la escena; el hueco queda vacío.",
+   "nuestro": "El ombú se ve de noche, con luna y luciérnagas (viene después de «El sol ya empieza a esconderse» de la actividad 4). En P5-05 Mbyja se corre a un costado y se queda mirando.",
+   "donde": "main y rama de estética",
+   "motivo": "Rearmado con el kit y «Sol del palmar» (item 207); cielo de P5-03 retocado en la rama de estética (item 244).",
+   "como_volver": "Ver la fila de arte y animaciones.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a17",
+   "pantalla": "P1-01",
+   "categoria": "a",
+   "docente": "Kapi e Yvy avanzan por el sendero, vistos de costado, y las pajas coloradas les cierran el camino; Kapi intenta apartarlas y no ceden.",
+   "nuestro": "La pantalla es la apertura como cortometraje (item 256, 20/12/2026): cuatro planos del sendero entre las pajas coloradas, a contraluz del atardecer, con Kapi e Yvy siempre de espaldas (sin contraplano de frente, por decisión de Isaac): el abierto, los dos chiquitos en el sendero, el plano medio de espaldas y las pajas que se cierran como un telón; Kapi las empuja y no ceden. No cambian los textos, su orden, las voces ni el paso solo a P1-02, que sigue de costado como siempre. Con «reducir movimiento» cada plano queda quieto y las pajas no se mecen.",
+   "donde": "main local (item 256)",
+   "motivo": "Decisión de Isaac: aperturas como cortometraje con la técnica aprobada (láminas en aperturas-cortometraje-2026-12-19/, fuera del repo).",
+   "como_volver": "Volver a poner el disparador anterior de esa pantalla (está en el historial de git, commit d083890); las voces y los textos son los mismos.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a18",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Escenario de 1280 px que se achica entero para entrar en la pantalla; con el celular acostado varios textos quedaban por debajo de 16 px.",
+   "nuestro": "Con el celular acostado (pantalla baja: el escenario queda a menos de 0,72 de su tamaño; clase «acostado»), todos los textos se ven a 16 px o más: consigna, subtítulo, etiquetas de los botones, el signo de AYUDA y los rótulos y tarjetas de cada pantalla. Para que entren, se reacomodan sin cambiar qué hay ni en qué orden se juega. No cambian textos, voces, mecánica ni las vistas de escritorio y celular parado. AYUDA sigue debajo de VOZ: se midió y al lado no cabe, porque el cartel de la adivinanza llega a 1172 px del escenario y VOZ empieza en 1200.",
+   "donde": "main local (pendientes chicos, 20/12/2026)",
+   "motivo": "Regla del kit: nada menor a 16 px. Aprobado por Isaac el 20/12/2026 (pendientes chicos de animación y estética).",
+   "como_volver": "Quitar los bloques «html.acostado» del final de la hoja de estilos del módulo (y, en 1.º M3, las reglas de .c-kapi y .c-oir de la barra de arriba). No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a19",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Franja de subtítulos con saltos de línea fijos, botonera, barra de avance, marco, fundido entre pantallas y portada como estaban al 20/12/2026.",
+   "nuestro": "Los subtítulos se envuelven al ancho real de la franja (sin saltos fijos) y se paginan a 3 líneas como mucho con el celular parado y a 2 con el celular acostado; mientras ADELANTAR está a la vista tiene su lugar reservado y el texto no queda debajo. El «?» de AYUDA mide 16 px o más con el celular parado. Con el celular acostado AYUDA baja lo justo para que el nombre de VOZ no tape la cabeza de Kapi. En computadora de 16:9 el juego llena el alto (AYUDA sube con VOZ), y con el celular acostado las bandas de los lados toman los colores del paisaje (de noche quedan oscuras). El título de la portada va con letras de filete crema sobre el cielo, sin cartel, como en los otros juegos; COMENZAR mide 96 px con el celular parado. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo motor común: hallazgos H001 a H018 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "En js/motor-juego-2g.js, volver subtitulo() y trozos() al envoltorio por caracteres; en js/motor-juego-vertical.js, tabletAcostada() a «w/h<1.6» y quitar marcoPaisaje(); quitar de modulos/manana.css el bloque «Loop de diseño, vuelta 1» y de modulos/retrato-m3.css las dos reglas del pie con ADELANTAR; en el módulo, devolverle a .portada-t su cartel y quitar las reglas de #ayuda de «acostado» y «alta». No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a21",
+   "pantalla": "P1-04 a P5-05",
+   "categoria": "a",
+   "docente": "Las pantallas de las actividades 2 a 5 como estaban al 20/12/2026 (ubicación de consignas, carteles, luciérnagas, listas y personajes).",
+   "nuestro": "Pulido de ubicación y de zonas de toque, sin tocar textos, voces, mecánica ni orden. Con el celular acostado, las palabras del tronco van en dos filas (P4-02 y P4-03) y el título de la actividad 4 se parte en dos renglones entre los botones. La fila de arriba de luciérnagas bajó 40 px y el cartel de P4-01 subió, para que consigna y cartel no las tapen. En P3-02 la consigna «Tocá una fruta y escuchá su versito.» queda abajo desde el principio (antes se leía arriba y después bajaba). En P5-03 y P5-04 los renglones del verso se abren y las palabras cortas se ensanchan para tener 46 px de toque; las formas de P2 tienen 46 px de toque también acostado. En P5-02 la consigna no pisa el rótulo PISTAS, las opciones miden 46 px en computadora y en celulares bajos las dos listas ya no se enciman (cada opción toma el alto que hay); en celulares de 360 px de ancho la consigna de P5-02 se lee en la franja de papel, como ya pasaba con el celular acostado. ESCUCHAR DE NUEVO de P4-04 va junto a la consigna. Con el celular parado los personajes entran en el cuadro (P2-04 a P4-04). El ombú de noche tiene la copa más apagada y un borde de luz de luna, y los personajes un punto más de luz.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo 2g-m03: hallazgos H078 a H090 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, quitar el bloque de estilos «Loop de diseño, vuelta 1 · 2.º M3» del final de la hoja; volver POS_LUCI a 180 en la fila de arriba, el cartel de P4-01 a top:70, las luciérnagas de P3-07 a 160, las palabras de P4-04 a 410+i*180 en vertical y consignaAbajo() a su llamada después de consignaSuena(); quitar la clase verso5 de los carteles de P5-03 y P5-04. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a22",
+   "pantalla": "P1-02 a P1-04 (tarjeta de la mona) y P3-06",
+   "categoria": "a",
+   "docente": "La mona carayá aparece en un timbó (así lo nombra el registro; ningún texto ni voz del juego nombra el árbol). En lo nuestro era un árbol dibujado acá, de copa verde lisa y tronco sin textura.",
+   "nuestro": "El árbol de la mona es un timbó, como en los docentes: el timbó pintado del kit, el mismo dibujo de la apertura de 1.º M2 (tronco y copa juntos, reducidos y espejados en recursos-2g-m03/img/timbo-mona.webp, sin generar nada). La mona está sentada en la rama larga del timbó, con sombra de contacto en la rama y al pie del tronco. Es el mismo dibujo en la tarjeta de la mona de la actividad 1 y en el cierre de la actividad 3. (Un primer paso del 21/12 usó el ibapoy de 2.º M2; Isaac decidió que manda el registro de los docentes y se cambió por el timbó.)",
+   "donde": "main local (loop de diseño, vuelta 1, propuestas aprobadas, 21/12/2026)",
+   "motivo": "Propuesta P04 del loop de diseño, aprobada por Isaac el 21/12/2026 (el árbol plano desentonaba al lado de las palmeras y los pajonales pintados), con su decisión posterior del mismo día: el árbol es un timbó, como dice el registro de los docentes. Sólo dibujo.",
+   "como_volver": "Ya es un timbó, como en los docentes; lo único nuestro es el dibujo. Para volver al dibujo anterior: en modulos/2G-M03-adivina-adivinador.html, la función timbo() del commit f1104ac, y borrar recursos-2g-m03/img/timbo-mona.webp.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a23",
+   "pantalla": "P4-07 y P5-01 a P5-05",
+   "categoria": "a",
+   "docente": "Fondo propio de los docentes con el ombú. En lo nuestro el ombú era un dibujo de trazo plano y verde saturado sobre una noche casi negra (con el ajuste de luz del hallazgo H085, 2G-M03-a21).",
+   "nuestro": "Primero se ajustó la luz: la noche del ombú tiene más luz de luna (el estero se aclara y se azula, con el resplandor de la luna arriba a la derecha) y el árbol lleva luz clara del lado de la luna, sombra azul del otro y una sombra en el suelo. Con la luz sola el ombú seguía viéndose de otro trazo, así que se redibujó con el trazo pintado del kit (una imagen, recursos-2g-m03/img/ombu-mbyja.webp, hecha con Higgsfield a partir del dibujo anterior: mismo lugar, mismo hueco para Mbyja y misma rama baja para Tatarendy). Los personajes no cambian de lugar.",
+   "donde": "main local (loop de diseño, vuelta 1, propuestas aprobadas, 21/12/2026)",
+   "motivo": "Propuesta P05 del loop de diseño, aprobada por Isaac el 21/12/2026 (primero la luz; redibujo sólo si no alcanzaba, con tope de 1,5 créditos: se usaron 0,5). Sólo dibujo y luz.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, volver COPA_OMBU y ombuSVG() y el bloque de estilos «H085» a los del commit f1104ac, quitar las reglas «P05» y borrar recursos-2g-m03/img/ombu-mbyja.webp.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a24",
+   "pantalla": "todas, con el celular acostado",
+   "categoria": "a",
+   "docente": "Los docentes no tienen distribución propia para el celular acostado. En lo nuestro AYUDA quedaba debajo de VOZ (hallazgo H011) y el cartel de la adivinanza medía hasta 900 px del escenario, con letra de 34 px.",
+   "nuestro": "Con el celular acostado VOZ y AYUDA van en la misma fila, arriba a la derecha, en el orden en que las nombra el relato (PAUSAR, SONIDO, VOZ y AYUDA). Para que entren, el cartel de la adivinanza se angosta a 790 px del escenario, centrado entre los dos grupos de botones, y su letra baja a 28 px del escenario (17 px reales a 844 × 390; nunca menos de 16). Los textos son los mismos; sólo cambia dónde corta el renglón. Parado y en computadora no cambia nada.",
+   "donde": "main local (loop de diseño, vuelta 1, propuestas aprobadas, 21/12/2026)",
+   "motivo": "Hallazgo H011 del loop de diseño, con la propuesta de achicar el cartel aprobada por Isaac el 21/12/2026. También se quitó del juego la pose sentada de Kapi (kapi-sentado.webp), que se descargaba y nunca se mostraba (Kapi no se asusta, 2G-M03-c2); y el canal alfa de cuatro placas de la apertura se guardó más liviano (el color queda igual), para compensar el peso de los dos árboles nuevos.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, quitar las tres reglas «html.acostado» del comentario «H011; propuesta aprobada por Isaac el 21/12» y volver «html.acostado footer #ayuda.p-ayuda{top:-418px!important}».",
+   "regrabar_voces": false,
+   "verificado": "midiendo (las 26 pantallas a 844 × 390: sin solapes ni texto menor a 16 px) y mirando las capturas",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a25",
+   "pantalla": "todas, celular acostado",
+   "categoria": "a",
+   "titulo": "Peso y pendientes comunes del loop de diseño (vuelta 1)",
+   "docente": "La barra de botones de los docentes, con el tamaño que da el escenario achicado.",
+   "nuestro": "Con el celular acostado, PAUSAR, SONIDO, VOZ, AYUDA y REINICIAR miden 46 px reales (antes 39); sus nombres y lugares no cambian. AYUDA pasa de 34 a 46 px. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo peso y pendientes comunes: pendiente común de la botonera de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido y peso, dentro de la estética aprobada.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, quitar la regla «html.acostado .b:is(.c-pausa,…){--boton:…}» y el tamaño de «html.acostado footer #ayuda.p-ayuda».",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  }
+ ],
+ "vueltos_a_docentes": [
+  {
+   "id": "2G-M03-c1",
+   "pantalla": "P3-02 (fruta 2, devolución de acierto)",
+   "categoria": "c",
+   "docente": "Tatarendy: «¡Muy bien! Dice “Mona Carayá”: ya nos cuenta de quién se trata. Es solo un versito, no una adivinanza.»",
+   "donde": "main y rama de estética",
+   "motivo": "Convención nuestra de comillas angulares y minúsculas en nombres comunes: herramientas/entrega-2026-12-14/MODIFICACIONES.html, punto 22 («sin cambio (usar … minúsculas)»). Entró con la integración del 14/12 (commit 36168ba). Es la única frase del juego que no es literal; cambia la escritura del subtítulo, no las palabras que se oyen.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html: T3.bien[1] y la clave «guacamayo|¡Muy bien! Dice …» de AUDIOS_VOZ y de DUR_VOZ; en modulos/recursos-2g-m03/voces/catalogo.json el campo texto de la voz d0d93d0325d8f218. Después, python3 herramientas/versionar.py. No hace falta regrabar: la voz dice las mismas palabras.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "Tatarendy: «¡Muy bien! Dice «mona carayá»: ya nos cuenta de quién se trata. Es solo un versito, no una adivinanza.»",
+   "nuestro": "El subtítulo vuelve a ser literal: «¡Muy bien! Dice “Mona Carayá”: ya nos cuenta de quién se trata. Es solo un versito, no una adivinanza.» (texto, tablas de voz y catálogo). La voz es la misma: dice las mismas palabras.",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "El subtítulo vuelve a ser literal: «¡Muy bien! Dice “Mona Carayá”: ya nos cuenta de quién se trata. Es solo un versito, no una adivinanza.» (texto, tablas de voz y catálogo). La voz es la misma: dice las mismas palabras."
+   }
+  },
+  {
+   "id": "2G-M03-b20",
+   "pantalla": "portada",
+   "categoria": "b",
+   "titulo": "La franja de la portada muestra la invitación",
+   "docente": "La franja de subtítulos de la portada está vacía hasta que el chico toca AYUDA o VOZ. AYUDA dice «Tocá COMENZAR para empezar la aventura.» (con avance guardado, «Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.»).",
+   "nuestro": "La franja de la portada está vacía hasta que suena AYUDA o VOZ, igual que en la entrega de los docentes.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Hallazgo H018 del loop de diseño (franja vacía de unos 90 px al pie de la portada con el celular parado). Agregado de usabilidad; queda a la vista de Isaac en la revisión de la vuelta 1.",
+   "como_volver": "En js/motor-juego-2g.js, quitar del estilo «estilo-sub» las dos reglas de «#sub:empty::before» de la portada.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "Mientras nadie habla, la franja de la portada muestra escrita esa misma frase de AYUDA, como invitación (igual que en 1.º M2 y 1.º M3). No se agrega ninguna voz ni cambia lo que dicen AYUDA y VOZ; cuando suena una frase, la franja muestra su subtítulo como siempre.",
+   "perdido": false,
+   "resuelto": {
+    "decision": "Regla de Isaac del 21/12/2026 (loop de diseño, vuelta 1)",
+    "commit": "loop de diseño, vuelta 1, grupo peso (21/12/2026)",
+    "que_se_hizo": "Regla de Isaac del 21/12/2026 (todo texto narrativo que agregamos nosotros vuelve a lo de los docentes): se quitaron de js/motor-juego-2g.js las dos reglas «#sub:empty::before» de la portada. La franja vuelve a estar vacía hasta que suena AYUDA o VOZ, como en la entrega. AYUDA y VOZ dicen lo mismo que antes. Verificado jugando la portada a 390 × 844, 844 × 390 y 1366 × 768."
+   }
+  }
+ ]
+}

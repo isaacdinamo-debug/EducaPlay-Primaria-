@@ -1,0 +1,100 @@
+P1-01 · narrador · Arriba tenés PAUSAR, SONIDO, VOZ y AYUDA.
+P1-01 · narrador · La adivinanza de las pajas coloradas
+P1-01 · narrador · Kapi e Yvy buscan un pedacito del mensaje perdido.
+P1-01 · narrador · ¡Pero las pajas coloradas les cierran el camino! Para abrirlas, hay que adivinar.
+P1-02 · narrador · Tengo hocico muy flaquito, busco hormigas, ¡qué apetito! ¿Quién soy?
+P1-02 · narrador · Escuchá y elegí.
+P1-02 · aguara · Yo también tengo hocico largo, pero no busco hormigas.
+P1-03 · narrador · Tengo hocico muy flaquito, busco hormigas, ¡qué apetito! ¿Quién soy?
+P1-03 · narrador · ¡Eso es! Es Morotí, el oso hormiguero.
+P1-03 · moroti · ¡Sí, soy yo! ¡Me encantan las hormigas!
+P1-03 · narrador · Tiene el hocico flaquito y busca hormigas. ¡Qué genial! ¿Viste? Nunca dijo su nombre, solo dio pistas.
+P1-03 · narrador · Primera clave para armar una adivinanza: da pistas.
+P1-04 · narrador · Kapi e Yvy siguen caminando. El monte todavía guarda más adivinanzas.
+P2-01 · narrador · Lo que se esconde entre las sombras
+P2-01 · narrador · El camino sigue, pero hay muchas sombras. Algo se esconde acá. Escuchá bien para poder descubrirlo.
+P2-02 · narrador · Mi boca es grande y mi piel muy dura, asusto a todos con mi figura. ¿Quién soy?
+P2-02 · narrador · Tocá donde se esconde.
+P2-03 · narrador · ¡Ahí está! El yacaré se escondía en la orilla del agua. No quiere asustar a nadie.
+P2-03 · narrador · Segunda clave: termina con una pregunta. ¿Quién soy?
+P2-04 · narrador · Kapi e Yvy dejan atrás al yacaré. El camino se pone más enredado. Pero esta vez, Kapi e Yvy no están solos.
+P3-01 · narrador · ¿Te deja adivinar?
+P3-01 · tata · En la enredadera de mburucuyá, cada fruta guarda pistas sobre una amiga del monte: dos son adivinanzas y una es solo un versito.
+P3-02 · tata · Tocá una fruta y escuchá su versito.
+P3-02 · tata · De rama en rama voy saltando, con mi colita me voy colgando. ¿Quién soy?
+P3-02 · tata · ¿Es una adivinanza o es solo un versito?
+P3-02 · tata · Volvamos a escuchar. ¿Nos pide que adivinemos o ya nos dice de quién se trata?
+P3-02 · tata · De rama en rama voy saltando, con mi colita me voy colgando. ¿Quién soy?
+P3-02 · tata · ¿Es una adivinanza o es solo un versito?
+P3-02 · tata · ¡Sí! Da pistas: salta de rama en rama y se cuelga con la cola. No dice el nombre y termina preguntando: ¿Quién soy?
+P3-02 · tata · ¡Mona, monita carayá, qué contenta que está!
+P3-02 · tata · ¿Es una adivinanza o es solo un versito?
+P3-02 · tata · ¡Muy bien! Dice «mona carayá»: ya nos cuenta de quién se trata. Es solo un versito, no una adivinanza.
+P3-02 · tata · Vivo arriba, entre las hojas, como un acróbata sin red. ¿Quién soy?
+P3-02 · tata · ¿Es una adivinanza o es solo un versito?
+P3-02 · tata · ¡Sí! Da pistas: vive arriba, entre las hojas. No dice el nombre y termina con una pregunta.
+P3-06 · tata · ¡Es la mona carayá! Las adivinanzas dan pistas y terminan con una pregunta. El versito de la mona ya dice quién es: por eso no es una adivinanza.
+P4-01 · narrador · El puente de las palabras que suenan parecido
+P4-01 · narrador · El sol ya empieza a esconderse. Hay un tronco para cruzar, pero está muy oscuro.
+P4-01 · narrador · Las luciérnagas pueden iluminar el paso si escuchamos las palabras que esconden.
+P4-01 · narrador · ¿Te acordás de la adivinanza del oso hormiguero, Morotí?
+P4-01 · narrador · Escuchá cómo termina cada palabra.
+P4-01 · narrador · Tengo hocico muy flaquito, busco hormigas, ¡qué apetito! ¿Quién soy?
+P4-01 · narrador · Flaquito y apetito suenan parecido al final.
+P4-01 · narrador · Las luciérnagas guardan las palabras de las adivinanzas que ya escuchaste.
+P4-02 · narrador · Tocá las luciérnagas y escuchá las palabras. Después elegí dos que suenen parecido al final para que iluminen el camino.
+P4-02 · narrador · Flaquito
+P4-02 · narrador · Dura
+P4-02 · narrador · Flaquito
+P4-02 · narrador · Apetito
+P4-02 · narrador · Dos palabras que suenan parecido. ¡Mirá cómo se ilumina el tronco!
+P4-02 · narrador · Dura
+P4-02 · narrador · Figura
+P4-02 · narrador · Otro tramo con luz. Ya se ve mejor dónde pisar.
+P4-02 · narrador · Saltando
+P4-02 · narrador · Colgando
+P4-03 · narrador · ¡Lo lograron! El tronco brilla de punta a punta.
+P4-03 · narrador · Las palabras que lo iluminaron suenan parecido al final:
+P4-03 · narrador · flaquito y apetito,
+P4-03 · narrador · dura y figura,
+P4-03 · narrador · saltando y colgando.
+P4-03 · narrador · Cuando las palabras suenan parecido al final, decimos que riman.
+P4-03 · narrador · La rima hace que las adivinanzas suenen lindo y se recuerden fácil.
+P4-03 · narrador · Tercera clave: muchas adivinanzas riman. Así suenan lindo y se recuerdan fácil.
+P4-04 · narrador · Escuchá esta adivinanza. Le falta una palabra.
+P4-04 · narrador · Con mis patas largas pesco en la laguna, y tengo plumas blancas como la… ¿Quién soy?
+P4-04 · narrador · Las tres palabras son blancas. Elegí la que rima con laguna.
+P4-04 · narrador · Escuchemos si suenan parecido: laguna… nube.
+P4-04 · narrador · Laguna y nube no suenan parecido al final. Elegí otra palabra.
+P4-04 · narrador · Escuchemos si suenan parecido: laguna… luna.
+P4-04 · narrador · ¡Luna! Laguna y luna riman. Ahora sí suena como una adivinanza.
+P4-04 · narrador · ¿Quién soy? Tocá la respuesta.
+P4-04 · narrador · Volvamos a escuchar las pistas: patas largas, pesca en la laguna, plumas blancas. ¿Quién puede ser?
+P4-04 · narrador · ¡Es la garza! Esta adivinanza tiene pistas, una pregunta y rima.
+P4-05 · narrador · Ya conocés las tres claves para armar una adivinanza: pistas que no dicen el nombre, una pregunta al final y, si querés, rima.
+P4-05 · narrador · Ahora te toca a vos. Vas a armar una adivinanza con pistas, con rima y con pregunta.
+P4-07 · narrador · Al otro lado, el sendero sube hasta un ombú muy grande. En el hueco de la base hay alguien esperándolos. Se llama Mbyja.
+P5-01 · narrador · Una adivinanza para Mbyja
+P5-01 · mbyja · Yo soy Mbyja, la yarará, y cuido este lugar. Para dejarte pasar, deben decirme una adivinanza en la que la respuesta sea yo. Pero no digan mi nombre.
+P5-02 · narrador · Mbyja quiere una adivinanza sobre ella. Vamos a armarla.
+P5-02 · narrador · Primero tocá y escuchá una opción de la lista de Pistas
+P5-02 · narrador · y de la lista Cierre con rima.
+P5-02 · narrador · peluda y saltarina
+P5-02 · narrador · Mbyja no tiene pelos y no salta. Elegí una pista que sirva para ella.
+P5-02 · narrador · gruesa y parda
+P5-02 · narrador · Muy bien. Ahora elegí la otra parte.
+P5-02 · narrador · me deslizo como un rizo
+P5-02 · narrador · Ya tenés tu adivinanza. Cuando quieras, tocá LISTO.
+P5-03 · narrador · Soy gruesa y parda, me deslizo como un rizo. ¿Quién soy?
+P5-04 · mbyja · Me gustó. ¿Cuáles son las dos palabras que suenan parecido?
+P5-04 · mbyja · Tocá las dos palabras que riman.
+P5-04 · narrador · gruesa
+P5-04 · narrador · parda
+P5-04 · narrador · deslizo
+P5-04 · narrador · rizo
+P5-05 · tata · ¡La respuesta es la yarará!
+P5-05 · mbyja · Soy yo. Ya tengo tu adivinanza. Me la quedo para siempre. Pasen, pasen.
+P5-05 · narrador · Kapi encuentra el pedacito del mensaje. Escuchá lo que dice.
+P5-05 · narrador · El agua sube por el bañado.
+fin · narrador · ¡Módulo completado! Ganaste el collar de las adivinanzas.
+fin · narrador · Si querés jugar otra vez, tocá REINICIAR.

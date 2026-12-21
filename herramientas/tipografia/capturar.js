@@ -11,7 +11,7 @@ const PANT = ['P1-01', 'P2-02', 'P3-02', 'P5-01n', 'fin'];
 const SALIDA = path.join(__dirname, 'capturas');
 fs.mkdirSync(SALIDA, { recursive: true });
 (async () => {
-  const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
   const p = await b.newPage();
   p.on('pageerror', e => console.log('error en la página:', e.message));
   for (const [w, h, o] of [[844, 390, 'h'], [390, 844, 'v']]) {

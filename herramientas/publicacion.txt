@@ -63,10 +63,13 @@ herramientas/imagenes/originales
 # 9/12/2026: sólo el módulo 1 de 1.º. 10/12/2026: Isaac publica los cuatro módulos de los docentes.
 # Para cerrar un módulo nuevo en lo publicado (p. ej. el 3 de 1.º o de 2.º, cuando lleguen): abrirlo en
 # js/modulos-abiertos.js (copia local), NO sumarlo acá y listar sus archivos propios en [modulos-archivos].
+# 21/12/2026: Isaac publica también 1G-M03 (En el camalotal) y 2G-M03 (Adivina adivinador): los seis juegos.
 1g-01
 1g-02
+1g-03
 2g-01
 2g-02
+2g-03
 
 [modulos-archivos]
 # «<módulo> <ruta o pathspec de git>», un renglón por ruta. Ejemplo (cuando llegue 1G-M03 y siga cerrado):
@@ -77,3 +80,25 @@ herramientas/imagenes/originales
 #   1g-03 :(glob)materiales/img/m3-*
 # Un archivo compartido por varios módulos se lista una vez por módulo: sale mientras ninguno se publique.
 # 10/12/2026: los cuatro módulos (1G-M01, 1G-M02, 2G-M01, 2G-M02) están publicados; no queda nada que sacar.
+# 14/12/2026: 1G-M03 (En el camalotal) entra en la copia local y sigue cerrado. 21/12/2026: se publica.
+# 14/12/2026: 2G-M03 (Adivina adivinador) entra en la copia local y sigue cerrado. 21/12/2026: se publica.
+# 16/12/2026: 1G-M04 (A mover el nido), esqueleto «En proceso» (herramientas/nuevo_modulo.py): cerrado, no se publica.
+1g-04 modulos/1G-M04-a-mover-el-nido.html
+1g-04 modulos/recursos-1g-m04
+1g-04 js/modulo-1g-m04.js
+1g-04 herramientas/modulos-nivel-1/partidas/guion-1g-m04.js
+# 16/12/2026: 1G-M05 (El camino de las huellas), esqueleto «En proceso» (herramientas/nuevo_modulo.py): cerrado, no se publica.
+1g-05 modulos/1G-M05-el-camino-de-las-huellas.html
+1g-05 modulos/recursos-1g-m05
+1g-05 js/modulo-1g-m05.js
+1g-05 herramientas/modulos-nivel-1/partidas/guion-1g-m05.js
+# 16/12/2026: 2G-M04 (Los vecinos del timbó), esqueleto «En proceso» (herramientas/nuevo_modulo.py): cerrado, no se publica.
+2g-04 modulos/2G-M04-los-vecinos-del-timbo.html
+2g-04 modulos/recursos-2g-m04
+2g-04 js/modulo-2g-m04.js
+2g-04 herramientas/modulos-nivel-1/partidas/guion-2g-m04.js
+# 16/12/2026: 2G-M05 (Palabras del Iberá), esqueleto «En proceso» (herramientas/nuevo_modulo.py): cerrado, no se publica.
+2g-05 modulos/2G-M05-palabras-del-ibera.html
+2g-05 modulos/recursos-2g-m05
+2g-05 js/modulo-2g-m05.js
+2g-05 herramientas/modulos-nivel-1/partidas/guion-2g-m05.js

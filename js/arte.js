@@ -126,7 +126,16 @@ const I = {
   huella:`<ellipse cx="32" cy="42" rx="14" ry="12" fill="currentColor"/><ellipse cx="14" cy="26" rx="5.5" ry="8" fill="currentColor" transform="rotate(-18 14 26)"/><ellipse cx="26" cy="18" rx="5.5" ry="8" fill="currentColor"/><ellipse cx="38" cy="18" rx="5.5" ry="8" fill="currentColor"/><ellipse cx="50" cy="26" rx="5.5" ry="8" fill="currentColor" transform="rotate(18 50 26)"/>`,
   punto:`<circle cx="32" cy="32" r="10" fill="currentColor"/>`
 };
-const ico = (n, cls='') => `<svg class="ico ${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${I[n]||I.punto}</svg>`;
+const senales = {
+  'jugar':'<path fill="#106760" d="M12 10Q12 5 17 8L39 21Q44 24 39 27L17 40Q12 43 12 37Z"/><path stroke="white" d="M17 15v11"/>',
+  'volver':'<path d="M20 12L6 25l14 13v-8q15-1 21 8 1-19-21-18Z" fill="#ffce54"/><path fill="#b7db77" d="M28 20q0-12 12-13-1 12-12 13Z"/>',
+  'parlante':'<path fill="#90dcd6" d="M5 18h8l12-10v32L13 30H5Z"/><path d="M13 18v12m19-13q6 7 0 14m6-20q11 13 0 26"/>',
+  'mapa':'<path fill="#b7db77" d="M4 11l13-5 14 5 12-5v31l-12 5-14-5-13 5Z"/><path d="M17 6v9m0 16v6m14-26v9m0 14v8M9 30q9-17 22-4" stroke-dasharray="2 5"/><path d="M29 30q5-10 10 0z" fill="#ffce54"/><path d="M29 23v.1m5-3v.1m5 3v.1"/>',
+  'tilde':'<path fill="#b7db77" d="M4 23l7-6 9 9L38 7l6 7-24 27Z"/><path fill="#90dcd6" d="M19 18Q9 15 12 5q10 4 7 13Z"/>'
+};
+const ico = (n, cls='') => senales[n]
+  ? `<svg class="ico ${cls}" aria-hidden="true" viewBox="0 0 48 48"><g fill="none" stroke="#153f40" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">${senales[n]}</g></svg>`
+  : `<svg class="ico ${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${I[n]||I.punto}</svg>`;
 
 /* ---------- Insignias ilustradas ----------
    Lugares, hallazgos y compañeros son insignias redondas generadas en
@@ -174,66 +183,6 @@ const TREE_SCENE = `<img class="tree-svg" src="arte/objetos/arbol.webp" alt="" d
    Es lo único que se mueve solo en la plataforma, como en la app de Kapi.
    Va superpuesto a la parte de agua de un paisaje. */
 const ondas = pts => `<svg class="ondas" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><g stroke="#e9f6f3" stroke-width="5" fill="none" stroke-linecap="round">${pts.map(([x,y],i)=>`<path class="rizo" style="--demora:${-i*1.3}s" d="M${x} ${y}q16-9 32 0t32 0"/>`).join('')}</g></svg>`;
-
-/* ---------- El mapa ----------
-   El paisaje es una ilustración (arte/mapa-<mundo>.webp). Encima va sólo
-   lo que se toca: los lugares, la niebla y el guía. Las coordenadas de
-   cada lugar (datos.js) están puestas sobre el claro que le corresponde
-   en el dibujo, en una grilla de 1000 x 667.
-
-   Estados de un lugar, siempre por forma además de color:
-     actual   · anillo de oro que late y Kapi al lado
-     hecho    · tilde
-     niebla   · sin jugar; se puede tocar igual (la niebla es recompensa,
-                no candado)
-     pronto   · borde punteado                                            */
-const R_NODO = 54;
-const MAPA_ALTO = 667;
-const niebla = (x,y,cls) => `<g class="fog ${cls}" transform="translate(${x} ${y})"><ellipse cx="-62" cy="-28" rx="58" ry="30"/><ellipse cx="54" cy="-44" rx="64" ry="32"/><ellipse cx="78" cy="30" rx="58" ry="28"/><ellipse cx="-64" cy="38" rx="60" ry="28"/></g>`;
-
-/* tanda 2: el mapa en AVIF con WebP de respaldo, para CSS (background / custom property) */
 const mapaURL = w => `url(arte/mapa-${w.id}.webp)`;
 const mapaSet = w => w.mapaAvif ? `image-set(url(arte/mapa-${w.id}.avif) type('image/avif'),url(arte/mapa-${w.id}.webp) type('image/webp'))` : mapaURL(w);
 const fondoMapa = (w, resto='') => `background:${mapaURL(w)} ${resto};background:${mapaSet(w)} ${resto}`;
-/* Kapi del mapa: tira kapi-mapa (176×250 por cuadro, figura de 241 px con los pies en la fila 248), en AVIF con WebP de respaldo.
-   Mide lo mismo que el dibujo de reposo que había (≈119 unidades de alto, pies en el punto del camino). */
-const KAPI_MAPA = {fw:176, n:5, alto:123.4};
-function kapiMapa(){
-  const H=KAPI_MAPA.alto, W=+(H*KAPI_MAPA.fw/250).toFixed(1);
-  return `<g class="paso-kapi"><svg x="${-W/2}" y="${-(H*248/250).toFixed(1)}" width="${W}" height="${H}" viewBox="0 0 ${KAPI_MAPA.fw} 250" overflow="hidden"><image class="km-tira" href="arte/kapi/kapi-mapa.avif" width="${KAPI_MAPA.fw*KAPI_MAPA.n}" height="250" onerror="this.onerror=null;this.setAttribute('href','arte/kapi/kapi-mapa.webp')"/></svg></g>`;
-}
-function mapSVG(world, view){
-  const w = world, r = R_NODO;
-  // tanda 2 · R17: si el mapa tiene AVIF, va de fondo CSS con WebP de respaldo (mismo encuadre que «slice»: cover y centrado)
-  let s = w.mapaAvif
-   ? `<svg viewBox="0 0 1000 ${MAPA_ALTO}" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Mapa de ${w.name}" style="${fondoMapa(w,'center/cover no-repeat')}">`
-   : `<svg viewBox="0 0 1000 ${MAPA_ALTO}" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Mapa de ${w.name}">
-   <image href="arte/mapa-${w.id}.webp" width="1000" height="${MAPA_ALTO}" preserveAspectRatio="xMidYMid slice"/>`;
-  if(w.rizos) s += `<g class="rizos-mapa" stroke="#e9f6f3" stroke-width="5" fill="none" stroke-linecap="round">${w.rizos.map(([x,y],i)=>`<path class="rizo" style="--demora:${-i*1.3}s" d="M${x} ${y}q14-8 28 0t28 0"/>`).join('')}</g>`;
-  s += `<g class="nube-mapa" style="--demora:0s"><path d="M-70 96a16 16 0 0 1 6-30 24 24 0 0 1 44-6 19 19 0 0 1 34 36z"/></g><g class="nube-mapa lenta" style="--demora:-34s"><path d="M-70 232a13 13 0 0 1 5-25 19 19 0 0 1 36-5 16 16 0 0 1 28 30z"/></g>`;
-  w.nodes.forEach(n=>{
-    const st = view.status(n);
-    if(st==='niebla') s += niebla(n.x,n.y,'');
-    else if(st==='hecho' && view.isNew(nodoClave(n))) s += niebla(n.x,n.y,'lift');
-  });
-  w.nodes.forEach((n,i)=>{
-    const st = view.status(n);
-    const nombre = nodoInfo(n).title;
-    const extra = {niebla:' (todavía con niebla)', pronto:' (en proceso)', hecho:' (ya lo jugaste)', actual:''}[st];
-    s += `<g class="node ${st}" data-node="${n.id}" style="--i:${i}" transform="translate(${n.x} ${n.y})" tabindex="0" role="button" aria-label="${n.zone}: ${nombre}${extra}">
-      <circle class="halo" r="${r+14}"/><circle class="canto" r="${r+3}" cy="7"/>
-      <g class="tecla"><circle class="base" r="${r+3}"/><image class="dibujo" href="arte/lugares/${n.icon}.webp" x="${-r}" y="${-r}" width="${r*2}" height="${r*2}"/></g>
-      ${st==='hecho'?`<g transform="translate(36 -36)"><circle r="17" fill="#52633b" stroke="#fffaf0" stroke-width="3"/><path d="M-7 0l5 6 10-12" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}
-      <text class="lab" x="${n.labx||0}" y="${r+40}">${n.zone}</text>
-    </g>`;
-  });
-  {
-    /* el guía del mundo: Kapi */
-    /* 2-12: Kapi quieto vivo, en el estilo de la caminata 2b (herramientas/kapi-camina/HABLA_MAPA.html): una tira de 5 cuadros
-       (abierto, entrecerrado, cerrado, mira a un lado, mira al otro) que parpadea y mira por CSS, y respira. Ya no salta al moverse. */
-    const av = view.avatar, mueve = av.fromX!==av.x||av.fromY!==av.y;
-    const fig = w.avatar==='kapi' ? kapiMapa() : `<image class="paso-kapi" href="arte/cuerpo/${w.avatar}.webp" x="-50" y="-122" width="100" height="122"/>`;
-    s += `<g class="avatar ${mueve?'camina':''}" id="avatar" style="transform:translate(${av.fromX}px,${av.fromY}px)">${fig}</g>`;
-  }
-  return s + '</svg>';
-}

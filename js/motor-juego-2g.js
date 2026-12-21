@@ -292,59 +292,106 @@ function prosodia(texto){
 }
 const SUB_MAX = 46, SUB_MAX3 = 60;
 const prefijo = quien => (quien && quien!=='narrador') ? QUIEN[quien].nombre+': ' : '';
+/* cabe2 y cabe cuentan caracteres y deciden los TRAMOS: cada tramo es una grabación, así que no dependen de la pantalla */
 const cabe2 = (pref, t) => envolver(pref+t).length<=2;
 const cabe = (pref, t) => cabe2(pref,t) || envolver(pref+t, SUB_MAX3).length<=3;
-function partirFrase(pref, t){
-  if(cabe(pref,t)) return [t];
-  const cortes=[]; t.replace(/[,;:](?= )/g,(m,i)=>{ cortes.push(i+1); return m; });
-  let mejor=-1; for(const c of cortes){ if(cabe(pref, t.slice(0,c).trim())) mejor=c; }
-  if(mejor<0){ const pal=t.split(' '); let a=''; for(const p of pal){ const b=a?a+' '+p:p; if(cabe(pref,b)) a=b; else break; } mejor=a.length||t.indexOf(' ')+1||t.length; }
-  return [t.slice(0,mejor).trim(), ...partirFrase(pref, t.slice(mejor).trim())].filter(Boolean);
+/* Loop de diseño, vuelta 1 (H001, H002, H005): el subtítulo se envuelve al ancho real de la franja, sin saltos fijos, y
+   se pagina midiendo: como mucho 3 líneas con el celular parado y en computadora, 2 con el celular acostado, y nunca
+   más alto que la franja. Se mide con ADELANTAR a la vista (H003, H006: el botón tiene su lugar reservado), así la
+   página entra con el botón y sin él. Sólo cambia en cuántas páginas se muestra un tramo: la voz es la misma. */
+const subHTML = (quien, pref, t) => pref ? `<b style="color:${quien==='kapi'?'#86532C':'#2F5D50'}">${esc(pref.trim())}</b> ${esc(t)}` : esc(t);
+const SubMide = { memo:new Map(),
+  tope(){ return innerHeight>innerWidth*1.05 ? 3 : (innerHeight<500 ? 2 : 3); },
+  /* líneas que ocupa el texto en la franja, y si entra en su alto; null si la franja no se puede medir */
+  lineas(quien, t, chico){
+    const s=document.getElementById('sub'); if(!s) return null;
+    const k=innerWidth+'x'+innerHeight+'|'+(chico?1:0)+'|'+quien+'|'+t; if(this.memo.has(k)) return this.memo.get(k);
+    const ad=(typeof Adelantar!=='undefined') ? Adelantar.montar() : null, pie=s.closest('footer');
+    const html0=s.innerHTML, ch0=s.classList.contains('chico'), oc=ad ? ad.hidden : null, mide0=pie && pie.classList.contains('mide');
+    let r=null;
+    try{
+      s.classList.toggle('chico', !!chico); s.innerHTML=subHTML(quien, prefijo(quien), t); if(ad) ad.hidden=false; if(pie) pie.classList.add('mide');
+      const cs=getComputedStyle(s), lh=parseFloat(cs.lineHeight) || parseFloat(cs.fontSize)*1.3;
+      const alto=s.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);
+      if(alto>1 && lh>1){ const n=Math.max(1, Math.round(alto/lh)), hp=pie ? pie.clientHeight : 0;
+        r={n, entra: !(hp>lh*2) || alto<=hp+2}; }
+    } finally{ s.classList.toggle('chico', ch0); s.innerHTML=html0; if(ad) ad.hidden=oc; if(pie && !mide0) pie.classList.remove('mide'); }
+    if(r){ if(this.memo.size>600) this.memo.clear(); this.memo.set(k, r); }
+    return r;
+  },
+  /* ¿va con la letra chica? (más de 2 líneas con la normal) */
+  chico(quien, t){ const a=this.lineas(quien,t,false); return a ? a.n>2 : envolver(prefijo(quien)+t).length>2; },
+  cabe(quien, t){
+    const a=this.lineas(quien,t,false); if(!a) return cabe(prefijo(quien), t);
+    const tope=this.tope(); if(a.n<=Math.min(2,tope) && a.entra) return true;
+    const c=this.lineas(quien,t,true); return !!c && c.n<=tope && c.entra; }
+};
+function partirFrase(quien, t){
+  if(SubMide.cabe(quien,t)) return [t];
+  /* primero se corta donde termina una oración; si no entra ninguna, en una coma; si tampoco, entre palabras */
+  let mejor=-1;
+  for(const re of [/[.!?…](?= )/g, /[,;:](?= )/g]){ if(mejor>=0) break;
+    const cortes=[]; t.replace(re,(m,i)=>{ cortes.push(i+1); return m; });
+    for(const c of cortes){ if(SubMide.cabe(quien, t.slice(0,c).trim())) mejor=c; } }
+  if(mejor<0){ const pal=t.split(' '); let a=''; for(const p of pal){ const b=a?a+' '+p:p; if(SubMide.cabe(quien,b)) a=b; else break; } mejor=a.length||t.indexOf(' ')+1||t.length; }
+  return [t.slice(0,mejor).trim(), ...partirFrase(quien, t.slice(mejor).trim())].filter(Boolean);
 }
+const paginado = (quien, x) => SubMide.cabe(quien,x) ? x : {t:x, paginas:partirFrase(quien,x)};
 function trozos(quien, texto){
   const pref=prefijo(quien);
   const lista=(typeof TRAMOS!=='undefined') && TRAMOS[QUIEN[quien]?.nombre||'Narrador'];
   if(lista){ const out=[]; let t=texto.trim(), n=0;
     while(t && n++<30){ const x=lista.find(x=>t.startsWith(x)); if(!x) break; out.push(x); t=t.slice(x.length).trim(); }
-    if(!t && out.length) return out.map(x=> cabe(pref,x) ? x : {t:x, paginas:partirFrase(pref,x)}); }
+    if(!t && out.length) return out.map(x=>paginado(quien,x)); }
   const oraciones=texto.split(/(?<=[.!?…])\s+(?=[¿¡'‘A-ZÁÉÍÓÚÑ0-9])/);
   const out=[]; let a='';
   for(const o of oraciones){ if(!a){ a=o; continue; } if(cabe2(pref, a+' '+o)) a+=' '+o; else { out.push(a); a=o; } }
   if(a) out.push(a);
-  return out.map(x=> cabe(pref,x) ? x : {t:x, paginas:partirFrase(pref,x)});
+  return out.map(x=>paginado(quien,x));
 }
 const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+/* el renglón no pasa de unas 46 letras (como antes, con saltos fijos) y las líneas se reparten parejas: no quedan palabras sueltas */
+document.head.insertAdjacentHTML('beforeend', '<style id="estilo-sub">html #stage footer #sub{max-width:41ch!important;text-wrap:balance}html #stage footer #sub.chico{max-width:52ch!important}'
+  /* celular acostado: el nombre de ADELANTAR va al lado del botón; el subtítulo le deja ese lugar y sigue centrado */
+  /* la franja de la portada queda vacía hasta que suena AYUDA o VOZ, como en la entrega de los docentes (la invitación escrita de H018 se quitó: regla de Isaac, 21/12) */
+  +'html.acostado #stage footer #sub{line-height:1.16}html.acostado #stage footer:has(.c-adel:not([hidden])),html.acostado #stage footer.mide{padding-inline:calc(var(--min,27px)*6 + 106px)!important}</style>');
 function subtitulo(quien, texto){
   const s=$('#sub');
   if(!texto){ s.innerHTML=''; return; }
-  const pref=prefijo(quien); let lineas=envolver(pref+texto);
-  s.classList.toggle('chico', lineas.length>2); if(lineas.length>2) lineas=envolver(pref+texto, SUB_MAX3);
-  s.innerHTML=lineas.map((l,i)=> i===0 && pref ? `<b style="color:${quien==='kapi'?'#86532C':'#2F5D50'}">${esc(pref.trim())}</b> ${esc(l.slice(pref.length))}` : esc(l)).join('<br>');
+  s.classList.toggle('chico', SubMide.chico(quien, texto));
+  s.innerHTML=subHTML(quien, prefijo(quien), texto);
 }
 async function dialogo(turno, lineas){
-  for(const l of lineas){
-    if(!vivo(turno)) return false;
-    if(typeof l==='function'){ await l(); continue; }
-    const [q,t,antes,despues]=l;
-    await Pausa.esperar();
-    if(antes) await antes();
-    if(!vivo(turno)) return false;
-    await decir(q,t);
-    if(despues) await despues();
-    // cuando el narrador pregunta, deja 2 a 3 segundos de silencio para que el chico responda
-    await esperar(l===lineas[lineas.length-1] ? 0 : (q==='narrador' && /\?\s*$/.test(t) ? 1200 : 60));
-  }
-  return vivo(turno);
+  /* item 242 (tanda 2): un diálogo es un tramo de relato: mientras dura está ADELANTAR, que saltea las voces que quedan
+     (lo que pasa en la escena se sigue viendo) hasta la próxima consigna o el final del tramo (js/adelantar.js) */
+  const tramo=Adelantar.abrir();
+  try{
+    for(const l of lineas){
+      if(!vivo(turno)) return false;
+      if(typeof l==='function'){ await l(); continue; }
+      const [q,t,antes,despues]=l;
+      await Pausa.esperar();
+      if(antes) await antes();
+      if(!vivo(turno)) return false;
+      await decir(q,t);
+      if(despues) await despues();
+      // cuando el narrador pregunta, deja 2 a 3 segundos de silencio para que el chico responda
+      if(!Adelantar.saltando) await esperar(l===lineas[lineas.length-1] ? 0 : (q==='narrador' && /\?\s*$/.test(t) ? 1200 : 60));
+    }
+    return vivo(turno);
+  } finally{ Adelantar.cerrar(tramo); }
 }
+/* 19/12 (item 237): los efectos (acierto, error, toques, aleteos) van aparte de la música: SONIDO apaga solo la música de fondo */
+const efectos = { on: !PRUEBA };
 function tono(f, dur=.15, tipo='sine', vol=.18, cuando=0, desliza=0){
-  if(!musica.on) return; const a=audio(); if(!a) return; const t=a.currentTime+cuando;
+  if(!efectos.on) return; const a=audio(); if(!a) return; const t=a.currentTime+cuando;
   const o=a.createOscillator(), g=a.createGain(); o.type=tipo; o.frequency.setValueAtTime(f,t);
   if(desliza) o.frequency.exponentialRampToValueAtTime(desliza, t+dur);
   g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+.05);
 }
 function ruido(dur=.12, vol=.12, cuando=0, frec=900){
-  if(!musica.on) return; const a=audio(); if(!a) return; const t=a.currentTime+cuando;
+  if(!efectos.on) return; const a=audio(); if(!a) return; const t=a.currentTime+cuando;
   const b=a.createBuffer(1, a.sampleRate*dur, a.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length);
   const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='bandpass'; f.frequency.value=frec; const g=a.createGain(); g.gain.value=vol;
   s.connect(f).connect(g).connect(a.destination); s.start(t);
@@ -383,7 +430,7 @@ const musica = {
   alternar(){ this.on=!this.on; this.bajar(false); $('#btnSonido').classList.toggle('off',!this.on); $('#btnSonido').setAttribute('aria-pressed',this.on); if(this.on) SFX.pop(); }
 };
 function aleteoUno(cuando=0, k=1){ // un golpe de ala: soplido grave y suave que sube y se apaga
-  if(!musica.on) return; const a=audio(); if(!a) return; const t=a.currentTime+cuando, dur=.22;
+  if(!efectos.on) return; const a=audio(); if(!a) return; const t=a.currentTime+cuando, dur=.22;
   const b=a.createBuffer(1, Math.floor(a.sampleRate*dur), a.sampleRate), d=b.getChannelData(0);
   let ult=0; for(let i=0;i<d.length;i++){ ult=ult*.86+(Math.random()*2-1)*.14; d[i]=ult*3; }
   const s=a.createBufferSource(); s.buffer=b;
@@ -409,7 +456,7 @@ const Camara = { t:null,
 };
 async function consignaSuena(c, texto, quien='narrador'){
   const p=c?.querySelector('.parlante'); escena().classList.add('atenua'); p?.classList.add('suena');
-  await decir(quien, texto, {subtitulo:false});
+  await decir(quien, texto, {subtitulo:false, consigna:true});   /* item 242: una consigna nunca se saltea */
   escena().classList.remove('atenua'); p?.classList.remove('suena');
 }
 async function consignaVoz(texto, o={}){
@@ -420,7 +467,7 @@ async function consignaVoz(texto, o={}){
 async function tituloAct(texto){
   $('.titulo-act')?.remove();
   const t=crear(esc(texto), null, null, 'titulo-act');
-  await decir('narrador', texto, {subtitulo:false});
+  await decir('narrador', texto, {subtitulo:false, relato:true});   /* item 242: el título leído se puede adelantar */
   await esperar(500); t.remove();
 }
 async function presentar(clave, texto, el){
@@ -428,7 +475,7 @@ async function presentar(clave, texto, el){
   if(ya.includes(clave)) return;
   ya.push(clave); Estado.guardar();
   el?.classList.add('resalta');
-  await decir('narrador', texto);
+  await decir('narrador', texto, {consigna:true});
   el?.classList.remove('resalta');
 }
 function pausar(){
@@ -447,7 +494,7 @@ function pausar(){
     if(!x.classList.contains('confirma')){ x.classList.add('confirma'); setTimeout(()=>x.classList.remove('confirma'),2500); return; }
     cerrarPausa(); const a=ACT_DE(S.id||''); if(a){ reiniciarActividad(a); ir(PRIMERA[a],{cortar:true}); } else { Estado.borrar(); ir('portada',{cortar:true}); } });
   const mus=b('Música','musica',()=>{ musica.iniciar(); musica.alternar(); mus.classList.toggle('off',!musica.on); }); mus.classList.toggle('off',!musica.on);
-  b('Salir','casa',()=>{ cerrarPausa(); salir(); });
+  b('Ir a la portada','casa',()=>{ cerrarPausa(); salir(); });   // 19/12 (item 237): antes «Salir», se confundía con «Volver al mapa»
   if(EN_MARCO) b('Volver al mapa','mapa',()=>{ cerrarPausa(); Voz.detener(); avisarSitio('aventuras'); });
   m.addEventListener('click', e=>{ if(e.target===m) reanudar(); });
   $('#stage').appendChild(m);

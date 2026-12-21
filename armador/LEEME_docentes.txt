@@ -1,0 +1,29 @@
+ARMADOR PARA DOCENTES · ETAPA 0 · EducaPlay Primaria
+=====================================================
+
+Qué hay en esta carpeta
+- reproductor-gris.html: abre tu ficha y la juega al momento, en gris.
+- plantilla-para-IA.txt: el texto que le pegás a tu IA para que te devuelva la ficha.
+- 1G-M02_ficha_v01_ejemplo.json: una ficha de ejemplo, hecha con los textos de 1.º grado, módulo 2.
+
+Cómo se usa
+1. Abrí plantilla-para-IA.txt, copiá todo y pegalo en tu IA (Claude, ChatGPT, Gemini…). Al final contale tu idea, pantalla por pantalla.
+2. La IA te devuelve la ficha: un texto que empieza con { y termina con }.
+3. Abrí reproductor-gris.html con doble clic. No hace falta internet ni crear una cuenta.
+4. Pegá la ficha y tocá «Revisar y jugar». También podés guardarla como archivo .json y arrastrarla a la ventana.
+5. Si algo falta o está mal, el reproductor lo dice. Copiale esa lista a tu IA y pedile que corrija la ficha.
+6. Jugala entera, en la computadora y, si podés, en el celular. Cuando te guste, pasale el archivo .json al profesor coordinador.
+
+Por qué en gris
+- El gris muestra qué pasa y qué se dice. Los dibujos, los colores y las voces los pone producción después: así nada de lo tuyo se pierde ni se cambia sin avisar.
+- Cada dibujo aparece como un recuadro que dice qué va ahí. Los personajes son círculos con su nombre.
+- La voz es provisoria, del dispositivo: la voz final la graba Isaac. Se puede apagar arriba, en «Voz del dispositivo»; con la voz apagada se leen los subtítulos.
+
+Qué se juega ya
+- M01 · Escena para escuchar
+- M03 · Elegir la respuesta
+- M04 · Escuchar y elegir
+- M05 · Marcar todas las que van
+Las otras mecánicas del catálogo aparecen como «pantalla de boceto», con su consigna, y se puede seguir jugando el resto.
+
+El reproductor revisa sólo la forma de la ficha. El contenido lo valida el profesor coordinador.

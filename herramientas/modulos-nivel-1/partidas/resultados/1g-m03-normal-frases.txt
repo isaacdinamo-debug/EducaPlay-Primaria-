@@ -1,0 +1,114 @@
+0 · narrador · El viaje de Itá. Tocá JUGAR.
+0 · narrador · Kapi tiene que cruzar la laguna para llegar a una botella con un pedazo de su mapa.
+0 · kapi · ¡Pero yo todavía no nado muy bien!
+0 · ita · ¡Hola, Kapi! Soy Itá. Subite a mi lomo, que yo te llevo nadando.
+0 · tata · ¡Yo los guío desde el aire! ¡Vamos!
+0 · pez · ¡Hola! Conocemos el camino. Esperen, que ya vienen nuestros amigos.
+0 · kapi · ¡Gracias, peces! Les vamos a regalar semillas de camalote, una para cada uno.
+0 · narrador · ¿Cuántas semillas hay que juntar? Una para cada pez.
+0 · narrador · ¿Cuántas semillas hay que juntar? Una para cada pez.
+0 · ita · ¡A juntar semillas! Están flotando en el agua.
+0 · tata · Mirá la bolsita: los cuadraditos vacíos son los que faltan.
+0 · kapi · ¡Con esas nos pasamos! Buscá otras.
+0 · narrador · Una semilla para cada pez.
+0 · kapi · ¡Faltaron semillas! Hay peces que se quedaron sin la suya.
+0 · narrador · ¿Cuántas semillas más hay que juntar?
+0 · kapi · ¡Con esas nos pasamos! Buscá otras.
+0 · narrador · Una semilla para cada pez.
+0 · kapi · ¡Sobraron semillas! Las que quedan se las damos a Tatarendy.
+0 · tata · Cinco peces y tres peces más: cinco más tres es igual a ocho.
+0 · pez · ¡Qué ricas! ¡Gracias! Síganos, que les mostramos el camino.
+1 · rana · ¡Hola! Somos las ranitas del camalote. ¡Algunas están jugando abajo del agua!
+1 · tata · Cada burbuja es una ranita escondida.
+1 · kapi · ¡Les regalamos una flor de camalote a cada una!
+1 · narrador · ¿Cuántas flores hay que juntar? Una para cada ranita, también para las escondidas.
+1 · ita · ¡A juntar flores! Las ranitas nos esperan en su hoja.
+1 · kapi · ¡Con esas nos pasamos! Buscá otras.
+1 · narrador · Una flor para cada ranita.
+1 · tata · Seis ranitas arriba y tres escondidas: seis más tres es igual a nueve.
+1 · rana · ¡Gracias por las flores! Por aquí se llega a la botella.
+2 · pata · ¡Hola! Soy la mamá de estos patitos. Ya es la hora de su merienda.
+2 · narrador · ¡Uy! Siete patitos se fueron a explorar.
+2 · kapi · ¡Les juntamos lentejitas de agua! Una para cada patito, también para los que se fueron.
+2 · narrador · ¿Cuántas lentejitas hay que juntar? Una para cada patito, también para los que se fueron.
+2 · ita · ¡A juntar lentejitas! Mamá pata nos espera.
+2 · pata · ¡Volvieron todos mis patitos!
+2 · narrador · Una lentejita para cada patito.
+2 · kapi · ¡Faltaron lentejitas! Nos olvidamos de algunos patitos.
+2 · narrador · ¿Cuántas lentejitas más hay que juntar?
+2 · narrador · Una lentejita para cada patito.
+2 · tata · Cuatro que se quedaron y siete que se fueron: cuatro más siete es igual a once.
+2 · pata · ¡Gracias! Mis once patitos merendaron juntos.
+2 · pata · ¿Cómo supieron cuántas lentejitas traer? Quiero aprender, así mañana lo hago yo sola.
+2 · narrador · Mirá cómo pensó cada uno.
+2 · kapi · Yo conté todos los patitos de a uno.
+2 · kapi · Uno.
+2 · kapi · Dos.
+2 · kapi · Tres.
+2 · kapi · Cuatro.
+2 · kapi · Cinco.
+2 · kapi · Seis.
+2 · kapi · Siete.
+2 · kapi · Ocho.
+2 · kapi · Nueve.
+2 · kapi · Diez.
+2 · kapi · Once.
+2 · kapi · ¡Son once!
+2 · tata · Yo me guardé el siete en la cabeza, porque se fueron siete.
+2 · tata · Y seguí contando los que se quedaron.
+2 · tata · Ocho.
+2 · tata · Nueve.
+2 · tata · Diez.
+2 · tata · Once.
+2 · tata · ¡Son once!
+2 · ita · Yo empecé en el siete y conté los que se quedaron.
+2 · ita · Siete.
+2 · ita · Ocho.
+2 · ita · Nueve.
+2 · ita · Diez.
+2 · ita · ¡Son diez!
+2 · narrador · Tocá las explicaciones que le sirven a mamá pata. Después, tocá LISTO.
+2 · kapi · Mirá lo que hizo Itá: el siete ya estaba contado y lo volvió a decir. ¡Contó el siete dos veces!
+2 · ita · ¡Uy, es cierto! Tendría que haber empezado en el ocho.
+2 · narrador · Hay otra explicación que también le sirve a mamá pata. ¡Mirala otra vez!
+2 · pata · ¡Ahora entiendo! Puedo contar todos de a uno, o guardarme el siete y seguir contando. ¡Gracias!
+2 · tata · Guardarse el número más grande y seguir contando es más rápido.
+3 · kapi · ¡Quiero guardar en mi libreta lo que pasó con cada amigo!
+3 · tata · Cada cuadro se puede contar con un mensaje de números: una suma. Para escribirla usamos dos signos.
+3 · tata · El signo más quiere decir que juntamos dos grupos.
+3 · tata · Y después del signo igual va cuántos son en total.
+3 · tata · Cinco peces y tres peces más.
+3 · narrador · Escribí el mensaje de números de los peces.
+3 · kapi · Faltan casilleros. ¡Completalos todos!
+3 · tata · Volvamos a mirar el cuadro: ¿cuántos había en cada grupo y cuántos son en total?
+3 · tata · ¡Lo escribiste! Cinco más tres es igual a ocho.
+3 · tata · Seis ranitas arriba y tres escondidas.
+3 · narrador · Escribí el mensaje de números de las ranitas.
+3 · tata · ¡Lo escribiste! Seis más tres es igual a nueve.
+3 · tata · Cuatro que se quedaron y siete que se fueron.
+3 · narrador · Escribí el mensaje de números de los patitos.
+3 · tata · ¡Lo escribiste! Siete más cuatro es igual a once.
+3 · kapi · ¡Mi libreta ya tiene un mensaje para cada amigo!
+4 · tata · ¡Miren! Mariposas en los camalotes. Tres de un lado y seis del otro.
+4 · narrador · Escribí la suma de las mariposas.
+4 · tata · ¡Lo escribiste! Tres más seis es igual a nueve.
+4 · kapi · ¡Uy! Las mariposas se están cambiando de lugar.
+4 · narrador · ¡Desafío! Las mariposas se cambiaron de lugar. ¿Cuántas hay ahora? Respondé sin contar.
+4 · kapi · Volvamos a mirar: son las mismas mariposas. Ninguna llegó y ninguna se fue, solo se cambiaron de lugar.
+4 · tata · ¡Sí! Siguen siendo nueve. Tres más seis es nueve, y seis más tres también es nueve.
+4 · ita · Si cambiamos de lugar los números de una suma, el total no cambia.
+4 · narrador · Otro desafío. Si cuatro más siete es once, ¿cuánto da siete más cuatro?
+4 · kapi · Mmm… son los mismos números, solo cambiaron de lugar. ¡Probá otra vez!
+4 · tata · ¡Muy bien! ¡Ya casi llegamos! ¡A la misión final!
+5 · tata · Con esta niebla casi no se ve… ¡Pero veo la botella! Está en el camalote quince.
+5 · ita · Vamos saltando de camalote en camalote. ¡Tocá el que sigue!
+5 · kapi · Ya estamos en el nueve. Tatarendy, ¿cuánto falta para llegar a la botella?
+5 · tata · La niebla no me deja ver bien… Parece que faltan seis… o siete… o cinco.
+5 · narrador · Estamos en el nueve y la botella está en el quince. ¿Cuánto falta para llegar? Elegí la opción correcta.
+5 · kapi · Mmm… con siete saltos nos pasamos de la botella. ¡Probá otra vez!
+5 · tata · Contá los camalotes que brillan, desde el diez hasta el quince.
+5 · narrador · Estamos en el nueve y la botella está en el quince. ¿Cuánto falta para llegar? Elegí la opción correcta.
+5 · ita · ¡Seis saltos! ¡Allá vamos!
+5 · kapi · ¡Llegamos! Nueve más seis es igual a quince.
+6 · kapi · ¡Es un pedazo de mi mapa! ¡Gracias por acompañarnos!
+6 · narrador · Mirá todas las sumas que escribiste en la libreta de Kapi.

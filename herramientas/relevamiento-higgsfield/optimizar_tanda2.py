@@ -123,7 +123,7 @@ for v, nombres in ICONOS.items():
         open(html, "w").write("<body>" + svg + """<script>
 const r=[...document.querySelectorAll('svg path')].map(p=>{const b=p.getBBox();return [b.x,b.y,b.width,b.height]});
 document.body.setAttribute('data-r',JSON.stringify(r));</script></body>""")
-        dom = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--dump-dom", "file://" + html], capture_output=True, text=True).stdout
+        dom = subprocess.run([CHROME, "--headless=new", "--mute-audio", "--disable-gpu", "--dump-dom", "file://" + html], capture_output=True, text=True).stdout
     cajas = json.loads(re.search(r"data-r=\"([^\"]+)\"", dom).group(1).replace("&quot;", '"'))
     trazos = re.findall(r"<path[^>]*/>|<path[^>]*>.*?</path>", svg, flags=re.S)
     # las semillas son los trazos grandes del color de relleno; cada glifo va a la semilla que lo contiene

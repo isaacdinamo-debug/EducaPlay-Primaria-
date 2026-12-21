@@ -34,6 +34,20 @@ const REPRO=VozComun.reproductor({adjuntar:true});
 const VOZ_CACHE=new Map();
 const cargarAudioVoz=VozComun.cargador(VOZ_CACHE);
 const registroVoz=(texto,personaje)=>typeof AUDIOS_VOZ!=='undefined' && AUDIOS_VOZ[personaje+'|'+normalizarVoz(texto)];
+/* 15/12 (item 199, peso del inicio): el índice de voces (arte/voces/audios.js, 34 KB) y con él la primera voz se bajan
+   con el primer toque del chico, que es cuando la voz puede sonar, y no al abrir el sitio. Una frase que llega antes
+   espera al índice: nunca pasa a la voz del dispositivo por eso (sólo si el índice de verdad no se puede cargar). */
+let INDICE_VOZ=null;
+const hayIndiceVoz=()=>typeof AUDIOS_VOZ!=='undefined';
+function cargarIndiceVoz(){
+  if(hayIndiceVoz()) return Promise.resolve(true);
+  if(INDICE_VOZ) return INDICE_VOZ;
+  const tag=document.querySelector('script[type="application/x-indice-voz"]');
+  const src=(tag && tag.dataset.src) || 'arte/voces/audios.js';
+  INDICE_VOZ=new Promise(ok=>{ const s=document.createElement('script'); s.src=src;
+    s.onload=()=>ok(hayIndiceVoz()); s.onerror=()=>{ VOZ.sinIndice=true; ok(false); }; document.head.appendChild(s); });
+  return INDICE_VOZ;
+}
 function precargarVoz(texto,personaje){ const r=registroVoz(texto,personaje||personajeGuia()); if(r) cargarAudioVoz(r); }
 window.EducaVoz={get el(){ return REPRO.el; }, desbloquear:()=>REPRO.desbloquear(), cargar:cargarAudioVoz, detenerSitio:()=>detenerVoz()};
 
@@ -95,6 +109,10 @@ function reproducirVoz(){
       window.speechSynthesis.speak(u);
     }catch(e){ toast('La voz no está disponible. La indicación queda escrita.'); terminar(); }
   };
+  if(!hayIndiceVoz() && !VOZ.sinIndice){   // 15/12: el índice todavía no llegó: la frase espera, entera
+    cargarIndiceVoz().then(()=>{ if(turno!==VOZ.turno || VOZ.actual!==mensaje) return; VOZ.actual=null; VOZ.lista.unshift(mensaje); reproducirVoz(); });
+    return;
+  }
   const registro=registroVoz(mensaje.texto,mensaje.personaje);
   if(!registro){ respaldo(); return; }
   const audio=REPRO.el; mensaje.audio=audio;
@@ -120,9 +138,13 @@ function reproducirVoz(){
 }
 function habilitarVoz(e){
   if(e.type==='keydown' && !['Enter',' ','Tab'].includes(e.key)) return;
-  REPRO.desbloquear();
+  REPRO.desbloquear(); cargarIndiceVoz();
   if(VOZ.preparada) return;
-  VOZ.preparada=true; reproducirVoz();
+  VOZ.preparada=true;
+  // El primer toque puede pedir directamente una presentación o abrir la pantalla siguiente.
+  // En ese caso el clic decide qué escuchar antes de arrancar el saludo en espera.
+  if(e.target?.closest?.('.amigo-toque,.intro-go') && (e.type!=='keydown'||e.key!=='Tab')) return;
+  reproducirVoz();
 }
 document.addEventListener('pointerdown',habilitarVoz,{capture:true});
 document.addEventListener('touchend',habilitarVoz,{capture:true});

@@ -1,0 +1,332 @@
+{
+  "formato": "ficha-educaplay/1",
+  "modulo": {
+    "codigo": "1G-M02",
+    "grado": 1,
+    "numero": 2,
+    "titulo": "Una pista, una aventura",
+    "area": "Lengua"
+  },
+  "version": 1,
+  "fecha": "2026-12-19",
+  "autores": [
+    "Ejemplo de producción, con los textos de los docentes (entrega del 14/12)"
+  ],
+  "cambios": "Ejemplo de M04 (Escuchar y elegir), con P3-01 y P3-02 de 1.º M2.",
+  "estado": "borrador",
+  "personajes": [
+    {
+      "id": "kapi",
+      "nombre": "Kapi"
+    },
+    {
+      "id": "tata",
+      "nombre": "Tatarendy"
+    },
+    {
+      "id": "yvoty",
+      "nombre": "Yvoty"
+    }
+  ],
+  "pantallas": [
+    {
+      "id": "P3-01",
+      "tipo": "M01 · Escena para escuchar",
+      "se_ve": "La sombra es Yvoty, el ciervo de los pantanos, parado entre los pastos. Kapi y Tatarendy lo saludan.",
+      "dialogo": [
+        {
+          "quien": "narrador",
+          "texto": "Kapi y Tatarendy siguen el rastro de huellas y ven una sombra que es de…"
+        },
+        {
+          "quien": "tata",
+          "texto": "¡Hola, Yvoty, el ciervo de los pantanos! ¿Viste un morral?"
+        },
+        {
+          "quien": "yvoty",
+          "texto": "¡Sí!, pero ¿saben qué?, no tenía nada de comida."
+        },
+        {
+          "quien": "kapi",
+          "texto": "¿Había algún papel dentro?"
+        },
+        {
+          "quien": "yvoty",
+          "texto": "¿Papel? Ah, sí, pero como no parecía muy rico lo dejé. Se lo llevó el viento. ¡Ay! y cuando el viento lleva algo… puede terminar en el agua, enganchado en alguna rama de un árbol o entre pastizales…"
+        },
+        {
+          "quien": "yvoty",
+          "texto": "¿Dónde lo vi?"
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Escuchá a Yvoty, a Kapi y a Tatarendy. Después tocá CONTINUAR."
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P3-02"
+      }
+    },
+    {
+      "id": "P3-02",
+      "tipo": "M04 · Escuchar y elegir",
+      "variante": "una grabación por ronda y opciones con dibujo; la pieza correcta completa la silueta de la palmera",
+      "se_ve": "Yvoty recuerda. Al costado, la silueta vacía de una palmera que se completa con cada pieza correcta.",
+      "consigna": [
+        {
+          "quien": "narrador",
+          "texto": "Escuchá lo que recuerda Yvoty y tocá la pieza que describe."
+        }
+      ],
+      "rondas": [
+        {
+          "escuchar": [
+            {
+              "quien": "yvoty",
+              "texto": "Estaba en una isla, con agua alrededor y muchos pastizales."
+            }
+          ],
+          "items": [
+            {
+              "id": "isla",
+              "texto": "Isla con pastizales",
+              "dibujo": "una isla con agua alrededor y pastizales"
+            },
+            {
+              "id": "orilla",
+              "texto": "Orilla con juncos",
+              "dibujo": "una orilla con juncos",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Eso es una orilla. Yo recuerdo una isla, con agua alrededor."
+                }
+              ]
+            },
+            {
+              "id": "camalote",
+              "texto": "Camalote flotando",
+              "dibujo": "un camalote flotando en el agua",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Eso flota en el agua. Buscá una isla con pastizales."
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "isla"
+          ],
+          "acierto": [
+            {
+              "quien": "yvoty",
+              "texto": "¡Sí! Era una isla, con agua alrededor y pastizales."
+            }
+          ]
+        },
+        {
+          "escuchar": [
+            {
+              "quien": "yvoty",
+              "texto": "Tenía un tronco muy largo y finito, con rayitas."
+            }
+          ],
+          "items": [
+            {
+              "id": "largo",
+              "texto": "Tronco largo y finito",
+              "dibujo": "un tronco largo, finito y con rayitas"
+            },
+            {
+              "id": "grueso",
+              "texto": "Tronco grueso y torcido",
+              "dibujo": "un tronco grueso y torcido",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Ese tronco es grueso y torcido. El que vi era largo y finito."
+                }
+              ]
+            },
+            {
+              "id": "corto",
+              "texto": "Tronco corto con espinas",
+              "dibujo": "un tronco corto con espinas",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Ese tronco es corto. El que vi era muy largo."
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "largo"
+          ],
+          "acierto": [
+            {
+              "quien": "yvoty",
+              "texto": "¡Muy bien! El tronco era largo, finito y con rayitas."
+            }
+          ]
+        },
+        {
+          "escuchar": [
+            {
+              "quien": "yvoty",
+              "texto": "Arriba de todo tenía hojas muy largas y finas, como plumas verdes."
+            }
+          ],
+          "items": [
+            {
+              "id": "plumas",
+              "texto": "Hojas largas como plumas",
+              "dibujo": "hojas largas y finas como plumas verdes"
+            },
+            {
+              "id": "chiquitas",
+              "texto": "Hojas chiquitas y redondas",
+              "dibujo": "hojas chiquitas y redondas",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Esas hojas son chiquitas. Buscá hojas largas, como plumas."
+                }
+              ]
+            },
+            {
+              "id": "anchas",
+              "texto": "Hojas anchas y grandes",
+              "dibujo": "hojas anchas y grandes",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Esas hojas son anchas. Las que vi eran largas, como plumas."
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "plumas"
+          ],
+          "acierto": [
+            {
+              "quien": "yvoty",
+              "texto": "¡Eso es! Las hojas eran largas, como plumas."
+            }
+          ]
+        },
+        {
+          "escuchar": [
+            {
+              "quien": "yvoty",
+              "texto": "Debajo de las hojas colgaban muchas frutitas redondas y anaranjadas."
+            }
+          ],
+          "items": [
+            {
+              "id": "frutitas",
+              "texto": "Frutitas anaranjadas",
+              "dibujo": "un racimo de frutitas redondas y anaranjadas"
+            },
+            {
+              "id": "flores",
+              "texto": "Flores rojas",
+              "dibujo": "flores rojas",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Esas son flores rojas. Yo vi frutitas anaranjadas."
+                }
+              ]
+            },
+            {
+              "id": "chauchas",
+              "texto": "Chauchas marrones",
+              "dibujo": "chauchas marrones",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Esas son chauchas marrones. Buscá frutitas redondas y anaranjadas."
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "frutitas"
+          ],
+          "acierto": [
+            {
+              "quien": "yvoty",
+              "texto": "¡Sí! Tenía frutitas anaranjadas debajo de las hojas."
+            }
+          ]
+        }
+      ],
+      "reglas": {
+        "escuchar_antes": true,
+        "mezclar": true
+      },
+      "acierto": [
+        {
+          "quien": "yvoty",
+          "texto": "¡Ahora me acuerdo! Es una palmera pindó. ¡Ahí vi el papel!"
+        },
+        {
+          "quien": "kapi",
+          "texto": "¡Vamos a la isla a buscar mi mapa!"
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Tocá la pieza que tiene lo que dice Yvoty."
+          }
+        ],
+        "inactividad": [
+          {
+            "segundos": 20,
+            "frases": [
+              {
+                "quien": "narrador",
+                "texto": "Escuchá otra vez a Yvoty y tocá una pieza."
+              }
+            ],
+            "repite_escuchar": true
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "frases": [
+          {
+            "quien": "narrador",
+            "texto": "Tocá CONTINUAR para ir a la isla."
+          }
+        ],
+        "sigue": "fin"
+      }
+    }
+  ],
+  "final": {
+    "cartel": {
+      "titulo": "¡Actividad completada!",
+      "texto": "Kapi recuperó una parte de su mapa. ¡La aventura continúa!"
+    },
+    "frases": [
+      {
+        "quien": "kapi",
+        "texto": "¡Gracias por ayudarnos!"
+      }
+    ],
+    "boton": "REINICIAR"
+  },
+  "observaciones": []
+}

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo gris · EducaPlay Primaria · ficha v1</title>
+<!-- Reproductor gris del armador para docentes, etapa 0 (item 250).
+     Juega una ficha v1 (ficha-v1.schema.json) con las mecánicas M01, M03, M04 y M05 del catálogo.
+     Arte provisorio en gris, a propósito: ni el kit ni la estética de Isaac. Voz provisoria del dispositivo
+     (speechSynthesis); la voz final la graba Isaac. Se abre con doble clic: sin servidor, sin internet, sin claves.
+     Para pruebas: ?rapido (tiempos cortos, sin voz del dispositivo) · ?silencio (voz del dispositivo con volumen 0) ·
+     ?ejemplo=<nombre> (carga un ejemplo al abrir) · ?p=<pantalla>. -->
+<style>
+:root{
+  --fondo:#efefef; --papel:#fafafa; --linea:#9a9a9a; --gris:#d6d6d6; --gris2:#bdbdbd; --oscuro:#3a3a3a; --tinta:#1f1f1f;
+  --toque:48px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size:18px; color:var(--tinta);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--fondo); min-height:100vh}
+button, select, textarea, input{font:inherit; font-size:16px}
+button{min-height:var(--toque); min-width:var(--toque); padding:8px 16px; border:2px solid var(--oscuro); border-radius:10px;
+  background:#fff; color:var(--tinta); cursor:pointer; font-weight:600}
+button:hover{background:#f0f0f0}
+button:focus-visible, select:focus-visible, textarea:focus-visible{outline:3px solid #000; outline-offset:2px}
+button[disabled]{opacity:.45; cursor:default}
+button.principal{background:var(--oscuro); color:#fff}
+button.principal:hover{background:#000}
+[hidden]{display:none !important}
+
+/* barra de arriba: herramientas para el adulto */
+header.herr{display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 14px; background:#fff; border-bottom:2px solid var(--gris2)}
+header.herr h1{font-size:18px; margin:0 12px 0 0; letter-spacing:.02em}
+header.herr .sep{flex:1}
+header.herr select{min-height:var(--toque); border:2px solid var(--oscuro); border-radius:10px; padding:0 8px; background:#fff; max-width:100%}
+.aviso-voz{position:sticky; top:0; z-index:10; margin:0; padding:10px 14px; background:#fff7d6; border-bottom:2px solid #b49a3a; font-size:16px; font-weight:600}
+.aviso-voz .estado{font-weight:400}
+main{max-width:1200px; margin:0 auto; padding:14px}
+
+/* carga */
+#carga{display:grid; gap:14px}
+.caja{background:#fff; border:2px solid var(--gris2); border-radius:14px; padding:16px}
+.caja h2{font-size:20px; margin:0 0 8px}
+.caja p{margin:6px 0; font-size:16px; line-height:1.4}
+#zona{border:3px dashed var(--linea); border-radius:14px; padding:22px; text-align:center; background:var(--papel)}
+#zona.encima{background:#e4e4e4; border-color:#000}
+#pegado{width:100%; min-height:160px; font-family:ui-monospace, Menlo, Consolas, monospace; font-size:16px; padding:10px;
+  border:2px solid var(--gris2); border-radius:10px}
+.fila{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px}
+.ejemplos{display:flex; flex-wrap:wrap; gap:8px}
+
+/* revisión de la ficha */
+#revision{font-size:16px; scroll-margin-top:84px}
+#revision h2{font-size:20px; margin:0 0 8px}
+#revision ul{list-style:none; margin:6px 0; padding:0; display:grid; gap:6px}
+#revision li{padding:8px 10px; border-radius:8px; line-height:1.35; border:2px solid var(--gris)}
+#revision li.err{border:3px solid #000; background:#fff}
+#revision li.err::before{content:"✖ Falta o está mal · "; font-weight:700}
+#revision li.avi{border:2px dashed #6b6b6b; background:#fafafa}
+#revision li.avi::before{content:"▲ Aviso · "; font-weight:700}
+#revision li.ok::before{content:"✔ "; font-weight:700}
+#revision .cuenta{display:flex; flex-wrap:wrap; gap:8px 18px; margin:8px 0 0; padding:0}
+#revision .cuenta b{font-size:20px}
+details.revision-corta{background:#fff; border:2px solid var(--gris2); border-radius:12px; padding:8px 12px; margin-bottom:10px; font-size:16px}
+details.revision-corta summary{cursor:pointer; font-weight:700; min-height:32px; display:flex; align-items:center}
+
+/* escenario gris */
+#juego{display:grid; gap:10px}
+#escenario{position:relative; background:var(--papel); border:2px solid var(--oscuro); border-radius:16px; overflow:clip; scroll-margin-top:84px;
+  display:flex; flex-direction:column; min-height:max(560px, calc(100vh - 150px))}
+.franja-gris{background:repeating-linear-gradient(45deg,#e2e2e2 0 10px,#ececec 10px 20px); text-align:center; font-size:16px;
+  font-weight:700; letter-spacing:.06em; padding:6px; border-bottom:2px solid var(--gris2)}
+.barra-juego{display:flex; gap:8px; align-items:center; padding:8px 10px; border-bottom:2px solid var(--gris)}
+.barra-juego .titulo{flex:1; font-weight:700; font-size:16px; min-width:0}
+.barra-juego .titulo small{display:block; font-weight:400; font-size:16px; color:#555}
+.cuerpo{flex:1; display:flex; flex-direction:column; gap:12px; padding:12px; min-height:0}
+.se-ve{border:2px dashed var(--linea); border-radius:10px; padding:8px 12px; font-size:16px; line-height:1.35; background:#fff}
+.se-ve b{font-weight:700}
+.cartel{background:#fff; border:3px solid var(--oscuro); border-radius:14px; padding:14px 16px; text-align:center}
+.cartel h2{font-size:26px; margin:0 0 6px}
+.cartel p{margin:4px 0; font-size:18px; line-height:1.4}
+.cartel .chico{font-size:16px; color:#444}
+.boceto{border:3px dashed #000; background:#fff; border-radius:14px; padding:14px}
+.boceto h2{font-size:20px; margin:0 0 6px}
+.boceto p, .boceto li{font-size:16px; line-height:1.4}
+.contador{font-size:18px; font-weight:700; text-align:center}
+
+.opciones{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); align-content:start}
+.carta{display:flex; flex-direction:column; align-items:stretch; gap:8px; padding:10px; min-height:120px; text-align:center;
+  border:3px solid var(--oscuro); border-radius:14px; background:#fff; position:relative}
+.carta .dib{flex:1; min-height:64px; display:flex; align-items:center; justify-content:center; padding:6px; border-radius:8px;
+  border:2px solid var(--gris2); font-size:16px; font-weight:400; color:#444; line-height:1.3;
+  background:repeating-linear-gradient(45deg,#f1f1f1 0 8px,#e6e6e6 8px 16px)}
+.carta .txt{font-size:18px; font-weight:700}
+.opciones.quieta .carta{cursor:default}
+.carta.marcada{border-width:6px; border-color:#000; background:#e9e9e9}
+.carta.marcada::after{content:"✔ marcada"; position:absolute; top:-12px; right:8px; background:#000; color:#fff; font-size:16px; padding:0 8px; border-radius:8px}
+.carta.bien{border-width:6px; border-color:#000; background:#dcdcdc}
+.carta.bien::after{content:"✔"; position:absolute; top:-14px; right:8px; background:#000; color:#fff; font-size:18px; width:32px; height:32px;
+  line-height:32px; border-radius:50%}
+.carta.mal{border-style:dashed; background:#f4f4f4; opacity:.75}
+.carta.mal::after{content:"✖ no va"; position:absolute; top:-12px; right:8px; background:#fff; border:2px solid #000; font-size:16px; padding:0 8px; border-radius:8px}
+
+.personajes{display:flex; gap:18px; justify-content:center; align-items:flex-end; flex-wrap:wrap; min-height:96px; margin-top:auto}
+.pj{display:flex; flex-direction:column; align-items:center; gap:4px; font-size:16px; font-weight:700}
+.pj .circ{width:72px; height:72px; border-radius:50%; background:var(--gris2); border:3px solid #777; display:flex; align-items:center;
+  justify-content:center; font-size:26px; font-weight:700; color:#222}
+.pj .apoyo{width:80px; height:10px; border-radius:50%; background:#cfcfcf; margin-top:-8px}
+.pj.habla .circ{border:5px solid #000; background:#a9a9a9; animation:habla .5s ease-in-out infinite alternate}
+@keyframes habla{from{transform:scale(1)} to{transform:scale(1.08)}}
+@media (prefers-reduced-motion: reduce){ .pj.habla .circ{animation:none; outline:4px dashed #000; outline-offset:4px} }
+
+.acciones{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+.pie{position:sticky; bottom:0; z-index:4; background:#fff; border-top:2px solid var(--oscuro)}   /* botones y subtítulo siempre a la vista, también en celular */
+.pie .acciones{padding:10px 12px 0}
+.pie .acciones:empty{display:none}
+.sub{display:flex; gap:10px; align-items:center; padding:10px 12px; min-height:76px}
+.sub p{flex:1; margin:0; font-size:18px; line-height:1.35}
+.sub p b{text-transform:uppercase; letter-spacing:.03em}
+#pausa{position:absolute; inset:0; background:rgba(240,240,240,.94); display:flex; flex-direction:column; gap:12px; align-items:center;
+  justify-content:center; z-index:5}
+#pausa h2{margin:0; font-size:28px}
+#soltar{position:fixed; inset:0; background:rgba(255,255,255,.9); border:6px dashed #000; display:flex; align-items:center;
+  justify-content:center; font-size:28px; font-weight:700; z-index:20}
+
+@media (max-width:600px){
+  main{padding:8px}
+  header.herr h1{width:100%}
+  #escenario{min-height:calc(100vh - 210px)}
+  .opciones{grid-template-columns:1fr 1fr}
+  .carta{min-height:110px}
+  .cartel h2{font-size:22px}
+  .barra-juego{flex-wrap:wrap}
+  .barra-juego .titulo{flex-basis:100%}
+  .carta .dib{min-height:48px}
+  .pj .circ{width:60px; height:60px}
+}
+</style>
+</head>
+<body>
+<header class="herr">
+  <h1>Prototipo gris · ficha v1</h1>
+  <button id="bAbrir" type="button">Abrir ficha…</button>
+  <input id="archivo" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+  <button id="bCargar" type="button">Pegar o cambiar ficha</button>
+  <span class="sep"></span>
+  <select id="irA" aria-label="Ir a una pantalla" hidden></select>
+  <button id="bDeNuevo" type="button" hidden>⟲ Empezar de nuevo</button>
+  <button id="bVozDisp" type="button" aria-pressed="true">Voz del dispositivo: sí</button>
+</header>
+<p class="aviso-voz" id="avisoVoz">Voz provisoria del dispositivo: la voz final la graba Isaac. <span class="estado" id="estadoVoz"></span></p>
+
+<main>
+  <section id="carga">
+    <div class="caja" id="revision" hidden></div>
+    <div class="caja">
+      <h2>Cargá una ficha para jugarla en gris</h2>
+      <p>La ficha es el archivo <b>.json</b> que te devolvió tu IA con la plantilla, o el que armó producción. El gris muestra qué pasa y qué se dice: los dibujos, los colores y las voces los pone producción después.</p>
+      <div id="zona">
+        <p><b>Arrastrá el archivo de la ficha y soltalo acá</b></p>
+        <p>o</p>
+        <button id="bAbrir2" type="button" class="principal">Elegir el archivo…</button>
+      </div>
+    </div>
+    <div class="caja">
+      <h2>…o pegá el texto de la ficha</h2>
+      <p>Copiá todo lo que te dio la IA y pegalo acá. Si vino con texto de más alrededor, se lo sacamos.</p>
+      <textarea id="pegado" spellcheck="false" aria-label="Texto de la ficha" placeholder='{ "formato": "ficha-educaplay/1", … }'></textarea>
+      <div class="fila"><button id="bRevisar" type="button" class="principal">Revisar y jugar</button></div>
+    </div>
+    <div class="caja">
+      <h2>Fichas de ejemplo</h2>
+      <p>Con los textos de los docentes de 1.º grado. Sirven para ver cómo se juega cada mecánica y como modelo para la tuya.</p>
+      <div class="ejemplos" id="listaEjemplos"></div>
+    </div>
+  </section>
+
+  <section id="juego" hidden>
+    <details class="revision-corta" id="revCorta"><summary id="revResumen"></summary><div id="revDetalle"></div></details>
+    <div id="escenario" aria-live="off">
+      <div class="franja-gris">PROTOTIPO GRIS · ARTE PROVISORIO</div>
+      <div class="barra-juego">
+        <div class="titulo" id="titPantalla"></div>
+        <button id="bPausa" type="button">PAUSA</button>
+        <button id="bVoz" type="button" title="Volver a oír">VOZ</button>
+        <button id="bAyuda" type="button">AYUDA</button>
+      </div>
+      <div class="cuerpo" id="cuerpo"></div>
+      <div class="pie">
+        <div class="acciones" id="acciones"></div>
+        <div class="sub" id="franjaSub">
+          <p id="sub" aria-live="polite"></p>
+          <button id="bAdelantar" type="button" hidden>ADELANTAR ▸▸</button>
+        </div>
+      </div>
+      <div id="pausa" hidden><h2>En pausa</h2><button id="bSeguir" type="button" class="principal">SEGUIR</button></div>
+    </div>
+  </section>
+</main>
+<div id="soltar" hidden>Soltá la ficha acá</div>
+
+<!--EJEMPLOS--><script type="application/json" id="ejemplos">{"1G-M02_ficha_v01_ejemplo":{"formato":"ficha-educaplay/1","modulo":{"codigo":"1G-M02","grado":1,"numero":2,"titulo":"Una pista, una aventura","area":"Lengua"},"version":1,"fecha":"2026-12-19","autores":["Ejemplo de producción, con los textos de los docentes (entrega del 14/12)"],"cambios":"Ejemplo: 1.º M2 pasado a ficha desde el registro de fidelidad (docs/fidelidad/1G-M02.json), de la portada a P4-02. P1-03 (M06) y P2-02 (M07) quedan como pantallas de boceto.","estado":"borrador","personajes":[{"id":"kapi","nombre":"Kapi"},{"id":"tata","nombre":"Tatarendy"},{"id":"yvoty","nombre":"Yvoty"}],"portada":{"titulo":"El morral perdido","subtitulo":"Primer grado · Lengua · Módulo 2 · Actividad 1","texto":"Kapi perdió su morral… ¡y adentro está el mapa! Ayudalo a encontrarlo.","frases":[{"quien":"narrador","texto":"El morral perdido. Tocá COMENZAR para empezar."}],"boton":"COMENZAR","ayuda":[{"quien":"narrador","texto":"Tocá COMENZAR para empezar."}]},"pantallas":[{"id":"P1-01","tipo":"M01 · Escena para escuchar","variante":"diálogo entre personajes","se_ve":"De día, en el estero. Kapi pasea, cuelga su morral en una rama y se acerca a algo que brilla. Sopla el viento y se lleva el morral. Baja Tatarendy.","dialogo":[{"quien":"narrador","texto":"Una mañana, Kapi sale a pasear por los Esteros del Iberá. Mientras camina tranquilamente, ve algo brillante."},{"quien":"kapi","texto":"¿Qué es eso?"},{"quien":"narrador","texto":"Kapi deja su morral colgado en una rama y se acerca para mirar mejor."},{"quien":"narrador","texto":"Pero mientras Kapi investiga aquel misterioso brillo, el viento comienza a soplar cada vez más fuerte."},{"quien":"narrador","texto":"Las ramas se mueven, las hojas vuelan y, de repente…"},{"quien":"narrador","texto":"¡El viento desprende el morral de la rama y se lo lleva!"},{"quien":"kapi","texto":"¡¿Y mi morral?!"},{"quien":"narrador","texto":"En ese momento, Tatarendy, la guacamaya roja, baja rápidamente para ayudarlo."},{"quien":"tata","texto":"¿Qué te pasó, Kapi?"},{"quien":"kapi","texto":"¡El viento se llevó mi morral! Y adentro está mi mapa. ¡Necesito encontrarlo para no perderme!"},{"quien":"tata","texto":"Tranquilo. Desde arriba yo puedo ver mucho mejor. Vamos a buscarlo juntos."},{"quien":"tata","texto":"Desde acá arriba veo algunas cosas que se pueden confundir con tu morral. Yo te voy diciendo cómo son y vos me ayudás a identificar cuál es el morral."}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Escuchá la historia de Kapi. Cuando termine, tocá CONTINUAR."}]},"salida":{"boton":"CONTINUAR","sigue":"P1-03"},"nota":"No existe P1-02 en el módulo de los docentes."},{"id":"P1-03","tipo":"M06 · Buscar en la escena","variante":"mirar de a uno con ELEGIR, REPETIR y VER OTRO","se_ve":"Vista desde el aire: barro, laguna con flores, matas y pastizales. Hay cuatro cosas marrones: una caja, un tronco, un tatú mulita y el morral.","consigna":[{"quien":"narrador","texto":"¡Ayudá a Kapi!"},{"quien":"narrador","texto":"Tocá sobre un elemento del paisaje y escuchá lo que dice Tatarendy para descubrir cuál es el morral de Kapi."}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Tocá un elemento del paisaje y escuchá lo que dice Tatarendy."},{"quien":"narrador","texto":"Si creés que es el morral, tocá ELEGIR. Si no, tocá VER OTRO."}],"inactividad":[{"segundos":20,"frases":[{"quien":"narrador","texto":"Mirá bien la escena y tocá lo que creas que es el morral de Kapi."}]}]},"salida":{"boton":"CONTINUAR","sigue":"P1-04"},"nota":"M06 todavía no se juega en el gris de la etapa 0: queda como pantalla de boceto con su consigna."},{"id":"P1-04","tipo":"M01 · Escena para escuchar","se_ve":"Kapi abre el morral junto a los pastizales: el mapa no está. Cerca del morral se ven huellas en el barro.","dialogo":[{"quien":"narrador","texto":"Finalmente, lo que estaba entre los pastizales ¡era el morral de Kapi!"},{"quien":"narrador","texto":"Pero al abrirlo descubre que adentro ¡ya no está el mapa!"},{"quien":"kapi","texto":"Pero… el mapa no está."},{"quien":"tata","texto":"Esperá, Kapi… hay huellas cerca del morral."},{"quien":"narrador","texto":"Una nueva pista espera."}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Mirá lo que pasó con el morral. Después tocá CONTINUAR para seguir."}]},"salida":{"boton":"CONTINUAR","sigue":"P2-01"}},{"id":"P2-01","tipo":"M01 · Escena para escuchar","se_ve":"Kapi y Tatarendy miran las huellas al lado del morral.","dialogo":[{"quien":"narrador","texto":"Kapi y Tatarendy encontraron unas huellas al lado del morral. ¿Podrán descubrir de qué animal es?"},{"quien":"tata","texto":"Este animal abrió tu morral, Kapi, quizá en busca de comida. Seguramente se llevó el mapa. Debemos encontrarlo."},{"quien":"kapi","texto":"¿De qué animal serán estas huellas?"},{"quien":"tata","texto":"¡Usemos la memoria para recordar cómo son las patas de los animales de la zona!"}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Escuchá a Kapi y a Tatarendy. Después tocá CONTINUAR."}]},"salida":{"boton":"CONTINUAR","sigue":"P2-02"}},{"id":"P2-02","tipo":"M07 · Memotest","variante":"3 pares: huella y su descripción","se_ve":"Seis tarjetas boca abajo: tres huellas y tres descripciones.","consigna":[{"quien":"narrador","texto":"Kapi y Tatarendy deben recordar de qué animal es cada huella. Ayudalos con el juego de la memoria."},{"quien":"narrador","texto":"Tocá dos tarjetas para darlas vuelta. Buscá cada huella con su descripción."}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Tocá dos tarjetas para darlas vuelta. Si son una huella y su descripción, quedan dadas vuelta."}],"inactividad":[{"segundos":20,"frases":[{"quien":"narrador","texto":"Tocá dos tarjetas para darlas vuelta. Buscá cada huella con su descripción."}]}]},"salida":{"boton":"CONTINUAR","frases":[{"quien":"narrador","texto":"Tocá CONTINUAR para mirar la huella que estaba junto al morral y cuál es la que coincide."}],"sigue":"P2-03"},"nota":"M07 todavía no se juega en el gris de la etapa 0: queda como pantalla de boceto. Las parejas y sus frases se cargan en la etapa 2."},{"id":"P2-03","tipo":"M03 · Elegir la respuesta","variante":"3 opciones con dibujo","se_ve":"De día. Kapi piensa a un costado y Tatarendy mira desde una rama. Arriba queda a la vista la huella encontrada.","consigna":[{"quien":"narrador","texto":"De estas tres, ¿cuál te parece que es como la que encontraron cerca del morral?"}],"rondas":[{"items":[{"id":"a","texto":"Garza","dibujo":"la garza y su huella: tres dedos largos y finos y uno atrás","error":[{"quien":"tata","texto":"Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?"}]},{"id":"b","texto":"Ciervo de los pantanos","dibujo":"el ciervo y su huella: dos gotas largas y finas"},{"id":"c","texto":"Aguará guazú","dibujo":"el aguará guazú y su huella: cuatro dedos redondos con uñas","error":[{"quien":"tata","texto":"Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?"}]}],"correctas":["b"],"acierto":[{"quien":"tata","texto":"¡Coincide! La forma y las partes nos dieron una pista."},{"quien":"kapi","texto":"Es de un ciervo de los pantanos. ¡Vayamos a buscarlo!"}]}],"reglas":{"mezclar":true},"pistas":{"ayuda":[{"quien":"narrador","texto":"Mirá la forma y las partes de la huella. Tocá el animal que tiene una huella igual."}],"inactividad":[{"segundos":20,"frases":[{"quien":"narrador","texto":"¿Seguimos buscando? Mirá nuevamente las huellas."}]}]},"salida":{"boton":"CONTINUAR","sigue":"P2-04"}},{"id":"P2-04","tipo":"M01 · Escena para escuchar","se_ve":"Las huellas llevan hasta una sombra entre los pastos.","dialogo":[{"quien":"narrador","texto":"Las huellas nos llevaron hasta acá."},{"quien":"kapi","texto":"¿Quién será ese extraño personaje?"}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Escuchá con atención. Cuando aparezca CONTINUAR, tocalo para seguir."}]},"salida":{"boton":"CONTINUAR","sigue":"P3-01"}},{"id":"P3-01","tipo":"M01 · Escena para escuchar","se_ve":"La sombra es Yvoty, el ciervo de los pantanos, parado entre los pastos. Kapi y Tatarendy lo saludan.","dialogo":[{"quien":"narrador","texto":"Kapi y Tatarendy siguen el rastro de huellas y ven una sombra que es de…"},{"quien":"tata","texto":"¡Hola, Yvoty, el ciervo de los pantanos! ¿Viste un morral?"},{"quien":"yvoty","texto":"¡Sí!, pero ¿saben qué?, no tenía nada de comida."},{"quien":"kapi","texto":"¿Había algún papel dentro?"},{"quien":"yvoty","texto":"¿Papel? Ah, sí, pero como no parecía muy rico lo dejé. Se lo llevó el viento. ¡Ay! y cuando el viento lleva algo… puede terminar en el agua, enganchado en alguna rama de un árbol o entre pastizales…"},{"quien":"yvoty","texto":"¿Dónde lo vi?"}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Escuchá a Yvoty, a Kapi y a Tatarendy. Después tocá CONTINUAR."}]},"salida":{"boton":"CONTINUAR","sigue":"P3-02"}},{"id":"P3-02","tipo":"M04 · Escuchar y elegir","variante":"una grabación por ronda y opciones con dibujo; la pieza correcta completa la silueta de la palmera","se_ve":"Yvoty recuerda. Al costado, la silueta vacía de una palmera que se completa con cada pieza correcta.","consigna":[{"quien":"narrador","texto":"Escuchá lo que recuerda Yvoty y tocá la pieza que describe."}],"rondas":[{"escuchar":[{"quien":"yvoty","texto":"Estaba en una isla, con agua alrededor y muchos pastizales."}],"items":[{"id":"isla","texto":"Isla con pastizales","dibujo":"una isla con agua alrededor y pastizales"},{"id":"orilla","texto":"Orilla con juncos","dibujo":"una orilla con juncos","error":[{"quien":"yvoty","texto":"Eso es una orilla. Yo recuerdo una isla, con agua alrededor."}]},{"id":"camalote","texto":"Camalote flotando","dibujo":"un camalote flotando en el agua","error":[{"quien":"yvoty","texto":"Eso flota en el agua. Buscá una isla con pastizales."}]}],"correctas":["isla"],"acierto":[{"quien":"yvoty","texto":"¡Sí! Era una isla, con agua alrededor y pastizales."}]},{"escuchar":[{"quien":"yvoty","texto":"Tenía un tronco muy largo y finito, con rayitas."}],"items":[{"id":"largo","texto":"Tronco largo y finito","dibujo":"un tronco largo, finito y con rayitas"},{"id":"grueso","texto":"Tronco grueso y torcido","dibujo":"un tronco grueso y torcido","error":[{"quien":"yvoty","texto":"Ese tronco es grueso y torcido. El que vi era largo y finito."}]},{"id":"corto","texto":"Tronco corto con espinas","dibujo":"un tronco corto con espinas","error":[{"quien":"yvoty","texto":"Ese tronco es corto. El que vi era muy largo."}]}],"correctas":["largo"],"acierto":[{"quien":"yvoty","texto":"¡Muy bien! El tronco era largo, finito y con rayitas."}]},{"escuchar":[{"quien":"yvoty","texto":"Arriba de todo tenía hojas muy largas y finas, como plumas verdes."}],"items":[{"id":"plumas","texto":"Hojas largas como plumas","dibujo":"hojas largas y finas como plumas verdes"},{"id":"chiquitas","texto":"Hojas chiquitas y redondas","dibujo":"hojas chiquitas y redondas","error":[{"quien":"yvoty","texto":"Esas hojas son chiquitas. Buscá hojas largas, como plumas."}]},{"id":"anchas","texto":"Hojas anchas y grandes","dibujo":"hojas anchas y grandes","error":[{"quien":"yvoty","texto":"Esas hojas son anchas. Las que vi eran largas, como plumas."}]}],"correctas":["plumas"],"acierto":[{"quien":"yvoty","texto":"¡Eso es! Las hojas eran largas, como plumas."}]},{"escuchar":[{"quien":"yvoty","texto":"Debajo de las hojas colgaban muchas frutitas redondas y anaranjadas."}],"items":[{"id":"frutitas","texto":"Frutitas anaranjadas","dibujo":"un racimo de frutitas redondas y anaranjadas"},{"id":"flores","texto":"Flores rojas","dibujo":"flores rojas","error":[{"quien":"yvoty","texto":"Esas son flores rojas. Yo vi frutitas anaranjadas."}]},{"id":"chauchas","texto":"Chauchas marrones","dibujo":"chauchas marrones","error":[{"quien":"yvoty","texto":"Esas son chauchas marrones. Buscá frutitas redondas y anaranjadas."}]}],"correctas":["frutitas"],"acierto":[{"quien":"yvoty","texto":"¡Sí! Tenía frutitas anaranjadas debajo de las hojas."}]}],"reglas":{"escuchar_antes":true,"mezclar":true},"acierto":[{"quien":"yvoty","texto":"¡Ahora me acuerdo! Es una palmera pindó. ¡Ahí vi el papel!"},{"quien":"kapi","texto":"¡Vamos a la isla a buscar mi mapa!"}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Tocá la pieza que tiene lo que dice Yvoty."}],"inactividad":[{"segundos":20,"frases":[{"quien":"narrador","texto":"Escuchá otra vez a Yvoty y tocá una pieza."}],"repite_escuchar":true}]},"salida":{"boton":"CONTINUAR","frases":[{"quien":"narrador","texto":"Tocá CONTINUAR para ir a la isla."}],"sigue":"P4-01"}},{"id":"P4-01","tipo":"M01 · Escena para escuchar","se_ve":"Kapi y Tatarendy hacen un alto en el camino.","dialogo":[{"quien":"tata","texto":"Hagamos un alto en el camino. ¡Ya seguimos muchas pistas! Vamos a recordar qué preguntas nos ayudaron a descubrir cuál era el morral, de quién era la huella y dónde podría estar el mapa."}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Escuchá a Tatarendy. Después tocá CONTINUAR."}]},"salida":{"boton":"CONTINUAR","sigue":"P4-02"}},{"id":"P4-02","tipo":"M05 · Marcar todas las que van","variante":"tarjetas con preguntas; las elegidas bien se guardan en el morral","se_ve":"Siete tarjetas con preguntas y el morral abierto, listo para guardar las que sirvieron.","consigna":[{"quien":"narrador","texto":"Seleccioná las preguntas que nos ayudaron en la aventura."}],"rondas":[{"items":[{"id":"forma","texto":"¿Qué forma tiene?","acierto":[{"quien":"narrador","texto":"¡Excelente! Esa pregunta nos ayudó a encontrar el morral."}]},{"id":"tamano","texto":"¿Qué tamaño tiene?","acierto":[{"quien":"narrador","texto":"¡Muy bien! Esa pregunta nos ayudó con la palmera."}]},{"id":"partes","texto":"¿Qué partes tiene?","acierto":[{"quien":"narrador","texto":"¡Así es! Esa pregunta nos ayudó con las huellas y la palmera."}]},{"id":"donde","texto":"¿Dónde está?","acierto":[{"quien":"narrador","texto":"¡Excelente! Esa pregunta nos ayudó con el morral y el mapa en la isla."}]},{"id":"come","texto":"¿Qué come?","error":[{"quien":"narrador","texto":"Parece que esa no la usamos: no hablamos de comida. Probá con otra."}]},{"id":"anios","texto":"¿Cuántos años tiene?","error":[{"quien":"narrador","texto":"Parece que esa no la usamos: no hablamos de la edad. Probá con otra."}]},{"id":"casa","texto":"¿Cómo es su casa?","error":[{"quien":"narrador","texto":"Parece que esa no la usamos: no hablamos de una casa. Probá con otra."}]}],"correctas":["forma","tamano","partes","donde"]}],"reglas":{"confirmar":"cada_una","avisar_cuantas":false,"mezclar":true},"pistas":{"ayuda":[{"quien":"narrador","texto":"Escuchá cada pregunta. Si nos ayudó a encontrar el morral, la huella o el mapa, tocá ELEGIR."}],"inactividad":[{"segundos":10,"frases":[{"quien":"narrador","texto":"¿Viste las tarjetas? Tocá una tarjeta para escuchar la pregunta."}]},{"segundos":30,"frases":[{"quien":"narrador","texto":"Escuchá cada pregunta. Si nos ayudó a encontrar el morral, la huella o el mapa, tocá ELEGIR."}]}]},"salida":{"boton":"CONTINUAR","sigue":"fin"},"nota":"En el juego de los docentes cada tarjeta se oye al tocarla y se confirma con ELEGIR; en el gris de la etapa 0 se elige con un toque. El módulo sigue en P4-03; el ejemplo termina acá."}],"final":{"cartel":{"titulo":"¡Actividad completada!","texto":"Kapi recuperó una parte de su mapa. ¡La aventura continúa!"},"frases":[{"quien":"kapi","texto":"¡Gracias por ayudarnos!"}],"boton":"REINICIAR"},"observaciones":[]},"ejemplo-M01":{"formato":"ficha-educaplay/1","modulo":{"codigo":"1G-M02","grado":1,"numero":2,"titulo":"Una pista, una aventura","area":"Lengua"},"version":1,"fecha":"2026-12-19","autores":["Ejemplo de producción, con los textos de los docentes (entrega del 14/12)"],"cambios":"Ejemplo de M01 (Escena para escuchar), con P1-01 y P1-04 de 1.º M2.","estado":"borrador","personajes":[{"id":"kapi","nombre":"Kapi"},{"id":"tata","nombre":"Tatarendy"},{"id":"yvoty","nombre":"Yvoty"}],"portada":{"titulo":"El morral perdido","subtitulo":"Primer grado · Lengua · Módulo 2 · Actividad 1","texto":"Kapi perdió su morral… ¡y adentro está el mapa! Ayudalo a encontrarlo.","frases":[{"quien":"narrador","texto":"El morral perdido. Tocá COMENZAR para empezar."}],"boton":"COMENZAR","ayuda":[{"quien":"narrador","texto":"Tocá COMENZAR para empezar."}]},"pantallas":[{"id":"P1-01","tipo":"M01 · Escena para escuchar","variante":"diálogo entre personajes","se_ve":"De día, en el estero. Kapi pasea, cuelga su morral en una rama y se acerca a algo que brilla. Sopla el viento y se lleva el morral. Baja Tatarendy.","dialogo":[{"quien":"narrador","texto":"Una mañana, Kapi sale a pasear por los Esteros del Iberá. Mientras camina tranquilamente, ve algo brillante."},{"quien":"kapi","texto":"¿Qué es eso?"},{"quien":"narrador","texto":"Kapi deja su morral colgado en una rama y se acerca para mirar mejor."},{"quien":"narrador","texto":"Pero mientras Kapi investiga aquel misterioso brillo, el viento comienza a soplar cada vez más fuerte."},{"quien":"narrador","texto":"Las ramas se mueven, las hojas vuelan y, de repente…"},{"quien":"narrador","texto":"¡El viento desprende el morral de la rama y se lo lleva!"},{"quien":"kapi","texto":"¡¿Y mi morral?!"},{"quien":"narrador","texto":"En ese momento, Tatarendy, la guacamaya roja, baja rápidamente para ayudarlo."},{"quien":"tata","texto":"¿Qué te pasó, Kapi?"},{"quien":"kapi","texto":"¡El viento se llevó mi morral! Y adentro está mi mapa. ¡Necesito encontrarlo para no perderme!"},{"quien":"tata","texto":"Tranquilo. Desde arriba yo puedo ver mucho mejor. Vamos a buscarlo juntos."},{"quien":"tata","texto":"Desde acá arriba veo algunas cosas que se pueden confundir con tu morral. Yo te voy diciendo cómo son y vos me ayudás a identificar cuál es el morral."}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Escuchá la historia de Kapi. Cuando termine, tocá CONTINUAR."}]},"salida":{"boton":"CONTINUAR","sigue":"P1-04"}},{"id":"P1-04","tipo":"M01 · Escena para escuchar","se_ve":"Kapi abre el morral junto a los pastizales: el mapa no está. Cerca del morral se ven huellas en el barro.","dialogo":[{"quien":"narrador","texto":"Finalmente, lo que estaba entre los pastizales ¡era el morral de Kapi!"},{"quien":"narrador","texto":"Pero al abrirlo descubre que adentro ¡ya no está el mapa!"},{"quien":"kapi","texto":"Pero… el mapa no está."},{"quien":"tata","texto":"Esperá, Kapi… hay huellas cerca del morral."},{"quien":"narrador","texto":"Una nueva pista espera."}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Mirá lo que pasó con el morral. Después tocá CONTINUAR para seguir."}]},"salida":{"boton":"CONTINUAR","sigue":"fin"}}],"final":{"cartel":{"titulo":"¡Actividad completada!","texto":"Kapi recuperó una parte de su mapa. ¡La aventura continúa!"},"frases":[{"quien":"kapi","texto":"¡Gracias por ayudarnos!"}],"boton":"REINICIAR"},"observaciones":[]},"ejemplo-M03":{"formato":"ficha-educaplay/1","modulo":{"codigo":"1G-M02","grado":1,"numero":2,"titulo":"Una pista, una aventura","area":"Lengua"},"version":1,"fecha":"2026-12-19","autores":["Ejemplo de producción, con los textos de los docentes (entrega del 14/12)"],"cambios":"Ejemplo de M03 (Elegir la respuesta), con P2-03 y P2-04 de 1.º M2.","estado":"borrador","personajes":[{"id":"kapi","nombre":"Kapi"},{"id":"tata","nombre":"Tatarendy"},{"id":"yvoty","nombre":"Yvoty"}],"pantallas":[{"id":"P2-03","tipo":"M03 · Elegir la respuesta","variante":"3 opciones con dibujo","se_ve":"De día. Kapi piensa a un costado y Tatarendy mira desde una rama. Arriba queda a la vista la huella encontrada.","consigna":[{"quien":"narrador","texto":"De estas tres, ¿cuál te parece que es como la que encontraron cerca del morral?"}],"rondas":[{"items":[{"id":"a","texto":"Garza","dibujo":"la garza y su huella: tres dedos largos y finos y uno atrás","error":[{"quien":"tata","texto":"Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?"}]},{"id":"b","texto":"Ciervo de los pantanos","dibujo":"el ciervo y su huella: dos gotas largas y finas"},{"id":"c","texto":"Aguará guazú","dibujo":"el aguará guazú y su huella: cuatro dedos redondos con uñas","error":[{"quien":"tata","texto":"Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?"}]}],"correctas":["b"],"acierto":[{"quien":"tata","texto":"¡Coincide! La forma y las partes nos dieron una pista."},{"quien":"kapi","texto":"Es de un ciervo de los pantanos. ¡Vayamos a buscarlo!"}]}],"reglas":{"mezclar":true},"pistas":{"ayuda":[{"quien":"narrador","texto":"Mirá la forma y las partes de la huella. Tocá el animal que tiene una huella igual."}],"inactividad":[{"segundos":20,"frases":[{"quien":"narrador","texto":"¿Seguimos buscando? Mirá nuevamente las huellas."}]}]},"salida":{"boton":"CONTINUAR","sigue":"P2-04"}},{"id":"P2-04","tipo":"M01 · Escena para escuchar","se_ve":"Las huellas llevan hasta una sombra entre los pastos.","dialogo":[{"quien":"narrador","texto":"Las huellas nos llevaron hasta acá."},{"quien":"kapi","texto":"¿Quién será ese extraño personaje?"}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Escuchá con atención. Cuando aparezca CONTINUAR, tocalo para seguir."}]},"salida":{"boton":"CONTINUAR","sigue":"fin"}}],"final":{"cartel":{"titulo":"¡Actividad completada!","texto":"Kapi recuperó una parte de su mapa. ¡La aventura continúa!"},"frases":[{"quien":"kapi","texto":"¡Gracias por ayudarnos!"}],"boton":"REINICIAR"},"observaciones":[]},"ejemplo-M04":{"formato":"ficha-educaplay/1","modulo":{"codigo":"1G-M02","grado":1,"numero":2,"titulo":"Una pista, una aventura","area":"Lengua"},"version":1,"fecha":"2026-12-19","autores":["Ejemplo de producción, con los textos de los docentes (entrega del 14/12)"],"cambios":"Ejemplo de M04 (Escuchar y elegir), con P3-01 y P3-02 de 1.º M2.","estado":"borrador","personajes":[{"id":"kapi","nombre":"Kapi"},{"id":"tata","nombre":"Tatarendy"},{"id":"yvoty","nombre":"Yvoty"}],"pantallas":[{"id":"P3-01","tipo":"M01 · Escena para escuchar","se_ve":"La sombra es Yvoty, el ciervo de los pantanos, parado entre los pastos. Kapi y Tatarendy lo saludan.","dialogo":[{"quien":"narrador","texto":"Kapi y Tatarendy siguen el rastro de huellas y ven una sombra que es de…"},{"quien":"tata","texto":"¡Hola, Yvoty, el ciervo de los pantanos! ¿Viste un morral?"},{"quien":"yvoty","texto":"¡Sí!, pero ¿saben qué?, no tenía nada de comida."},{"quien":"kapi","texto":"¿Había algún papel dentro?"},{"quien":"yvoty","texto":"¿Papel? Ah, sí, pero como no parecía muy rico lo dejé. Se lo llevó el viento. ¡Ay! y cuando el viento lleva algo… puede terminar en el agua, enganchado en alguna rama de un árbol o entre pastizales…"},{"quien":"yvoty","texto":"¿Dónde lo vi?"}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Escuchá a Yvoty, a Kapi y a Tatarendy. Después tocá CONTINUAR."}]},"salida":{"boton":"CONTINUAR","sigue":"P3-02"}},{"id":"P3-02","tipo":"M04 · Escuchar y elegir","variante":"una grabación por ronda y opciones con dibujo; la pieza correcta completa la silueta de la palmera","se_ve":"Yvoty recuerda. Al costado, la silueta vacía de una palmera que se completa con cada pieza correcta.","consigna":[{"quien":"narrador","texto":"Escuchá lo que recuerda Yvoty y tocá la pieza que describe."}],"rondas":[{"escuchar":[{"quien":"yvoty","texto":"Estaba en una isla, con agua alrededor y muchos pastizales."}],"items":[{"id":"isla","texto":"Isla con pastizales","dibujo":"una isla con agua alrededor y pastizales"},{"id":"orilla","texto":"Orilla con juncos","dibujo":"una orilla con juncos","error":[{"quien":"yvoty","texto":"Eso es una orilla. Yo recuerdo una isla, con agua alrededor."}]},{"id":"camalote","texto":"Camalote flotando","dibujo":"un camalote flotando en el agua","error":[{"quien":"yvoty","texto":"Eso flota en el agua. Buscá una isla con pastizales."}]}],"correctas":["isla"],"acierto":[{"quien":"yvoty","texto":"¡Sí! Era una isla, con agua alrededor y pastizales."}]},{"escuchar":[{"quien":"yvoty","texto":"Tenía un tronco muy largo y finito, con rayitas."}],"items":[{"id":"largo","texto":"Tronco largo y finito","dibujo":"un tronco largo, finito y con rayitas"},{"id":"grueso","texto":"Tronco grueso y torcido","dibujo":"un tronco grueso y torcido","error":[{"quien":"yvoty","texto":"Ese tronco es grueso y torcido. El que vi era largo y finito."}]},{"id":"corto","texto":"Tronco corto con espinas","dibujo":"un tronco corto con espinas","error":[{"quien":"yvoty","texto":"Ese tronco es corto. El que vi era muy largo."}]}],"correctas":["largo"],"acierto":[{"quien":"yvoty","texto":"¡Muy bien! El tronco era largo, finito y con rayitas."}]},{"escuchar":[{"quien":"yvoty","texto":"Arriba de todo tenía hojas muy largas y finas, como plumas verdes."}],"items":[{"id":"plumas","texto":"Hojas largas como plumas","dibujo":"hojas largas y finas como plumas verdes"},{"id":"chiquitas","texto":"Hojas chiquitas y redondas","dibujo":"hojas chiquitas y redondas","error":[{"quien":"yvoty","texto":"Esas hojas son chiquitas. Buscá hojas largas, como plumas."}]},{"id":"anchas","texto":"Hojas anchas y grandes","dibujo":"hojas anchas y grandes","error":[{"quien":"yvoty","texto":"Esas hojas son anchas. Las que vi eran largas, como plumas."}]}],"correctas":["plumas"],"acierto":[{"quien":"yvoty","texto":"¡Eso es! Las hojas eran largas, como plumas."}]},{"escuchar":[{"quien":"yvoty","texto":"Debajo de las hojas colgaban muchas frutitas redondas y anaranjadas."}],"items":[{"id":"frutitas","texto":"Frutitas anaranjadas","dibujo":"un racimo de frutitas redondas y anaranjadas"},{"id":"flores","texto":"Flores rojas","dibujo":"flores rojas","error":[{"quien":"yvoty","texto":"Esas son flores rojas. Yo vi frutitas anaranjadas."}]},{"id":"chauchas","texto":"Chauchas marrones","dibujo":"chauchas marrones","error":[{"quien":"yvoty","texto":"Esas son chauchas marrones. Buscá frutitas redondas y anaranjadas."}]}],"correctas":["frutitas"],"acierto":[{"quien":"yvoty","texto":"¡Sí! Tenía frutitas anaranjadas debajo de las hojas."}]}],"reglas":{"escuchar_antes":true,"mezclar":true},"acierto":[{"quien":"yvoty","texto":"¡Ahora me acuerdo! Es una palmera pindó. ¡Ahí vi el papel!"},{"quien":"kapi","texto":"¡Vamos a la isla a buscar mi mapa!"}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Tocá la pieza que tiene lo que dice Yvoty."}],"inactividad":[{"segundos":20,"frases":[{"quien":"narrador","texto":"Escuchá otra vez a Yvoty y tocá una pieza."}],"repite_escuchar":true}]},"salida":{"boton":"CONTINUAR","frases":[{"quien":"narrador","texto":"Tocá CONTINUAR para ir a la isla."}],"sigue":"fin"}}],"final":{"cartel":{"titulo":"¡Actividad completada!","texto":"Kapi recuperó una parte de su mapa. ¡La aventura continúa!"},"frases":[{"quien":"kapi","texto":"¡Gracias por ayudarnos!"}],"boton":"REINICIAR"},"observaciones":[]},"ejemplo-M05":{"formato":"ficha-educaplay/1","modulo":{"codigo":"1G-M01","grado":1,"numero":1,"titulo":"Tesoros en el Iberá","area":"Matemática"},"version":1,"fecha":"2026-12-19","autores":["Ejemplo de producción, con los textos de los docentes (entrega del 14/12)"],"cambios":"Ejemplo de M05 (Marcar todas las que van, con LISTO), con P3-01 y P3-02 de 1.º M1. El cartel final es del ejemplo, no del módulo.","estado":"borrador","personajes":[{"id":"kapi","nombre":"Kapi"},{"id":"tata","nombre":"Tatarendy"}],"pantallas":[{"id":"P3-01","tipo":"M01 · Escena para escuchar","se_ve":"Kapi junto al nido con sus tarjetas de mensajes, que se le mezclan.","dialogo":[{"quien":"narrador","texto":"Tatarendy salió a buscar más frutos. Kapi le deja mensajes para decirle cuántos traer."},{"quien":"kapi","texto":"¡Uy! ¡Se me mezclaron los mensajes!"}],"pistas":{"ayuda":[{"quien":"narrador","texto":"Escuchá a Kapi. Los mensajes aparecen enseguida."}]},"salida":{"pasa_sola":true,"sigue":"P3-02"}},{"id":"P3-02","tipo":"M05 · Marcar todas las que van","variante":"tarjetas con número, puntos y dibujo; dos mazos","se_ve":"Cuatro tarjetas de mensaje sobre el tronco, al lado del nido. Las que se tocan quedan marcadas.","consigna":[{"quien":"narrador","texto":"Elegí las tarjetas que tienen la misma cantidad."},{"quien":"narrador","texto":"Cuando termines, tocá LISTO."}],"rondas":[{"items":[{"id":"puntos6","texto":"Seis puntos","dibujo":"una tarjeta con seis puntos"},{"id":"frutos5","texto":"Cinco frutos","dibujo":"una tarjeta con cinco frutos"},{"id":"num6","texto":"6","dibujo":"el número 6"},{"id":"frutos6","texto":"Seis frutos","dibujo":"una tarjeta con seis frutos"}],"correctas":["puntos6","num6","frutos6"],"acierto":[{"quien":"tata","texto":"¡Entendido! Con estos mensajes ya sé cuántos frutos buscar."},{"quien":"kapi","texto":"¡Ahora los mensajes del otro nido!"}],"error":[{"quien":"kapi","texto":"Mmm… no todas tienen la misma cantidad. Revisá y sacá la que no corresponde."}],"falta":[{"quien":"kapi","texto":"Todavía hay otra tarjeta con la misma cantidad. ¡Mirá de nuevo!"}]},{"items":[{"id":"espejo7","texto":"7 al revés","dibujo":"un 7 escrito en espejo","error":[{"quien":"kapi","texto":"Mmm… ese número mira para el otro lado. ¡Buscá el 7 bien escrito!"}]},{"id":"dado7","texto":"Siete puntos","dibujo":"una tarjeta con siete puntos, como un dado"},{"id":"frutos7","texto":"Siete frutos","dibujo":"una tarjeta con siete frutos"},{"id":"num7","texto":"7","dibujo":"el número 7 bien escrito"}],"correctas":["dado7","frutos7","num7"],"acierto":[{"quien":"tata","texto":"¡Entendido! Con estos mensajes ya sé cuántos frutos buscar."}],"error":[{"quien":"kapi","texto":"Mmm… no todas tienen la misma cantidad. Revisá y sacá la que no corresponde."}],"falta":[{"quien":"kapi","texto":"Todavía hay otra tarjeta con la misma cantidad. ¡Mirá de nuevo!"}]}],"reglas":{"confirmar":"listo","avisar_cuantas":false,"mezclar":true},"pistas":{"ayuda":[{"quien":"kapi","texto":"Contá los puntos y los frutos para encontrar las tarjetas que tienen la misma cantidad."}],"inactividad":[{"segundos":30,"frases":[{"quien":"kapi","texto":"Contá los puntos y los frutos para encontrar las tarjetas que tienen la misma cantidad."}]}]},"salida":{"pasa_sola":true,"sigue":"fin"}}],"final":{"cartel":{"titulo":"¡Mensajes listos!","texto":"Tatarendy ya sabe cuántos frutos buscar."},"frases":[],"boton":"REINICIAR"},"observaciones":[]}}</script><!--/EJEMPLOS-->
+
+<script>
+'use strict';
+/* ───────────── catálogo (18/12/2026): código → nombre. Las jugables en el gris de la etapa 0: M01, M03, M04, M05 ───────────── */
+const CATALOGO={"M01":"Escena para escuchar","M02":"Juntar la cantidad justa","M03":"Elegir la respuesta","M04":"Escuchar y elegir","M05":"Marcar todas las que van","M06":"Buscar en la escena","M07":"Memotest","M08":"Unir parejas","M09":"Ordenar la secuencia","M10":"Clasificar en grupos","M11":"Armar con piezas","M12":"Completar con la palabra que falta","M13":"Completar la cuenta con fichas","M14":"Tablero de números","M15":"Tocar en orden","M16":"Leer y responder","M17":"Verdadero o falso","M18":"Tocar en el texto","M19":"Armar la palabra","M20":"Contar sílabas","M21":"Escribir la respuesta","M22":"Escribir con guía","M23":"Leer en voz alta y grabarme","M24":"Sopa de letras","M25":"Crucigrama","M26":"Completar la historieta","M27":"Trazar letras y números","M28":"Armar el número con bloques","M29":"Ubicar en la línea","M30":"Balanza","M31":"Pintar según la clave","M32":"Cuadrícula para pintar","M33":"Poner la hora","M34":"Medir con la regla","M35":"Completar la tabla","M36":"Armar el gráfico","M37":"Geoplano","M38":"Rompecabezas","M39":"Problema paso a paso","M40":"Poner nombres en el dibujo","M41":"Unir con flechas","M42":"Probar y observar","M43":"Camino con flechas","M44":"Historia con decisiones","M45":"Opinar y justificar","M46":"Repetir la secuencia","M47":"¿Qué cambió?","M48":"Juego de recorrido con dado","M49":"Dibujar en la pizarra"};
+const JUGABLES=new Set(['M01','M03','M04','M05']);
+const Q=new URLSearchParams(location.search);
+const RAPIDO=Q.has('rapido');            // pruebas: tiempos cortos y sin voz del dispositivo
+const ESCALA=Q.has('escala')?Math.max(0.01,+Q.get('escala')||1):RAPIDO?0.06:1;   // ?escala=0.3: tiempos al 30 % (pruebas y capturas)
+const SILENCIO=Q.has('silencio');        // pruebas: la voz del dispositivo suena con volumen 0
+const $=s=>document.querySelector(s);
+const el=(tag,props={},...hijos)=>{ const e=document.createElement(tag); for(const[k,v] of Object.entries(props)){ if(k==='class') e.className=v; else if(k.startsWith('on')) e.addEventListener(k.slice(2),v); else if(k in e && k!=='list') e[k]=v; else e.setAttribute(k,v);} for(const h of hijos){ if(h!=null&&h!==false) e.append(h.nodeType?h:String(h)); } return e; };
+const codigoDe=t=>{ const m=/^\s*(M\d{2})\b/.exec(String(t||'')); return m?m[1]:null; };
+
+/* ───────────── VALIDACIÓN: sólo la forma. El contenido lo valida el profesor coordinador. ───────────── */
+const CAMPOS={
+  ficha:['formato','modulo','version','fecha','autores','cambios','estado','personajes','portada','pantallas','final','observaciones'],
+  modulo:['codigo','grado','numero','titulo','area'],
+  portada:['titulo','subtitulo','texto','frases','boton','ayuda'],
+  pantalla:['id','tipo','variante','se_ve','consigna','dialogo','cartel','rondas','reglas','acierto','error','pistas','salida','nota','observaciones'],
+  ronda:['consigna','escuchar','items','correctas','acierto','error','falta'],
+  item:['id','texto','dibujo','acierto','error'],
+  pistas:['ayuda','inactividad'], inactividad:['segundos','frases','repite_escuchar'],
+  salida:['sigue','boton','pasa_sola','frases'], reglas:['mezclar','escuchar_antes','avisar_cuantas','confirmar'],
+  final:['cartel','frases','boton'], frase:['quien','texto'], cartel:['titulo','texto'], personaje:['id','nombre']
+};
+function validar(f){
+  const errores=[], avisos=[];
+  const E=(d,m)=>errores.push((d?d+': ':'')+m), A=(d,m)=>avisos.push((d?d+': ':'')+m);
+  const esObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+  const esTexto=s=>typeof s==='string'&&s.trim()!=='';
+  const sobrantes=(o,lista,d)=>{ if(!esObj(o)) return; for(const k of Object.keys(o)) if(!CAMPOS[lista].includes(k)){
+      const parecido=CAMPOS[lista].find(c=>c.slice(0,4)===k.slice(0,4)||k.includes(c)||c.includes(k));
+      A(d,`el campo «${k}» no es de la ficha v1 y no se usa`+(parecido?` (¿quisiste poner «${parecido}»?)`:'')+'.'); } };
+  if(!esObj(f)){ E('','la ficha tiene que ser un objeto JSON que empieza con { y termina con }.'); return {errores,avisos}; }
+  sobrantes(f,'ficha','Ficha');
+  if(f.formato!=='ficha-educaplay/1') E('Ficha','«formato» tiene que decir exactamente "ficha-educaplay/1"'+(f.formato?` (dice «${f.formato}»).`:' y no está.'));
+  if(!esObj(f.modulo)) E('Ficha','falta «modulo», con codigo, grado, numero y titulo.');
+  else { const m=f.modulo; sobrantes(m,'modulo','Módulo');
+    if(!/^[1-7]G-M\d{2}$/.test(m.codigo||'')) E('Módulo','«codigo» tiene que ser como 1G-M06 (grado, G, guion, M y dos números)'+(m.codigo?`; dice «${m.codigo}».`:'.'));
+    if(!Number.isInteger(m.grado)||m.grado<1||m.grado>7) E('Módulo','«grado» tiene que ser un número de 1 a 7, sin comillas.');
+    if(!Number.isInteger(m.numero)||m.numero<1) E('Módulo','«numero» tiene que ser un número entero, sin comillas.');
+    if(!esTexto(m.titulo)) E('Módulo','falta «titulo».');
+    if(m.codigo&&Number.isInteger(m.grado)&&m.codigo[0]!==String(m.grado)) A('Módulo',`el código ${m.codigo} no coincide con el grado ${m.grado}.`); }
+  if(!Number.isInteger(f.version)||f.version<1) E('Ficha','«version» tiene que ser un número entero desde 1, sin comillas.');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f.fecha||'')) E('Ficha','«fecha» tiene que ser como 2027-02-10 (año-mes-día).');
+  if(f.estado!=null&&!['borrador','enviada','con observaciones','congelada'].includes(f.estado)) E('Ficha','«estado» puede ser borrador, enviada, con observaciones o congelada.');
+  const quienes=new Map([['narrador','Narrador'],['pantalla','(se lee en pantalla)']]);
+  if(!Array.isArray(f.personajes)) E('Ficha','falta «personajes»: la lista de quienes hablan, cada uno con id y nombre. Puede quedar vacía: [].');
+  else f.personajes.forEach((p,i)=>{ const d=`Personaje ${i+1}`; sobrantes(p,'personaje',d);
+    if(!esObj(p)||!/^[a-z0-9_-]+$/.test(p.id||'')) E(d,'cada personaje lleva «id» en minúsculas, sin espacios (por ejemplo "kapi").');
+    else if(p.id==='narrador'||p.id==='pantalla') E(d,`«${p.id}» ya existe siempre: no hace falta agregarlo.`);
+    else if(quienes.has(p.id)) E(d,`el id «${p.id}» está repetido.`);
+    else { if(!esTexto(p.nombre)) E(d,`falta «nombre» de «${p.id}».`); quienes.set(p.id,p.nombre||p.id); } });
+  let nFrases=0, nVoz=0; const dibujos=new Set();
+  const frase=(x,d)=>{ if(!esObj(x)){ E(d,'cada frase va como {"quien": "narrador", "texto": "…"}'+(typeof x==='string'?`; «${x.slice(0,40)}…» no dice quién la dice.`:'.')); return; }
+    for(const k of Object.keys(x)) if(!CAMPOS.frase.includes(k)) A(d,`la frase tiene un campo «${k}» que no se usa (sólo quien y texto).`);
+    if(!esTexto(x.quien)) E(d,'una frase no dice «quien» la dice.');
+    else if(!quienes.has(x.quien)) E(d,`«${x.quien}» no está en «personajes» (ni es narrador ni pantalla).`);
+    if(!esTexto(x.texto)) E(d,'una frase tiene el «texto» vacío.');
+    else { nFrases++; if(x.quien!=='pantalla') nVoz++;
+      if(x.texto.length>140) A(d,`frase de ${x.texto.length} letras («${x.texto.slice(0,36)}…»): en celular ocupa más de 4 renglones del subtítulo. Se lee entera, pero conviene partirla.`); } };
+  const frases=(lista,d,obligatoria,nombre)=>{ if(lista==null){ if(obligatoria) E(d,`falta «${nombre}».`); return false; }
+    if(!Array.isArray(lista)){ E(d,`«${nombre}» tiene que ser una lista de frases: [ {"quien": …, "texto": …} ].`); return false; }
+    if(!lista.length){ if(obligatoria) E(d,`«${nombre}» está vacía.`); return false; }
+    lista.forEach(x=>frase(x,d)); return true; };
+  const hay=l=>Array.isArray(l)&&l.length>0;
+
+  if(f.portada!=null){ const d='Portada'; if(!esObj(f.portada)) E(d,'tiene que ser un objeto.'); else { sobrantes(f.portada,'portada',d);
+    if(!esTexto(f.portada.titulo)) E(d,'falta «titulo».'); frases(f.portada.frases,d,false,'frases'); frases(f.portada.ayuda,d,false,'ayuda'); } }
+  if(!esObj(f.final)) E('Final','falta «final», con su «cartel» (titulo y texto).');
+  else { const d='Final'; sobrantes(f.final,'final',d);
+    if(!esObj(f.final.cartel)||!esTexto(f.final.cartel.titulo)||typeof f.final.cartel.texto!=='string') E(d,'falta «cartel» con «titulo» y «texto».');
+    frases(f.final.frases,d,false,'frases'); }
+
+  const ids=new Map();
+  if(!Array.isArray(f.pantallas)||!f.pantallas.length){ E('Ficha','falta «pantallas»: la lista de pantallas del módulo, en orden.'); return {errores,avisos,cuenta:{}}; }
+  f.pantallas.forEach((p,i)=>{ if(esObj(p)&&typeof p.id==='string'){ if(ids.has(p.id)) E(`Pantalla ${p.id}`,`el id está repetido (pantallas ${ids.get(p.id)+1} y ${i+1}).`); else ids.set(p.id,i); } });
+  const porTipo={};
+  f.pantallas.forEach((p,i)=>{
+    if(!esObj(p)){ E(`Pantalla ${i+1}`,'tiene que ser un objeto { … }.'); return; }
+    const cod=codigoDe(p.tipo);
+    const d=`Pantalla ${p.id||'#'+(i+1)}${cod?' ('+cod+')':''}`;
+    sobrantes(p,'pantalla',d);
+    if(!/^[A-Za-z0-9-]+$/.test(p.id||'')) E(d,'«id» tiene que ser como P2-03 (letras, números y guiones).');
+    if(p.id==='portada'||p.id==='fin') E(d,`«${p.id}» es un nombre reservado: usá «portada» y «final» de la ficha.`);
+    if(!cod) E(d,'«tipo» tiene que empezar con el código del catálogo y su nombre, como "M03 · Elegir la respuesta"'+(p.tipo?`; dice «${p.tipo}».`:'.'));
+    else if(!CATALOGO[cod]) E(d,`el código ${cod} no está en el catálogo (va de M01 a M49).`);
+    else { porTipo[cod]=(porTipo[cod]||0)+1;
+      const nombre=String(p.tipo).replace(/^\s*M\d{2}\s*[·:\-–—]?\s*/,'').trim();
+      if(!nombre) A(d,`«tipo» lleva el código y el nombre: "${cod} · ${CATALOGO[cod]}".`);
+      else if(nombre.toLowerCase()!==CATALOGO[cod].toLowerCase()) A(d,`el nombre «${nombre}» no es el del catálogo para ${cod} («${CATALOGO[cod]}»). Se toma el código.`);
+      if(!JUGABLES.has(cod)) A(d,`${cod} · ${CATALOGO[cod]} ${Number(cod.slice(1))<=15?'ya existe en los juegos, pero todavía no se juega en este gris':'está por construir'}: aparece como pantalla de boceto con su consigna, y se puede seguir.`); }
+    if(!esTexto(p.se_ve)) E(d,'falta «se_ve»: qué pasa en la escena (no cómo se dibuja).');
+    if(p.reglas!=null){ if(!esObj(p.reglas)) E(d,'«reglas» tiene que ser un objeto.'); else { sobrantes(p.reglas,'reglas',d);
+      for(const k of ['mezclar','escuchar_antes','avisar_cuantas']) if(p.reglas[k]!=null&&typeof p.reglas[k]!=='boolean') E(d,`«reglas.${k}» es true o false, sin comillas.`);
+      if(p.reglas.confirmar!=null&&!['listo','cada_una'].includes(p.reglas.confirmar)) E(d,'«reglas.confirmar» puede ser "listo" o "cada_una".'); } }
+    // pistas
+    if(!esObj(p.pistas)) E(d,'falta «pistas», con «ayuda» (lo que dice el botón AYUDA).');
+    else { sobrantes(p.pistas,'pistas',d); frases(p.pistas.ayuda,d,true,'pistas.ayuda');
+      if(p.pistas.inactividad!=null){ if(!Array.isArray(p.pistas.inactividad)) E(d,'«pistas.inactividad» es una lista: [ {"segundos": 20, "frases": [ … ]} ].');
+        else p.pistas.inactividad.forEach((s,k)=>{ if(!esObj(s)){E(d,'cada pista por inactividad es {"segundos": …, "frases": […]}.');return;} sobrantes(s,'inactividad',d);
+          if(!Number.isInteger(s.segundos)||s.segundos<5||s.segundos>120) E(d,`la pista por inactividad ${k+1} necesita «segundos»: un número entero de 5 a 120.`);
+          frases(s.frases,d,true,`pistas.inactividad[${k+1}].frases`); }); } }
+    // salida
+    if(!esObj(p.salida)) E(d,'falta «salida», con «sigue» (la pantalla que viene, o "fin").');
+    else { sobrantes(p.salida,'salida',d);
+      if(!esTexto(p.salida.sigue)) E(d,'falta «salida.sigue»: el id de la pantalla que viene, o "fin".');
+      else if(p.salida.sigue!=='fin'&&!ids.has(p.salida.sigue)) E(d,`«salida.sigue» lleva a «${p.salida.sigue}», que no existe en la ficha.`);
+      else if(p.salida.sigue===p.id) E(d,'«salida.sigue» lleva a la misma pantalla.');
+      if(p.salida.boton!=null&&!esTexto(p.salida.boton)) E(d,'«salida.boton» es el texto del botón, como "CONTINUAR".');
+      if(p.salida.pasa_sola!=null&&typeof p.salida.pasa_sola!=='boolean') E(d,'«salida.pasa_sola» es true o false, sin comillas.');
+      frases(p.salida.frases,d,false,'salida.frases'); }
+    frases(p.consigna,d,false,'consigna'); frases(p.acierto,d,false,'acierto'); frases(p.error,d,false,'error');
+    if(cod==='M01'){
+      const tieneDialogo=frases(p.dialogo,d,false,'dialogo');
+      if(p.cartel!=null&&(!esObj(p.cartel)||!esTexto(p.cartel.titulo)||!esTexto(p.cartel.texto))) E(d,'«cartel» lleva «titulo» y «texto».');
+      if(!tieneDialogo&&!p.cartel) E(d,'una M01 necesita «dialogo» (quién dice qué, en orden) o un «cartel».');
+      if(p.rondas!=null) A(d,'una M01 no tiene rondas: «rondas» no se usa.');
+    } else if(cod==='M03'||cod==='M04'||cod==='M05'){
+      if(!hay(p.consigna)) E(d,'falta «consigna»: lo que dice la voz y se lee en el cartel.');
+      if(p.dialogo!=null) A(d,`una ${cod} no usa «dialogo»: el relato va en una M01 antes.`);
+      const conf=(p.reglas&&p.reglas.confirmar)||'listo';
+      if(!Array.isArray(p.rondas)||!p.rondas.length){ E(d,'falta «rondas»: al menos una, con «items» y «correctas».'); }
+      else p.rondas.forEach((r,k)=>{ const dr=`${d} · ronda ${k+1}`; if(!esObj(r)){ E(dr,'tiene que ser un objeto { … }.'); return; }
+        sobrantes(r,'ronda',dr); frases(r.consigna,dr,false,'consigna'); frases(r.acierto,dr,false,'acierto'); frases(r.error,dr,false,'error');
+        if(cod==='M04') frases(r.escuchar,dr,true,'escuchar (lo que se escucha antes de elegir)'); else if(r.escuchar!=null) frases(r.escuchar,dr,false,'escuchar');
+        if(cod==='M05'&&conf==='listo') frases(r.falta,dr,true,'falta (lo que se dice si falta alguna correcta)'); else frases(r.falta,dr,false,'falta');
+        const items=Array.isArray(r.items)?r.items:null;
+        if(!items){ E(dr,'falta «items»: las opciones o tarjetas.'); return; }
+        const [mn,mx]=cod==='M05'?[2,8]:[2,4];
+        if(items.length<mn||items.length>mx) E(dr,`${cod} lleva de ${mn} a ${mx} ${cod==='M05'?'tarjetas':'opciones'}; tiene ${items.length}.`);
+        else if(cod==='M05'&&items.length<4) A(dr,`el catálogo pide de 4 a 8 tarjetas para M05; tiene ${items.length}.`);
+        const iid=new Set();
+        items.forEach((it,j)=>{ const di=`${dr} · ítem ${it&&it.id?'«'+it.id+'»':j+1}`; if(!esObj(it)){ E(di,'cada ítem es {"id": "a", "texto": "…"}.'); return; }
+          sobrantes(it,'item',di);
+          if(!/^[A-Za-z0-9_-]+$/.test(it.id||'')) E(di,'«id» es una marca corta sin espacios: "a", "b", "garza".'); else if(iid.has(it.id)) E(di,'el id está repetido en la ronda.'); else iid.add(it.id);
+          if(!esTexto(it.texto)) E(di,'falta «texto»: lo que se lee en la opción.'); else if(it.texto.length>40) A(di,`el texto tiene ${it.texto.length} letras: en celular la tarjeta queda de 3 renglones o más.`);
+          if(it.dibujo!=null&&typeof it.dibujo!=='string') E(di,'«dibujo» es una descripción en palabras, nunca una imagen.');
+          else if(typeof it.dibujo==='string'&&/^(data:|https?:|.*\.(png|jpe?g|webp|svg|gif)$)/i.test(it.dibujo.trim())) E(di,'«dibujo» es una descripción en palabras, no un archivo ni un enlace: el dibujo lo pone producción.');
+          else if(esTexto(it.dibujo)) dibujos.add(it.dibujo.trim().toLowerCase());
+          frases(it.acierto,di,false,'acierto'); frases(it.error,di,false,'error'); });
+        if(!Array.isArray(r.correctas)||!r.correctas.length){ E(dr,'falta «correctas»: la lista de ids de las opciones correctas, como ["b"].'); return; }
+        const malas=r.correctas.filter(c=>!iid.has(c)); if(malas.length) E(dr,`«correctas» nombra ${malas.map(c=>'«'+c+'»').join(', ')}, que no ${malas.length>1?'son ítems':'es un ítem'} de la ronda.`);
+        if((cod==='M03'||cod==='M04')&&r.correctas.length!==1) E(dr,`${cod} tiene una sola correcta; tiene ${r.correctas.length}. Si van varias, es una M05.`);
+        if(cod==='M05'&&r.correctas.length<2) A(dr,'una M05 suele tener más de una correcta; con una sola, quizás es una M03.');
+        if(cod==='M05'&&r.correctas.length===items.length) E(dr,'todas las tarjetas son correctas: tiene que haber al menos una que no va.');
+        // devoluciones: cada incorrecta con su error, cada correcta con su acierto
+        items.forEach(it=>{ if(!esObj(it)||!it.id) return; const ok=r.correctas.includes(it.id);
+          if(!ok&&!hay(it.error)&&!hay(r.error)&&!hay(p.error)) E(dr,`falta la devolución si elige «${it.texto||it.id}» (que no va): ponela en el ítem («error») o una para toda la ronda.`);
+          if(ok&&(cod==='M03'||cod==='M04')&&!hay(it.acierto)&&!hay(r.acierto)&&!(k===p.rondas.length-1&&hay(p.acierto))) E(dr,`falta la devolución al acertar con «${it.texto||it.id}».`); });
+        if(cod==='M05'&&conf==='listo'&&!hay(r.acierto)&&!(k===p.rondas.length-1&&hay(p.acierto))) E(dr,'falta «acierto»: lo que se dice cuando marcó todas las que van y tocó LISTO.');
+      });
+    } else if(cod&&CATALOGO[cod]){
+      if(!hay(p.consigna)&&!hay(p.dialogo)) A(d,'la pantalla de boceto no tiene «consigna»: no va a decir qué hacer.');
+    }
+  });
+  // caminos
+  const inicio=f.pantallas[0]&&f.pantallas[0].id; const vistos=new Set(); let llegaFin=false; let cur=inicio; const orden=[];
+  while(cur&&!vistos.has(cur)&&ids.has(cur)){ vistos.add(cur); orden.push(cur); const p=f.pantallas[ids.get(cur)]; const s=p&&p.salida&&p.salida.sigue; if(s==='fin'){llegaFin=true;break;} cur=s; }
+  if(errores.length===0){
+    if(!llegaFin) A('Caminos','siguiendo «salida.sigue» desde la primera pantalla no se llega a "fin": el juego da vueltas.');
+    const sueltas=f.pantallas.filter(p=>p&&p.id&&!vistos.has(p.id)).map(p=>p.id);
+    if(sueltas.length) A('Caminos',`a ${sueltas.length>1?'las pantallas':'la pantalla'} ${sueltas.join(', ')} no se llega desde la primera.`);
+    const fueraDeOrden=orden.some((id,i)=>ids.get(id)!==i);
+    if(fueraDeOrden) A('Caminos','el orden de juego (según «sigue») no es el orden de la lista de pantallas.');
+  }
+  return {errores,avisos,cuenta:{pantallas:f.pantallas.length,frases:nFrases,voz:nVoz,dibujos:dibujos.size,porTipo,llegaFin}};
+}
+
+/* lee el texto pegado o el archivo: saca bloques ```json y texto de más alrededor */
+function leerTexto(txt){
+  let t=String(txt).replace(/^\uFEFF/,'').trim(), limpiado=false;
+  const cerca=t.match(/```(?:json)?\s*([\s\S]*?)```/i); if(cerca){ t=cerca[1].trim(); limpiado=true; }
+  const a=t.indexOf('{'), b=t.lastIndexOf('}');
+  if(a>0||(b>=0&&b<t.length-1)){ if(a>=0&&b>a){ t=t.slice(a,b+1); limpiado=true; } }
+  try{ return {ficha:JSON.parse(t),limpiado}; }
+  catch(e0){ try{ return {ficha:JSON.parse(t.replace(/[“”]/g,'"')),limpiado:true}; }catch(e1){} const e=e0; const m=/position (\d+)/.exec(e.message); let donde='';
+    if(m){ const pos=+m[1]; const antes=t.slice(0,pos); const lin=antes.split('\n').length; const col=pos-antes.lastIndexOf('\n');
+      donde=` en el renglón ${lin}, letra ${col}: «…${t.slice(Math.max(0,pos-25),pos)}⟦aquí⟧${t.slice(pos,pos+15)}…»`; }
+    else { const l=/line (\d+) column (\d+)/.exec(e.message); if(l) donde=` en el renglón ${l[1]}, letra ${l[2]}`; }
+    return {error:`El texto no es un JSON válido${donde}. Suele ser una coma de más o de menos, comillas que no cierran o una llave sin cerrar. Pedile a tu IA: «Revisá que el JSON sea válido y devolvelo entero».`}; }
+}
+
+/* ───────────── reloj que se pausa ───────────── */
+const Reloj={pausado:false, lista:new Set(),
+  esperar(ms){ return new Promise(res=>{ const t={resta:Math.max(0,ms),res,id:0,desde:0}; this.lista.add(t); this._armar(t); }); },
+  _armar(t){ if(this.pausado) return; t.desde=performance.now(); t.id=setTimeout(()=>{ this.lista.delete(t); t.res(); },t.resta); },
+  pausar(){ if(this.pausado) return; this.pausado=true; for(const t of this.lista){ clearTimeout(t.id); t.resta-=performance.now()-t.desde; } },
+  seguir(){ if(!this.pausado) return; this.pausado=false; for(const t of this.lista) this._armar(t); },
+  limpiar(){ for(const t of this.lista) clearTimeout(t.id); this.lista.clear(); }};
+
+/* ───────────── ADELANTAR: saltea el relato hasta la próxima consigna, sin cortar ninguna consigna ───────────── */
+const PIDE=new RegExp('(?<!\\p{L})(?:(?:toc|busc|cont|complet|desarm|form|junt|prob|revis|sac|seleccion|arrastr|orden|ubic|llev|arm|marc|ayud|us|pint|escuch|mir)á|(?:eleg|escrib|un)í|(?:pon|respond|volv|mov)é'
+  +'|(?:toca|elegi|busca|conta|completa|ayuda|mira|escucha|pone|proba|saca|lleva|arma|marca|ubica|ordena|arrastra|junta)(?:lo|la|los|las|le|les)|seguí buscando)(?!\\p{L})','iu');
+const Adelantar={saltando:false,
+  reiniciar(){ this.saltando=false; $('#bAdelantar').hidden=true; },
+  esRelato(fr,o){ return !!(o&&o.relato) && !PIDE.test(fr.texto); }};
+
+/* ───────────── VOZ: cola, cada frase entera; la del dispositivo es provisoria ───────────── */
+const sintesis=('speechSynthesis' in window)?window.speechSynthesis:null;
+const Voz={on:!RAPIDO && !!sintesis, cadena:Promise.resolve(), hablando:null, cortar:null, pendientes:0, gv:0, voz:null, log:[],
+  elegirVoz(){ if(!sintesis) return; const vs=sintesis.getVoices(); const pref=['es-AR','es-419','es-US','es-MX','es-ES'];
+    this.voz=null; for(const p of pref){ const v=vs.find(v=>v.lang&&v.lang.replace('_','-').toLowerCase()===p.toLowerCase()); if(v){this.voz=v;break;} }
+    if(!this.voz) this.voz=vs.find(v=>/^es/i.test(v.lang||''))||null; pintarEstadoVoz(); },
+  /* encola una lista de frases; devuelve la promesa del final de la última */
+  decir(lista,o={}){ const g=G, gv=this.gv; for(const fr of (lista||[])){ this.pendientes++; this.cadena=this.cadena.then(()=>this._una(fr,o,g)).finally(()=>{ if(gv===this.gv) this.pendientes--; }); } return this.cadena; },
+  libre(){ return this.cadena; },
+  ocupada(){ return this.pendientes>0; },
+  async _una(fr,o,g){
+    if(g!==G) return;
+    const relato=Adelantar.esRelato(fr,o);
+    if(!relato) Adelantar.saltando=false;
+    const reg={pantalla:Juego.actual, quien:fr.quien, texto:fr.texto, modo:'', fin:'', relato};
+    if(relato&&Adelantar.saltando){ reg.fin='salteada'; this.log.push(reg); return; }
+    mostrarSub(fr);
+    if(fr.quien==='pantalla'){ reg.modo='cartel'; reg.fin='leida'; this.log.push(reg); return; }
+    this.hablando=fr; marcarHablante(fr.quien);
+    $('#bAdelantar').hidden=!(relato&&!Adelantar.saltando);
+    const dur=(500+62*fr.texto.length)*ESCALA;
+    await new Promise(res=>{
+      let listo=false; const t0=performance.now();
+      const fin=como=>{ if(listo) return; listo=true; reg.fin=como; reg.ms=Math.round(performance.now()-t0); this.cortar=null; res(); };
+      this.cortar=(como='adelantada')=>{ if(sintesis&&reg.modo==='voz') sintesis.cancel(); fin(como); };
+      if(this.on&&sintesis){
+        reg.modo='voz';
+        const u=new SpeechSynthesisUtterance(fr.texto); u.lang=(this.voz&&this.voz.lang)||'es-AR'; if(this.voz) u.voice=this.voz;
+        u.rate=0.95; u.volume=SILENCIO?0:1;
+        u.onend=()=>fin('entera');
+        u.onerror=e=>{ if(listo) return; reg.error=e.error; if(e.error==='interrupted'||e.error==='canceled') return; // la cortamos nosotros
+          reg.modo='reloj'; const resta=dur-(performance.now()-t0); Reloj.esperar(resta).then(()=>fin('reloj')); };
+        sintesis.speak(u);
+        Reloj.esperar(dur*2.5+4000).then(()=>fin('tope'));   // por si el dispositivo no avisa el final
+      } else { reg.modo='reloj'; Reloj.esperar(dur).then(()=>fin('reloj')); }
+    });
+    this.log.push(reg);
+    if(g===G){ this.hablando=null; marcarHablante(null); $('#bAdelantar').hidden=true; }
+  },
+  /* sólo al cambiar de pantalla a pedido del adulto (Ir a pantalla, Empezar de nuevo, cambiar de ficha) */
+  callar(){ this.gv++; if(this.cortar) this.cortar('cambio de pantalla'); else if(sintesis) sintesis.cancel(); this.cadena=Promise.resolve(); this.pendientes=0; this.hablando=null; marcarHablante(null); }
+};
+if(sintesis){ Voz.elegirVoz(); sintesis.onvoiceschanged=()=>Voz.elegirVoz(); }
+function pintarEstadoVoz(){
+  const b=$('#bVozDisp'), s=$('#estadoVoz');
+  if(!sintesis){ b.disabled=true; b.textContent='Voz del dispositivo: no hay'; s.textContent='Este navegador no tiene voz: se leen los subtítulos.'; return; }
+  b.textContent='Voz del dispositivo: '+(Voz.on?'sí':'no'); b.setAttribute('aria-pressed',Voz.on);
+  s.textContent=Voz.on?(Voz.voz?`(voz: ${Voz.voz.name})`:''):'Está apagada: se leen los subtítulos.';
+}
+function mostrarSub(fr){ const p=$('#sub'); p.textContent=''; const n=fr.quien==='narrador'?'Narrador':fr.quien==='pantalla'?'Cartel':(Juego.nombres.get(fr.quien)||fr.quien); p.append(el('b',{},n+': '),fr.texto); }
+function marcarHablante(q){ document.querySelectorAll('.pj').forEach(p=>p.classList.toggle('habla',!!q&&p.dataset.id===q)); }
+
+/* ───────────── pistas por inactividad ───────────── */
+const Inact={tok:0, activo:false, etapas:[], ronda:null,
+  armar(etapas,ronda){ this.etapas=(etapas||[]).slice().sort((a,b)=>a.segundos-b.segundos); this.ronda=ronda; this.activo=true; this.reiniciar(); },
+  reiniciar(){ const t=++this.tok, g=G; if(!this.activo||!this.etapas.length) return;
+    (async()=>{ let prev=0; for(const s of this.etapas){ await Reloj.esperar((s.segundos-prev)*1000*ESCALA); prev=s.segundos;
+        if(t!==this.tok||g!==G) return; await Voz.libre(); if(t!==this.tok||g!==G) return;
+        Juego.pistas++; await Voz.decir(s.frases); if(s.repite_escuchar&&this.ronda&&this.ronda.escuchar) await Voz.decir(this.ronda.escuchar); } })(); },
+  tocar(){ if(this.activo) this.reiniciar(); },
+  parar(){ this.activo=false; this.tok++; }};
+
+/* ───────────── el juego ───────────── */
+let G=0; const ABORTO=Symbol('aborto');
+const Juego={ficha:null, actual:null, fase:'', nombres:new Map(), indice:new Map(), pistas:0, habilitado:false, ronda:null, pantalla:null, visitas:[]};
+function mezclar(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function fase(f){ Juego.fase=f; document.body.dataset.fase=f; }
+
+function cargarFicha(f){
+  const v=validar(f); pintarRevision(v,f);
+  if(v.errores.length){ mostrar('carga'); $('#revision').scrollIntoView({block:'start'}); return false; }
+  Juego.ficha=f; Juego.nombres=new Map((f.personajes||[]).map(p=>[p.id,p.nombre])); Juego.indice=new Map(f.pantallas.map(p=>[p.id,p]));
+  const s=$('#irA'); s.textContent=''; s.append(el('option',{value:''},'Ir a pantalla…'));
+  if(f.portada) s.append(el('option',{value:'portada'},'Portada'));
+  f.pantallas.forEach(p=>s.append(el('option',{value:p.id},`${p.id} · ${p.tipo}`)));
+  s.append(el('option',{value:'fin'},'Final')); s.hidden=false; $('#bDeNuevo').hidden=false;
+  mostrar('juego');
+  const p0=Q.get('p'); irA(p0&&(Juego.indice.has(p0)||p0==='fin'||p0==='portada')?p0:(f.portada?'portada':f.pantallas[0].id));
+  return true;
+}
+function mostrar(cual){ $('#carga').hidden=cual!=='carga'; $('#juego').hidden=cual!=='juego'; if(cual==='carga'){ Voz.callar(); G++; Reloj.limpiar(); Inact.parar(); } }
+
+function pintarRevision(v,f){
+  const r=$('#revision'); r.hidden=false; r.textContent='';
+  const ok=!v.errores.length;
+  r.append(el('h2',{},ok?'✔ La ficha está bien formada':`La ficha tiene ${v.errores.length} ${v.errores.length>1?'cosas':'cosa'} para arreglar antes de jugarla`));
+  r.append(el('p',{},'Esto revisa sólo la forma de la ficha. El contenido (consignas, respuestas, secuencia) lo valida el profesor coordinador.'));
+  const ul=el('ul'); v.errores.forEach(m=>ul.append(el('li',{class:'err'},m))); v.avisos.forEach(m=>ul.append(el('li',{class:'avi'},m)));
+  if(ok&&!v.avisos.length) ul.append(el('li',{class:'ok'},'Sin avisos.'));
+  r.append(ul);
+  if(v.cuenta&&v.cuenta.pantallas){ const c=v.cuenta;
+    r.append(el('p',{class:'cuenta'},el('span',{},el('b',{},c.pantallas),' pantallas'),el('span',{},el('b',{},c.voz),' frases con voz para grabar'),el('span',{},el('b',{},c.dibujos),' dibujos pedidos'),
+      el('span',{},Object.entries(c.porTipo).sort().map(([k,n])=>`${k}×${n}`).join(' · ')))); }
+  if(!ok) r.append(el('p',{},'Corregilo en tu ficha (o pedíselo a tu IA, copiándole esta lista) y volvé a cargarla.'));
+  // resumen dentro del juego
+  $('#revResumen').textContent=ok?(v.avisos.length?`✔ Ficha bien formada · ${v.avisos.length} aviso${v.avisos.length>1?'s':''} (no impiden jugar) ▸`:'✔ Ficha bien formada, sin avisos'):'';
+  const det=$('#revDetalle'); det.textContent=''; const u2=el('ul',{style:'margin:8px 0;padding-left:18px'}); v.avisos.forEach(m=>u2.append(el('li',{},'▲ '+m))); det.append(u2);
+  window.__gris.ultima=v;
+}
+
+function personajesDe(p){ const ids=new Set(); const mirar=l=>(l||[]).forEach(fr=>{ if(fr&&fr.quien&&fr.quien!=='narrador'&&fr.quien!=='pantalla') ids.add(fr.quien); });
+  mirar(p.dialogo); mirar(p.consigna); mirar(p.acierto); mirar(p.error); if(p.salida) mirar(p.salida.frases); if(p.pistas){ mirar(p.pistas.ayuda); (p.pistas.inactividad||[]).forEach(s=>mirar(s.frases)); }
+  (p.rondas||[]).forEach(r=>{ mirar(r.consigna); mirar(r.escuchar); mirar(r.acierto); mirar(r.error); mirar(r.falta); (r.items||[]).forEach(it=>{ mirar(it.acierto); mirar(it.error); }); });
+  return [...ids]; }
+function pintarPersonajes(ids){ if(!ids.length) return null; return el('div',{class:'personajes'},...ids.map(id=>el('div',{class:'pj','data-id':id},el('div',{class:'circ','aria-hidden':'true'},(Juego.nombres.get(id)||id).slice(0,1).toUpperCase()),el('div',{class:'apoyo'}),el('span',{},Juego.nombres.get(id)||id)))); }
+
+function irA(id){
+  G++; Voz.callar(); Reloj.limpiar(); Inact.parar(); Adelantar.reiniciar(); Juego.habilitado=false; Juego.ronda=null;
+  if(Reloj.pausado){ Reloj.pausado=false; $('#pausa').hidden=true; }
+  Juego.actual=id; Juego.visitas.push(id); $('#irA').value=''; $('#sub').textContent=''; $('#acciones').textContent='';
+  const esc=$('#escenario'); if(esc.getBoundingClientRect().top<0||esc.getBoundingClientRect().top>innerHeight*0.5) esc.scrollIntoView({block:'start'});
+  const g=G; const w=async p=>{ const r=await p; if(g!==G) throw ABORTO; return r; };
+  const correr=fn=>fn(w).catch(e=>{ if(e!==ABORTO) { console.error(e); window.__gris.fallas.push(String(e&&e.stack||e)); } });
+  const f=Juego.ficha;
+  if(id==='portada') return correr(w=>jugarPortada(f.portada,w));
+  if(id==='fin') return correr(w=>jugarFinal(f.final,w));
+  const p=Juego.indice.get(id); Juego.pantalla=p;
+  const cod=codigoDe(p.tipo);
+  $('#titPantalla').textContent=''; $('#titPantalla').append(`${p.id} · ${cod} ${CATALOGO[cod]||''}`, el('small',{},`${f.modulo.codigo} · ${f.modulo.titulo}`));
+  const cuerpo=$('#cuerpo'); cuerpo.textContent='';
+  cuerpo.append(el('div',{class:'se-ve'},el('b',{},'Qué se ve: '),p.se_ve));
+  if(!JUGABLES.has(cod)) return correr(w=>jugarBoceto(p,cod,w));
+  if(cod==='M01') return correr(w=>jugarM01(p,w));
+  return correr(w=>jugarRondas(p,cod,w));
+}
+
+async function jugarPortada(po,w){
+  fase('portada'); $('#titPantalla').textContent='Portada'; const c=$('#cuerpo'); c.textContent='';
+  c.append(el('div',{class:'cartel'},po.subtitulo?el('p',{class:'chico'},po.subtitulo):null,el('h2',{},po.titulo),po.texto?el('p',{},po.texto):null));
+  const b=el('button',{class:'principal',id:'bSeguirPantalla',type:'button'},po.boton||'COMENZAR'); b.hidden=true;
+  $('#acciones').append(b);
+  await w(Voz.decir(po.frases,{relato:true}));
+  b.hidden=false; fase('salida');
+  b.onclick=async()=>{ b.disabled=true; await Voz.libre(); irA(Juego.ficha.pantallas[0].id); };
+}
+async function jugarFinal(fi,w){
+  fase('fin'); $('#titPantalla').textContent='Final'; const c=$('#cuerpo'); c.textContent='';
+  c.append(el('div',{class:'cartel'},el('h2',{},fi.cartel.titulo),el('p',{},fi.cartel.texto)));
+  const pj=pintarPersonajes([...new Set((fi.frases||[]).map(x=>x.quien).filter(q=>q!=='narrador'&&q!=='pantalla'))]); if(pj) c.append(pj);
+  const b=el('button',{class:'principal',id:'bSeguirPantalla',type:'button'},fi.boton||'REINICIAR'); b.hidden=true; $('#acciones').append(b);
+  await w(Voz.decir(fi.frases));
+  b.hidden=false; fase('terminado');
+  b.onclick=()=>irA(Juego.ficha.portada?'portada':Juego.ficha.pantallas[0].id);
+}
+async function salida(p,w){
+  Inact.parar(); Juego.habilitado=false;
+  await w(Voz.decir(p.salida.frases));
+  if(p.salida.pasa_sola){ fase('saliendo'); await w(Voz.libre()); await w(Reloj.esperar(600*ESCALA)); irA(p.salida.sigue); return; }
+  const b=el('button',{class:'principal',id:'bSeguirPantalla',type:'button'},p.salida.boton||'CONTINUAR');
+  $('#acciones').append(b); fase('salida');
+  b.onclick=async()=>{ b.disabled=true; await Voz.libre(); irA(p.salida.sigue); };
+}
+async function jugarM01(p,w){
+  fase('relato'); const c=$('#cuerpo');
+  if(p.cartel) c.append(el('div',{class:'cartel'},el('h2',{},p.cartel.titulo),el('p',{},p.cartel.texto)));
+  const pj=pintarPersonajes(personajesDe(p)); if(pj) c.append(pj);
+  await w(Voz.decir(p.consigna));
+  await w(Voz.decir(p.dialogo,{relato:true}));
+  await salida(p,w);
+}
+async function jugarBoceto(p,cod,w){
+  fase('boceto'); const c=$('#cuerpo');
+  const caja=el('div',{class:'boceto'},el('h2',{},`Pantalla de boceto · ${cod} ${CATALOGO[cod]}`),
+    el('p',{},Number(cod.slice(1))<=15?'Esta mecánica ya existe en los juegos, pero todavía no se juega en este gris. Se muestra lo que cargaste y se puede seguir.':'Esta mecánica está por construir. Se muestra lo que cargaste y se puede seguir.'));
+  if(p.variante) caja.append(el('p',{},el('b',{},'Variante: '),p.variante));
+  const lista=el('ul'); (p.consigna||[]).forEach(fr=>lista.append(el('li',{},`${fr.quien==='narrador'?'Narrador':Juego.nombres.get(fr.quien)||fr.quien}: ${fr.texto}`))); if(lista.children.length){ caja.append(el('p',{},el('b',{},'Consigna:')),lista); }
+  (p.rondas||[]).forEach((r,k)=>{ if(Array.isArray(r.items)) caja.append(el('p',{},el('b',{},`Ronda ${k+1}: `),r.items.map(it=>(it.texto||it.id)+((r.correctas||[]).includes(it.id)?' ✔':'')).join(' · '))); });
+  if(p.nota) caja.append(el('p',{},el('b',{},'Nota: '),p.nota));
+  c.append(caja); const pj=pintarPersonajes(personajesDe(p)); if(pj) c.append(pj);
+  await w(Voz.decir(p.consigna));
+  await salida(p,w);
+}
+
+async function jugarRondas(p,cod,w){
+  const c=$('#cuerpo'); const reglas=p.reglas||{}; const conf=reglas.confirmar||'listo';
+  const zonaRonda=el('div',{class:'contador',id:'contador'}); const ops=el('div',{class:'opciones quieta',id:'opciones'});
+  c.append(zonaRonda,ops); const pj=pintarPersonajes(personajesDe(p)); if(pj) c.append(pj);
+  const acc=$('#acciones');
+  fase('consigna');
+  await w(Voz.decir(p.consigna));
+  for(let k=0;k<p.rondas.length;k++){
+    const r=p.rondas[k]; Juego.ronda=r; Juego.nRonda=k;
+    zonaRonda.textContent=p.rondas.length>1?`Ronda ${k+1} de ${p.rondas.length}`:'';
+    const items=reglas.mezclar===false?r.items.slice():mezclar(r.items);
+    ops.textContent=''; ops.className='opciones quieta'; acc.textContent='';
+    const botones=new Map();
+    items.forEach(it=>{ const b=el('button',{class:'carta',type:'button','data-id':it.id},it.dibujo?el('span',{class:'dib'},'dibujo: '+it.dibujo):null,el('span',{class:'txt'},it.texto));
+      b.onclick=()=>tocarCarta(it,b); ops.append(b); botones.set(it.id,b); });
+    let bEsc=null;
+    if(cod==='M04'){ bEsc=el('button',{type:'button',id:'bEscuchar'},'ESCUCHAR DE NUEVO'); bEsc.hidden=true; acc.append(bEsc);
+      bEsc.onclick=()=>{ if(Voz.ocupada()||!Juego.habilitado) return; Inact.tocar(); Voz.decir(r.escuchar); }; }
+    let bListo=null, aviso=null;
+    if(cod==='M05'&&conf==='listo'){ bListo=el('button',{type:'button',id:'bListo',class:'principal'},'LISTO'); bListo.hidden=true; acc.append(bListo); }
+    if(cod==='M05'&&reglas.avisar_cuantas){ aviso=el('span',{id:'cuantas',style:'font-size:18px;font-weight:700'}); acc.prepend(aviso); }
+    const marcadas=new Set(), bien=new Set();
+    const pintarCuantas=()=>{ if(aviso) aviso.textContent=`Encontrá ${r.correctas.length} · llevás ${conf==='listo'?marcadas.size:bien.size}`; };
+    pintarCuantas();
+    fase('consigna');
+    await w(Voz.decir(r.consigna));
+    const escucharAntes=reglas.escuchar_antes!==false;
+    if(cod==='M04'&&escucharAntes) await w(Voz.decir(r.escuchar));
+    let resolver; const hecho=new Promise(res=>resolver=res);
+    const habilitar=on=>{ Juego.habilitado=on; ops.classList.toggle('quieta',!on); if(bEsc) bEsc.hidden=false; if(on) fase('elegir'); };
+    const devolver=async(lista)=>{ habilitar(false); fase('devolucion'); await w(Voz.decir(lista)); };
+    async function tocarCarta(it,b){
+      if(!Juego.habilitado||g_ronda!==G||Reloj.pausado) return; Inact.tocar(); Adelantar.saltando=false;
+      const ok=r.correctas.includes(it.id);
+      try{
+        if(cod==='M05'&&conf==='listo'){ if(marcadas.has(it.id)) marcadas.delete(it.id); else marcadas.add(it.id); b.classList.toggle('marcada',marcadas.has(it.id)); bListo.hidden=marcadas.size===0; pintarCuantas(); return; }
+        if(cod==='M05'){ // cada_una
+          if(bien.has(it.id)) return;
+          if(ok){ bien.add(it.id); b.classList.add('bien'); pintarCuantas(); await devolver(it.acierto);
+            if(bien.size===r.correctas.length){ await devolver(r.acierto); resolver(); return; } habilitar(true); }
+          else { b.classList.add('mal'); await devolver(it.error||r.error||p.error); b.classList.remove('mal'); habilitar(true); }
+          return; }
+        // M03 y M04
+        if(ok){ b.classList.add('bien'); await devolver(it.acierto||r.acierto); resolver(); }
+        else { b.classList.add('mal'); await devolver(it.error||r.error||p.error); b.classList.remove('mal'); habilitar(true); }
+      }catch(e){ if(e!==ABORTO) throw e; }
+    }
+    const g_ronda=G;
+    if(bListo) bListo.onclick=async()=>{ if(!Juego.habilitado||Reloj.pausado) return; Inact.tocar();
+      try{ const malas=[...marcadas].filter(id=>!r.correctas.includes(id)); const faltan=r.correctas.filter(id=>!marcadas.has(id));
+        if(malas.length){ const conPropia=r.items.find(it=>malas.includes(it.id)&&it.error&&it.error.length);
+          malas.forEach(id=>botones.get(id).classList.add('mal'));
+          await devolver(conPropia?conPropia.error:(r.error||p.error));
+          malas.forEach(id=>{ marcadas.delete(id); const bb=botones.get(id); bb.classList.remove('mal','marcada'); }); bListo.hidden=marcadas.size===0; pintarCuantas(); habilitar(true); }
+        else if(faltan.length){ await devolver(r.falta); habilitar(true); }
+        else { marcadas.forEach(id=>{ const bb=botones.get(id); bb.classList.remove('marcada'); bb.classList.add('bien'); }); bListo.hidden=true; await devolver(r.acierto); resolver(); }
+      }catch(e){ if(e!==ABORTO) throw e; } };
+    habilitar(true); Inact.armar(p.pistas.inactividad,r);
+    if(cod==='M04'&&!escucharAntes) Voz.decir(r.escuchar);
+    await w(hecho); Inact.parar(); habilitar(false); if(bEsc) bEsc.hidden=true;
+    ops.classList.add('quieta');
+  }
+  Juego.ronda=null;
+  await w(Voz.decir(p.acierto));
+  await salida(p,w);
+}
+
+/* ───────────── botones del juego ───────────── */
+$('#bPausa').onclick=()=>{ Reloj.pausar(); if(sintesis) sintesis.pause(); $('#pausa').hidden=false; fasePrevia=Juego.fase; fase('pausa'); $('#bSeguir').focus(); };
+let fasePrevia='';
+$('#bSeguir').onclick=()=>{ $('#pausa').hidden=true; if(sintesis) sintesis.resume(); Reloj.seguir(); fase(fasePrevia); };
+$('#bAyuda').onclick=()=>{ if(Reloj.pausado||Voz.ocupada()) return; Inact.tocar();
+  const id=Juego.actual; const lista=id==='portada'?(Juego.ficha.portada.ayuda||[]):id==='fin'?[]:Juego.pantalla.pistas.ayuda; Voz.decir(lista); };
+$('#bVoz').onclick=()=>{ if(Reloj.pausado||Voz.ocupada()) return; Inact.tocar(); const id=Juego.actual;
+  if(id==='portada') return Voz.decir(Juego.ficha.portada.frases); if(id==='fin') return Voz.decir(Juego.ficha.final.frases);
+  const p=Juego.pantalla; const r=Juego.ronda; const lista=[...(p.consigna||[]),...(p.dialogo||[]),...(r&&r.consigna||[]),...(r&&r.escuchar||[])]; Voz.decir(lista); };
+$('#bAdelantar').onclick=()=>{ if(Reloj.pausado||!Voz.hablando) return; Adelantar.saltando=true; $('#bAdelantar').hidden=true; if(Voz.cortar) Voz.cortar(); };
+$('#bVozDisp').onclick=()=>{ if(!sintesis) return; Voz.on=!Voz.on; if(!Voz.on&&Voz.cortar&&sintesis.speaking){ /* la frase que suena termina entera */ } pintarEstadoVoz(); };
+$('#bDeNuevo').onclick=()=>{ Juego.ficha&&irA(Juego.ficha.portada?'portada':Juego.ficha.pantallas[0].id); };
+$('#irA').onchange=e=>{ if(e.target.value) irA(e.target.value); };
+$('#cuerpo').addEventListener('pointerdown',()=>Inact.tocar());
+
+/* ───────────── cargar: archivo, arrastrar, pegar, ejemplos ───────────── */
+function cargarTexto(txt,origen){
+  const r=leerTexto(txt);
+  if(r.error){ const v={errores:[r.error],avisos:[]}; pintarRevision(v); mostrar('carga'); $('#revision').scrollIntoView({block:'start'}); return false; }
+  const ok=cargarFicha(r.ficha);
+  if(r.limpiado&&window.__gris.ultima) window.__gris.ultima.limpiado=true;
+  return ok;
+}
+function leerArchivo(file){ if(!file) return; const fr=new FileReader(); fr.onload=()=>{ $('#pegado').value=fr.result; cargarTexto(fr.result,file.name); }; fr.readAsText(file,'utf-8'); }
+$('#bAbrir').onclick=$('#bAbrir2').onclick=()=>$('#archivo').click();
+$('#archivo').onchange=e=>{ leerArchivo(e.target.files[0]); e.target.value=''; };
+$('#bCargar').onclick=()=>mostrar('carga');
+$('#bRevisar').onclick=()=>cargarTexto($('#pegado').value,'pegado');
+let arrastres=0;
+addEventListener('dragenter',e=>{ e.preventDefault(); arrastres++; $('#soltar').hidden=false; $('#zona').classList.add('encima'); });
+addEventListener('dragleave',e=>{ arrastres=Math.max(0,arrastres-1); if(!arrastres){ $('#soltar').hidden=true; $('#zona').classList.remove('encima'); } });
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{ e.preventDefault(); arrastres=0; $('#soltar').hidden=true; $('#zona').classList.remove('encima');
+  const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) return leerArchivo(f);
+  const t=e.dataTransfer&&e.dataTransfer.getData('text'); if(t){ $('#pegado').value=t; cargarTexto(t,'soltado'); } });
+
+const EJEMPLOS=JSON.parse(document.getElementById('ejemplos').textContent||'{}');
+const NOMBRES_EJ={'1G-M02_ficha_v01_ejemplo':'1.º M2 completo (portada a P4-02)','ejemplo-M01':'M01 · Escena para escuchar','ejemplo-M03':'M03 · Elegir la respuesta','ejemplo-M04':'M04 · Escuchar y elegir','ejemplo-M05':'M05 · Marcar todas las que van'};
+for(const k of Object.keys(EJEMPLOS)){ $('#listaEjemplos').append(el('button',{type:'button','data-ejemplo':k,onclick:()=>{ $('#pegado').value=JSON.stringify(EJEMPLOS[k],null,2); cargarFicha(JSON.parse(JSON.stringify(EJEMPLOS[k]))); }},NOMBRES_EJ[k]||k)); }
+
+/* para las pruebas automáticas */
+window.__gris={validar, leerTexto, cargar:f=>cargarFicha(f), cargarTexto, irA:id=>{ irA(id); }, log:Voz.log, fallas:[], ultima:null,
+  estado:()=>({pantalla:Juego.actual, fase:Juego.fase, habilitado:Juego.habilitado, ocupada:Voz.ocupada(), hablando:Voz.hablando&&Voz.hablando.texto, quien:Voz.hablando&&Voz.hablando.quien,
+    ronda:Juego.nRonda, sub:$('#sub').textContent, adelantar:!$('#bAdelantar').hidden, hablante:[...document.querySelectorAll('.pj.habla')].map(p=>p.dataset.id),
+    pistas:Juego.pistas, visitas:Juego.visitas.slice(), vozOn:Voz.on, sintesis:!!sintesis}),
+  ejemplos:EJEMPLOS};
+pintarEstadoVoz();
+if(Q.get('ejemplo')&&EJEMPLOS[Q.get('ejemplo')]) cargarFicha(JSON.parse(JSON.stringify(EJEMPLOS[Q.get('ejemplo')])));
+</script>
+</body>
+</html>

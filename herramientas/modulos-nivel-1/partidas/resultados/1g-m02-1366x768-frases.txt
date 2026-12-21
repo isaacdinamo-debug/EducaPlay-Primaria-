@@ -37,8 +37,8 @@ P2-02 · narrador · Kapi y Tatarendy deben recordar de qué animal es cada huel
 P2-02 · narrador · Tocá dos tarjetas para darlas vuelta. Buscá cada huella con su descripción.
 P2-02 · narrador · Ahora buscá la descripción de esta huella.
 P2-02 · narrador · Esas dos son huellas. Buscá una huella y una descripción.
-P2-02 · narrador · Son como dos gotas largas y finas.
 P2-02 · narrador · Tiene tres dedos largos y finos hacia adelante y uno hacia atrás.
+P2-02 · narrador · Son como dos gotas largas y finas.
 P2-02 · narrador · Esas dos son descripciones. Buscá una huella y una descripción.
 P2-02 · narrador · Son como dos gotas largas y finas.
 P2-02 · tata · Mmm… no van juntas. Mirá bien la huella y escuchá otra vez.

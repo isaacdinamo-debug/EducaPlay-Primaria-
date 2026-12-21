@@ -16,7 +16,7 @@ const LISTA = [
   ['2g01-pedestales', 'modulos/2G-M01-cuidado-con-el-tronco-que-respira.html?prueba&p=P3-02', 1366, 768],
 ];
 (async () => {
-  const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
   for (const [n, u, w, h] of LISTA) {
     const p = await b.newPage(); await p.setViewport({ width: w, height: h });
     await p.goto(BASE + u, { waitUntil: 'networkidle2' }).catch(() => {});

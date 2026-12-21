@@ -8,7 +8,8 @@
 #
 # Quedan afuera: las devoluciones del Ministerio («recomendaciones se susan /»), los
 # documentos internos de la raíz (.md/.docx), herramientas/, prueba-botones.html,
-# arte/originales/ y arte/estilo-prueba/.
+# arte/originales/ y arte/estilo-prueba/, y (item 252) el original y la copia nivelada de cada voz que
+# tiene copia a 24 kbps en voces-24k/ (quedan en el repo; herramientas/voces/voces_reemplazadas.py).
 #
 # Lo que se publica sale de herramientas/publicacion.txt ([sitio] y [sitio-excluir]).
 # Antes de subir, el árbol armado se sirve como Pages y se recorre (recorrer_sitio.js rapido):
@@ -38,6 +39,8 @@ git ls-tree -r -z HEAD -- "${INCLUIR[@]}" | git update-index -z --index-info
 for x in "${EXCLUIR[@]}"; do git rm -r -q --cached --ignore-unmatch -- "$x"; done
 # .nojekyll: que Pages sirva los archivos tal cual, sin procesarlos con Jekyll.
 printf '' | git hash-object -w --stdin | xargs -I{} git update-index --add --cacheinfo 100644,{},.nojekyll
+# Item 252: fuera el original y la nivelada de las voces con copia a 24k (frena si algo publicado todavía las nombra).
+python3 herramientas/voces/voces_reemplazadas.py
 # 9/12: sólo los módulos de [modulos-publicados]; los demás juegos y sus recursos no se suben.
 python3 herramientas/arbol_publicado.py
 ARBOL="$(git write-tree)"

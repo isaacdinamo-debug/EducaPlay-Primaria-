@@ -1,0 +1,774 @@
+{
+ "modulo": "1G-M01",
+ "titulo": "Tesoros en el Iberá",
+ "grado": "1.º",
+ "area": "Matemática",
+ "registrado_el": "2026-12-19",
+ "docente": {
+  "ruta": "/Users/isaac/Documents/EducaPlay/Educaplay Primaria 2/02_DOCENTES_Y_MINISTERIO/prototipos_de_los_docentes/2026-12-14_version_vigente/1er_Grado_Módulo_1/EducaPlay-Primaria/modulos/1G-M01-tesoros-en-el-ibera.html",
+  "fecha_archivo": "2026-12-14 18:40",
+  "version": "Entrega de los docentes del 14/12/2026 (2026-12-14_version_vigente)"
+ },
+ "nuestro": {
+  "commit": "f08701b",
+  "rama": "main local",
+  "comparado_en": "66a9441",
+  "nota": "La comparación se ejecutó sobre 66a9441. El 19/12/2026 (item 253) se volvió a lo de los docentes en lo que Isaac decidió; lo que cambió se revisó pantalla por pantalla, ejecutándola, contra este registro (método del LEEME). El 20/12/2026 (item 256) la apertura pasó a ser un cortometraje por planos: sólo cambia la imagen (diferencia 1G-M01-a8). El 20/12/2026 (pendientes chicos) los textos pasan a 16 px o más con el celular acostado: sólo estética (diferencia 1G-M01-a9). El 21/12/2026 (loop de diseño, vuelta 1, motor común) se pulieron la franja de subtítulos, la botonera, el marco, el fundido y la portada: sólo estética (diferencia 1G-M01-a10).",
+  "archivos": [
+   "modulos/1G-M01-tesoros-en-el-ibera.html",
+   "js/adelantar.js",
+   "js/escenario-camalotal.js",
+   "js/motor-juego-caminata.js",
+   "js/motor-juego.js",
+   "js/voz-comun.js",
+   "modulos/recursos-1g-m01/",
+   "js/apertura.js",
+   "js/apertura-1g-m01.js"
+  ]
+ },
+ "fidelidad": {
+  "unidad": "pantalla del juego de los docentes",
+  "pantallas": 17,
+  "estructura_fiel": 17,
+  "estructura_pct": 100,
+  "narrativa_fiel": 17,
+  "narrativa_pct": 100,
+  "textos": null,
+  "voces": null
+ },
+ "orden_pantallas": [
+  "portada",
+  "P1-01",
+  "P1-02",
+  "P1-03",
+  "P2-01",
+  "P2-02",
+  "P2-03",
+  "P2-04",
+  "P3-01",
+  "P3-02",
+  "P4-01",
+  "P4-02",
+  "P4-03",
+  "P4-04",
+  "P5-01",
+  "P5-02",
+  "fin"
+ ],
+ "pantallas": [
+  {
+   "id": "portada",
+   "mecanica": "Mira la portada y toca COMENZAR. Si hay una partida guardada, en lugar de COMENZAR aparecen CONTINUAR (sigue donde estaba) y REINICIAR (empieza de nuevo).",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Tocá COMENZAR para empezar la aventura.» (o, con partida guardada, «Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.»). VOZ repite «Primer grado. Matemática. Módulo 1. Tesoros en el Iberá…».",
+   "salida": "COMENZAR → P1-01. Dentro del sitio (abierto desde el mapa) la portada no se muestra: arranca en P1-01.",
+   "textos_clave": [
+    {
+     "quien": "pantalla",
+     "texto": "Primer grado · Matemática · Módulo 1"
+    },
+    {
+     "quien": "pantalla",
+     "texto": "Tesoros en el Iberá"
+    },
+    {
+     "quien": "pantalla",
+     "texto": "Kapi y Tatarendy te esperan en los esteros."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Tocá COMENZAR para empezar la aventura."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P1-01",
+   "mecanica": "Escucha el relato de apertura (título de la actividad 1, presentación de los cuatro botones de la barra y diálogo de Kapi y Tatarendy). No toca nada hasta el final.",
+   "rondas_items": "Sin rondas. Título de la actividad: «Juntando frutos».",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá la historia de Kapi y Tatarendy. Cuando termine, tocá CONTINUAR.».",
+   "salida": "CONTINUAR (aparece al terminar el diálogo, con «Cuando termines, tocá CONTINUAR.») → P1-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Juntando frutos"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Con PAUSAR, detenés el juego."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Con SONIDO, apagás o prendés la música."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Con VOZ, volvés a escuchar."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Con AYUDA, te damos una pista."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Es una mañana en los Esteros del Iberá. ¡Ahí está Kapi!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Ay, perdí mi mapa! ¿Cómo vuelvo a casa?"
+    },
+    {
+     "quien": "narrador",
+     "texto": "¿Qué viene volando? ¡Es Tatarendy!"
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Hola, Kapi! Yo te ayudo a volver, pero antes, ¿me ayudás con frutos para mis pichones?"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Claro que sí! ¡Vamos!"
+    },
+    {
+     "quien": "narrador",
+     "texto": "Cuando termines, tocá CONTINUAR."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P1-02",
+   "mecanica": "Escucha el diálogo al pie del ceibo de flores rojas donde está el nido de los pichones.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Kapi y a Tatarendy. Después, tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P1-03.",
+   "textos_clave": [
+    {
+     "quien": "tata",
+     "texto": "Necesito un fruto para cada pichón. ¿Me ayudás a buscarlos?"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Claro! Algunos frutos se cayeron. ¡Hay que encontrarlos!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P1-03",
+   "mecanica": "Toca los escondites del paisaje para buscar frutos; cada fruto encontrado va a la canasta. Puede tocar un fruto de la canasta para sacarlo. Cuando cree que tiene uno para cada pichón, toca LISTO.",
+   "rondas_items": "Una sola ronda. 7 pichones en el nido. 6 escondites con 10 frutos en total: tronco 2, hojas grandes (1) 1, arbusto (1) 2, pajonal 1, arbusto (2) 2, hojas grandes (2) 2.",
+   "acierto": "LISTO con 7 frutos en la canasta: Kapi «¡Lo hicimos!» y Tatarendy «¡Gracias, Kapi! Cada pichón tiene su fruto.»; pasa a P2-01.",
+   "error": "LISTO con menos de 7: «Mmm… Todavía falta algún fruto. ¡Seguí buscando!». Con más de 7: «¡Uy, sobran frutos! Cada pichón come uno solo. Tocá un fruto de la canasta para sacarlo.». No hay límite de intentos.",
+   "pistas": "A los 15 s sin tocar, el botón AYUDA se marca (llama la atención). A los 20 s, pista visual (se resalta un escondite que todavía tiene frutos). A los 30 s, pista verbal de Kapi: «¡Parece que vi un fruto detrás del tronco!» (o el escondite que corresponda). AYUDA dice esa misma pista verbal.",
+   "salida": "Pasa sola a P2-01 después del acierto.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Juntá un fruto para cada pichón."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Cuando termines, tocá LISTO."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Parece que vi un fruto detrás del tronco!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Lo hicimos!"
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Gracias, Kapi! Cada pichón tiene su fruto."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Mmm… Todavía falta algún fruto. ¡Seguí buscando!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Uy, sobran frutos! Cada pichón come uno solo. Tocá un fruto de la canasta para sacarlo."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-01",
+   "mecanica": "Mira otro nido con pichones; puede tocarlos para contarlos (cada toque dice el número). Cuando está listo, toca CONTINUAR: los pichones dejan de verse y hay que recordar cuántos eran.",
+   "rondas_items": "Sin rondas. Cantidad de pichones al azar entre 7 y 10. Título de la actividad 2: «Camino al nido».",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "A los 25 s sin tocar: Kapi «Mirá bien los pichones. Podés tocarlos si querés.». AYUDA dice «Mirá bien los pichones. Cuando estés listo, tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P2-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Camino al nido"
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Estos pichones también tienen hambre!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Voy a buscar frutos a la palmera, pero desde allá no veo los nidos."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¿Cómo sabremos cuántos frutos traer? ¡Hay que recordarlo!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "Mirá bien los pichones. Podés tocarlos si querés."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-02",
+   "mecanica": "De memoria (ya no ve los pichones), toca frutos del suelo para elegir tantos como pichones había, y toca LISTO.",
+   "rondas_items": "Una ronda, que se repite hasta acertar. 12 frutos para elegir; la cantidad correcta es la de pichones de P2-01 (7 a 10).",
+   "acierto": "LISTO con la cantidad justa → P2-04 (cada pichón recibe su fruto).",
+   "error": "Con menos: «Mmm… faltan frutos. ¡Volvamos a contar los pichones!». Con más: «Mmm… son demasiados. ¡Volvamos a contar los pichones!». En los dos casos va a P2-03 a contar y vuelve a P2-02.",
+   "pistas": "A los 20 s: Kapi «¿Te acordás de cuántos pichones eran? Buscá esa misma cantidad de frutos.». AYUDA dice lo mismo.",
+   "salida": "LISTO → P2-04 (bien) o P2-03 (mal).",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Elegí tantos frutos como pichones."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Cuando termines, tocá LISTO."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¿Te acordás de cuántos pichones eran? Buscá esa misma cantidad de frutos."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Mmm… faltan frutos. ¡Volvamos a contar los pichones!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "Mmm… son demasiados. ¡Volvamos a contar los pichones!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-03",
+   "mecanica": "Pantalla de apoyo tras un error: Kapi cuenta los pichones de a uno en voz alta («Uno», «Dos»…) y aparece la serie de números. El chico puede tocar los pichones para contarlos otra vez.",
+   "rondas_items": "Sin rondas. Se cuentan los mismos pichones de P2-01 (7 a 10).",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Podés contar los pichones. Después, tocá VOLVER.».",
+   "salida": "VOLVER («Para volver a elegir los frutos, tocá VOLVER.») → P2-02.",
+   "textos_clave": [
+    {
+     "quien": "kapi",
+     "texto": "Contemos juntos."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Uno."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Dos."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Tres."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Cuatro."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Cinco."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Seis."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Siete."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Ocho."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Para volver a elegir los frutos, tocá VOLVER."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P2-04",
+   "mecanica": "Escucha el cierre de la actividad 2: cada pichón recibe su fruto.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Kapi y a Tatarendy. Después, tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P3-01.",
+   "textos_clave": [
+    {
+     "quien": "tata",
+     "texto": "¡Lo logramos, Kapi! ¡Cada pichón tiene su fruto!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Mirá! ¡Hay más pichones esperando!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P3-01",
+   "mecanica": "Escucha la presentación de la actividad 3: a Kapi se le mezclan las tarjetas con mensajes. No toca nada.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Kapi. Los mensajes aparecen enseguida.».",
+   "salida": "Pasa sola a P3-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Tatarendy salió a buscar más frutos. Kapi le deja mensajes para decirle cuántos traer."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Uy! ¡Se me mezclaron los mensajes!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P3-02",
+   "mecanica": "Toca las tarjetas que muestran la misma cantidad (se marcan y desmarcan) y toca LISTO.",
+   "rondas_items": "Dos mazos de 4 tarjetas. Mazo del 6: seis puntos, cinco frutos (distractor), el número 6, seis frutos; correctas: puntos, número y seis frutos. Mazo del 7: un 7 escrito en espejo (distractor), dado/puntos de 7, siete frutos, el número 7; correctas: puntos, frutos y el 7 bien escrito.",
+   "acierto": "LISTO con las tres correctas y ninguna otra: Tatarendy «¡Entendido! Con estos mensajes ya sé cuántos frutos buscar.»; tras el primer mazo Kapi dice «¡Ahora los mensajes del otro nido!» y aparece el segundo; tras el segundo pasa a P4-01.",
+   "error": "Con una tarjeta que no va: «Mmm… no todas tienen la misma cantidad. Revisá y sacá la que no corresponde.». Con el 7 en espejo: «Mmm… ese número mira para el otro lado. ¡Buscá el 7 bien escrito!». Si faltan correctas: «Todavía hay otra tarjeta con la misma cantidad. ¡Mirá de nuevo!».",
+   "pistas": "A los 20 s, pista visual (brilla una tarjeta correcta que todavía no está elegida). A los 30 s, Kapi: «Contá los puntos y los frutos para encontrar las tarjetas que tienen la misma cantidad.». AYUDA hace las dos cosas a la vez.",
+   "salida": "Pasa sola a P4-01 después del segundo mazo.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Elegí las tarjetas que tienen la misma cantidad."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Cuando termines, tocá LISTO."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Contá los puntos y los frutos para encontrar las tarjetas que tienen la misma cantidad."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Mmm… no todas tienen la misma cantidad. Revisá y sacá la que no corresponde."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Mmm… ese número mira para el otro lado. ¡Buscá el 7 bien escrito!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "Todavía hay otra tarjeta con la misma cantidad. ¡Mirá de nuevo!"
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Entendido! Con estos mensajes ya sé cuántos frutos buscar."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Ahora los mensajes del otro nido!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-01",
+   "mecanica": "Escucha el cierre (actividad 4, «La vuelta a casa»): Tatarendy pregunta qué aprendieron y Kapi lo dice y lo guarda en su bolsito. No toca nada.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Kapi y a Tatarendy. Después seguimos.».",
+   "salida": "Pasa sola a P4-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "La vuelta a casa"
+    },
+    {
+     "quien": "tata",
+     "texto": "¡Cada pichón tiene su fruto, Kapi! ¿Qué aprendimos?"
+    },
+    {
+     "quien": "kapi",
+     "texto": "Aprendimos a contar para saber cuántos hay."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Y que una misma cantidad se puede mostrar de distintas formas."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Lo guardo en mi bolsito para no olvidarlo!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-02",
+   "mecanica": "Mira y escucha la primera idea: «Contar para saber cuántos hay» (seis pichones → 6 → seis frutos).",
+   "rondas_items": "Sin rondas. Panel con el título «Contar para saber cuántos hay».",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá y mirá. Después, tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P4-03.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Primero, contamos los pichones."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Son seis."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Así sabemos cuántos frutos buscar."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-03",
+   "mecanica": "Mira y escucha la segunda idea: «Una misma cantidad, distintas formas» (seis dibujos, el número 6, seis puntitos).",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá y mirá. Después, tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P4-04.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Seis dibujos."
+    },
+    {
+     "quien": "narrador",
+     "texto": "El número seis."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Seis puntitos."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Todos muestran la misma cantidad."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P4-04",
+   "mecanica": "Escucha el cierre de la sistematización; las dos ideas se guardan en el bolsito de Kapi.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Kapi y a Tatarendy. Después, tocá CONTINUAR.».",
+   "salida": "CONTINUAR → P5-01.",
+   "textos_clave": [
+    {
+     "quien": "tata",
+     "texto": "¡Ya sabemos cómo averiguar cuántos frutos traer!"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Y nos va a servir en la próxima misión!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-01",
+   "mecanica": "Dos pasos. Primero toca pichones para llevarlos al nido y armar un grupo del tamaño que quiera, y toca LISTO. Después elige, en la serie del 1 al 10, el número que dice cuántos pichones puso, y toca LISTO.",
+   "rondas_items": "Una ronda con cantidad libre: 10 pichones disponibles; serie de números del 1 al 10. Título de la actividad 5: «¡La gran misión de Tatarendy!». Consignas: «Formá un grupo de pichones.» y «Elegí el número de pichones del nido.».",
+   "acierto": "Número igual a la cantidad del grupo: «¡Muy bien! Ahora Tatarendy puede llevar el mensaje.» y aparece CONTINUAR.",
+   "error": "Número distinto: «Contemos para estar seguros.», Kapi cuenta el grupo de a uno y el chico vuelve a elegir. Sin límite de intentos.",
+   "pistas": "Paso 1, a los 25 s: Kapi «Tocá los pichones para llevarlos al nido.»; AYUDA dice «Tocá los pichones para llevarlos al nido. Cuando termines, tocá LISTO.». Paso 2, a los 25 s: Kapi cuenta el grupo; AYUDA dice «Elegí el número que dice cuántos pichones hay en el nido. Después, tocá LISTO.».",
+   "salida": "CONTINUAR → P5-02.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "¡La gran misión de Tatarendy!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Quiero ayudar a más pichones. ¿Armamos un mensaje con la cantidad?"
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Sí! Así sabrás cuántos frutos traer."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Formá un grupo de pichones."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Tocá los pichones para llevarlos al nido."
+    },
+    {
+     "quien": "narrador",
+     "texto": "Elegí el número de pichones del nido."
+    },
+    {
+     "quien": "kapi",
+     "texto": "Contemos para estar seguros."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Muy bien! Ahora Tatarendy puede llevar el mensaje."
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "P5-02",
+   "mecanica": "Escucha el cierre de la historia: Tatarendy trae un pedacito de mapa y se lo da a Kapi.",
+   "rondas_items": "Sin rondas.",
+   "acierto": "No hay respuesta que evaluar (pantalla de relato).",
+   "error": "No hay respuesta que evaluar (pantalla de relato).",
+   "pistas": "Sin pista por inactividad. AYUDA dice «Escuchá a Kapi y a Tatarendy. Después, tocá CONTINUAR.».",
+   "salida": "CONTINUAR → fin.",
+   "textos_clave": [
+    {
+     "quien": "narrador",
+     "texto": "Es hora de que Kapi busque el camino a casa. Esperá… ¿Qué trae Tatarendy? ¡Parece un papel!"
+    },
+    {
+     "quien": "tata",
+     "texto": "Encontré este pedacito de mapa. Dicen que cada amigo del estero guarda el suyo."
+    },
+    {
+     "quien": "kapi",
+     "texto": "¡Genial, ya tengo una pista! Gracias, Tatarendy. ¡Voy a juntar todos los pedazos!"
+    }
+   ],
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  },
+  {
+   "id": "fin",
+   "nombre": "Final",
+   "mecanica": "Pantalla «fin»: cartel «¡Módulo completado!» con «Contaste, comparaste y ayudaste a todos los pichones.», medalla y papelitos; el narrador dice «¡Módulo completado! Ganaste la medalla de los pichones felices.», Kapi «¡Gracias por ayudarnos!» y el narrador «Para jugar otra vez, tocá REINICIAR.». Botones: REINICIAR; dentro del sitio, además, VOLVER AL MAPA. AYUDA dice «Si querés jugar otra vez, tocá REINICIAR.».",
+   "rondas_items": "No tiene.",
+   "acierto": "No aplica.",
+   "error": "No aplica.",
+   "pistas": "",
+   "salida": "",
+   "fiel_estructura": true,
+   "fiel_narrativa": true
+  }
+ ],
+ "final": "Pantalla «fin»: cartel «¡Módulo completado!» con «Contaste, comparaste y ayudaste a todos los pichones.», medalla y papelitos; el narrador dice «¡Módulo completado! Ganaste la medalla de los pichones felices.», Kapi «¡Gracias por ayudarnos!» y el narrador «Para jugar otra vez, tocá REINICIAR.». Botones: REINICIAR; dentro del sitio, además, VOLVER AL MAPA. AYUDA dice «Si querés jugar otra vez, tocá REINICIAR.».",
+ "pendientes_de_decision": [],
+ "diferencias_aceptadas": [
+  {
+   "id": "1G-M01-b2",
+   "pantalla": "todas",
+   "categoria": "b",
+   "docente": "No hay botón ADELANTAR.",
+   "nuestro": "En main aparece ADELANTAR mientras suena un relato (cuento, diálogo, título, presentación de los botones): saltea hasta la próxima consigna. Nunca corta una consigna, y las frases de cierre de P4 («Aprendimos a contar…», «Seis dibujos.», etc.) están marcadas como fijas y no se saltean. En la rama de estética no existe.",
+   "donde": "sólo main local",
+   "motivo": "Item 242, tanda 2 (commit 66a9441, 19/12): la auditoría profunda del 18/12 pidió que el relato se pueda adelantar en los seis juegos.",
+   "como_volver": "Quitar <script src=\"../js/adelantar.js\"> y las llamadas Adelantar.* de modulos/1G-M01-tesoros-en-el-ibera.html (o no llevar el commit 66a9441). La rama de estética ya está así.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-b3",
+   "pantalla": "P3-02",
+   "categoria": "b",
+   "docente": "Las tarjetas se anuncian «Tarjeta A», «Tarjeta B», «Tarjeta C», «Tarjeta D» para el lector de pantalla.",
+   "nuestro": "La tarjeta del número se anuncia «Tarjeta C: 6» (dice el número).",
+   "donde": "main y rama de estética",
+   "motivo": "Accesibilidad (revisión del 16/12 con axe: el nombre del botón tiene que incluir lo que se ve).",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-b4",
+   "pantalla": "título de la pestaña",
+   "categoria": "b",
+   "docente": "«1G-M01 · Actividad 1 · Juntando frutos — Educaplay Primaria».",
+   "nuestro": "«Tesoros en el Iberá · Educaplay Primaria».",
+   "donde": "main y rama de estética",
+   "motivo": "Unificación de títulos del sitio. No se ve dentro del juego.",
+   "como_volver": "Cambiar <title> en modulos/1G-M01-tesoros-en-el-ibera.html.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-b5",
+   "pantalla": "todas (voces)",
+   "categoria": "b",
+   "docente": "161 frases grabadas (mp3 en recursos-1g-m01/voces).",
+   "nuestro": "Las mismas 161 frases con las mismas grabaciones, recomprimidas (mono, 24 kHz, 32 kbps; commit 5a42d17) y con el volumen igualado (48e5526). 159 tienen la misma duración; 2 duran un poco menos: Kapi «¡Claro! Algunos frutos se cayeron. ¡Hay que encontrarlos!» (3,80 → 3,58 s) y narrador «Elegí los mensajes que dicen la misma cantidad.» (3,40 → 3,13 s). No pude determinar si esas dos son la misma toma con el silencio recortado o una toma nueva.",
+   "donde": "main y rama de estética",
+   "motivo": "Peso del sitio y volumen parejo entre personajes. El texto de todas las frases es idéntico.",
+   "como_volver": "Copiar los mp3 de la entrega (recursos-1g-m01/voces) sobre los nuestros.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-b6",
+   "pantalla": "todas (guardado)",
+   "categoria": "b",
+   "docente": "El progreso se guarda con la clave del juego.",
+   "nuestro": "El guardado lleva número de versión (V:2) y, con el juego abierto suelto, una clave aparte de la del sitio (sufijo «_visor»).",
+   "donde": "main y rama de estética",
+   "motivo": "Que un guardado viejo o del visor no pise el del sitio.",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron.",
+   "regrabar_voces": false,
+   "verificado": "código",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a7",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Escenario «mañana» (cielo crema, laguna azul, pasto verde plano), Kapi y Tatarendy del dibujo anterior, botones de madera con etiqueta, medalla dibujada, lagunas, irupés y juncos sueltos de adorno.",
+   "nuestro": "Escenario «Sol del palmar» (atardecer con palmeras), personajes y botones del kit, canasta e insignia del kit, nido sobre un árbol grande; se quitaron las lagunas, irupés y juncos de adorno. En la rama de estética, además: boca que se mueve al hablar, Kapi hablando en tira, parlante de 46 px. El 20/12/2026 (item 258) Tatarendy pasó a ser la del kit en todo el juego (antes, el dibujo piloto con videos): vuela, llega, se posa con el pedazo de mapa en el pico y mueve el pico sólo mientras suena su voz.",
+   "donde": "main y rama de estética",
+   "motivo": "Decisión de Isaac (escenario C para toda Primaria, 17/12; kit de personajes, item 207).",
+   "como_volver": "Es todo el rediseño visual: habría que volver al archivo de la entrega.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a8",
+   "pantalla": "P1-01, P1-02 y P1-03 (el árbol)",
+   "categoria": "a",
+   "docente": "Relato de apertura en dos pantallas fijas: Kapi camina, encuentra frutos y Tatarendy llega volando; después, el diálogo al pie del ceibo del nido. Textos, orden y los dos CONTINUAR, los de este registro.",
+   "nuestro": "Las dos pantallas son la apertura como cortometraje (item 256, 20/12/2026): once planos de un mismo lugar del estero pintado por capas (amanecer con bruma que se levanta y, en P1-02, mañana clara al pie del ceibo de flores rojas, con el nido y los siete pichones), con cámara y parallax en CSS y los recortes del kit. No cambian los textos, su orden, las voces, la presentación de la barra, AYUDA, VOZ, ADELANTAR, PAUSAR ni los dos CONTINUAR. En cuadro sólo están Kapi, Tatarendy y los pichones; Tatarendy se posa en un tronco caído. Con «reducir movimiento» cada plano queda quieto. Desde el 20/12/2026, por decisión de Isaac, el árbol del nido de P1-03 es ese mismo ceibo florido (antes, el tronco sin copa del kit), con la rama a la misma altura: el nido, Tatarendy y los escondites no se movieron.",
+   "donde": "main local (item 256)",
+   "motivo": "Decisión de Isaac: aperturas como cortometraje con la técnica aprobada (láminas en aperturas-cortometraje-2026-12-19/, fuera del repo).",
+   "como_volver": "Volver a poner el disparador anterior de esa pantalla (está en el historial de git, commit f08701b); las voces y los textos son los mismos.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a9",
+   "pantalla": "portada y botón LISTO",
+   "categoria": "a",
+   "docente": "Escenario de 1280 px que se achica entero para entrar en la pantalla; con el celular acostado varios textos quedaban por debajo de 16 px.",
+   "nuestro": "En pantalla baja apaisada, el texto de la portada sube a 16 px; y la etiqueta de LISTO cuando todavía no se puede tocar pasa de 15 a 19 px (también en escritorio). El resto ya cumplía.",
+   "donde": "main local (pendientes chicos, 20/12/2026)",
+   "motivo": "Regla del kit: nada menor a 16 px. Aprobado por Isaac el 20/12/2026 (pendientes chicos de animación y estética).",
+   "como_volver": "Volver la letra de la portada (pantalla baja) y la de la etiqueta de LISTO apagado a su tamaño anterior. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a10",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "Franja de subtítulos con saltos de línea fijos, botonera, barra de avance, marco, fundido entre pantallas y portada como estaban al 20/12/2026.",
+   "nuestro": "El cambio de pantalla funde por un tono cálido del cielo, debajo de los botones y de la franja (antes, crema casi blanco sobre toda la ventana). En la portada, COMENZAR mide lo mismo que en los otros cinco juegos (67 px con el celular acostado, 116 px en computadora). No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo motor común: hallazgos H001 a H018 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "Quitar de modulos/manana.css el bloque «Loop de diseño, vuelta 1» y, del módulo, las dos reglas de --ibera-accion de la portada. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a11",
+   "pantalla": "todas",
+   "categoria": "a",
+   "docente": "AYUDA abajo a la izquierda y VOZ arriba a la derecha (con el celular parado, las dos abajo); al final, REINICIAR en el centro, abajo.",
+   "nuestro": "La misma barra que los otros cinco juegos: PAUSAR y SONIDO arriba a la izquierda, VOZ y AYUDA arriba a la derecha, y las huellas de avance al centro (con el celular parado, debajo de la fila). Al final, en pantalla ancha, REINICIAR va abajo a la derecha, donde va CONTINUAR, y VOLVER AL MAPA a la izquierda. Con el celular parado el subtítulo se envuelve al ancho de la franja, en 3 líneas como mucho. Los pichones de cada nido ya no se enciman y los frutos, los pichones y el parlante de la consigna tienen 46 px de zona de toque. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo 1.º M1: hallazgos H008, H020 a H024 y H026 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "Quitar del módulo el bloque de estilos «Loop de diseño, vuelta 1 (21/12), grupo 1.º M1» y las líneas marcadas «loop de diseño, vuelta 1» del código. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-b12",
+   "pantalla": "todas; tableros P1-03, P2-02 y P5-01",
+   "categoria": "b",
+   "titulo": "Peso y pendientes comunes del loop de diseño (vuelta 1)",
+   "docente": "Los docentes no tienen lista para jugar sin internet ni paisaje pintado por código.",
+   "nuestro": "Peso sin red de 4,21 a 3,96 MB (tope 4): las cinco poses de Kapi son copias propias del juego a 480 px de alto (se ven a 111 px en el celular y a 281 px en una pantalla de 1920); los escondites, el pedacito de mapa y la rama se piden en un solo formato (WebP); sin red Kapi camina con la tira de cuadros, que son los mismos 12 cuadros del video; la precarga ya no guarda una palmera y un catálogo que sólo estaban nombrados en comentarios. En los tableros la palmera lejana del paisaje se acorta para que la copa entre en el cielo (antes quedaba el tronco solo, colgado del borde de arriba). No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 1, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 1 (21/12/2026), grupo peso y pendientes comunes: hallazgos H019 y H025 de loop-diseno-2026-12-20/vuelta-1/hallazgos.json. Sólo pulido y peso, dentro de la estética aprobada.",
+   "como_volver": "En modulos/1G-M01-tesoros-en-el-ibera.html, volver las rutas de IMG a ../arte/kapi/ y el <picture> de los escondites a AVIF con WebP; en herramientas/generar_precarga.py, quitar el descarte de kapi-camina.webm; en js/escenario-camalotal.js, función ribera(), volver la palmera a «s*218».",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  }
+ ],
+ "vueltos_a_docentes": [
+  {
+   "id": "1G-M01-c1",
+   "pantalla": "P1-01 y P1-02",
+   "categoria": "c",
+   "docente": "En la orilla sólo están los personajes del relato: Kapi y Tatarendy (P1-01), y Kapi, Tatarendy y los pichones en el nido (P1-02).",
+   "donde": "main y rama de estética",
+   "motivo": "Decisión de estética: «orilla con amigos» del kit (commit ec8da51 del 16/12, «Integra personajes y fondos del kit en Tesoros en el Iberá», item 207). Lo marco como (c) y no como (a) porque agrega personajes a la escena de los docentes; si Isaac lo cuenta como estética, pasa a (a).",
+   "como_volver": "En modulos/1G-M01-tesoros-en-el-ibera.html: quitar las dos llamadas a orillaConAmigos([...]) (PANTALLAS['P1-01'] y PANTALLAS['P1-02']) y la imagen «yvytu-rama» de P1-02. No toca textos.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "perdido": false,
+   "estado": "vuelto a lo de los docentes",
+   "nuestro_antes": "Se suman animales de fondo que el relato no nombra ni hacen nada: en P1-01 una garza, una tortuga y un cachorro de yaguareté (archivo arandu.webp); en P1-02 una jabirú, una yarará y la mona Yvytu sentada en una rama. No hablan, no se tocan y no cambian la consigna.",
+   "nuestro": "Se quitaron de P1-01 y P1-02 los animales de fondo (garza, tortuga, cachorro de yaguareté, jabirú, yarará y la mona en la rama con su tronco): en cuadro quedan sólo Kapi, Tatarendy y los pichones. Los archivos vecino-*.webp siguen en la carpeta, sin uso y fuera de la precarga.",
+   "resuelto": {
+    "decision": "Decisión de Isaac del 19/12/2026 (item 253)",
+    "commit": "f08701b",
+    "que_se_hizo": "Se quitaron de P1-01 y P1-02 los animales de fondo (garza, tortuga, cachorro de yaguareté, jabirú, yarará y la mona en la rama con su tronco): en cuadro quedan sólo Kapi, Tatarendy y los pichones. Los archivos vecino-*.webp siguen en la carpeta, sin uso y fuera de la precarga."
+   }
+  }
+ ]
+}

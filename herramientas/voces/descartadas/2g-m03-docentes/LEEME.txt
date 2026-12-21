@@ -1,0 +1,3 @@
+Grabaciones de los docentes (entrega del 14/12, 2G-M03) que se usaron como referencia para clonar las voces fijas
+de Mbyja, Morotí, la aguará y el yacaré (ver ../../referencias/fuentes.json). Las demás voces de la entrega no se guardan acá:
+están en la carpeta de la entrega (2do_Grado_Módulo_3/EducaPlay-Primaria/modulos/arte/voces/).

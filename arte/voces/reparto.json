@@ -111,5 +111,54 @@
     "referencia": "herramientas/voces/referencias/yvytu.wav",
     "audio_reference": "83bbb020-0d68-4ee6-843b-567c1cc43557",
     "estado_editorial": "9/12: Yvytu en 1G-M02 suena como en 2G-M02 (grabaciones Fish Audio de los docentes: recursos-2g-m02/voces/a1cd63c587040010, 7404d9c7a2a05308, 53a93c5b6e26d3d3). Desde el 9/12 también la usan las 4 frases de Yvytu del sitio."
+  },
+  "pez-juego": {
+    "voice_name": "clon de la voz de el pez de 1G-M03 que grabaron los docentes",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/pez.wav",
+    "audio_reference": "5802b808-2404-45d4-ae85-e8c4ac1a2ea0",
+    "estado_editorial": "14/12: voz fija nueva para 1G-M03 (Seed Audio 1.5, clon de las grabaciones de los docentes del 11/12; fuentes en referencias/fuentes.json). Pendiente de escucha de Isaac."
+  },
+  "rana-juego": {
+    "voice_name": "clon de la voz de la ranita de 1G-M03 que grabaron los docentes",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/rana.wav",
+    "audio_reference": "10bd2d7b-f6f2-48dc-917e-256acb06bdfa",
+    "estado_editorial": "14/12: voz fija nueva para 1G-M03 (Seed Audio 1.5, clon de las grabaciones de los docentes del 11/12; fuentes en referencias/fuentes.json). Pendiente de escucha de Isaac."
+  },
+  "pata-juego": {
+    "voice_name": "clon de la voz de mamá pata de 1G-M03 que grabaron los docentes",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/mama-pata.wav",
+    "audio_reference": "84bca132-b8f2-469a-b382-f862801262f2",
+    "estado_editorial": "14/12: voz fija nueva para 1G-M03 (Seed Audio 1.5, clon de las grabaciones de los docentes del 11/12; fuentes en referencias/fuentes.json). Pendiente de escucha de Isaac."
+  },
+  "mbyja-juego": {
+    "voice_name": "clon de la voz de Mbyja, la yarará (la misma voz que grabaron los docentes en 1G-M02, más sus frases de 2G-M03) que grabaron los docentes",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/mbyja.wav",
+    "audio_reference": "639a6f96-432c-434e-a75e-d84271bdaa0b",
+    "estado_editorial": "14/12: voz fija nueva para 2G-M03 (Seed Audio 1.5, clon de las grabaciones de los docentes; fuentes en referencias/fuentes.json). Pendiente de escucha de Isaac."
+  },
+  "moroti-juego": {
+    "voice_name": "clon de la voz de Morotí, el oso hormiguero de 2G-M03 que grabaron los docentes",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/moroti.wav",
+    "audio_reference": "a00237b0-5589-4a57-b060-edbba017107e",
+    "estado_editorial": "14/12: voz fija nueva para 2G-M03 (Seed Audio 1.5, clon de las grabaciones de los docentes; fuentes en referencias/fuentes.json). Pendiente de escucha de Isaac."
+  },
+  "aguara-juego": {
+    "voice_name": "clon de la voz de el aguará guazú de 2G-M03 que grabaron los docentes",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/aguara.wav",
+    "audio_reference": "e8efc113-2f42-4802-b130-70627fcb94b8",
+    "estado_editorial": "14/12: voz fija nueva para 2G-M03 (Seed Audio 1.5, clon de las grabaciones de los docentes; fuentes en referencias/fuentes.json). Pendiente de escucha de Isaac."
+  },
+  "yacare-juego": {
+    "voice_name": "clon de la voz de el yacaré de 2G-M03 que grabaron los docentes",
+    "modelo": "seed_audio_1_5",
+    "referencia": "herramientas/voces/referencias/yacare.wav",
+    "audio_reference": "5797bfcb-6393-4dfe-b4a8-17d40fa31235",
+    "estado_editorial": "14/12: voz fija nueva para 2G-M03 (Seed Audio 1.5, clon de las grabaciones de los docentes; fuentes en referencias/fuentes.json). Pendiente de escucha de Isaac."
   }
 }

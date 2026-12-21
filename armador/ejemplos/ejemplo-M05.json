@@ -1,0 +1,215 @@
+{
+  "formato": "ficha-educaplay/1",
+  "modulo": {
+    "codigo": "1G-M01",
+    "grado": 1,
+    "numero": 1,
+    "titulo": "Tesoros en el Iberá",
+    "area": "Matemática"
+  },
+  "version": 1,
+  "fecha": "2026-12-19",
+  "autores": [
+    "Ejemplo de producción, con los textos de los docentes (entrega del 14/12)"
+  ],
+  "cambios": "Ejemplo de M05 (Marcar todas las que van, con LISTO), con P3-01 y P3-02 de 1.º M1. El cartel final es del ejemplo, no del módulo.",
+  "estado": "borrador",
+  "personajes": [
+    {
+      "id": "kapi",
+      "nombre": "Kapi"
+    },
+    {
+      "id": "tata",
+      "nombre": "Tatarendy"
+    }
+  ],
+  "pantallas": [
+    {
+      "id": "P3-01",
+      "tipo": "M01 · Escena para escuchar",
+      "se_ve": "Kapi junto al nido con sus tarjetas de mensajes, que se le mezclan.",
+      "dialogo": [
+        {
+          "quien": "narrador",
+          "texto": "Tatarendy salió a buscar más frutos. Kapi le deja mensajes para decirle cuántos traer."
+        },
+        {
+          "quien": "kapi",
+          "texto": "¡Uy! ¡Se me mezclaron los mensajes!"
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Escuchá a Kapi. Los mensajes aparecen enseguida."
+          }
+        ]
+      },
+      "salida": {
+        "pasa_sola": true,
+        "sigue": "P3-02"
+      }
+    },
+    {
+      "id": "P3-02",
+      "tipo": "M05 · Marcar todas las que van",
+      "variante": "tarjetas con número, puntos y dibujo; dos mazos",
+      "se_ve": "Cuatro tarjetas de mensaje sobre el tronco, al lado del nido. Las que se tocan quedan marcadas.",
+      "consigna": [
+        {
+          "quien": "narrador",
+          "texto": "Elegí las tarjetas que tienen la misma cantidad."
+        },
+        {
+          "quien": "narrador",
+          "texto": "Cuando termines, tocá LISTO."
+        }
+      ],
+      "rondas": [
+        {
+          "items": [
+            {
+              "id": "puntos6",
+              "texto": "Seis puntos",
+              "dibujo": "una tarjeta con seis puntos"
+            },
+            {
+              "id": "frutos5",
+              "texto": "Cinco frutos",
+              "dibujo": "una tarjeta con cinco frutos"
+            },
+            {
+              "id": "num6",
+              "texto": "6",
+              "dibujo": "el número 6"
+            },
+            {
+              "id": "frutos6",
+              "texto": "Seis frutos",
+              "dibujo": "una tarjeta con seis frutos"
+            }
+          ],
+          "correctas": [
+            "puntos6",
+            "num6",
+            "frutos6"
+          ],
+          "acierto": [
+            {
+              "quien": "tata",
+              "texto": "¡Entendido! Con estos mensajes ya sé cuántos frutos buscar."
+            },
+            {
+              "quien": "kapi",
+              "texto": "¡Ahora los mensajes del otro nido!"
+            }
+          ],
+          "error": [
+            {
+              "quien": "kapi",
+              "texto": "Mmm… no todas tienen la misma cantidad. Revisá y sacá la que no corresponde."
+            }
+          ],
+          "falta": [
+            {
+              "quien": "kapi",
+              "texto": "Todavía hay otra tarjeta con la misma cantidad. ¡Mirá de nuevo!"
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "espejo7",
+              "texto": "7 al revés",
+              "dibujo": "un 7 escrito en espejo",
+              "error": [
+                {
+                  "quien": "kapi",
+                  "texto": "Mmm… ese número mira para el otro lado. ¡Buscá el 7 bien escrito!"
+                }
+              ]
+            },
+            {
+              "id": "dado7",
+              "texto": "Siete puntos",
+              "dibujo": "una tarjeta con siete puntos, como un dado"
+            },
+            {
+              "id": "frutos7",
+              "texto": "Siete frutos",
+              "dibujo": "una tarjeta con siete frutos"
+            },
+            {
+              "id": "num7",
+              "texto": "7",
+              "dibujo": "el número 7 bien escrito"
+            }
+          ],
+          "correctas": [
+            "dado7",
+            "frutos7",
+            "num7"
+          ],
+          "acierto": [
+            {
+              "quien": "tata",
+              "texto": "¡Entendido! Con estos mensajes ya sé cuántos frutos buscar."
+            }
+          ],
+          "error": [
+            {
+              "quien": "kapi",
+              "texto": "Mmm… no todas tienen la misma cantidad. Revisá y sacá la que no corresponde."
+            }
+          ],
+          "falta": [
+            {
+              "quien": "kapi",
+              "texto": "Todavía hay otra tarjeta con la misma cantidad. ¡Mirá de nuevo!"
+            }
+          ]
+        }
+      ],
+      "reglas": {
+        "confirmar": "listo",
+        "avisar_cuantas": false,
+        "mezclar": true
+      },
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "kapi",
+            "texto": "Contá los puntos y los frutos para encontrar las tarjetas que tienen la misma cantidad."
+          }
+        ],
+        "inactividad": [
+          {
+            "segundos": 30,
+            "frases": [
+              {
+                "quien": "kapi",
+                "texto": "Contá los puntos y los frutos para encontrar las tarjetas que tienen la misma cantidad."
+              }
+            ]
+          }
+        ]
+      },
+      "salida": {
+        "pasa_sola": true,
+        "sigue": "fin"
+      }
+    }
+  ],
+  "final": {
+    "cartel": {
+      "titulo": "¡Mensajes listos!",
+      "texto": "Tatarendy ya sabe cuántos frutos buscar."
+    },
+    "frases": [],
+    "boton": "REINICIAR"
+  },
+  "observaciones": []
+}

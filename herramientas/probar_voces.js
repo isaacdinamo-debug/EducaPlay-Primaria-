@@ -14,7 +14,7 @@ const puppeteer = require('puppeteer-core');
 const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
 const RAIZ = path.dirname(__dirname);
-const PUERTO = 8797, BASE = process.env.PROBAR_BASE || `http://127.0.0.1:${PUERTO}/`;   // PROBAR_BASE=https://…/ prueba la versión publicada
+const PUERTO = +(process.env.PUERTO || 8797), BASE = process.env.PROBAR_BASE || `http://127.0.0.1:${PUERTO}/`;   // PROBAR_BASE=https://…/ prueba la versión publicada
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const OUT = path.join(__dirname, 'voces', 'prueba-voces'); fs.mkdirSync(OUT, { recursive: true });
 const pedidos = process.argv.slice(2).filter(a => /^(normal|4g|3g|sinred|sitio)$/.test(a));

@@ -22,9 +22,9 @@ const WORLDS = {
       nodes:[
         {id:'n1',guia:'guacamayo',mod:'tesoros',mddi:'1g-01',x:207,y:511,zone:'Tesoros en el Iberá',icon:'guacamayo',requires:[]},
         {id:'n2',guia:'yvoty',mod:'pistas',mddi:'1g-02',x:167,y:169,labx:70,zone:'Una pista, una aventura',icon:'hoja',requires:[]},   // 9/12: módulo 2 de los docentes (04/12)
-        {id:'n3',soon:true,x:503,y:307,zone:'La laguna',icon:'yacare',title:'Módulo 3',blurb:'Esta aventura está en proceso.',requires:[]},
-        {id:'n4',soon:true,x:741,y:210,zone:'La comunidad',icon:'casa',title:'Módulo 4',blurb:'Esta aventura está en proceso.',requires:[]},
-        {id:'n5',soon:true,x:798,y:528,zone:'Los senderos',icon:'brote',title:'Módulo 5',blurb:'Esta aventura está en proceso.',requires:[]}
+        {id:'n3',mod:'camalotal',mddi:'1g-03',x:503,y:307,zone:'La laguna',icon:'yacare',requires:[]},   // 14/12: módulo 3 de los docentes (11/12), En el camalotal
+        {id:'n4',mod:'a-mover-el-nido',mddi:'1g-04',x:741,y:210,zone:'La comunidad',icon:'casa',requires:[]},
+        {id:'n5',mod:'el-camino-de-las-huellas',mddi:'1g-05',x:798,y:528,zone:'Los senderos',icon:'brote',requires:[]}
       ],
       edges:[['n1','n2'],['n2','n3'],['n3','n4'],['n4','n5']] },
   /* 2.º grado (docentes, 04/12 y 08/12): el universo de «Kapi y el mensaje del viento» (antes «Kapi y el mensaje oculto»),
@@ -35,9 +35,9 @@ const WORLDS = {
       nodes:[
         {id:'m1',mod:'tronco',mddi:'2g-01',x:186,y:337,zone:'El tronco',icon:'carta',requires:[]},
         {id:'m2',mod:'alturas',mddi:'2g-02',x:367,y:213,zone:'El ibapoy',icon:'hoja',requires:[]},
-        {id:'m3',soon:true,x:497,y:450,zone:'El río',icon:'pez',title:'Módulo 3',blurb:'Esta aventura está en proceso.',requires:[]},
-        {id:'m4',soon:true,x:724,y:203,zone:'La feria',icon:'feria',title:'Módulo 4',blurb:'Esta aventura está en proceso.',requires:[]},
-        {id:'m5',soon:true,x:818,y:496,zone:'La isla',icon:'isla',title:'Módulo 5',blurb:'Esta aventura está en proceso.',requires:[]}
+        {id:'m3',mod:'adivinanzas',mddi:'2g-03',x:497,y:450,zone:'El monte',icon:'brote',requires:[]},   // 14/12: módulo 3 de los docentes, Adivina adivinador (antes «El río», en proceso)
+        {id:'m4',mod:'los-vecinos-del-timbo',mddi:'2g-04',x:724,y:203,zone:'La feria',icon:'feria',requires:[]},
+        {id:'m5',mod:'palabras-del-ibera',mddi:'2g-05',x:818,y:496,zone:'La isla',icon:'isla',requires:[]}
       ],
       edges:[['m1','m2'],['m1','m3'],['m2','m4'],['m3','m4'],['m4','m5']],
       scenery:[

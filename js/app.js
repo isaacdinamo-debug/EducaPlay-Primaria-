@@ -40,11 +40,14 @@ const mddiDe = modId => Object.keys(MODULO_DOCENTES).find(k=>MODULO_DOCENTES[k]=
 const desdeValido = d => typeof d==='string' && /^#\/(proyectar|acompanar)\//.test(d) ? d : null;
 
 /* 9/12: la lista de lo que hay que guardar para jugar sin internet, por módulo (herramientas/generar_precarga.py). */
-const PRECARGA_DE = {'1g-01':'1g-m01', '1g-02':'1g-m02', '2g-01':'2g-m01', '2g-02':'2g-m02'};
-/* Sólo Habitar necesita cargar código al entrar a su pantalla. */
+const PRECARGA_DE = {'1g-01':'1g-m01', '1g-02':'1g-m02', '1g-03':'1g-m03', '1g-04':'1g-m04', '1g-05':'1g-m05', '2g-01':'2g-m01', '2g-02':'2g-m02', '2g-03':'2g-m03', '2g-04':'2g-m04', '2g-05':'2g-m05'};
+/* El manifiesto de index.html incluye sólo los módulos disponibles. */
 const DIFERIDOS = {
+  recorrido: Array.from(document.scripts||[]).filter(s=>s.type==='application/x-recorrido').map(s=>s.dataset.src),
   'mddi:1g-01': ['js/mddi-fichas/1g-01.js?v=7d019641'],
   'mddi:1g-02': ['js/mddi-fichas/1g-02.js?v=465772bc'],
+  'mddi:1g-03': ['js/mddi-fichas/1g-03.js?v=245ca766'],
+  'mddi:2g-03': ['js/mddi-fichas/2g-03.js?v=70ba949c'],
   'mddi:2g-01': ['js/mddi-fichas/2g-01.js?v=2b43c012'],
   'mddi:2g-02': ['js/mddi-fichas/2g-02.js?v=5eda0003'],
   habitar: ['js/habitar-datos.js?v=021e9125', 'js/habjuegos.js?v=a17f1377']
@@ -53,11 +56,11 @@ const cargados = new Set(Array.from(document.scripts||[]).map(s=>s.getAttribute(
 function cargarScript(src){ return new Promise((ok,mal)=>{ const s=document.createElement('script'); s.src=src; s.async=false; s.onload=()=>{ cargados.add(src); ok(); }; s.onerror=()=>mal(new Error('No se pudo cargar '+src)); document.head.appendChild(s); }); }
 const cargando = {};
 const PRESENTE = { habitar:()=>typeof hjIniciar==='function' };
-['1g-01','1g-02','2g-01','2g-02'].forEach(id=>{ PRESENTE['mddi:'+id]=()=>Array.isArray(mddiModule(id)?.activities); });
+Object.keys(DIFERIDOS).filter(k=>k.startsWith('mddi:')).forEach(k=>{ const id=k.slice(5); PRESENTE[k]=()=>Array.isArray(mddiModule(id)?.activities); });   // 16/12: un módulo nuevo sólo se suma a DIFERIDOS (herramientas/nuevo_modulo.py --abrir)
 function necesita(...claves){
   const faltan=claves.filter(k=>!(PRESENTE[k] && PRESENTE[k]())).flatMap(k=>DIFERIDOS[k]||[]).filter(src=>!cargados.has(src));
   if(!faltan.length) return null;
-  const k=faltan.join('|'); return cargando[k] || (cargando[k]=faltan.reduce((p,src)=>p.then(()=>cargarScript(src)),Promise.resolve()).finally(()=>delete cargando[k]));
+  const k=faltan.join('|'); return cargando[k] || (cargando[k]=Promise.all(faltan.map(cargarScript)).finally(()=>delete cargando[k]));
 }
 function diferidosDeRuta(parts){
   const [a,b,c]=parts;
@@ -81,7 +84,7 @@ function avisoCarga(fallo){
    La vista devuelve {html, after?, mod?} o una redirección {reemplazar:'#/…'} (sin dejar historia) o {hash:'#/…'}. */
 const aprendizajes = (zona,{c,q}) => ({html:vVerbos(zona,c,q), after: !c && q.q ? ()=>{ const i=$('[data-filtro="verbos"]'); if(i) filtrarVerbos(i); } : null});
 const ZONAS = {
-  '': {zona:'home', reglas:[[()=>true, ()=>({html:vIntro(), after:iniciarBienvenida})]]},
+  '': {zona:'home', reglas:[[()=>true, ()=>({html:vIntro()})]]},
   inicio: {zona:'home', reglas:[[()=>true, ()=>({html:vInicio()})]]},
   equipo: {zona:'home', reglas:[[()=>true, ()=>({html:vEquipo()})]]},
   descubrir: {zona:'descubrir', reglas:[
@@ -131,6 +134,12 @@ const ZONAS = {
   ]}
 };
 
+/* Auditoría A (14/12/2026): «Mapa» en la barra del juego no suma una página al historial. Si se llegó al juego
+   desde ese mapa, vuelve con history.back(); si no, reemplaza la entrada. Así el botón atrás del celular no mete
+   otra vez al chico en el juego. Rutas.antes es la pantalla anterior a la actual (sin contar los reemplazos). */
+const Rutas = { antes:null, ahora:location.hash, reemplazo:false };
+window.addEventListener('hashchange', ()=>{ if(!Rutas.reemplazo) Rutas.antes=Rutas.ahora; Rutas.reemplazo=false; Rutas.ahora=location.hash; });
+function volverSinApilar(href){ if(Rutas.antes===href) history.back(); else { Rutas.reemplazo=true; location.replace(href); } }
 /* ============ router ============ */
 function parseHash(){
   const h=(location.hash.slice(1)||'/').split('#')[0];
@@ -138,7 +147,7 @@ function parseHash(){
   return { parts:path.split('/').filter(Boolean).map(decodeURIComponent), q:Object.fromEntries(new URLSearchParams(qsr||'')) };
 }
 function route(){
-  { const {parts,q}=parseHash(); const p=necesita(...diferidosDeRuta(parts,q));
+  { const {parts,q}=parseHash(); const p=parts.length && (necesita('recorrido') || necesita(...diferidosDeRuta(parts,q)));
     if(p){ const reloj=setTimeout(()=>avisoCarga(false),300);   // F-04: si tarda, Kapi quieto con «Cargando…»
       p.then(()=>{ clearTimeout(reloj); route(); }, e=>{ clearTimeout(reloj); console.error(e); avisoCarga(true); }); return; } }
   avisoCarga(null);
@@ -146,14 +155,14 @@ function route(){
 
   P.mod=null; P.last=null; P.consigna=null;
   const {parts,q}=parseHash(); const [a,b,c,d]=parts;
-  sincronizarModulosHTML();
+  if(parts.length) sincronizarModulosHTML();
   /* C-09: el router es una tabla (ZONAS, más abajo): cada zona tiene reglas [condición, vista] en orden. */
   const zona=ZONAS[a||'']; if(!zona){ location.hash='#/inicio'; return; }
   const zone=zona.zona;
   state.volverA = a==='descubrir' ? desdeValido(q.desde) : null;
   const r={a,b,c,d,q,parts}, regla=zona.reglas.find(([si])=>si(r));
   const res=regla ? regla[1](r) : {hash:zona.porDefecto};
-  if(res.reemplazar){ location.replace(res.reemplazar); return; }
+  if(res.reemplazar){ Rutas.reemplazo=true; location.replace(res.reemplazar); return; }
   if(res.hash){ location.hash=res.hash; return; }
   if(res.mod) P.mod=res.mod;
   const html=res.html; let after=res.after||null;
@@ -196,7 +205,7 @@ const ACT = {
     toast(state.voz?'Voz activada':'Voz apagada');
     if(state.voz) repetirVoz(); else detenerVoz(); },
   /* D-03: botón único de voz de Descubrir: tocar = repetir (o prender); mantener = silenciar/prender */
-  vozNino(){ if(VOZ_LARGA.hecha){ VOZ_LARGA.hecha=false; return; } if(!state.voz){ ACT.voz(); return; } repetirVoz(); },
+  vozNino(){ if(VOZ_LARGA.hecha){ VOZ_LARGA.hecha=false; return; } if(!state.voz){ ACT.voz(); return; } if(!VOZ.actual) repetirVoz(); },
   detenerVoz(){ detenerVoz(); },
   repetirVoz(){ repetirVoz(); },
   speak(){ const texto=P.consigna || P.last; if(texto) speak(texto,{manual:true}); },
@@ -291,6 +300,8 @@ const ACT = {
   }
 };
 document.addEventListener('click', e=>{
+  const vuelta=e.target.closest && e.target.closest('a[data-volver]');
+  if(vuelta && !e.defaultPrevented && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){ e.preventDefault(); volverSinApilar(vuelta.getAttribute('href')); return; }
   if(e.target.matches && e.target.matches('[data-veil]')){ closeModal(); return; }
   const nd=e.target.closest('[data-node]');
   if(nd && nd.closest('#map') && !nd.matches('[data-act]')){ openPop(nd.dataset.node); return; }

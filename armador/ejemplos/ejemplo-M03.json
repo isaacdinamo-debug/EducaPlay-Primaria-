@@ -1,0 +1,158 @@
+{
+  "formato": "ficha-educaplay/1",
+  "modulo": {
+    "codigo": "1G-M02",
+    "grado": 1,
+    "numero": 2,
+    "titulo": "Una pista, una aventura",
+    "area": "Lengua"
+  },
+  "version": 1,
+  "fecha": "2026-12-19",
+  "autores": [
+    "Ejemplo de producción, con los textos de los docentes (entrega del 14/12)"
+  ],
+  "cambios": "Ejemplo de M03 (Elegir la respuesta), con P2-03 y P2-04 de 1.º M2.",
+  "estado": "borrador",
+  "personajes": [
+    {
+      "id": "kapi",
+      "nombre": "Kapi"
+    },
+    {
+      "id": "tata",
+      "nombre": "Tatarendy"
+    },
+    {
+      "id": "yvoty",
+      "nombre": "Yvoty"
+    }
+  ],
+  "pantallas": [
+    {
+      "id": "P2-03",
+      "tipo": "M03 · Elegir la respuesta",
+      "variante": "3 opciones con dibujo",
+      "se_ve": "De día. Kapi piensa a un costado y Tatarendy mira desde una rama. Arriba queda a la vista la huella encontrada.",
+      "consigna": [
+        {
+          "quien": "narrador",
+          "texto": "De estas tres, ¿cuál te parece que es como la que encontraron cerca del morral?"
+        }
+      ],
+      "rondas": [
+        {
+          "items": [
+            {
+              "id": "a",
+              "texto": "Garza",
+              "dibujo": "la garza y su huella: tres dedos largos y finos y uno atrás",
+              "error": [
+                {
+                  "quien": "tata",
+                  "texto": "Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "texto": "Ciervo de los pantanos",
+              "dibujo": "el ciervo y su huella: dos gotas largas y finas"
+            },
+            {
+              "id": "c",
+              "texto": "Aguará guazú",
+              "dibujo": "el aguará guazú y su huella: cuatro dedos redondos con uñas",
+              "error": [
+                {
+                  "quien": "tata",
+                  "texto": "Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?"
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "b"
+          ],
+          "acierto": [
+            {
+              "quien": "tata",
+              "texto": "¡Coincide! La forma y las partes nos dieron una pista."
+            },
+            {
+              "quien": "kapi",
+              "texto": "Es de un ciervo de los pantanos. ¡Vayamos a buscarlo!"
+            }
+          ]
+        }
+      ],
+      "reglas": {
+        "mezclar": true
+      },
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Mirá la forma y las partes de la huella. Tocá el animal que tiene una huella igual."
+          }
+        ],
+        "inactividad": [
+          {
+            "segundos": 20,
+            "frases": [
+              {
+                "quien": "narrador",
+                "texto": "¿Seguimos buscando? Mirá nuevamente las huellas."
+              }
+            ]
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P2-04"
+      }
+    },
+    {
+      "id": "P2-04",
+      "tipo": "M01 · Escena para escuchar",
+      "se_ve": "Las huellas llevan hasta una sombra entre los pastos.",
+      "dialogo": [
+        {
+          "quien": "narrador",
+          "texto": "Las huellas nos llevaron hasta acá."
+        },
+        {
+          "quien": "kapi",
+          "texto": "¿Quién será ese extraño personaje?"
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Escuchá con atención. Cuando aparezca CONTINUAR, tocalo para seguir."
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "fin"
+      }
+    }
+  ],
+  "final": {
+    "cartel": {
+      "titulo": "¡Actividad completada!",
+      "texto": "Kapi recuperó una parte de su mapa. ¡La aventura continúa!"
+    },
+    "frases": [
+      {
+        "quien": "kapi",
+        "texto": "¡Gracias por ayudarnos!"
+      }
+    ],
+    "boton": "REINICIAR"
+  },
+  "observaciones": []
+}

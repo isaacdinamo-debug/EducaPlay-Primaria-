@@ -21,6 +21,8 @@ IDX="$TMP/indice"
 GIT_INDEX_FILE="$IDX" git read-tree --empty
 git ls-tree -r -z HEAD -- "${INCLUIR[@]}" | GIT_INDEX_FILE="$IDX" git update-index -z --index-info
 for x in "${EXCLUIR[@]}"; do GIT_INDEX_FILE="$IDX" git rm -r -q --cached --ignore-unmatch -- "$x"; done
+# Item 252: sin los originales ni las niveladas de las voces que tienen copia a 24k (como Pages).
+GIT_INDEX_FILE="$IDX" python3 herramientas/voces/voces_reemplazadas.py
 GIT_INDEX_FILE="$IDX" python3 herramientas/arbol_publicado.py
 git archive "$(GIT_INDEX_FILE="$IDX" git write-tree)" | tar -x -C "$CARPETA"
 

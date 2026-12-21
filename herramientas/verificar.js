@@ -10,9 +10,15 @@ const rapido = process.argv.includes('--rapido');
 if (!completo && !rapido) { console.error('Uso: node herramientas/verificar.js --rapido|--completo'); process.exit(2); }
 let fallos = 0;
 
+/* 15/12 (item 144): cada prueba con servidor recibe un puerto libre en PUERTO. Antes usaban puertos fijos y, si quedaba
+   prendido un servidor de otra copia del sitio (otro worktree) en ese puerto, la prueba medía esa copia sin avisar. */
+function puertoLibre() {
+  const r = spawnSync(process.execPath, ['-e', "const s=require('net').createServer().listen(0,'0.0.0.0',()=>{console.log(s.address().port);s.close()})"], { encoding: 'utf8' });
+  return +r.stdout.trim();
+}
 function correr(nombre, programa, args, entorno = {}) {
   console.log('\n' + nombre);
-  const r = spawnSync(programa, args, { cwd: RAIZ, env: { ...process.env, ...entorno }, stdio: 'inherit' });
+  const r = spawnSync(programa, args, { cwd: RAIZ, env: { ...process.env, PUERTO: String(puertoLibre()), ...entorno }, stdio: 'inherit' });
   if (r.status !== 0) { console.error('FALLÓ: ' + nombre + ' (código ' + r.status + ')'); fallos++; }
 }
 /* C-08: prueba estática de las voces del juego. Cada frase literal que el juego dice (decir('quien','…') y los
@@ -51,12 +57,21 @@ async function esperarPuerto(puerto) {
   correr('Vistas', process.execPath, ['herramientas/probar_vistas.js']);
   correr('Sonido', process.execPath, ['herramientas/probar_sonido.js']);
   if (completo) {
-    const server = spawn(process.execPath, ['herramientas/auditoria-proyecto-2026-12/medir/servidor_pages.js', '8791'], { cwd: RAIZ, stdio: 'ignore' });
+    const p = puertoLibre();
+    const server = spawn(process.execPath, ['herramientas/auditoria-proyecto-2026-12/medir/servidor_pages.js', String(p)], { cwd: RAIZ, stdio: 'ignore' });
     try {
-      await esperarPuerto(8791);
-      correr('Juego en siete tamaños', process.execPath, ['herramientas/auditoria-m1/fase-b/probar_fase_b.js']);
+      await esperarPuerto(p);
+      correr('Juego en siete tamaños', process.execPath, ['herramientas/auditoria-m1/fase-b/probar_fase_b.js'], { MEDIR_BASE: `http://localhost:${p}/` });
     } finally { server.kill(); }
     correr('Voces en el sitio', process.execPath, ['herramientas/probar_voces.js', 'normal', 'sitio']);
+    // 15/12 (item 144): 1.º M3 y 2.º M3 jugados de punta a punta con las voces de verdad, en red normal, 3G y sin red
+    // 17/12 (item 207): 1.º M3 con probar_voces_juegos.js: la misma partida de probar_partida_1g_m03.js y además todas las voces
+    // del catálogo enteras (incluidas las tres regrabadas del camalote)
+    correr('Partida y voces de 1G-M03, con el catálogo entero (normal, 3G, sin red)', process.execPath, ['herramientas/probar_voces_juegos.js', '1g-m03']);
+    correr('Partida y voces de 2G-M03 (normal, 3G, sin red)', process.execPath, ['herramientas/probar_voces_juegos.js', '2g-m03']);
+    // 15/12 (item 144): piezas reales con el dedo, girando el celular a mitad de la jugada, el arrastre del tablero de 2G-M02, pistas y teclado
+    correr('Gestos, giros, pistas y teclado en los seis juegos', process.execPath, ['herramientas/probar_gestos.js']);
+    correr('Teclado, resaltado, historial y barra (auditoría A)', process.execPath, ['herramientas/probar_auditoria_a.js']);
     correr('Recorrido de rutas', process.execPath, ['herramientas/auditoria-proyecto-2026-12/medir/recorrer_sitio.js']);
     correr('Inventario', process.execPath, ['herramientas/auditoria-proyecto-2026-12/medir/inventario.js']);
     const inv = require('./auditoria-proyecto-2026-12/despues/datos/inventario.json').publicado;

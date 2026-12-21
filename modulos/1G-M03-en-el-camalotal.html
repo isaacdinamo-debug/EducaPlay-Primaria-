@@ -1,0 +1,1743 @@
+<!doctype html>
+<html lang="es-AR" data-paisaje="C">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>En el camalotal · El viaje de Itá · 1.er grado</title>
+<link rel="icon" href="../arte/marca/icono.png">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+
+@font-face{font-family:"Andika Edu";font-weight:400 700;src:url(recursos-1g-m01/fuentes/andika-edu-700.woff2) format("woff2")}
+:root{--papel:#F5EEDC;--crema:#FFFBF2;--hoja:#FFFDF6;--contorno:#513322;--laguna:#2F5D50;--tinta:#2B2A26;--sol:#F6D27A;--ceibo:#A3262A;
+  --boton:64px;--accion:92px;--rebote:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#2F5D50;font-family:"Andika Edu",system-ui,sans-serif;color:var(--tinta);
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#wrap{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:var(--papel);overflow:hidden;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,[data-tecla]:focus-visible{outline:4px solid #1d6fd6;outline-offset:3px}
+#escena{position:absolute;left:0;top:0;width:1280px;height:640px;overflow:hidden;background:#BFD7E0 center/cover no-repeat}
+footer{position:absolute;left:0;top:640px;width:1280px;height:80px;background:var(--hoja);display:flex;align-items:center;justify-content:center;padding:0 40px;z-index:30;box-shadow:0 -6px 12px -6px #6b4e3766}
+#sub{font-family:"Andika",sans-serif;font-weight:500;font-size:25px;line-height:1.3;text-align:center}
+#sub b{font-weight:700}
+.abs{position:absolute}
+.c{position:absolute;transform:translate(-50%,-50%)}
+img{display:block;pointer-events:none;-webkit-user-drag:none}
+
+/* ---------- botonera «semilla» (la del prototipo 1) ---------- */
+#controles{position:absolute;left:0;top:0;width:1280px;height:640px;z-index:50;pointer-events:none}
+#controles>*{pointer-events:auto}
+#controles>.b{position:absolute}
+.c-pausa{left:16px;top:14px}.c-sonido{left:118px;top:14px}.c-oir{right:16px;top:14px}.c-kapi{left:20px;bottom:46px}
+/* 19/12 (item 237): con el celular acostado el escenario queda entre dos franjas: los botones de la izquierda se corren
+   hacia adentro para que su nombre no se corte («AUSA», «YUDA»), la tira del viaje se agranda y las franjas siguen el
+   paisaje (cielo, agua y pasto) en vez del verde oscuro liso */
+html:not(.vertical) .c-pausa{left:34px}html:not(.vertical) .c-sonido{left:160px}
+/* 20/12 (pendientes chicos): acostado y en computadora AYUDA sube a la barra de arriba, a la derecha de VOZ, como en 2.º M1
+   y M2 (con el celular parado ya estaba arriba). VOZ se corre para dejarle el lugar. */
+html:not(.vertical) .c-kapi{left:auto;bottom:auto;top:14px;right:34px}html:not(.vertical) .c-oir{right:160px}
+html:not(.vertical) #mapa{transform-origin:50% 0;scale:max(1,calc(.78 / var(--e,1)))}
+html:not(.vertical):not(.alta) #escena>.consigna{top:max(32px,calc(34px * max(1,calc(.78 / var(--e,1))) + 6px))}
+html:not(.vertical),html:not(.vertical) body{background:linear-gradient(#a679ae,#c98aa0 12%,#ec9a7a 24%,#f2b27c 31%,#c98a6a 37%,#e9a874 42%,#5f9fa3 56%,#a9cf6c 66%,#93c05c 87%,#fffdf6 88.6%)}
+.b{--c:var(--crema);--t:#6B4E37;--canto:var(--contorno);width:var(--boton);height:var(--boton);border-radius:50%;border:3px solid var(--contorno);background:var(--c);color:var(--t);
+  display:grid;place-items:center;cursor:pointer;position:relative;padding:0;box-shadow:0 5px 0 var(--canto);transition:transform .12s ease-out,filter .2s}
+.b::after{content:"";position:absolute;inset:-10px;border-radius:50%}
+.b:not(.kapi){--semilla:var(--c);background:none;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 5px 0 var(--canto))}
+.b svg.sem{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.b.apreta{transform:translateY(4px) scale(1.06,.88)}
+.b.verde{--c:#4F7F3A;--t:var(--papel);--canto:#2E4D22}
+.b.laguna{--c:var(--laguna);--t:var(--papel);--canto:#1C3A32}
+.b.grande{width:var(--accion);height:var(--accion)}
+.b.llama{animation:llamaB 2.4s ease-in-out infinite}
+.b.entra{animation:entraB .45s var(--rebote) both}
+.b.kapi{--c:#fff;overflow:visible;background:#fff}
+.b.kapi::before{--cab:calc(var(--boton)*1.1);--cy:calc(var(--cab)*.56);--r:calc((var(--boton) - 6px)/2);content:"";position:absolute;left:50%;top:calc(50% - var(--cy));width:var(--cab);height:var(--cab);translate:-50% 0;pointer-events:none;
+  background:url(recursos-1g-m01/img/kapi-cabeza.webp) 50% 0/100% auto no-repeat;
+  -webkit-mask:radial-gradient(circle var(--r) at 50% var(--cy),#000 calc(var(--r) - .5px),transparent var(--r)),linear-gradient(#000 0 var(--cy),transparent var(--cy));
+  mask:radial-gradient(circle var(--r) at 50% var(--cy),#000 calc(var(--r) - .5px),transparent var(--r)),linear-gradient(#000 0 var(--cy),transparent var(--cy))}
+.b.kapi .pregunta{position:absolute;right:-14px;top:-1px;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--sol);border:3px solid var(--contorno);display:grid;place-items:center;font-weight:700;font-size:16px;color:var(--contorno)}
+.b .tacha{display:none}.b.off .tacha{display:inline}
+.b .etq{position:absolute;left:50%;top:calc(100% + 7px);translate:-50% 0;white-space:nowrap;pointer-events:none;z-index:2;font-family:"Andika",sans-serif;font-weight:700;font-size:16px;line-height:1.15;color:var(--tinta);background:var(--hoja);border:2px solid #6B4E37;border-radius:4px;padding:3px 10px;rotate:-2deg}
+.b.grande .etq{font-size:18px}
+.b.izq .etq{top:50%;left:auto;right:calc(100% + 8px);translate:0 -50%}
+.b.resalta{outline:5px solid var(--sol);outline-offset:5px}
+.accion{position:absolute;translate:-50% -50%;z-index:40}
+@keyframes llamaB{0%,78%,100%{transform:none}84%{transform:scale(1.1) rotate(-6deg)}90%{transform:scale(1.1) rotate(6deg)}96%{transform:scale(1.04)}}
+@keyframes entraB{from{transform:scale(.2);opacity:0}}
+/* paradas del recorrido, arriba al centro */
+#paradas{position:absolute;left:50%;top:0;translate:-50% 0;display:flex;gap:6px;align-items:center;background:#FFFDF6e8;border:2px solid #6B4E37;border-top:0;border-radius:0 0 14px 14px;padding:3px 12px 4px;z-index:2;pointer-events:none}
+#paradas i{width:22px;height:22px;border-radius:50%;border:2px solid #9C7A57;background:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#9C7A57}
+#paradas i.hecha{background:#4F7F3A;border-color:#2E4D22;color:#fff}
+#paradas i.actual{background:var(--sol);border-color:#C99A1A;color:var(--tinta)}
+#paradas .flores{margin-left:8px;font-family:"Andika";font-weight:700;font-size:15px;display:flex;align-items:center;gap:3px}
+#paradas .flores img{width:22px}
+
+/* consigna: hoja de cuaderno (prototipo 1) */
+.consigna{position:absolute;top:32px;left:690px;transform:translateX(-50%) rotate(-.6deg);max-width:980px;width:max-content;z-index:15;display:flex;align-items:center;gap:12px;
+  font-family:"Andika",sans-serif;font-weight:500;font-size:26px;line-height:1.25;color:var(--tinta);border-radius:4px;padding:6px 22px 6px 10px;
+  background:var(--hoja);box-shadow:0 1px 0 #d9c4a0,0 6px 12px -4px #6b4e3766}   /* 14/12 · Chris: sin la línea roja del margen */
+.consigna::before{content:"";position:absolute;left:-18px;top:-10px;width:90px;height:26px;rotate:-24deg;background:#E9D9AEcc;border-left:2px dashed #fff8;border-right:2px dashed #fff8;pointer-events:none}
+.consigna>span{padding-left:12px}
+.consigna .parlante{flex:none;width:46px;height:46px;border-radius:50%;background:var(--sol);border:3px solid #6B4E37;display:grid;place-items:center}
+.consigna .parlante svg{width:58%;height:58%}
+.consigna b{font-weight:700;color:var(--ceibo)}
+
+
+/* ================= el viaje ================= */
+#escena{background:#BFE3EE}
+.capa{position:absolute;left:0;width:1280px;pointer-events:none}
+/* data-paisaje en html elige neutro, A (Laguna), B (Ceibo) o C (Palmar). */
+#cielo{inset:0;overflow:hidden}
+#cielo.niebla{filter:saturate(.52) brightness(1.12)}
+#cielo canvas{position:absolute;inset:0;width:100%;height:100%}
+#olas{top:322px;height:318px;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='90'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M10 20q15-8 30 0t30 0'/%3E%3Cpath d='M140 55q15-8 30 0t30 0'/%3E%3Cpath d='M60 80q12-6 24 0t24 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/260px 90px repeat}
+#mundo{position:absolute;left:0;top:0;width:1px;height:640px;z-index:5}
+#frente{top:0;height:640px;z-index:13}
+#niebla{position:absolute;inset:0;z-index:23;pointer-events:none;opacity:0;transition:opacity 2s;background:linear-gradient(90deg,transparent 0 35%,#EEF2F3cc 70%,#F4F6F6 100%)}
+#niebla.on{opacity:1}
+.w{position:absolute;transform:translate(-50%,-50%)}
+.w img,.sig img,.pj img{width:100%}
+.deco{z-index:1;opacity:.95}
+/* Itá con Kapi: siempre en el mismo lugar de la pantalla; lo que se mueve es la laguna */
+#ita{position:absolute;left:360px;top:535px;width:420px;pointer-events:none;transform:translate(-50%,-100%);z-index:15;transition:top .5s}
+#ita .cuerpo>img{width:100%;display:block}
+#ita .cuerpo>img.izq,#ita.atras .cuerpo>img.der{display:none}
+#ita.atras .cuerpo>img.izq{display:block}
+/* Una sola pose para ambos sentidos. La línea de agua pertenece a la escena. */
+#ita .cuerpo>img.izq,.itaG img.izq{transform:scaleX(-1)}
+#ita .cuerpo{position:relative;isolation:isolate}
+#ita #estela{display:block}
+#ita.enNiebla{margin-left:-140px}
+#ita .cuerpo{animation:bote 1.4s ease-in-out infinite;transform-origin:50% 90%}
+#ita.nada .cuerpo{animation:bote .7s ease-in-out infinite}
+@keyframes bote{50%{transform:translateY(-6px) rotate(-1.2deg)}}
+
+#ita.atras #estela{transform:scaleX(-1)}
+#ita.salta .cuerpo{animation:saltaIta .55s ease-in-out}
+@keyframes saltaIta{45%{transform:translateY(-70px) rotate(-4deg)}}
+#estela{position:absolute;left:-90px;bottom:-14px;width:320px;height:40px;opacity:0;transition:opacity .4s}
+#ita.nada #estela{opacity:1}
+#estela path{animation:estela 1s linear infinite}
+@keyframes estela{to{stroke-dashoffset:-40}}
+#tata{position:absolute;left:560px;top:150px;width:190px;pointer-events:none;transform:translate(-50%,-50%);z-index:22;transition:left 1.2s ease-in-out,top 1.2s ease-in-out}
+/* 19/12 (item 243): Tatarendy vuela con el dibujo del kit (antes, el piloto): 3 cuadros de aleteo; mientras suena su voz, el
+   aleteo alterna el pico cerrado y el abierto. El ave del kit es más alargada que la del piloto: el cuadro se agranda un poco para que el cuerpo mida lo mismo. */
+.alasTata{width:124%;margin-left:-12%;aspect-ratio:558/487;background-size:600% 100%;background-repeat:no-repeat;animation:aleteo .42s steps(3,jump-none) infinite}
+@keyframes aleteo{from{background-position:0 0}to{background-position:40% 0}}
+@keyframes aleteoHabla{0%{background-position:0 0}16.6%{background-position:80% 0}33.3%{background-position:40% 0}50%{background-position:60% 0}66.6%{background-position:20% 0}83.3%{background-position:100% 0}}
+:is(#tata,.vuelaO)[data-habla] .alasTata{animation:aleteoHabla .84s step-end infinite}
+@media(prefers-reduced-motion:reduce){.alasTata{animation:none;background-position:20% 0}:is(#tata,.vuelaO)[data-habla] .alasTata{animation:none;background-position:80% 0}}
+/* minimapa del recorrido, arriba al centro */
+#mapa{position:absolute;left:50%;top:0;translate:-50% 0;width:420px;height:34px;z-index:52;background:#FFFDF6ee;border:2px solid #6B4E37;border-top:0;border-radius:0 0 16px 16px;pointer-events:none}
+#mapa .linea{position:absolute;left:22px;right:30px;top:17px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,#9C7A57 0 8px,transparent 8px 14px)}
+#mapa .hito{position:absolute;top:4px;width:26px;height:26px;translate:-50% 0;border-radius:50%;background:#fff;border:2px solid #9C7A57;overflow:hidden}
+#mapa .hito img{width:100%;height:100%;object-fit:contain}
+#mapa .hito.hecho{border-color:#2E4D22;background:#CFE8B8}
+#mapa .yo{position:absolute;top:-2px;width:46px;translate:-50% 0;transition:left .3s linear;z-index:2}
+#mapa .yo img{width:100%}
+/* compañeros que viajan con Itá */
+.sig{position:absolute;transform:translate(-50%,-50%);z-index:14;transition:left 1.2s ease-in-out,top 1.2s ease-in-out}
+.sig .nado{animation:nado 1.1s ease-in-out infinite}
+@keyframes nado{50%{translate:0 -5px;rotate:-3deg}}
+:is(.sig,.burbuja) .marca{position:absolute;left:50%;top:-8px;translate:-50% -100%;width:34px;height:34px;border-radius:50%;background:var(--sol);border:3px solid #6B4E37;display:grid;place-items:center;font-weight:700;font-size:19px;z-index:3}
+:is(.sig,.burbuja) .marca.no{background:#fff;color:#A3262A}
+.sig.toca{cursor:pointer}
+.voltea img{transform:scaleX(-1)}
+.burbuja{position:absolute;transform:translate(-50%,-50%);z-index:13;width:84px;height:84px}
+.burbuja::before{content:"";position:absolute;left:4px;right:4px;bottom:6px;height:22px;border-radius:50%;border:3px solid #2F5D5099;animation:onda 1.8s ease-out infinite}
+@keyframes onda{from{transform:scale(.5);opacity:1}to{transform:scale(1.2);opacity:0}}
+.burbuja i{position:absolute;border-radius:50%;border:3px solid #2F5D50;background:#ffffffcc;animation:sube 1.8s ease-in infinite}
+@keyframes sube{0%{transform:translateY(16px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-40px) scale(1.1);opacity:0}}
+/* cosas que flotan y se juntan */
+.flota{position:absolute;transform:translate(-50%,-50%);z-index:16;cursor:pointer;width:118px;height:96px;display:grid;place-items:center}
+.flota .base{position:absolute;inset:18px 2px 4px;border-radius:50%;background:radial-gradient(#7FB55A,#4F7F3A);border:3px solid #2E4D22;box-shadow:0 5px 0 #2E4D2266}
+.flota .pila{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px;width:96px;margin-top:-8px}
+.flota .pila img{width:38px}
+.flota .cuantas{position:absolute;right:-4px;top:-6px;width:38px;height:38px;border-radius:50%;background:#fff;border:3px solid #6B4E37;display:grid;place-items:center;font-weight:700;font-size:22px}
+.flota .vaiven{position:absolute;inset:0;animation:vaiven 2.2s ease-in-out infinite}
+@keyframes vaiven{50%{translate:0 -6px;rotate:3deg}}
+.flota.no{animation:niega .45s}
+@keyframes niega{25%{translate:-10px 0}75%{translate:10px 0}}
+.vuela{position:absolute;z-index:60;width:40px;transform:translate(-50%,-50%);transition:left .7s ease-in,top .7s cubic-bezier(.3,-.6,.6,1);pointer-events:none}
+/* bolsita de Kapi con el marco de diez */
+#bolsa{position:absolute;right:20px;top:150px;z-index:40;background:var(--hoja);border:3px solid #6B4E37;border-radius:18px;padding:8px 12px 10px;box-shadow:0 6px 0 #6B4E3766;display:none;min-width:200px}
+#bolsa.on{display:block;animation:entraB .4s var(--rebote)}
+#bolsa h3{font-family:"Andika";font-size:18px;display:flex;align-items:center;gap:6px;margin-bottom:6px;white-space:nowrap}
+#bolsa h3 img{width:30px}
+#bolsa h3 b{font-family:"Andika Edu";font-size:26px;color:var(--ceibo)}
+.marco{display:grid;grid-template-columns:repeat(5,30px);gap:4px;padding:5px;border:2px solid #9C7A57;border-radius:8px;background:#fff;margin-top:4px}
+.marco i{width:30px;height:30px;border-radius:6px;border:2px dashed #C9B693;display:grid;place-items:center}
+.marco i.meta{border:2px solid #9C7A57;background:#FFF6D8}
+.marco i.lleno{border:2px solid #2E4D22;background:#CFE8B8}
+.marco i.lleno::after{content:"";width:18px;height:18px;border-radius:50%;background:#4F7F3A}
+.marco i.extra{border-color:#A3262A;background:#F7D3CC}
+#bolsa .falta{font-family:"Andika";font-weight:700;font-size:19px;margin-top:6px;text-align:center}
+/* preguntas */
+.op{position:absolute;transform:translate(-50%,-50%);width:112px;height:112px;z-index:46;display:grid;place-items:center;font-size:54px;font-weight:700;color:var(--tinta);
+  background:var(--hoja);border:4px solid #6B4E37;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;box-shadow:0 6px 0 #6B4E37;animation:entraB .4s var(--rebote) both;cursor:pointer}
+.op:active{transform:translate(-50%,calc(-50% + 4px))}
+.op.bien{background:#CFE8B8;border-color:#2E4D22}
+.cuenta{position:absolute;transform:translate(-50%,-50%);z-index:44;background:var(--hoja);border:4px solid var(--laguna);border-radius:20px;padding:4px 26px;font-size:54px;font-weight:700;white-space:nowrap;box-shadow:0 8px 16px -6px #0006;animation:entraB .45s var(--rebote) both}
+.cuenta .r{color:#2E7D32}
+/* camalotes numerados de la niebla */
+.camN{position:absolute;transform:translate(-50%,-50%);width:127px;z-index:3}
+.camN img{width:100%}
+.camN .n{position:absolute;left:50%;top:58%;translate:-50% -50%;width:50px;height:50px;border-radius:50%;background:#FFFDF6;border:3px solid #6B4E37;display:grid;place-items:center;font-size:28px;font-weight:700}
+.camN.pasado .n{background:#CFE8B8;border-color:#2E4D22}
+.camN.brilla .n{background:var(--sol)}
+.camN.siguiente{cursor:pointer;z-index:6;animation:llamaCam 1.2s ease-in-out infinite}
+.camN.siguiente .n{background:var(--sol);box-shadow:0 0 0 6px #F6D27A99}
+@keyframes llamaCam{50%{scale:1.1}}
+/* portada y final */
+.titulo{position:absolute;left:640px;top:118px;transform:translate(-50%,-50%);font-family:"Andika";font-weight:700;font-size:70px;color:#fff;text-shadow:0 4px 0 #2F5D50,0 0 18px #2F5D50aa;white-space:nowrap;z-index:30}
+.etiqueta{position:absolute;left:640px;top:52px;transform:translate(-50%,-50%);font-family:"Andika";font-weight:500;font-size:22px;background:var(--hoja);border:2px solid #6B4E37;border-radius:999px;padding:3px 16px;z-index:30}
+.libretaFin{position:absolute;left:830px;top:340px;transform:translate(-50%,-50%) rotate(1deg);width:520px;z-index:40;background:linear-gradient(90deg,transparent 0 40px,#E36A5A 40px 43px,transparent 43px),var(--hoja);border-radius:6px;box-shadow:0 10px 20px -6px #0007;padding:18px 20px 18px 60px;animation:entraB .5s var(--rebote) both}
+.libretaFin h2{font-family:"Andika";font-size:28px;color:var(--ceibo);margin-bottom:8px}
+.libretaFin li{list-style:none;font-size:32px;font-weight:700;line-height:1.35;display:flex;align-items:center;gap:12px}
+.libretaFin li img{width:44px}
+.cartelFin{position:absolute;left:640px;top:96px;transform:translate(-50%,-50%);z-index:41;font-family:"Andika";font-weight:700;font-size:44px;background:var(--hoja);color:var(--ceibo);border-radius:6px;padding:6px 26px;box-shadow:0 6px 12px -4px #6b4e3766;rotate:-1deg}
+.mapaPedazo{position:absolute;width:170px;z-index:42;transform:translate(-50%,-50%) rotate(-8deg);animation:entraB .6s var(--rebote) both}
+.festeja{animation:festeja .45s ease-in-out 3}
+@keyframes festeja{50%{translate:0 -20px}}
+
+/* ---------- ¿cómo pensó cada uno? (estrategias para 4 + 7) ---------- */
+.velito{position:absolute;inset:0;z-index:42;background:#2F5D5055}
+.carta{position:absolute;top:112px;width:384px;height:378px;transform:translateX(-50%);z-index:43;background:var(--hoja);border:4px solid #6B4E37;border-radius:22px;box-shadow:0 7px 0 #6B4E37;cursor:pointer;animation:entraB .45s var(--rebote) both;padding:10px 12px}
+.carta.elegida{border-color:#2E7D32;box-shadow:0 7px 0 #2E7D32,0 0 0 7px #CFE8B8}
+.carta.elegida::after{content:"✓";position:absolute;right:-14px;bottom:-14px;width:46px;height:46px;border-radius:50%;background:#2E7D32;color:#fff;font-size:30px;font-weight:700;display:grid;place-items:center;border:3px solid #fff}
+.carta.habla{outline:5px solid var(--sol);outline-offset:4px}
+.carta .cab{display:flex;align-items:center;gap:10px;font-family:"Andika";font-weight:700;font-size:22px}
+.carta .cab img{width:54px;height:54px;object-fit:contain;border-radius:50%;background:#fff;border:3px solid #9C7A57}
+.carta .ver{margin-left:auto;width:44px;height:44px;border-radius:50%;background:var(--sol);border:3px dashed #6B4E37;display:grid;place-items:center}
+.carta .ver svg{width:58%;height:58%}
+.carta .grupos{display:flex;gap:10px;margin-top:8px;height:212px}
+.carta .grupo{position:relative;border:3px dashed #9C7A57;border-radius:14px;padding:40px 4px 4px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:6px 2px}
+.carta .grupo.ga{flex:1.5}.carta .grupo.gb{flex:1.1}
+.carta .grupo small{position:absolute;top:2px;font-size:14px!important;left:50%;translate:-50% 0;white-space:nowrap;font-family:"Andika";font-weight:700;font-size:15px;background:var(--hoja);padding:0 6px}
+.carta .pat{position:relative;width:46px;height:46px}
+.carta .pat img{width:100%;transform:scaleX(-1)}
+.carta .pat b{position:absolute;left:50%;top:-12px;translate:-50% 0;width:30px;height:30px;border-radius:50%;background:var(--sol);border:2px solid #6B4E37;display:grid;place-items:center;font-size:17px;animation:entraB .3s var(--rebote) both}
+.carta .pat b.mal{background:#F7D3CC;border-color:#A3262A;color:#A3262A}
+.carta .piensa{position:absolute;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:#fff;border:3px solid #6B4E37;display:grid;place-items:center;font-size:52px;font-weight:700;z-index:2;animation:entraB .4s var(--rebote) both;box-shadow:0 0 0 8px #ffffffaa}
+.carta .piensa.mal{border-color:#A3262A;color:#A3262A}
+.carta .res{margin-top:6px;text-align:center;font-family:"Andika";font-weight:700;font-size:22px;min-height:48px}
+.carta .res span{font-family:"Andika Edu";font-size:40px;vertical-align:middle;margin-left:6px}
+.carta .res.mal span{color:#A3262A}
+
+/* la orilla del principio */
+.orilla{position:absolute;inset:0;z-index:30}
+.pjO{position:absolute;transform:translate(-50%,-100%);transition:left .7s ease-in-out,top .7s cubic-bezier(.3,-1,.6,1)}
+.pjO img{width:100%}
+.saltaO{z-index:3}
+/* ---------- escribir la suma ---------- */
+.formula{position:absolute;transform:translate(-50%,-50%);z-index:44;display:flex;gap:14px;align-items:center;background:linear-gradient(90deg,transparent 0 34px,#E36A5A 34px 37px,transparent 37px),var(--hoja);border-radius:8px;padding:6px 30px 6px 56px;box-shadow:0 10px 20px -6px #0007;font-size:76px;font-weight:700;animation:entraB .45s var(--rebote) both}
+.formula .sg{color:var(--laguna);display:inline-block}
+.formula .pulsa{color:#A3262A;animation:pulsa .8s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(1.35)}}
+.formula.sale{transition:opacity .4s,scale .4s;opacity:0;scale:.6}
+.armar{position:absolute;transform:translate(-50%,-50%);z-index:44;background:linear-gradient(90deg,transparent 0 34px,#E36A5A 34px 37px,transparent 37px),var(--hoja);border-radius:8px;padding:8px 22px 14px 52px;box-shadow:0 10px 20px -6px #0007;animation:entraB .45s var(--rebote) both;rotate:-.6deg}
+.armar .arm-cab{display:flex;align-items:center;gap:8px;font-family:"Andika";font-weight:700;font-size:18px;color:#86532C;margin-bottom:6px}
+.armar .arm-cab img{width:30px}
+#stage .armar .arm-cab{font-size:max(18px,var(--min))}   /* 19/12 (item 237): «Libreta de Kapi» nunca por debajo de 16 px reales */
+.armar .casillas{display:flex;gap:10px;align-items:center}
+.armar .casilla{width:96px;height:92px;border-radius:14px;border:4px dashed #9C7A57;background:#fff;font-family:"Andika Edu";font-size:58px;font-weight:700;color:var(--tinta);display:grid;place-items:center;cursor:pointer;padding:0}
+.armar .casilla.signo{width:76px}
+.armar .casilla.llena{border-style:solid;border-color:#6B4E37;background:#FFF6D8}
+.armar .casilla.pista{outline:5px solid var(--sol);outline-offset:3px;animation:pulsa .8s ease-in-out infinite}
+.armar.hecha .casilla{border-color:#2E7D32;background:#E4F3D6}
+.armar.niega{animation:niega .45s}
+.armar .casilla.cambia{animation:cambia .9s ease-in-out}
+@keyframes cambia{50%{transform:translateY(-40px) scale(1.15)}}
+.fichas{position:absolute;transform:translate(-50%,-50%);z-index:44;display:flex;gap:14px}
+.ficha{width:86px;height:86px;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;background:var(--hoja);border:4px solid #6B4E37;box-shadow:0 6px 0 #6B4E37;font-family:"Andika Edu";font-size:46px;font-weight:700;color:var(--tinta);display:grid;place-items:center;cursor:pointer;animation:entraB .4s var(--rebote) both;padding:0}
+.ficha.sg{color:var(--laguna);font-size:54px}
+.ficha:active{transform:translateY(4px);box-shadow:0 2px 0 #6B4E37}
+.ficha.usada{opacity:.3}
+
+/* cuadros de la libreta */
+.cuadro{position:absolute;transform:translateX(-50%);top:110px;width:390px;z-index:43;background:repeating-linear-gradient(#FFFDF6 0 27px,#E7EEF2 27px 28px);border:3px solid #8B6A4E;border-radius:14px;padding:8px 12px 10px;box-shadow:0 6px 12px -4px #0006;animation:entraB .45s var(--rebote) both;transition:opacity .3s,filter .3s}
+.cuadro::before{content:"";position:absolute;left:10px;right:10px;top:-9px;height:16px;background:radial-gradient(circle,#FFFDF6 0 5px,#8B6A4E 5px 7px,transparent 7.5px) 0 0/24px 16px repeat-x}
+.cuadro h3{font-family:"Andika";font-weight:700;font-size:21px;color:#A3262A;margin:2px 0 4px}
+.cuadro .esc{height:150px;border-radius:10px;background:linear-gradient(#DDF1F4,#B9DFE6);border:2px solid #A7CBD3;display:flex;gap:8px;padding:8px;align-items:stretch}
+.cuadro .gru{position:relative;flex:1;border:2px dashed #6B8F96;border-radius:10px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:16px 2px 2px}
+.cuadro .gru{transition:background .3s, box-shadow .3s}
+.cuadro .gru.senala{background:#FFF3C4;border-color:#E0A93A;box-shadow:0 0 0 4px #E0A93A88}
+.cuadro .gru small{position:absolute;top:1px;left:50%;translate:-50% 0;font-family:"Andika";font-weight:700;font-size:13px;white-space:nowrap;color:#2F5D50}
+.cuadro .gru img{width:44px}
+.cuadro .gru.ir{background:radial-gradient(ellipse at 50% 72%,#8CC063 0 46%,transparent 47%)}
+.cuadro .gru.fue img{opacity:.35}
+.cuadro .bur{width:26px;height:26px;border-radius:50%;border:3px solid #2F5D50;background:#ffffffcc;margin:4px}
+.cuadro .msj{margin-top:10px;height:70px;border:3px dashed #9C7A57;border-radius:12px;display:flex;gap:6px;align-items:center;justify-content:center;background:#ffffffaa}
+.cuadro .msj .ph{font-family:"Andika";color:#9C7A57;font-size:17px}
+.cuadro .msj .casilla{width:58px;height:56px;border-radius:10px;border:3px dashed #9C7A57;background:#fff;font-family:"Andika Edu";font-size:36px;font-weight:700;color:var(--tinta);display:grid;place-items:center;cursor:pointer;padding:0}
+.cuadro .msj .casilla.signo{width:46px}
+.cuadro .msj .casilla.llena{border-style:solid;border-color:#6B4E37;background:#FFF6D8}
+.cuadro .msj .casilla.pista{outline:4px solid var(--sol);animation:pulsa .8s ease-in-out infinite}
+.cuadro.activo{border-color:#C99A1A;box-shadow:0 0 0 6px #F6D27A99,0 6px 12px -4px #0006}
+.cuadro.apagado{filter:saturate(.45) brightness(.93)}
+.cuadro.listo .msj{border-style:solid;border-color:#2E7D32;background:#E4F3D6}
+.cuadro.listo .casilla{border-color:#2E7D32!important;background:#E4F3D6!important}
+.msj.niega{animation:niega .45s}
+.signos{position:absolute;transform:translate(-50%,-50%);z-index:44;display:flex;gap:40px}
+.signos .sg{width:110px;height:110px;border-radius:50%;background:var(--hoja);border:4px solid #6B4E37;box-shadow:0 6px 0 #6B4E37;display:grid;place-items:center;font-size:72px;font-weight:700;color:var(--laguna);animation:entraB .4s var(--rebote) both}
+.signos .sg.pulsa,.casilla.pulsa{color:#A3262A;animation:pulsa .8s ease-in-out infinite}
+.cuenta.desafio{border-color:#C99A1A}
+.cuenta .hueco{display:inline-block;width:70px;height:58px;vertical-align:middle;border:4px dashed #C99A1A;border-radius:12px;background:#FFF6D8}
+.armar.pulsaP{animation:pulsa .8s ease-in-out 2}
+</style>
+<link rel="stylesheet" href="manana.css">
+<style>
+@font-face{font-family:Grandstander;src:url(recursos-1g-m01/fuentes/grandstander-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Títulos en Grandstander, como en el resto de los juegos. */
+html{--fuente-titulo:Grandstander,"Andika Edu",sans-serif}
+
+/* La etiqueta despeja el minimapa. La guacamaya conserva su espacio a la derecha. */
+html .etiqueta{top:62px;font:22px/1.2 var(--fuente-texto);border-color:var(--marco);background:var(--papel)}
+html .titulo{top:134px;font:600 66px/1.1 var(--fuente-titulo);color:var(--tinta);text-shadow:none;
+  padding:4px 30px 10px;border-radius:32px;background:var(--papel);box-shadow:0 4px #153f4038}
+html #bolsa h3,html .cartelFin,html .libretaFin h2{font-family:var(--fuente-titulo)}
+</style>
+<link rel="stylesheet" href="../modulos/retrato-m3.css?v=30a0a5ad">
+<link rel="stylesheet" href="../modulos/caminata.css?v=6af6191c">
+<script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
+<script src="../js/apertura.js?v=c063ec42"></script>   <!-- item 256: la apertura como cortometraje -->
+<script src="../js/apertura-1g-m03.js?v=7ac23835"></script>
+<script src="../js/motor-juego-caminata.js?v=af2d645e"></script>
+<style>
+/* 2b comparte el ciclo y el apoyo del resto de los módulos. */
+.orilla .viajero{width:146px;height:188px;z-index:3;--sp-kcamina:url(recursos-1g-m02/img/kapi-camina.webp)}
+.viajero .kcamina{position:absolute;inset:0;background-size:1200% 100%}
+.viajero.camina{transition:left 1.8s var(--avance-kapi,linear)}
+.viajero.camina img{visibility:hidden;animation:none}
+.viajero.camina .kcamina{opacity:1;animation:pasoOrilla var(--ciclo-kapi) steps(12,jump-none) infinite;animation-delay:calc(var(--ciclo-kapi) / -3)}
+.viajero img{position:absolute;bottom:0;height:100%;object-fit:contain}
+@keyframes pasoOrilla{from{background-position:0 0}to{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.viajero.camina .kcamina{animation:none}}
+/* El plano ilustrado pasa por detrás de la interfaz y sigue hasta el pie. */
+.vertical #stage #escena #cielo,.vertical #stage #escena:has(.orilla) #cielo{
+ top:calc(-1 * var(--arriba));height:calc(var(--alto) - var(--pie) + 1px);
+ mask-image:none;visibility:visible}
+#escena:has(.orilla) :is(#mundo,#olas,#frente){display:none}
+.vertical #stage .orilla{mask-image:none}
+/* item 256: la apertura ocupa lo mismo que el plano ilustrado (#cielo): en pantallas altas llega hasta arriba y, con el
+   celular parado, desde arriba hasta el pie */
+.orilla>.ap{inset:auto;left:0;top:0;width:1280px;height:640px;overflow:hidden}
+html.alta #stage .orilla>.ap{top:calc(-1 * var(--extra));height:calc(640px + var(--extra))}
+.vertical #stage .orilla>.ap{top:calc(-1 * var(--arriba));height:calc(var(--alto) - var(--pie) + 1px)}
+#olas{opacity:.27}
+#frente .w{filter:drop-shadow(1px 4px 1px #17433842)}
+#niebla{background:linear-gradient(90deg,transparent 10%,#e2ffff55 51%,#e5f7f7b5)}
+.vertical #niebla,.vertical .velito{top:calc(-1 * var(--arriba));bottom:calc(-1 * var(--abajo))}
+#escena:has(.camN,.cuadro,.carta,.libretaFin,.tallos,.roseta~.burbuja) .deco{display:none}
+#escena:has(.cuadro,.carta) :is(#ita,#tata){visibility:hidden}
+#escena:has(.armar,.desafio) #tata{visibility:hidden}
+#escena:has(.titulo) #ita{width:510px}
+#escena:has(.titulo) #tata{width:190px}
+#escena:has(.titulo) .accion{--accion:118px}
+#escena:has(.titulo) .accion .etq{font-size:23px}
+.vertical #stage #escena:has(.titulo) #ita{width:460px}
+#mapa .hito{border-color:#427467}
+#mapa .yo img{object-fit:contain}
+#stage .op,#stage .ficha{border-color:#184c49;box-shadow:0 6px #155553}
+#stage .op:active,#stage .ficha:active{box-shadow:0 2px #155553}
+#stage :is(.armar,.cuadro,.carta,#bolsa,.libretaFin){border-color:#285553}
+#stage :is(.carta.elegida,.cuadro.listo){border-color:#368040}
+#stage .cuadro.activo{border-color:#f6b12b}
+#stage .cuadro .gru img{object-fit:contain;max-height:45px}
+#stage .cuadro .gru.ir img{width:39px}
+#stage .cuadro .gru.ir{background:linear-gradient(#efffb400,#91cc63 64%)}
+#stage .carta .pat img{height:100%;object-fit:contain}
+#stage .libretaFin li img{height:44px;object-fit:contain}
+#stage .libretaFin li{gap:20px}
+#stage .libretaFin li+li{border-top:1px solid #afdcd7}
+#stage .mapaPedazo{top:221px!important}
+#stage .cartelFin{color:var(--tinta);background:var(--papel);border-radius:34px;padding:8px 28px;text-shadow:none}
+#stage :is(.accion[aria-label="VIAJAR OTRA VEZ"],.accion[aria-label="VOLVER AL MAPA"]){left:1180px!important}
+#stage :is(.accion[aria-label="VIAJAR OTRA VEZ"],.accion[aria-label="VOLVER AL MAPA"]) .etq{max-width:165px;white-space:normal;text-align:center;line-height:1.1}
+@media(max-aspect-ratio:2/3){
+ .vertical #stage #escena:has(.armar) .fichas{top:calc(640px + var(--abajo)*.17)!important}
+ .vertical #stage #escena:has(.armar)>.accion.b{top:calc(640px + var(--abajo)*.59)!important}
+ .vertical #stage #escena .armar{top:40px!important}
+ .vertical #stage #escena .cuenta.desafio{top:260px!important;left:790px!important;scale:1.24;transform-origin:0 0}
+ .vertical #stage #escena:has(.desafio) .cuenta:not(.desafio){top:44px!important;scale:1.3;transform-origin:0 0}
+ .vertical #stage #escena .cartelFin{top:-288px;font-size:62px}
+ .vertical #stage #escena .libretaFin{left:854px;top:179px;scale:1.44;transform-origin:0 0}
+ .vertical #stage #escena:has(.libretaFin) #ita{left:230px!important;width:360px}
+ .vertical #stage #escena:has(.libretaFin) #tata{left:217px!important;top:-36px!important}
+ .vertical #stage #escena .mapaPedazo{left:239px!important;top:204px!important;width:236px}
+ .vertical #stage #escena :is(.accion[aria-label="VIAJAR OTRA VEZ"],.accion[aria-label="VOLVER AL MAPA"]) .etq{white-space:nowrap;max-width:none}
+}
+/* El agua corta la silueta. El reflejo y la espuma se dibujan en la escena. */
+.orilla .viajero::before{background:radial-gradient(ellipse,#27452e99,transparent 70%);height:32px;bottom:-12px}
+.orilla .itaG::before,.orilla .viajero+.itaG::before,#ita .cuerpo::before{
+ content:"";position:absolute;left:-2%;bottom:-14px;width:104%;height:28px;z-index:-1;
+ background:radial-gradient(closest-side,#0c536ca6,transparent),radial-gradient(closest-side,transparent 85%,#efffffe0 89%,transparent 99%)}
+#ita .cuerpo::after,.itaG::after,.nado::after{
+ content:"";position:absolute;bottom:-1px;left:3%;width:94%;height:5px;border-radius:100%;
+ background:linear-gradient(90deg,transparent,#e3ffff 19%,#e3ffff80 52%,#eaffff 76%,transparent)}
+.esperaIta img{transform:scaleX(-1)}
+.itaG.zambulle img{animation:bucear 3s both}
+.itaG.asoma img.izq{animation:emerger 1.3s both}
+.itaG:is(.asoma,.zambulle) i{
+ position:absolute;bottom:-8px;left:12%;height:12px;width:12px;border-radius:60% 100% 70% 80%;background:#fff;
+ box-shadow:-35px -38px 0 1px #defefc,18px -65px #75e4ed,51px -16px 0 5px white,333px -7px 0 4px #c0f6ff,390px -38px #fff;
+ animation:gotas .82s both}
+.itaG.zambulle i{animation-delay:2.05s}
+@keyframes gotas{0%,100%{opacity:0;translate:0 8px}45%{opacity:1;translate:0 -38px}}
+@keyframes bucear{
+ 0%,13%{transform:scaleX(-1)}
+ 28%{transform:scaleX(.03)}
+ 43%,55%{transform:scaleX(1);translate:0 0}
+ 64%{transform:rotate(3deg);translate:16px -4px;clip-path:inset(0 0 1% 0)}
+ 79%{translate:48px 61%;clip-path:inset(0 0 61% 0)}
+ 95%,100%{transform:scaleX(1);translate:56px 100%;clip-path:inset(0 0 100% 0)}}
+@keyframes emerger{
+ from{translate:0 100%;clip-path:inset(0 0 100% 0)}
+ 66%{translate:0 1%;clip-path:inset(0 0 1% 0)}
+ 84%{translate:0 8%;clip-path:inset(0 0 8% 0)}
+ to{translate:0 0;clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){
+ .itaG.zambulle img,.itaG.asoma img.izq{animation:none}
+ .itaG i{display:none}
+}
+.sig .nado{position:relative}
+.nado::before,.roseta::before,.tallos::before,.camN::before,.flota .base::before{
+ content:"";position:absolute;z-index:-1;bottom:-8px;left:-6%;width:112%;height:17px;border-radius:50%;
+ background:radial-gradient(closest-side,#1266799c,transparent 95%);border-bottom:2px solid #e0ffffcc}
+.nado:has([data-pieza=pez_izq])::after{display:none}
+.nado:has([data-pieza=pez_izq])::before{bottom:5px;width:92%;left:4%;border-bottom:0}
+.comio .nado img{animation:bocado .54s ease-in-out;transform-origin:50% 88%}
+@keyframes bocado{50%{rotate:-12deg;scale:1.05 .89}}
+.roseta{width:365px;z-index:12}
+.roseta img{height:214px}
+.roseta svg{display:block;width:100%;height:214px;overflow:visible}
+.conFlor::after{content:"";position:absolute;top:13%;right:-9px;width:32px;height:40px;background:url(recursos-1g-m03/img/flor-camalote.webp) center/contain no-repeat}
+.burbuja img{width:68px;margin:auto;clip-path:inset(0 0 31% 0);translate:0 13px}
+.burbuja.conFlor::before{animation:none;bottom:5px}
+.tallos img{height:132px}
+[data-pieza=mari_vuela]{animation:aleteoM .22s alternate infinite}
+@keyframes aleteoM{to{scale:.42 1}}
+.flota .vaiven{display:grid;place-items:center}
+.flota .pila{align-items:center;gap:1px 3px;margin:0;width:93px;z-index:1}
+.flota .pila img{width:28px;height:33px;object-fit:contain}
+.flota .cuantas{z-index:2}
+.flota .pila:has(img:nth-child(4)) img{width:26px;height:26px}
+@media(prefers-reduced-motion:no-preference){
+#cielo canvas[class]{animation:var(--aire) 6s ease-in-out infinite alternate both}
+#cielo .aire-nube{--aire:fondo-paso}
+#cielo .aire-ave{--aire:fondo-vuelo}
+#cielo .aire-brillo{--aire:fondo-destello}
+#cielo .aire-viento{--aire:fondo-brisa;transform-origin:50% 92%}
+#cielo .aire-onda{--aire:fondo-onda}
+#cielo .aire-flota{--aire:fondo-aguape}
+}
+@keyframes fondo-paso{from{transform:translateX(-15%)}to{transform:translateX(17%)}}
+@keyframes fondo-vuelo{from{transform:translate(-62%,4%)}46%{transform:translate(9%,-30%)}to{transform:translate(74%,6%)}}
+@keyframes fondo-destello{0%,24%{opacity:.02;transform:scale(.22)}73%{opacity:.97;transform:scale(.88)}100%{opacity:.46;transform:scale(.65)}}
+@keyframes fondo-brisa{from{transform:skewX(-2deg)}53%{transform:skewX(3.3deg)}to{transform:skewX(-3.6deg)}}
+@keyframes fondo-onda{from{transform:scale(.78,.7);opacity:.3}43%{opacity:.85}to{transform:scale(1.14,1.2);opacity:.12}}
+@keyframes fondo-aguape{from{transform:translate(-1.6%,.9%) rotate(-1deg)}to{transform:translate(2%,-1.3%) rotate(1deg)}}
+/* Pulido 2 (207) · ninguna letra baja de 16 px reales. --e: escala del escenario; --k: cuánto se agranda cada cuadro. */
+#stage{--min:calc(16.5px / var(--e,1))}
+#stage .b .etq{font-size:max(16px,var(--min))}
+#stage .b.grande .etq{font-size:max(18px,var(--min))}
+.vertical #stage .b .etq{font-size:max(calc(.85 * var(--letra)),var(--min))}
+.vertical #stage footer #sub{font-size:max(var(--letra),var(--min))}
+.vertical #stage #escena>.etiqueta{font-size:max(var(--letra),var(--min))!important}
+@media(min-aspect-ratio:2/3){.vertical #stage #escena>.etiqueta{font-size:max(24px,var(--min))!important}}
+/* 20/12 (pendientes chicos): con el celular acostado tampoco baja de 16 px reales la franja del subtítulo, la etiqueta de la
+   portada, el número de los camalotes ni el signo de AYUDA. Cuando está ADELANTAR, el subtítulo le deja su lugar (antes
+   quedaba debajo del botón) y pasa a dos renglones si hace falta. */
+html:not(.vertical) #stage footer #sub{font-size:max(25px,var(--min));line-height:1.2}
+html:not(.vertical) #stage footer:has(.c-adel:not([hidden])){padding-right:calc(98px + max(16px,var(--min))*6.6)}
+html:not(.vertical) #stage #escena>.etiqueta{font-size:max(22px,var(--min))}
+/* Dentro de las actividades, con el celular acostado (html.acostado): la bolsita, la marca de las burbujas, las tres
+   explicaciones (los dos grupos van uno debajo del otro, con el número arriba de cada patito), la libreta y los carteles. */
+html.acostado #stage #bolsa h3{font-size:calc(var(--min)/.94);gap:10px}
+html.acostado #stage #bolsa h3 b{font-size:calc(var(--min)*1.25)}
+html.acostado #stage #bolsa .falta{font-size:calc(var(--min)/.94)}
+html.acostado #stage .flota .cuantas{font-size:var(--min);width:calc(var(--min)*1.36);height:calc(var(--min)*1.36)}
+html.acostado #stage .armar .arm-cab{font-size:calc(var(--min)/.92)}
+html.acostado #stage :is(.sig,.burbuja) .marca{font-size:var(--min);width:calc(var(--min)*1.36);height:calc(var(--min)*1.36)}
+html.acostado #stage .carta{top:150px!important;height:auto;padding:6px 10px 8px}
+html.acostado #stage .carta .cab{font-size:var(--min)}
+html.acostado #stage .carta .cab img,html.acostado #stage .carta .ver{width:46px;height:46px}
+html.acostado #stage .carta .grupos{flex-direction:column;height:auto;gap:6px;margin-top:6px}
+html.acostado #stage .carta .grupo{flex:none;padding:calc(var(--min)*2.1) 2px 2px;gap:0 6px}
+html.acostado #stage .carta .grupo small{font-size:var(--min)!important;top:0;line-height:1.2}
+html.acostado #stage .carta .pat{width:42px;height:42px}
+html.acostado #stage .carta .pat b{font-size:var(--min);width:calc(var(--min)*1.3);height:calc(var(--min)*1.3);top:calc(var(--min)*-.92)}
+html.acostado #stage .carta .piensa{width:78px;height:78px;font-size:46px;top:calc(50% + var(--min)*.62)}
+html.acostado #stage .carta .res{font-size:var(--min);min-height:44px;margin-top:2px}
+html.acostado #stage .carta .res span{font-size:38px}
+html.acostado #stage #escena:has(.carta)>.accion.b{margin-top:-16px}
+html.acostado #stage .libretaFin h2{font-size:var(--min)}
+html.acostado #stage #escena :is(.accion[aria-label="VIAJAR OTRA VEZ"],.accion[aria-label="VOLVER AL MAPA"]) .etq{max-width:none;white-space:nowrap}
+/* la libreta: los nombres de los grupos parten en dos renglones en vez de encimarse («Sobre la hoja» con «Bajo el agua») */
+html.acostado #stage .cuadro .gru small{white-space:normal;width:100%;text-align:center;line-height:1.04;top:2px}
+html.acostado #stage .cuadro .gru{padding-top:calc(var(--fs)*2.12 + 4px);align-content:flex-start}
+html.acostado #stage .cuadro .esc{height:192px;padding:6px}
+html.acostado #stage .cuadro .gru img{width:38px}
+html.acostado #stage .cuadro .gru{gap:0 2px}
+html.acostado #stage .cuadro .msj{height:62px;margin-top:8px}
+/* la consigna va entre SONIDO y VOZ (que se corrió para dejarle el lugar a AYUDA) y parte en dos renglones si no entra */
+html:not(.vertical) #stage #escena>.consigna{left:648px;max-width:776px;font-size:max(26px,var(--min));line-height:1.16;text-wrap:balance}
+html:not(.vertical) #stage .camN .n{font-size:max(28px,var(--min))}
+html:not(.vertical) #stage .b.kapi .pregunta{font-size:max(16px,var(--min));width:max(28px,calc(var(--min)*1.3));height:max(28px,calc(var(--min)*1.3));right:min(-14px,calc(var(--min)*-.62))}
+.vertical #stage .camN .n{font-size:max(40px,var(--min));width:max(64px,calc(var(--min)*1.4));height:max(64px,calc(var(--min)*1.4))}
+.vertical #stage #escena .libretaFin h2{font-size:max(28px,calc(var(--min) / 1.44));line-height:1.1}
+#stage .cuadro{--k:1;--fs:max(13px,calc(var(--min) / var(--k)))}
+#stage .cuadro .gru small{font-size:var(--fs);line-height:1.2}
+#stage .cuadro .gru{padding-top:calc(var(--fs)*1.25 + 2px)}
+#stage .cuadro h3{font-size:max(21px,calc(var(--min) / var(--k)))}
+#stage .cuadro .msj .ph{font-size:max(17px,calc(var(--min) / var(--k)))}
+/* En vertical los tres cuadros se apilan agrandados (--kc lo calcula ajustar()); el que se está escribiendo queda solo y más grande. */
+.vertical #stage #escena .cuadro{--k:var(--kc,2);left:640px!important;top:calc(330px - var(--arriba))!important;transform-origin:0 0;scale:var(--k);height:218px}
+.vertical #stage #escena .cuadro~.cuadro{top:calc(330px - var(--arriba) + 218px*var(--kc,2) + 34px)!important}
+.vertical #stage #escena .cuadro~.cuadro~.cuadro{top:calc(330px - var(--arriba) + 436px*var(--kc,2) + 68px)!important}
+.vertical #stage #escena .cuadro .esc{height:110px}
+.vertical #stage #escena .cuadro .msj{height:54px;margin-top:6px}
+.vertical #stage #escena .cuadro .msj .casilla{height:46px;font-size:32px}
+.vertical #stage #escena .cuadro .gru img{width:30px;max-height:28px}
+.vertical #stage #escena .cuadro .bur{width:22px;height:22px;margin:3px}
+.vertical #stage #escena .cuadro.activo,.vertical #stage #escena .cuadro.activo~.cuadro.activo{--k:2.9;top:0!important}
+.vertical #stage #escena:has(.cuadro.activo) .cuadro.apagado{visibility:hidden}
+.vertical #stage #escena:has(.cuadro) .signos{top:calc(330px - var(--arriba) + 654px*var(--kc,2) + 190px)!important;scale:1.6}
+/* Pulido 2 · apaisado más alto que 16:9 (tablet): el escenario se apoya abajo y el cielo sigue hasta el borde de arriba. */
+html.alta #stage{height:var(--alto)}
+html.alta #stage #escena{top:var(--extra);overflow:visible}
+html.alta #stage footer{top:calc(640px + var(--extra))}
+html.alta #stage #controles{height:calc(640px + var(--extra))}
+html.alta #stage #cielo{top:calc(-1 * var(--extra));height:calc(640px + var(--extra))}
+html.alta #niebla,html.alta .velito{top:calc(-1 * var(--extra))}
+/* La bolsa de once ocupa dos marcos. Dejar libre la fila superior al repartir. */
+html:not(.vertical) #stage:has(#ita:not(.recolecta)) #bolsa.on{
+ top:142px;transform-origin:100% 0;scale:.94}   /* 19/12 (item 237): más abajo y más grande, sin tapar el nombre de VOZ */
+#stage .sig:has([data-pieza=pato_izq]) .marca{top:-4px}
+html:not(.vertical) #stage #escena:has(.sig [data-pieza=pato_izq]) #frente{display:none}
+#stage .burbuja.toca{cursor:pointer}
+#stage .tallos .hojas{pointer-events:none}
+/* La fila de recolección queda libre incluso al cruzarse con Itá. */
+#ita.recolecta{width:318px;top:411px!important}
+#escena:has(#ita.recolecta) #tata{left:540px!important;top:184px!important}
+#escena:has(.roseta) #frente .w,#escena:has(.flota) #frente .w{top:648px!important;width:85px!important}
+#escena:not(:has(#ita.nada)) .deco,#escena:has(#ita.recolecta) .deco{visibility:hidden}
+#stage .sig:has([data-pieza=rana_sentada])::before{
+ content:"";position:absolute;bottom:-5px;left:0;width:100%;height:14px;border-radius:100%;background:radial-gradient(closest-side,#1a321397,transparent)}
+#stage .flota .pila img[data-pieza=lenteja]{width:29px;height:27px}
+.vertical #stage #escena:has(.titulo) .accion .etq{font-size:max(var(--letra),var(--min))}
+.vertical #stage #escena:has(.orilla) .vuelaO:not(.saleO){left:706px!important;top:52px!important;width:224px!important}
+.tallos .hojas{position:absolute;left:0;top:-37px;width:100%}
+.tallos:not(.doble) .altas{display:none}
+#stage #ita.enNiebla{width:338px}
+#stage #escena:has(.camN) #tata{left:498px!important;top:169px!important;width:158px}
+#stage #escena:has(.carta) #mundo{visibility:hidden}
+#stage #escena:has(.libretaFin) #frente{display:none}
+html:not(.vertical) #stage #escena:has(.libretaFin) #ita{left:300px!important}
+#stage #escena:has(.libretaFin) .accion .etq{max-width:178px;white-space:nowrap}
+#stage .cartelFin{width:max-content}
+html:not(.vertical) #stage #escena:has(.armar) .armar{scale:.92;transform-origin:0 0}
+html:not(.vertical) #escena:has(.desafio) :is(.op,.desafio){top:314px!important}
+html:not(.vertical) #escena:has(.cuadro,.carta) :is(.cuadro,.carta){top:122px!important}
+html:not(.vertical) #escena:has(.carta) .carta{height:368px}
+html:not(.vertical) #escena:has(.cuadro) .fichas{top:524px!important}
+@media(max-aspect-ratio:2/3){
+ .vertical #stage #escena:has(.cuadro) .fichas{top:calc(640px + var(--abajo)*.17)!important}
+ .vertical #stage #escena:has(.cuadro)>.accion.b{top:calc(640px + var(--abajo)*.59)!important}
+}
+/* 18/12 (item 234, grave): en tablet parada (3:4, 820×1180 y 768×1024) las fichas quedaban encima de las casillas de la libreta
+   y de las mariposas. Como en el celular parado, bajan a la franja libre bajo la escena, un poco más chicas para que LISTO entre
+   debajo sin tocar los subtítulos; la libreta de las mariposas sube y deja a Kapi a la vista. */
+@media(min-aspect-ratio:2/3) and (max-aspect-ratio:1/1){
+ .vertical #stage #escena:has(.armar,.cuadro) .fichas{top:calc(706px + var(--abajo)*.04)!important;gap:16px}
+ .vertical #stage #escena:has(.armar,.cuadro) .ficha{width:108px;height:108px;font-size:62px}
+ .vertical #stage #escena:has(.armar,.cuadro)>.accion.b{--tam:clamp(98px,calc(var(--abajo)*.34),160px);top:calc(786px + var(--abajo)*.04 + var(--tam) / 2)!important}
+ .vertical #stage #escena .armar{top:110px!important}
+}
+
+/* 18/12 (item 234, grave): quién habla (ver HABLA). 19/12 (item 243): el que habla mueve la boca con su tira del kit (ver TIRA);
+   en el dibujo de Itá con Kapi se mueve sólo la boca del que suena. Reemplaza a las capas recortadas que se estiraban. */
+img.boca{aspect-ratio:var(--ar);object-fit:cover;object-position:0 0}
+.viajero img.boca{width:auto}
+/* con movimiento reducido: mientras habla, el cuadro a medio abrir */
+[data-habla] img.boca{object-position:50% 0}
+#ita[data-habla=kapi] img.boca{object-position:25% 0}
+#ita[data-habla=ita] img.boca{object-position:75% 0}
+@keyframes boca3o{0%{object-position:50% 0}18%{object-position:100% 0}36%{object-position:50% 0}52%{object-position:0 0}66%{object-position:100% 0}84%{object-position:50% 0}}
+@keyframes bocaK5{0%{object-position:25% 0}18%{object-position:50% 0}36%{object-position:25% 0}52%{object-position:0 0}66%{object-position:50% 0}84%{object-position:25% 0}}
+@keyframes bocaI5{0%{object-position:75% 0}18%{object-position:100% 0}36%{object-position:75% 0}52%{object-position:0 0}66%{object-position:100% 0}84%{object-position:75% 0}}
+@media(prefers-reduced-motion:no-preference){
+ [data-habla] img.boca{animation:boca3o .6s step-end infinite}
+ #ita[data-habla=kapi] img.boca{animation:bocaK5 .6s step-end infinite}
+ #ita[data-habla=ita] img.boca{animation:bocaI5 .66s step-end infinite}
+ .viajero[data-habla]>img,.itaG[data-habla]>img,.sig[data-habla]>img,.sig[data-habla]>.nado>img{animation:dice .66s ease-in-out infinite;transform-origin:50% 100%}
+ :is(.viajero,.itaG,.sig)[data-habla]>img.boca,.sig[data-habla]>.nado>img.boca{animation:boca3o .6s step-end infinite,dice .66s ease-in-out infinite}
+ :is(#tata,.vuelaO)[data-habla]{animation:diceVuelo .66s ease-in-out infinite}
+ #ayuda.kapiHabla::before{animation:charlaK .62s ease-in-out infinite;transform-origin:50% 70%}
+}
+@keyframes diceKapi{0%,100%{scale:1 1}30%{scale:1 1.05}55%{scale:1 1.012}80%{scale:1 1.045}}
+@keyframes diceIta{0%,100%{rotate:0deg}30%{rotate:-2.6deg}70%{rotate:1.8deg}}
+@keyframes dice{0%,100%{rotate:0deg;scale:1 1}25%{rotate:-2deg;scale:1.025 .975}50%{scale:.99 1.012}75%{rotate:2deg;scale:1.025 .975}}
+@keyframes diceVuelo{0%,100%{rotate:0deg;scale:1}30%{rotate:-4deg;scale:1.03}70%{rotate:4deg;scale:1.03}}
+@keyframes charlaK{0%,100%{rotate:0deg}30%{rotate:-6deg}70%{rotate:6deg}}
+/* 16/12 (item 204, accesibilidad): con «reducir movimiento» no queda nada moviéndose en bucle, igual que en 1G-M01 (D-05):
+   las animaciones terminan al instante y los personajes quedan quietos en su primer cuadro. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .ksp,.tsp,.ysp,.msp,.yc3,.pj>.in>div,.tvuelo img,.tcapa,#huellas svg,.b{animation:none!important}
+}
+/* Auditoría 234 (medios), celular parado: lo que se toca mide al menos 46 px de pantalla (--e es la escala del escenario).
+   La zona sensible de los que se cuentan y de las lentejitas crece aunque el dibujo quede igual. */
+.vertical #stage .consigna .parlante{width:max(100px,calc(48px / var(--e)));height:max(100px,calc(48px / var(--e)))}
+.vertical #stage .ficha{width:max(122px,calc(46px / var(--e)));height:max(122px,calc(46px / var(--e)));font-size:max(70px,calc(26px / var(--e)))}
+.vertical #stage .flota{scale:1.3;transform-origin:0 0}
+/* En vertical Itá, Kapi y Tatarendy van más grandes: la escala con el escenario se parece a la del horizontal. */
+.vertical #stage #escena:not(:has(.titulo,.libretaFin)) #ita{width:500px}
+.vertical #stage #escena:not(:has(.titulo,.camN)) #tata{width:226px}
+.vertical #stage :is(.sig,.burbuja).toca::after,.vertical #stage .flota::after{content:"";position:absolute;left:50%;top:50%;
+  width:max(100%,calc(46px / var(--e)));height:max(100%,calc(46px / var(--e)));translate:-50% -50%;border-radius:50%}
+.vertical #stage .flota::after{width:max(100%,calc(46px / var(--e) / 1.3));height:max(100%,calc(46px / var(--e) / 1.3))}
+
+/* ============ Loop de diseño de Isaac, vuelta 1 (21/12/2026) · grupo 1g-m03 ============ */
+/* H046 · celular acostado (y toda pantalla más ancha que el escenario): el paisaje, el agua, los juncos, la niebla, los velos
+   y la franja siguen hasta los bordes; antes quedaba una banda con un degradé a cada lado. --lado lo calcula ajustar(). */
+html.ancha #stage,html.ancha #stage #escena{overflow:visible}
+html.ancha #stage :is(#cielo,#olas,#frente){left:calc(-1 * var(--lado));width:calc(1280px + 2 * var(--lado))}
+html.ancha #stage :is(#niebla,.velito,.velo-pausa,#velo){left:calc(-1 * var(--lado));right:calc(-1 * var(--lado));width:auto}
+html.ancha #stage footer::before{content:"";position:absolute;top:0;bottom:0;left:calc(-1 * var(--lado));right:calc(-1 * var(--lado));background:inherit;box-shadow:inherit;z-index:-1}
+html.ancha #stage .orilla>.ap{left:calc(-1 * var(--lado));width:calc(1280px + 2 * var(--lado))}
+/* H047 · celular acostado: todo lo que se toca responde en 50 px de pantalla aunque el dibujo quede igual (PAUSAR, SONIDO, VOZ,
+   AYUDA, ADELANTAR y el parlante de la consigna) */
+html.acostado #stage .b::after{inset:min(-10px,calc((var(--boton) - 50px / var(--e)) / 2))}
+html.acostado #stage .consigna .parlante{position:relative}
+html.acostado #stage .consigna .parlante::after{content:"";position:absolute;border-radius:50%;inset:calc((46px - 50px / var(--e)) / 2)}
+html.acostado #stage .cuadro .msj .casilla,html.acostado #stage .armar .casilla{position:relative}
+/* H055 · mariposas con el celular acostado: la libreta baja y deja ver la consigna, LISTO se separa de VOZ y las fichas bajan */
+html.acostado #stage #escena:has(.tallos) .armar{top:192px!important}
+html.acostado #stage #escena:has(.tallos) .fichas{top:336px!important;left:812px!important}
+html.acostado #stage #escena:has(.tallos):has(.desafio) :is(.op,.desafio){top:344px!important}
+html.acostado #stage #escena:has(.tallos):has(.desafio) .armar{top:206px!important}
+/* H054 · final: la libreta se corre a la izquierda y Tatarendy queda entera a su lado */
+html:not(.vertical) #stage #escena .libretaFin{left:786px;width:476px}
+html.acostado #stage #escena:has(.tallos)>.accion.b{top:246px!important}
+/* H052 · sin rojo: los títulos de los cuadros y de la libreta van en verde petróleo y el signo que se nombra se resalta en dorado */
+#stage .cuadro h3,#stage .libretaFin h2{color:#285553}
+#stage .signos .sg.pulsa,#stage .casilla.pulsa,#stage .formula .pulsa{color:#106760}
+#stage .signos .sg.pulsa{background:#FFF3C4;border-color:#C99A1A;box-shadow:0 6px 0 #C99A1A,0 0 0 9px #F6D27Acc}
+#stage .casilla.pulsa{background:#FFF3C4;box-shadow:0 0 0 6px #F6D27Acc}
+#stage .signos .sg{border-color:#184c49;box-shadow:0 6px #155553}
+/* H051 · en los cuadros Tatarendy habla y se la ve: asoma abajo a la izquierda, mirando la libreta, y mueve el pico mientras suena */
+html:not(.vertical) #stage #escena:has(.cuadro) #tata{visibility:visible;left:150px!important;top:520px!important;z-index:43}
+#stage #escena:has(.cuadro) #tata .alasTata{transform:scaleX(-1)}
+@media(max-aspect-ratio:2/3){
+ .vertical #stage #escena:has(.cuadro) #tata{visibility:visible;left:190px!important;top:calc(370px - var(--arriba) + 654px*var(--kc,2) + 190px)!important;z-index:43}
+}
+/* Propuesta P06 (aprobada por Isaac el 21/12) · también con la tablet parada: Tatarendy queda al costado de los
+   cuadros, mirándolos, y mueve el pico mientras suena (antes, en ese tamaño hablaba sin verse) */
+@media(min-aspect-ratio:2/3){
+ .vertical #stage #escena:has(.cuadro) #tata{visibility:visible;left:calc(640px - 236px*var(--kc,2) - 150px)!important;top:calc(370px - var(--arriba) + 327px*var(--kc,2) + 34px)!important;z-index:43}
+ /* cuando un cuadro se agranda para escribirlo, ocupa todo el ancho: Tatarendy sube y queda justo arriba, a la izquierda */
+ .vertical #stage #escena:has(.cuadro.activo) #tata{left:250px!important;top:-135px!important}
+}
+/* H057 · celular parado: los cuadros empiezan 40 px más abajo y no pisan la tira del viaje */
+.vertical #stage #escena .cuadro{top:calc(370px - var(--arriba))!important}
+.vertical #stage #escena .cuadro~.cuadro{top:calc(370px - var(--arriba) + 218px*var(--kc,2) + 34px)!important}
+.vertical #stage #escena .cuadro~.cuadro~.cuadro{top:calc(370px - var(--arriba) + 436px*var(--kc,2) + 68px)!important}
+.vertical #stage #escena .cuadro.activo,.vertical #stage #escena .cuadro.activo~.cuadro.activo{top:0!important}
+.vertical #stage #escena:has(.cuadro) .signos{top:calc(370px - var(--arriba) + 654px*var(--kc,2) + 190px)!important}
+/* H058 · la consigna nunca baja de 16 px reales */
+.vertical #stage #escena>.consigna{font-size:max(var(--letra),var(--min))!important}
+/* H050 · hoja de pausa con el celular parado: nombres a 16 px reales, en mayúsculas como PAUSAR y SONIDO, y botones de 46 px */
+#stage:has(#mapa) .velo-pausa .hojaP .etq{text-transform:uppercase}
+.vertical #stage:has(#mapa) .velo-pausa .hojaP{scale:1;--boton:max(150px,calc(48px / var(--e)));padding:60px 150px 170px;gap:150px;border-radius:50px;max-width:1180px}
+.vertical #stage:has(#mapa) .velo-pausa .hojaP .b.grande{--accion:max(190px,calc(58px / var(--e)))}
+.vertical #stage:has(#mapa) .velo-pausa .hojaP .fila{gap:max(300px,calc(96px / var(--e)))}
+.vertical #stage:has(#mapa) .velo-pausa .hojaP .etq{font-size:max(calc(.85 * var(--letra)),var(--min));max-width:540px;white-space:normal;width:max-content;text-align:center}
+html.acostado #stage:has(#mapa) .velo-pausa .hojaP{--boton:calc(48px / var(--e));gap:96px;padding-bottom:96px}
+html.acostado #stage:has(#mapa) .velo-pausa .hojaP .fila{gap:230px}
+html.acostado #stage:has(#mapa) .velo-pausa .hojaP .etq{white-space:normal;width:max-content;max-width:300px;text-align:center}
+/* H053 · celular parado: el camalote que sigue y las casillas responden en 46 px de pantalla */
+.vertical #stage .camN.siguiente::after{content:"";position:absolute;left:50%;top:58%;translate:-50% -50%;width:calc(48px / var(--e));height:calc(48px / var(--e));border-radius:50%}
+.vertical #stage .cuadro .msj .casilla.signo{width:54px}
+@media(max-aspect-ratio:2/3){.vertical #stage .armar{scale:1.62}.vertical #stage .armar .casilla.signo{width:96px}}
+html.acostado #stage .armar .casilla.signo{width:96px}
+html.acostado #stage :is(.sig,.burbuja).toca::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;width:max(100%,calc(47px / var(--e)));height:max(100%,calc(47px / var(--e)))}
+html.acostado #stage footer{z-index:47}   /* la zona de toque de ADELANTAR queda encima del velo de la libreta */
+/* H048, H049 · celular parado: el encuadre se acerca (ver ajustar). La laguna se agranda y baja a su fila, debajo de Itá. */
+html.cerca #stage #mundo{transform-origin:0 0;scale:var(--z);translate:var(--zx) var(--zy);transition:scale .6s ease-in-out,translate .6s ease-in-out}
+html.cercaM #stage #escena:has(.tallos) #mundo{transform-origin:0 0;scale:var(--zm);translate:var(--zmx) var(--zmy);transition:scale .6s ease-in-out,translate .6s ease-in-out}
+html:is(.cerca,.cercaM) #stage #escena:has(.camN) #mundo{scale:1;translate:0 0}
+html.cerca:not(.cercaM) #stage #escena:has(.tallos) #mundo{scale:1;translate:0 0}
+html.cerca #stage #escena:not(:has(.camN)) .deco{scale:calc(1 / var(--z));translate:0 var(--zdeco)}
+html.cerca #stage #escena:not(:has(.camN))>.op{top:var(--opy)!important}
+/* lo que flota se junta al mismo tamaño en pantalla (52 px) y la bolsita sube al cielo, a la derecha, para no tapar la fila */
+html.cerca #stage .flota{scale:calc(1.45 / var(--z))}
+html.cerca #stage .flota::after{width:max(100%,calc(46px / var(--e) / 1.45));height:max(100%,calc(46px / var(--e) / 1.45))}
+html.cerca #stage #escena:not(:has(.camN)) :is(.sig,.burbuja).toca::after{width:max(100%,calc(47px / var(--e) / var(--z)));height:max(100%,calc(47px / var(--e) / var(--z)))}
+html.cerca #stage #bolsa{top:calc(var(--arriba) + 30px);right:50px}
+html.cerca #stage #ita.recolecta{top:520px!important;width:500px}
+html.cerca #stage #escena:has(#ita.recolecta) #tata{left:201px!important;top:182px!important}
+/* mariposas: las fichas y LISTO van debajo de los camalotes */
+@media(max-aspect-ratio:2/3){.vertical #stage #escena .armar{top:66px!important}}
+html.cercaM #stage #escena:has(.tallos) .fichas{top:var(--mfy)!important}
+html.cercaM #stage #escena:has(.tallos)>.accion.b{--tam:var(--mlt);top:var(--mly)!important}
+</style>
+<script src="../js/escenario-camalotal.js?v=d0675601"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<symbol id="i-adelante" viewBox="0 0 48 48"><g stroke="#153f40" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><path fill="#106760" d="M12 10Q12 5 17 8L39 21Q44 24 39 27L17 40Q12 43 12 37Z"/><path stroke="white" d="M17 15v11"/></g></symbol>
+<symbol id="i-oir" viewBox="0 0 48 48"><g stroke="#153f40" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><path fill="#90dcd6" d="M5 18h8l12-10v32L13 30H5Z"/><path d="M13 18v12m19-13q6 7 0 14m6-20q11 13 0 26"/></g></symbol>
+<symbol id="i-musica" viewBox="0 0 48 48"><g stroke="#153f40" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-8 24 24)"><path fill="#dcd3ff" d="M5 9h9v30H5zm29 0h9v30h-9z"/><path fill="#ffce54" d="M14 14l5-3 5 3 5-3 5 3v20l-5 3-5-3-5 3-5-3Z"/><path d="M19 12v24m5-21v18m5-21v24M9 17v1m0 6v1m29-7h4m-4 6h4m-4 6h4"/></g></g></symbol>
+<symbol id="i-pausa" viewBox="0 0 48 48"><g stroke="#153f40" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="10" width="10" height="30" rx="5" fill="#ffce54"/><rect x="28" y="10" width="10" height="30" rx="5" fill="#ffce54"/><path fill="#b7db77" d="M15 10Q6 11 5 3q9-1 10 7Z"/></g></symbol>
+<symbol id="i-listo" viewBox="0 0 48 48"><g stroke="#153f40" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><path fill="#b7db77" d="M4 23l7-6 9 9L38 7l6 7-24 27Z"/><path fill="#90dcd6" d="M19 18Q9 15 12 5q10 4 7 13Z"/></g></symbol>
+<symbol id="i-mapa" viewBox="0 0 48 48"><g stroke="#153f40" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><path fill="#b7db77" d="M4 11l13-5 14 5 12-5v31l-12 5-14-5-13 5Z"/><path d="M17 6v9m0 16v6m14-26v9m0 14v8M9 30q9-17 22-4" stroke-dasharray="2 5"/><path d="M29 30q5-10 10 0z" fill="#ffce54"/><path d="M29 23v.1m5-3v.1m5 3v.1"/></g></symbol><symbol id="i-otra-vez" viewBox="0 0 48 48"><g stroke="#153f40" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M9 19a16 16 0 1 1 1 13M4 9l4 12 13-5" fill="none"/></g></symbol>
+<symbol id="i-pata" viewBox="1518 1142 385 313"><path  d="M1703 1271c39-3 78 30 98 61 15 24 17 60-11 76-26 15-45-1-68-7h-1c-24-2-29 7-52 12-10 2-28 1-37-6-58-49 22-127 71-136m55-102c34 7 32 82-7 88-38-6-31-78 7-88m-93 1c37-3 53 70 17 85-37 6-52-67-17-85m-72 60c39-3 59 56 26 75-36 7-59-55-26-75m233-1c33 0 31 69-13 76-39-6-24-68 10-75z"/></symbol></svg>
+<div id="wrap"><div id="stage">
+  <main id="escena">
+    <div class="capa" id="cielo"></div>
+    <div class="capa" id="olas"></div>
+    <div id="mundo"></div>
+    <div class="capa" id="frente"></div>
+    <div id="niebla"></div>
+  </main>
+  <div id="controles">
+    <button class="b c-pausa" id="btnPausa" aria-label="Pausar"><svg class="sem" viewBox="0 0 383 443" aria-hidden="true"><use href="#i-pausa"/></svg><span class="etq">PAUSAR</span></button>
+    <button class="b c-sonido" id="btnSonido" aria-label="Sonido: música" aria-pressed="true"><svg class="sem" viewBox="0 0 383 443" aria-hidden="true"><use href="#i-musica"/><path class="tacha" d="M78 104L306 372" stroke="var(--contorno)" stroke-width="30" stroke-linecap="round"/></svg><span class="etq" aria-hidden="true">SONIDO</span></button>
+    <div id="mapa"><div class="linea"></div></div>
+    <button class="b c-oir" id="btnVoz" aria-label="Voz: escuchar otra vez"><svg class="sem" viewBox="0 0 383 443" aria-hidden="true"><use href="#i-oir"/></svg><span class="etq" aria-hidden="true">VOZ</span></button>
+    <button class="b kapi c-kapi" id="ayuda" aria-label="Ayuda"><span class="pregunta" aria-hidden="true">?</span><span class="etq">AYUDA</span></button>
+    <div id="bolsa"></div>
+  </div>
+  <footer><p id="sub" aria-live="polite"></p></footer>
+  <div id="velo"></div>
+</div></div>
+<script>
+/* 14/12 (regla de Isaac: nada de irupé ni arena): «embalsado» (antes la hoja de irupé) es el embalsado de camalote del sitio,
+   «flor» es la flor de camalote (recortada del camalote de este módulo) y la orilla usa el pastizal de estero de 1G-M02. */
+const A = {"tata_vuelo": "recursos-2g-m02/img/10176b94cc2461c5.webp", "pez_izq": "../arte/kit/personajes/pez.webp", "rana_sentada": "../arte/kit/personajes/rana.webp", "rana_asoma": "../arte/kit/personajes/rana.webp", "camalote": "recursos-1g-m03/img/7f0190ca4027fc4d.webp", "flor": "recursos-1g-m03/img/flor-camalote.webp", "botella": "../arte/kit/objetos/botella.webp", "semilla": "../arte/kit/objetos/semilla.webp", "lenteja": "recursos-1g-m03/img/df7f7e8467481e28.webp", "mama_nada": "../arte/kit/personajes/pata.webp", "pato_izq": "../arte/kit/personajes/patito.webp", "juncos": "recursos-1g-m03/img/9764722773e99823.webp", "itaCara": "../arte/kit/personajes/ita-asoma.webp", "kapiCara": "recursos-1g-m01/img/kapi-cabeza.webp", "tataCara": "recursos-1g-m03/img/fd7ca7dbe14b547a.webp", "kapi_saluda": "../arte/kit/personajes/kapi-habla.webp", "libreta": "../arte/kit/iconos/libreta.webp", "mari": "../arte/kit/personajes/mariposa.webp", "mari_vuela": "../arte/kit/personajes/mariposa.webp", "monta_der": "../arte/kit/personajes/ita-kapi-grande.webp", "monta_izq": "../arte/kit/personajes/ita-kapi-grande.webp", "ita_orilla": "../arte/kit/personajes/ita-nada.webp", "embalsado": "../arte/habitar/camalote.webp"};
+const VOZ = {"narrador|El viaje de Itá. Tocá JUGAR.": "recursos-1g-m03/voces-24k/10a9c8eeadf40265.mp3", "narrador|Una semilla para cada pez.": "recursos-1g-m03/voces-24k/3272e0df0a8be0c2.mp3", "narrador|¿Cuántas semillas hay que juntar? Una para cada pez.": "recursos-1g-m03/voces-24k/9e856e6e02d8ecf0.mp3", "narrador|¿Cuántas semillas más hay que juntar?": "recursos-1g-m03/voces-24k/fd0a3d737b5eebf3.mp3", "narrador|Juntá cuatro semillas más.": "recursos-1g-m03/voces-24k/bef404a2d4f097b9.mp3", "narrador|Juntá dos semillas más.": "recursos-1g-m03/voces-24k/3807c9b4cd214b8c.mp3", "narrador|Juntá justo cinco semillas.": "recursos-1g-m03/voces-24k/1a2cffb51913e9aa.mp3", "narrador|Juntá justo ocho semillas.": "recursos-1g-m03/voces-24k/a4a4b18e38b4ee62.mp3", "narrador|Juntá justo siete semillas.": "recursos-1g-m03/voces-24k/b0a739370374bded.mp3", "narrador|Juntá tres semillas más.": "recursos-1g-m03/voces-24k/8ef00bbdf715e60c.mp3", "narrador|Juntá una semilla más.": "recursos-1g-m03/voces-24k/93c5f5fc80170a3d.mp3", "narrador|Una flor para cada ranita.": "recursos-1g-m03/voces-24k/250cec02e6033e9a.mp3", "narrador|¿Cuántas flores hay que juntar? Una para cada ranita, también para las escondidas.": "recursos-1g-m03/voces-24k/8ccf69cc20d7e8ad.mp3", "narrador|¿Cuántas flores más hay que juntar?": "recursos-1g-m03/voces-24k/4fd42a485ac318ca.mp3", "narrador|Juntá cuatro flores más.": "recursos-1g-m03/voces-24k/5647da473b082719.mp3", "narrador|Juntá dos flores más.": "recursos-1g-m03/voces-24k/f701b48ce845a1a3.mp3", "narrador|Juntá justo nueve flores.": "recursos-1g-m03/voces-24k/1b2f66d441886aec.mp3", "narrador|Juntá justo ocho flores.": "recursos-1g-m03/voces-24k/1c8aae9cab7d55e1.mp3", "narrador|Juntá justo seis flores.": "recursos-1g-m03/voces-24k/8450eec601ce4806.mp3", "narrador|Juntá tres flores más.": "recursos-1g-m03/voces-24k/d669465774653d96.mp3", "narrador|Juntá una flor más.": "recursos-1g-m03/voces-24k/dc1ede3dbe27156b.mp3", "narrador|Hay otra explicación que también le sirve a mamá pata. ¡Mirala otra vez!": "recursos-1g-m03/voces-24k/59d31c5d54d8784a.mp3", "narrador|Mirá cómo pensó cada uno.": "recursos-1g-m03/voces-24k/f837a3eebb8854c8.mp3", "narrador|Tocá las explicaciones que le sirven a mamá pata.": "recursos-1g-m03/voces-24k/1b7880ad2367d81d.mp3", "narrador|Tocá las explicaciones que le sirven a mamá pata. Después, tocá LISTO.": "recursos-1g-m03/voces-24k/21e747d40f7a0232.mp3", "narrador|Una lentejita para cada patito.": "recursos-1g-m03/voces-24k/70bad6f802cd40e7.mp3", "narrador|¡Uy! Siete patitos se fueron a explorar.": "recursos-1g-m03/voces-24k/6d6fa2f485293646.mp3", "narrador|¿Cuántas lentejitas hay que juntar? Una para cada patito, también para los que se fueron.": "recursos-1g-m03/voces-24k/8c0a5297256952bd.mp3", "narrador|¿Cuántas lentejitas más hay que juntar?": "recursos-1g-m03/voces-24k/8b93ce9604b47199.mp3", "narrador|Juntá cinco lentejitas más.": "recursos-1g-m03/voces-24k/d47d5840ef03edf4.mp3", "narrador|Juntá cuatro lentejitas más.": "recursos-1g-m03/voces-24k/06f9288b3afb466b.mp3", "narrador|Juntá justo cuatro lentejitas.": "recursos-1g-m03/voces-24k/4a929c283180788f.mp3", "narrador|Juntá justo once lentejitas.": "recursos-1g-m03/voces-24k/633ce545cefa3d4d.mp3", "narrador|Juntá justo siete lentejitas.": "recursos-1g-m03/voces-24k/534bd643fb825622.mp3", "narrador|Juntá ocho lentejitas más.": "recursos-1g-m03/voces-24k/524558e8f86dcf15.mp3", "narrador|Juntá seis lentejitas más.": "recursos-1g-m03/voces-24k/90d3bb4f8db301dc.mp3", "narrador|Juntá siete lentejitas más.": "recursos-1g-m03/voces-24k/045d3c8cb200fc67.mp3", "narrador|Juntá tres lentejitas más.": "recursos-1g-m03/voces-24k/bd9602fecfd5e2ae.mp3", "narrador|Escribí el mensaje de números de las ranitas.": "recursos-1g-m03/voces-24k/bb35545da2179fef.mp3", "narrador|Escribí el mensaje de números de los patitos.": "recursos-1g-m03/voces-24k/44bceba2b22a2964.mp3", "narrador|Escribí el mensaje de números de los peces.": "recursos-1g-m03/voces-24k/b4422ed0ea14ca7e.mp3", "narrador|Mirá todas las sumas que escribiste en la libreta de Kapi.": "recursos-1g-m03/voces-24k/bfb6a218537f6f93.mp3", "narrador|Escribí la suma de las mariposas.": "recursos-1g-m03/voces-24k/3a8c4ce89c376b2a.mp3", "narrador|Otro desafío. Si cuatro más siete es once, ¿cuánto da siete más cuatro?": "recursos-1g-m03/voces-24k/5741d153b55116f2.mp3", "narrador|¡Desafío! Las mariposas se cambiaron de lugar. ¿Cuántas hay ahora? Respondé sin contar.": "recursos-1g-m03/voces-24k/42483b7cb8a68fd3.mp3", "narrador|Estamos en el nueve y la botella está en el quince. ¿Cuánto falta para llegar? Elegí la opción correcta.": "recursos-1g-m03/voces-24k/da46502b8dbc4dba.mp3", "narrador|Kapi tiene que cruzar la laguna para llegar a una botella con un pedazo de su mapa.": "recursos-1g-m03/voces-24k/21da7989d8004a46.mp3", "narrador|Tocá el camalote que sigue para que Itá salte.": "recursos-1g-m03/voces-24k/1873c6ee28b6e3b1.mp3", "kapi|¡Pero yo todavía no nado muy bien!": "recursos-1g-m03/voces-24k/b73bfb240dd6611d.mp3", "kapi|¡Seguimos viaje!": "recursos-1g-m03/voces-24k/abdd441b3d7babff.mp3", "kapi|¡Faltaron semillas! Hay peces que se quedaron sin la suya.": "recursos-1g-m03/voces-24k/f370ee90d567f9ee.mp3", "kapi|¡Gracias, peces! Les vamos a regalar semillas de camalote, una para cada uno.": "recursos-1g-m03/voces-24k/14e7faa35b674657.mp3", "kapi|¡Sobraron semillas! Las que quedan se las damos a Tatarendy.": "recursos-1g-m03/voces-24k/bf36dca6b1085ee6.mp3", "kapi|¡Faltaron flores! Hay ranitas escondidas que se quedaron sin la suya.": "recursos-1g-m03/voces-24k/0cd41c033b8d0f2c.mp3", "kapi|¡Les regalamos una flor de camalote a cada una!": "recursos-1g-m03/voces-24k/193af134f0af745b.mp3", "kapi|Mirá lo que hizo Itá: el siete ya estaba contado y lo volvió a decir. ¡Contó el siete dos veces!": "recursos-1g-m03/voces-24k/aa1eb9402725dce6.mp3", "kapi|Yo conté todos los patitos de a uno.": "recursos-1g-m03/voces-24k/3c7e180d2d9ba799.mp3", "kapi|¡Faltaron lentejitas! Nos olvidamos de algunos patitos.": "recursos-1g-m03/voces-24k/96d85ab3997bfc0d.mp3", "kapi|¡Les juntamos lentejitas de agua! Una para cada patito, también para los que se fueron.": "recursos-1g-m03/voces-24k/e470b09c4745ec94.mp3", "kapi|¡Sobraron flores! Esta se la regalamos a mamá pata.": "recursos-1g-m03/voces-24k/4c6d809e2b7095db.mp3", "kapi|¡Sobraron lentejitas! Las guardamos para mañana.": "recursos-1g-m03/voces-24k/a9fa91b1a443d269.mp3", "kapi|¡Son once!": "recursos-1g-m03/voces-24k/3f11ff72b0e35d36.mp3", "kapi|Faltan casilleros. ¡Completalos todos!": "recursos-1g-m03/voces-24k/1724369262461d56.mp3", "kapi|Primero va un grupo, después el signo más, el otro grupo, el signo igual y el total.": "recursos-1g-m03/voces-24k/0fdf0324eb877aa5.mp3", "kapi|¡Mi libreta ya tiene un mensaje para cada amigo!": "recursos-1g-m03/voces-24k/10968611c0f58f33.mp3", "kapi|¡Quiero guardar en mi libreta lo que pasó con cada amigo!": "recursos-1g-m03/voces-24k/c6a6d22ad0bb233d.mp3", "kapi|Mmm… son los mismos números, solo cambiaron de lugar. ¡Probá otra vez!": "recursos-1g-m03/voces-24k/3d679d73c18fe24f.mp3", "kapi|¡Uy! Las mariposas se están cambiando de lugar.": "recursos-1g-m03/voces-24k/94673997a1e965e3.mp3", "kapi|Volvamos a mirar: son las mismas mariposas. Ninguna llegó y ninguna se fue, solo se cambiaron de lugar.": "recursos-1g-m03/voces-24k/267e0ef62058aaf3.mp3", "kapi|Mmm… con cinco saltos no llegamos a la botella. ¡Probá otra vez!": "recursos-1g-m03/voces-24k/93591144af516758.mp3", "kapi|Mmm… con siete saltos nos pasamos de la botella. ¡Probá otra vez!": "recursos-1g-m03/voces-24k/d8552af5817d77bb.mp3", "kapi|Ya estamos en el nueve. Tatarendy, ¿cuánto falta para llegar a la botella?": "recursos-1g-m03/voces-24k/376721eacf532d09.mp3", "kapi|¡Es un pedazo de mi mapa! ¡Gracias por acompañarnos!": "recursos-1g-m03/voces-24k/badd2bac70d7c9c1.mp3", "kapi|¡Llegamos! Nueve más seis es igual a quince.": "recursos-1g-m03/voces-24k/f94841e3e3e3457a.mp3", "kapi|Cinco.": "recursos-1g-m03/voces-24k/609fcaabcd4701d4.mp3", "kapi|Cuatro.": "recursos-1g-m03/voces-24k/4dd573fc8afbd380.mp3", "kapi|Diez.": "recursos-1g-m03/voces-24k/c9a4c00539c94c81.mp3", "kapi|Dos.": "recursos-1g-m03/voces-24k/241e8147b4bf3b22.mp3", "kapi|Nueve.": "recursos-1g-m03/voces-24k/70013b7ee9de251c.mp3", "kapi|Ocho.": "recursos-1g-m03/voces-24k/daf2190ec45991ff.mp3", "kapi|Once.": "recursos-1g-m03/voces-24k/6e4ed85af7c84feb.mp3", "kapi|Seis.": "recursos-1g-m03/voces-24k/ffc88624d8b51eb5.mp3", "kapi|Siete.": "recursos-1g-m03/voces-24k/001e509b75dbaf1e.mp3", "kapi|Tres.": "recursos-1g-m03/voces-24k/2139792f59e42827.mp3", "kapi|Uno.": "recursos-1g-m03/voces-24k/9e3e41744ce7a26f.mp3", "kapi|¡Con esas nos pasamos! Buscá otras.": "recursos-1g-m03/voces-24k/bf9b5d5904226d9f.mp3", "ita|¡Hola, Kapi! Soy Itá. Subite a mi lomo, que yo te llevo nadando.": "recursos-1g-m03/voces-24k/cf7e7c1b5b5c783d.mp3", "ita|¡A juntar semillas! Están flotando en el agua.": "recursos-1g-m03/voces-24k/917b4360d2ba28d7.mp3", "ita|¡A juntar flores! Las ranitas nos esperan en su hoja.": "recursos-1g-m03/voces-24k/eeeb9f8a8a0ccc63.mp3", "ita|Yo empecé en el siete y conté los que se quedaron.": "recursos-1g-m03/voces-24k/e402bc6d86c50d74.mp3", "ita|¡A juntar lentejitas! Mamá pata nos espera.": "recursos-1g-m03/voces-24k/6ccb9a53619dc9c6.mp3", "ita|¡Son diez!": "recursos-1g-m03/voces-24k/93ca870562c9b5f0.mp3", "ita|¡Uy, es cierto! Tendría que haber empezado en el ocho.": "recursos-1g-m03/voces-24k/317409b7f4260f9d.mp3", "ita|Si cambiamos de lugar los números de una suma, el total no cambia.": "recursos-1g-m03/voces-24k/f71220f33aa39aff.mp3", "ita|Vamos saltando de camalote en camalote. ¡Tocá el que sigue!": "recursos-1g-m03/voces-24k/7f1cedd0e25d6b6b.mp3", "ita|¡Seis saltos! ¡Allá vamos!": "recursos-1g-m03/voces-24k/cb8e76d17492d44d.mp3", "ita|Cinco.": "recursos-1g-m03/voces-24k/613c6dc28628c6d7.mp3", "ita|Cuatro.": "recursos-1g-m03/voces-24k/778a9d4bbcd9fed6.mp3", "ita|Diez.": "recursos-1g-m03/voces-24k/7305a4851b770d72.mp3", "ita|Dos.": "recursos-1g-m03/voces-24k/1f7d51e4246afb54.mp3", "ita|Nueve.": "recursos-1g-m03/voces-24k/159d3ec3e385f105.mp3", "ita|Ocho.": "recursos-1g-m03/voces-24k/98263dcd7e8ff57b.mp3", "ita|Once.": "recursos-1g-m03/voces-24k/a84e959b965733e3.mp3", "ita|Seis.": "recursos-1g-m03/voces-24k/fd06497b517044e3.mp3", "ita|Siete.": "recursos-1g-m03/voces-24k/f1dee43afced2de8.mp3", "ita|Tres.": "recursos-1g-m03/voces-24k/b69fe1ec32c20de1.mp3", "ita|Uno.": "recursos-1g-m03/voces-24k/bb896f5818e26042.mp3", "tata|¡Yo los guío desde el aire! ¡Vamos!": "recursos-1g-m03/voces-24k/fdb7511a3cb7dc07.mp3", "tata|Cinco peces y tres peces más: cinco más tres es igual a ocho.": "recursos-1g-m03/voces-24k/275bfd8803856622.mp3", "tata|Hay peces de este lado y peces del otro lado. Tocalos y contalos de a uno.": "recursos-1g-m03/voces-24k/0114162bbe6c46ca.mp3", "tata|Cada burbuja es una ranita escondida.": "recursos-1g-m03/voces-24k/9018f2952226d392.mp3", "tata|Contá las ranitas que se ven y las burbujas. Tocalas de a una.": "recursos-1g-m03/voces-24k/92e6a99f06efc18d.mp3", "tata|Seis ranitas arriba y tres escondidas: seis más tres es igual a nueve.": "recursos-1g-m03/voces-24k/10744b20ab124849.mp3", "tata|¡Son once!": "recursos-1g-m03/voces-24k/e9ae86d611016369.mp3", "tata|Cuatro que se quedaron y siete que se fueron: cuatro más siete es igual a once.": "recursos-1g-m03/voces-24k/6adf554455694b56.mp3", "tata|Guardarse el número más grande y seguir contando es más rápido.": "recursos-1g-m03/voces-24k/f3ad37914abedb65.mp3", "tata|Mirá cada explicación otra vez. ¿Cuántos patitos tiene mamá pata en total?": "recursos-1g-m03/voces-24k/e17ace3475256d3d.mp3", "tata|Se quedaron cuatro y se fueron siete. ¡Contá todos!": "recursos-1g-m03/voces-24k/eb9ecc13d004d3b2.mp3", "tata|Y seguí contando los que se quedaron.": "recursos-1g-m03/voces-24k/855d9d6b76cc1765.mp3", "tata|Yo me guardé el siete en la cabeza, porque se fueron siete.": "recursos-1g-m03/voces-24k/cedec7b8c929b6c4.mp3", "tata|Cada cuadro se puede contar con un mensaje de números: una suma. Para escribirla usamos dos signos.": "recursos-1g-m03/voces-24k/c28d8549715c7211.mp3", "tata|Contá los que tienen un signo de pregunta.": "recursos-1g-m03/voces-24k/590c644cfba20d31.mp3", "tata|Cuando juntamos grupos para saber cuántos hay en total, hacemos una suma.": "recursos-1g-m03/voces-24k/0f74ad9307eddea6.mp3", "tata|El signo más quiere decir que juntamos dos grupos.": "recursos-1g-m03/voces-24k/6baf1d3cb0d28834.mp3", "tata|Este es el signo más. Quiere decir que juntamos los dos grupos.": "recursos-1g-m03/voces-24k/4cb7d8081ecd768d.mp3", "tata|Revisá el orden: la cantidad de un grupo, el signo más, la cantidad del otro grupo, el signo igual y el total. Probá de nuevo.": "recursos-1g-m03/voces-24k/536ba15dd65a8770.mp3", "tata|Se lee así: cinco más tres es igual a ocho.": "recursos-1g-m03/voces-24k/0603980b055299f6.mp3", "tata|Y después del signo igual va cuántos son en total.": "recursos-1g-m03/voces-24k/5a484790d53c0462.mp3", "tata|Y este es el signo igual. Después del igual va cuántos son en total.": "recursos-1g-m03/voces-24k/b121440b454f3372.mp3", "tata|¡Lo escribiste! Cinco más tres es igual a ocho.": "recursos-1g-m03/voces-24k/988cf122e0d14a8c.mp3", "tata|¡Lo escribiste! Cuatro más siete es igual a once.": "recursos-1g-m03/voces-24k/b584cfa705898e7f.mp3", "tata|¡Lo escribiste! Seis más tres es igual a nueve.": "recursos-1g-m03/voces-24k/b8478ac87a63be0c.mp3", "tata|¡Lo escribiste! Siete más cuatro es igual a once.": "recursos-1g-m03/voces-24k/9297b565ba4887a9.mp3", "tata|¡Lo escribiste! Tres más cinco es igual a ocho.": "recursos-1g-m03/voces-24k/f1ef04216fff6a01.mp3", "tata|¡Lo escribiste! Tres más seis es igual a nueve.": "recursos-1g-m03/voces-24k/3f4dc1e13d1686e1.mp3", "tata|Volvamos a mirar el cuadro: ¿cuántos había en cada grupo y cuántos son en total?": "recursos-1g-m03/voces-24k/0ad66d1ed61181a6.mp3", "tata|Acordate de los patitos: cuatro se quedaron y siete se fueron. Son los mismos números, cambiados de lugar.": "recursos-1g-m03/voces-24k/0f83cea2913cebf6.mp3", "tata|Mirá lo que escribiste en la libreta. ¿Llegó o se fue alguna mariposa?": "recursos-1g-m03/voces-24k/25b2b9dcfd5f4dca.mp3", "tata|¡Miren! Mariposas en los camalotes. Tres de un lado y seis del otro.": "recursos-1g-m03/voces-24k/a6119ebbd43a2887.mp3", "tata|¡Sí! Siguen siendo nueve. Tres más seis es nueve, y seis más tres también es nueve.": "recursos-1g-m03/voces-24k/603b58284b1c9b6e.mp3", "tata|Con esta niebla casi no se ve… ¡Pero veo la botella! Está en el camalote quince.": "recursos-1g-m03/voces-24k/7a2e5e783b46a33c.mp3", "tata|Contá los camalotes que brillan, desde el diez hasta el quince.": "recursos-1g-m03/voces-24k/4f6698902aa11ba2.mp3", "tata|La niebla no me deja ver bien… Parece que faltan seis… o siete… o cinco.": "recursos-1g-m03/voces-24k/095d4ddc33e2d0dd.mp3", "tata|Tocá el camalote que brilla.": "recursos-1g-m03/voces-24k/622dbcbd14212196.mp3", "tata|¡Lo escribiste! Nueve más seis es igual a quince.": "recursos-1g-m03/voces-24k/aa018750dc1ce6fc.mp3", "tata|¡Lo escribiste! Seis más nueve es igual a quince.": "recursos-1g-m03/voces-24k/cdf18d179e0a02f0.mp3", "tata|¡Muy bien! ¡Ya casi llegamos! ¡A la misión final!": "recursos-1g-m03/voces-24k/7608add821850cb5.mp3", "tata|Cinco.": "recursos-1g-m03/voces-24k/aa7ea3f9c2061781.mp3", "tata|Cuatro.": "recursos-1g-m03/voces-24k/bef12a839b93c45c.mp3", "tata|Diez.": "recursos-1g-m03/voces-24k/f4911577e2961ddb.mp3", "tata|Dos.": "recursos-1g-m03/voces-24k/eb46f333b740c616.mp3", "tata|Nueve.": "recursos-1g-m03/voces-24k/dc6093b09f5dd0b8.mp3", "tata|Ocho.": "recursos-1g-m03/voces-24k/f6adc94eaf45c026.mp3", "tata|Once.": "recursos-1g-m03/voces-24k/32ca33048be813ba.mp3", "tata|Seis.": "recursos-1g-m03/voces-24k/473bc36d782a0d17.mp3", "tata|Siete.": "recursos-1g-m03/voces-24k/dab3f5fd73aac486.mp3", "tata|Tres.": "recursos-1g-m03/voces-24k/bf772c12de32b74d.mp3", "tata|Uno.": "recursos-1g-m03/voces-24k/f662a535162bdfc8.mp3", "tata|Mirá la bolsita: los cuadraditos vacíos son los que faltan.": "recursos-1g-m03/voces-24k/eb760d6128094829.mp3", "pez|¡Hola! Conocemos el camino. Esperen, que ya vienen nuestros amigos.": "recursos-1g-m03/voces-24k/00aacbf2132229b5.mp3", "pez|¡Qué ricas! ¡Gracias! Síganos, que les mostramos el camino.": "recursos-1g-m03/voces-24k/a6eeb9e1a827a7e9.mp3", "rana|¡Hola! Somos las ranitas del camalote. ¡Algunas están jugando abajo del agua!": "recursos-1g-m03/voces-24k/389d86558410f127.mp3", "rana|¡Gracias por las flores! Por aquí se llega a la botella.": "recursos-1g-m03/voces-24k/c4b016be736f0004.mp3", "pata|¡Ahora entiendo! Puedo contar todos de a uno, o guardarme el siete y seguir contando. ¡Gracias!": "recursos-1g-m03/voces-24k/563ccb1b835683c3.mp3", "pata|¡Gracias! Mis once patitos merendaron juntos.": "recursos-1g-m03/voces-24k/47f8d6c940bb44b0.mp3", "pata|¡Hola! Soy la mamá de estos patitos. Ya es la hora de su merienda.": "recursos-1g-m03/voces-24k/779445a892b80b71.mp3", "pata|¡Volvieron todos mis patitos!": "recursos-1g-m03/voces-24k/18fc005e25ff1623.mp3", "pata|¿Cómo supieron cuántas lentejitas traer? Quiero aprender, así mañana lo hago yo sola.": "recursos-1g-m03/voces-24k/d67e7688c6b8286e.mp3", "tata|Cinco peces y tres peces más.": "recursos-1g-m03/voces-24k/5e2c58c3a122e279.mp3", "tata|Seis ranitas arriba y tres escondidas.": "recursos-1g-m03/voces-24k/dc0f9c9e59e1cc99.mp3", "tata|Cuatro que se quedaron y siete que se fueron.": "recursos-1g-m03/voces-24k/b50a5927fc04aeef.mp3"};
+/* =====================================================================
+   EN EL CAMALOTAL · EL VIAJE DE ITÁ (1.er grado · Módulo 3 · juntar y agregar)
+   Kapi viaja en el lomo de Itá, el yacaré, por la laguna hasta la botella con un pedazo de su mapa.
+   En el camino se encuentran con peces, ranitas y patitos. Con cada grupo:
+     1) ¿Cuántos regalos hay que juntar? (dos grupos: los que se ven y los que no)
+     2) Itá nada y el chico junta del agua justo esa cantidad (vienen de a 1, de a 2 y de a 3:
+        hay que llegar justo, sin pasarse; el marco de diez de la bolsita ayuda a ver cuánto falta)
+     3) Se reparte uno a cada uno: ahí se ve si faltan o sobran (y si faltan, ¿cuántos más?)
+     4) La suma queda escrita: 5 + 3 = 8.
+   Al final, en la niebla, Itá salta de camalote en camalote: del 9 al 15, ¿cuántos saltos faltan?
+   Voces: narrador, Kapi, Itá, Tatarendy, peces, ranitas y mamá pata, cada uno con la suya.
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const esc=$('#escena'), mundo=$('#mundo');
+const esperar=ms=>new Promise(r=>setTimeout(r,ms));
+let TURNO=0; const vivo=t=>t===TURNO;
+function el(html, cls='', x=null, y=null, padre=esc){
+  const d=document.createElement('div'); if(cls) d.className=cls; d.innerHTML=html;
+  if(x!=null){ d.style.left=x+'px'; d.style.top=y+'px'; } padre.appendChild(d); return d; }
+/* 19/12 (item 243): tiras de boca del kit (cerrada, a medio abrir, abierta): archivo y proporción de un cuadro. El primer cuadro es
+   el dibujo del kit; los demás sólo cambian la boca. Un <img class="boca"> muestra un cuadro (object-fit) y la boca se mueve
+   sólo mientras suena la voz de ese personaje (ver HABLA). La de Itá con Kapi tiene 5 cuadros: quieto, Kapi (2) e Itá (2);
+   la de Tatarendy en vuelo, 6: tres de aleteo con el pico cerrado y los mismos tres con el pico abierto. */
+const TIRA={ kapi_saluda:['../arte/kit/personajes/kapi-habla-tira.webp','338/456'], pez_izq:['../arte/kit/personajes/pez-habla-tira.webp','373/211'],
+  rana_sentada:['../arte/kit/personajes/rana-habla-tira.webp','287/329'], rana_asoma:['../arte/kit/personajes/rana-habla-tira.webp','287/329'],
+  mama_nada:['../arte/kit/personajes/pata-habla-tira.webp','364/247'], ita_orilla:['../arte/kit/personajes/ita-nada-habla-tira.webp','680/179'],
+  monta_der:['../arte/kit/personajes/ita-kapi-grande-habla-tira.webp','680/426'], monta_izq:['../arte/kit/personajes/ita-kapi-grande-habla-tira.webp','680/426'],   /* 20/12 (item 244): Kapi un 30 % más grande que antes sobre Itá; Itá no cambia */
+  tata_vuelo:['../arte/kit/personajes/tatarendy-vuelo-habla-tira.webp','558/487'] };
+const boca=(k,cls='',alt='')=>`<img class="boca${cls?' '+cls:''}" data-pieza="${k}" src="${TIRA[k][0]}" style="--ar:${TIRA[k][1]}" alt="${alt}">`;
+const im=(k,extra='')=> TIRA[k] && !extra ? boca(k) : `<img data-pieza="${k}" src="${A[k]}" alt="" ${extra}>`;
+const mover=(e,x,y)=>{ e.style.left=x+'px'; e.style.top=y+'px'; };
+const barajar=a=>{ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+let pausado=false;
+async function esperarSinPausa(ms){ let r=ms; while(r>0){ await esperar(50); if(!pausado) r-=50; } }
+
+/* ---------- estado ---------- */
+const CLAVE='camalotal-viaje-v2';
+let E={etapa:0, cuentas:[]};
+try{ const s=localStorage.getItem(CLAVE); if(s) E=Object.assign(E,JSON.parse(s)); }catch(e){}
+const guardar=()=>{ try{ localStorage.setItem(CLAVE, JSON.stringify(E)); }catch(e){} };
+
+/* ---------- sonido ---------- */
+let AC=null;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&(AC.state==='suspended'||AC.state==='interrupted')&&!pausado) AC.resume(); return AC; }
+/* item 242: si el sistema suspendió el sonido (llamada, bloqueo, otra pestaña), vuelve solo al volver a la vista */
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden && AC && AC.state!=='running' && AC.state!=='closed' && !pausado) try{ AC.resume(); }catch(e){} });
+function tono(f,d=.15,tipo='sine',v=.18,cuando=0){ const a=ac(); if(!a) return; const t=a.currentTime+cuando,o=a.createOscillator(),g=a.createGain();
+  o.type=tipo; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+d+.05); }
+const SFX={ toc(){ tono(660,.08,'triangle',.15); }, bien(){ [523,659,784,1046].forEach((f,i)=>tono(f,.22,'triangle',.16,i*.08)); },
+  mal(){ tono(220,.18,'sawtooth',.06); tono(196,.22,'sawtooth',.05,.1); },
+  junta(n){ tono(520+n*40,.12,'triangle',.16); tono(780+n*40,.12,'triangle',.1,.06); },
+  cuenta(i){ tono(392*Math.pow(2,(i%14)/12),.14,'triangle',.14); },
+  salto(){ const a=ac(); if(!a) return; const t=a.currentTime,o=a.createOscillator(),g=a.createGain(); o.frequency.setValueAtTime(300,t); o.frequency.exponentialRampToValueAtTime(700,t+.15); g.gain.setValueAtTime(.15,t); g.gain.exponentialRampToValueAtTime(.001,t+.2); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+.25); },
+  chapuzon(){ const a=ac(); if(!a) return; const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.4,a.sampleRate),d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2); n.buffer=b; const f=a.createBiquadFilter(); f.type='lowpass'; f.frequency.value=800; const g=a.createGain(); g.gain.value=.25; n.connect(f); f.connect(g); g.connect(a.destination); n.start(); } };
+const musica={on:true,t:null,i:0,notas:[392,440,523,587,659,587,523,440,392,330,392,440,523,440,392,330],
+  iniciar(){ if(this.t) return; this.t=setInterval(()=>{ if(!this.on||pausado) return; const f=this.notas[this.i++%this.notas.length]; tono(f,.35,'sine',.03); if(this.i%4===1) tono(f/2,.6,'sine',.025); },430); },
+  alternar(){ this.on=!this.on; $('#btnSonido').classList.toggle('off',!this.on); $('#btnSonido').setAttribute('aria-pressed',this.on); } };
+
+/* ---------- voces ----------
+   Cada línea está grabada (VOZ['quien|texto']). Si falta alguna, habla el navegador. */
+const QUIEN={ narrador:{nombre:'',c:''}, kapi:{nombre:'Kapi',c:'#86532C'}, ita:{nombre:'Itá',c:'#3E6B2E'}, tata:{nombre:'Tatarendy',c:'#A3262A'},
+  pez:{nombre:'Pez',c:'#C46A12'}, rana:{nombre:'Ranita',c:'#3E6B2E'}, pata:{nombre:'Mamá pata',c:'#8a6a1c'} };
+let AUD=null, ULTIMA=null;
+function subtitulo(q,t){ const s=$('#sub'); if(!t){ s.innerHTML=''; return; } const n=QUIEN[q]?.nombre; s.innerHTML=(n?`<b style="color:${QUIEN[q].c}">${n}:</b> `:'')+t; }
+/* ---------- VOZ GRABADA (14/12/2026, regla de Isaac: «las voces siempre activas, enteras y siempre las nuestras») ----------
+   Como en el motor común de los otros juegos (js/motor-juego.js):
+   - Cada grabación es un archivo (recursos-1g-m03/voces/). Servido por http(s) se baja ENTERO y se decodifica antes de
+     sonar (Web Audio), así nunca se corta a la mitad: con red lenta la frase empieza más tarde, con su subtítulo ya puesto.
+     Se la espera mientras la descarga no se trabe (ESPERA_VOZ_MAX en total); sólo si el archivo de verdad no carga
+     (error, sin red y sin caché) habla la voz del dispositivo.
+   - Abierta con doble clic (file://) suena con un elemento de audio (Chrome no deja leer archivos locales con fetch).
+   - COLA: una frase nunca pisa a otra; decir() espera que termine la que está sonando. Sólo lo que el chico toca para
+     volver a oír (VOZ y el parlante de la consigna) corta la actual ({cortar:true}).
+   - Si el navegador todavía no deja sonar (falta un toque), la frase espera ese toque y suena entera.
+   - Cambiar de pantalla (ir) espera el final de la frase que está sonando. */
+const LADO=()=>parseFloat($('#stage').style.getPropertyValue('--lado'))||0;   /* H046: lo que se ve de más a cada lado con el celular acostado */
+const HTTP=/^https?:$/.test(location.protocol), ESPERA_VOZ_MAX=90000;
+const BUF={};
+function bajarVoz(k){   // promesa de AudioBuffer (o null si el archivo no se puede cargar)
+  if(BUF[k]) return BUF[k]; const a=ac(); if(!a||!VOZ[k]||!HTTP||typeof fetch!=='function') return null;
+  const ctl=typeof AbortController!=='undefined'?new AbortController():null, tope=setTimeout(()=>ctl&&ctl.abort(), ESPERA_VOZ_MAX);
+  BUF[k]=fetch(VOZ[k], ctl?{signal:ctl.signal}:{}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(ab=>new Promise(res=>a.decodeAudioData(ab, res, ()=>res(null))))
+    .catch(()=>null).then(b=>{ clearTimeout(tope); if(!b) delete BUF[k]; return b; });
+  return BUF[k]; }
+let SRC=null, GVOZ=null, FIN=null, GEN=0, COLA=Promise.resolve(), SONANDO=false;
+function callar(){ GEN++; const f=FIN; FIN=null; SONANDO=false;
+  if(SRC){ try{ SRC.onended=null; SRC.stop(); }catch(e){} SRC=null; }
+  if(AUD){ AUD.onended=AUD.onerror=null; AUD.pause(); AUD=null; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(f) f(); }
+/* item 242 (motor común): 0,4 s de aire cuando cambia el que habla, desde que terminó la frase anterior */
+const AIRE_VOZ=400, VozAire={q:null,t:0};
+const aireVoz=q=>{ const f=VozAire.q && VozAire.q!==q ? AIRE_VOZ-(Date.now()-VozAire.t) : 0; return f>0 ? new Promise(r=>setTimeout(r,f)) : null; };
+/* item 242 (tanda 2): ADELANTAR (js/adelantar.js, el mismo de los seis juegos). Las frases de relato (las de charla()) no se
+   dicen mientras el chico está adelantando; una consigna, siempre entera. cortarFrase() termina sólo la frase que suena:
+   no toca la cola (GEN no cambia), así la consigna que espera detrás suena igual. */
+function cortarFrase(){ const f=FIN; FIN=null; SONANDO=false;
+  if(SRC){ try{ SRC.onended=null; SRC.stop(); }catch(e){} SRC=null; }
+  if(AUD){ AUD.onended=AUD.onerror=AUD.onpause=null; AUD.pause(); AUD=null; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(f) f(); }
+Adelantar.cortar=cortarFrase;
+function decir(q,t,o={}){
+  if(o.cortar) callar();
+  const rel=Adelantar.esRelato(t,o);
+  if(rel && Adelantar.saltando) return Promise.resolve();
+  const gen=GEN, p=COLA.then(()=> gen===GEN ? aireVoz(q) : null).then(()=>{
+    if(gen!==GEN || (rel && Adelantar.saltando)) return null;
+    const sale=Adelantar.entra(rel); return hablar(q,t,o).finally(sale); });
+  COLA=p.catch(()=>{}); return p; }
+function dispositivo(t, fin){   // sólo si la grabación no existe o no se puede cargar
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/\+/g,' más ').replace(/=/g,' es igual a ')); u.lang='es-AR';
+    u.onend=fin; u.onerror=fin; speechSynthesis.speak(u); }catch(e){ fin(); return; }
+  setTimeout(fin, Math.max(1500,t.length*65)+4000); }
+/* 18/12 (item 234, grave): el personaje que suena es el que habla. Mientras dura su voz se anima ese personaje y sólo
+   ese (el balanceo «charla» de 1.º M1 y 2.º M2, con los dibujos del kit); al terminar la frase se detiene.
+   - Kapi en el lomo de Itá: se estira apenas desde el asiento; Itá asiente con la cabeza (las dos son capas del mismo
+     dibujo ita-kapi, recortadas, así el otro queda quieto).
+   - Kapi fuera de la escena (libreta, cuadros): habla la cara de Kapi del botón AYUDA, como en 2G-M02.
+   - Pez, ranita y mamá pata: se anima uno solo del grupo, el primero que se ve.
+   - Si el que habla no está a la vista (Tatarendy o Itá detrás de la libreta) no se anima a nadie en su lugar. */
+const HABLA={ marcados:[],
+  visto(e){ if(!e || !e.isConnected) return false; const cs=getComputedStyle(e); if(cs.display==='none' || cs.visibility==='hidden') return false;
+    const r=e.getBoundingClientRect(), s=$('#stage').getBoundingClientRect(); return r.width>0 && r.right>s.left && r.left<s.right && r.bottom>s.top && r.top<s.bottom; },
+  uno(sel){ return [...esc.querySelectorAll(sel)].find(e=>this.visto(e)) || null; },
+  de(q){
+    /* item 256: durante la apertura habla el recorte del kit de ese personaje (js/apertura.js), y nadie más */
+    if(Apertura.actual) return Object.values(Apertura.actual.actores).find(a=>a.dataset.quien===q && !a.hidden) || null;
+    if(q==='kapi') return this.uno('.orilla .viajero') || (this.visto(ita) ? ita : null) || $('#ayuda');
+    if(q==='ita') return this.uno('.orilla .itaG:not(:has([src*="ita-kapi"]))') || (this.visto(ita) ? ita : null);
+    if(q==='tata') return this.uno('.orilla .vuelaO') || (this.visto(tata) ? tata : null);
+    if(q==='pez') return this.uno('.sig:has(>.nado>[data-pieza=pez_izq])');
+    if(q==='rana') return this.uno('.sig:has(>[data-pieza=rana_sentada])');
+    if(q==='pata') return this.uno('.sig:has(>.nado>[data-pieza=mama_nada])');
+    return null; },
+  inicio(q){ this.fin(); Apertura.suena(); if(Apertura.actual){ this.ap=q; Apertura.voz(q,true); return; } const e=this.de(q); if(!e) return; e.dataset.habla=q; if(e.id==='ayuda') e.classList.add('kapiHabla'); this.marcados.push(e); },
+  fin(){ if(this.ap){ Apertura.voz(this.ap,false); this.ap=null; } this.marcados.forEach(e=>{ delete e.dataset.habla; e.classList.remove('kapiHabla'); }); this.marcados=[]; } };
+function hablar(q,t,o){ return new Promise(async res=>{
+  const gen=GEN; let hecho=false; const fin=()=>{ if(hecho) return; hecho=true; VozAire.q=q; VozAire.t=Date.now(); if(FIN===fin) FIN=null; SONANDO=false; HABLA.fin(); res(); };
+  FIN=fin; ULTIMA={q,t}; if(o.sub!==false) subtitulo(q,t);
+  const k=q+'|'+t, a=ac();
+  if(VOZ[k] && a && HTTP){
+    const b=await bajarVoz(k); if(gen!==GEN||hecho){ fin(); return; }
+    if(b){ if(!GVOZ){ GVOZ=a.createGain(); GVOZ.gain.value=1; GVOZ.connect(a.destination); }
+      const src=a.createBufferSource(); src.buffer=b; src.connect(GVOZ); SRC=src; src.onended=()=>{ if(SRC===src) SRC=null; fin(); };
+      src.start(); SONANDO=a.state==='running'; HABLA.inicio(q); return; } }
+  if(VOZ[k]){   // doble clic (file://) o sin Web Audio: un elemento de audio, entero
+    const el_=new Audio(VOZ[k]); AUD=el_;
+    el_.onended=()=>{ if(AUD===el_) AUD=null; fin(); };
+    el_.onerror=()=>{ if(AUD===el_) AUD=null; if(gen===GEN) dispositivo(t, fin); else fin(); };
+    el_.onplaying=()=>{ SONANDO=true; if(!hecho) HABLA.inicio(q); };
+    const intentar=()=>el_.play().catch(()=>addEventListener('pointerdown', ()=>{ if(gen===GEN && !hecho && AUD===el_) intentar(); }, {once:true, capture:true}));
+    /* item 242: una pausa que no pidió el juego (llamada, auriculares, bloqueo) se retoma sola, al volver a la vista o con un toque */
+    el_.onpause=()=>{ if(AUD!==el_ || el_.ended || pausado || hecho) return; const otra=()=>{ if(AUD===el_ && el_.paused && !el_.ended && !pausado && !hecho && !document.hidden) intentar(); };
+      setTimeout(otra,300); document.addEventListener('visibilitychange', otra, {once:true}); };
+    intentar(); return; }
+  HABLA.inicio(q); dispositivo(t, fin); }); }
+// al primer toque se desbloquea el sonido y se bajan las primeras voces del viaje
+addEventListener('pointerdown', ()=>{ const a=ac(); if(a && !window.__pre){ window.__pre=1; Object.keys(VOZ).slice(0,12).forEach(bajarVoz); } }, {capture:true});
+/* item 242 (tanda 2): una charla es un tramo de relato: mientras dura está ADELANTAR */
+async function charla(t,lista){ const tramo=Adelantar.abrir();
+  try{ for(const [q,x,antes] of lista){ if(!vivo(t)) return false; if(antes) antes(); await decir(q,x); if(!Adelantar.saltando) await esperarSinPausa(180); } return vivo(t); }
+  finally{ Adelantar.cerrar(tramo); } }
+/* …pero no saltea lo que enseña (la suma, los signos, las dos maneras de contar) */
+Adelantar.marcar({fijas:['Cuando juntamos grupos para saber cuántos hay en total, hacemos una suma.','Este es el signo más. Quiere decir que juntamos los dos grupos.',
+  'Y este es el signo igual. Después del igual va cuántos son en total.','Se lee así: cinco más tres es igual a ocho.',
+  'Cada cuadro se puede contar con un mensaje de números: una suma. Para escribirla usamos dos signos.','El signo más quiere decir que juntamos dos grupos.',
+  'Y después del signo igual va cuántos son en total.','¡Sí! Siguen siendo nueve. Tres más seis es nueve, y seis más tres también es nueve.',
+  '¡Ahora entiendo! Puedo contar todos de a uno, o guardarme el siete y seguir contando. ¡Gracias!',
+  'Guardarse el número más grande y seguir contando es más rápido.','Si cambiamos de lugar los números de una suma, el total no cambia.']});
+
+/* ---------- consigna, botones, ayuda, pausa ---------- */
+const PARL='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor"/><path d="M21 11.5q3 4.5 0 9M24.5 8q6 8 0 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
+let CONS=null, AYUDA=null;
+function consigna(html, oral){ $('.consigna')?.remove(); if(!html){ CONS=null; return; }
+  const c=el(`<button class="parlante" aria-label="Escuchar">${PARL}</button><span>${html}</span>`,'consigna'); c.style.zIndex=45; CONS=oral;
+  c.querySelector('.parlante').onclick=e=>{ e.stopPropagation(); decir('narrador',CONS,{sub:false, cortar:true}); }; return c; }
+const SEM=i=>`<svg class="sem" viewBox="0 0 383 443" aria-hidden="true"><use href="#${i}"/></svg>`;
+function boton(texto,x,y,fn,o={}){ const b=document.createElement('button'); b.className='b accion entra '+(o.clase||'laguna grande llama')+(x>1000?' izq':'');
+  b.innerHTML=SEM(o.icono||'i-adelante')+`<span class="etq">${texto}</span>`; b.setAttribute('aria-label',texto); mover(b,x,y); b.style.zIndex=46;
+  b.onclick=e=>{ e.stopPropagation(); if(pausado) return; ac(); SFX.toc(); if(texto==='LISTO') senalListo(b); fn(b); }; esc.appendChild(b); return b; }
+/* item 242 (motor común): señal inmediata al tocar LISTO, antes de cualquier voz: un aro amarillo del kit que se abre desde
+   el botón (en su capa propia: se ve aunque el botón se quite enseguida) y un segundo tono corto. Quieto con «reducir movimiento». */
+function senalListo(b){
+  try{ const r=b.getBoundingClientRect(); if(r.width){ const d=Math.max(r.width,r.height), x=document.createElement('div'); x.className='senal-listo'; x.setAttribute('aria-hidden','true');
+    x.style.cssText=`left:${r.left+r.width/2-d/2}px;top:${r.top+r.height/2-d/2}px;width:${d}px;height:${d}px`; document.body.appendChild(x); setTimeout(()=>x.remove(),700); } }catch(e){}
+  try{ tono(990,.1,'sine',.14,.08); }catch(e){} }
+document.head.insertAdjacentHTML('beforeend', '<style id="senal-listo">.senal-listo{position:fixed;z-index:9999;pointer-events:none;border-radius:50%;border:7px solid #ffce54;box-shadow:0 0 0 2px #153f40,inset 0 0 0 2px #153f40;animation:senalListo .55s ease-out forwards}@keyframes senalListo{from{transform:scale(1);opacity:1}to{transform:scale(1.6);opacity:0}}@media(prefers-reduced-motion:reduce){.senal-listo{animation:none!important}}</style>');
+addEventListener('pointerdown',e=>{ const b=e.target.closest?.('.b'); if(b) b.classList.add('apreta'); ac(); musica.iniciar(); });
+addEventListener('pointerup',()=>document.querySelectorAll('.b.apreta').forEach(b=>b.classList.remove('apreta')));
+$('#ayuda').onclick=()=>{ if(pausado) return; if(AYUDA) AYUDA(); else if(ULTIMA) decir(ULTIMA.q,ULTIMA.t); };
+$('#btnVoz').onclick=()=>{ if(pausado) return; if(CONS) decir('narrador',CONS,{sub:false, cortar:true}); else if(ULTIMA) decir(ULTIMA.q,ULTIMA.t,{cortar:true}); };
+$('#btnSonido').onclick=()=>{ ac(); musica.iniciar(); musica.alternar(); };
+function pausar(){ if(pausado) return; pausado=true; AUD?.pause(); try{ AC&&AC.suspend(); }catch(e){} try{ speechSynthesis.pause(); }catch(e){}
+  const anims=document.getAnimations(); anims.forEach(a=>{ try{ a.pause(); }catch(e){} });
+  const m=el('<div class="hojaP" role="dialog" aria-label="Juego en pausa"><div class="fila"></div></div>','velo-pausa',null,null,$('#stage'));
+  const hoja=m.querySelector('.hojaP'), fila=m.querySelector('.fila');
+  const cerrar=()=>{ m.remove(); pausado=false; AUD?.play().catch(()=>{}); try{ AC&&AC.resume(); }catch(e){} try{ speechSynthesis.resume(); }catch(e){} anims.forEach(a=>{ try{ a.play(); }catch(e){} }); };
+  const b=(t,ic,fn,cl='',d=fila)=>{ const x=document.createElement('button'); x.className='b '+cl; x.innerHTML=SEM(ic)+`<span class="etq">${t}</span>`; x.onclick=e=>{ e.stopPropagation(); SFX.toc(); fn(x); }; d.appendChild(x); return x; };
+  hoja.prepend(b('Seguir jugando','i-adelante',cerrar,'laguna grande',hoja));
+  b('Empezar de nuevo','i-otra-vez',x=>{ if(!x.dataset.ok){ x.dataset.ok=1; x.querySelector('.etq').textContent='¿Seguro? Tocá otra vez'; return; } cerrar(); E={etapa:0,cuentas:[],escritas:[]}; guardar(); ir('portada',{cortar:true}); });
+  const mu=b('Música','i-musica',()=>{ musica.alternar(); mu.classList.toggle('off',!musica.on); }); mu.classList.toggle('off',!musica.on); }
+$('#btnPausa').onclick=pausar;
+/* 15/12 (item 144): teclado y pulsador, como Teclado del motor común en los otros juegos. Lo que se toca en la escena y no
+   es un botón (los grupitos que flotan, las opciones, las cartas, los camalotes, lo que se cuenta) entra en el orden de Tab;
+   Enter o Espacio hacen lo mismo que un toque. Cuando deja de tocarse (onclick=null), sale del orden de Tab. */
+function prepararTeclado(){ prepararTeclado.pend=0;
+  document.querySelectorAll('#stage *').forEach(x=>{ if(x.matches('button, a, input')) return;
+    if(x.onclick && !x.closest('[aria-hidden="true"]')){ if(!x.hasAttribute('tabindex')){ x.tabIndex=0; x.dataset.tecla='1'; if(!x.getAttribute('role')) x.setAttribute('role','button'); } }
+    else if(x.dataset.tecla){ x.removeAttribute('tabindex'); x.removeAttribute('role'); delete x.dataset.tecla; } }); }
+new MutationObserver(()=>{ if(!prepararTeclado.pend){ prepararTeclado.pend=1; requestAnimationFrame(prepararTeclado); } }).observe(document.documentElement,{childList:true, subtree:true, attributes:true, attributeFilter:['class']});
+addEventListener('keydown',e=>{ if(e.repeat || (e.key!=='Enter' && e.key!==' ')) return; const x=e.target; if(!x || !x.dataset || !x.dataset.tecla || !x.onclick) return;
+  e.preventDefault(); ac(); musica.iniciar(); x.click(); });
+
+/* =====================================================================
+   LA LAGUNA QUE SE MUEVE
+   cam = cuánto avanzó Itá. El cielo se corre despacio, el agua y lo que flota al ritmo de Itá,
+   y los juncos de adelante más rápido: así se siente que nada.
+   ===================================================================== */
+let cam=0, vel=0, objetivo=null, alLlegar=null, ultimoT=performance.now(), FIN_VIAJE=11400, decoHasta=0;
+const ita=el(`<div class="cuerpo"><svg id="estela" viewBox="0 0 320 40"><path d="M310 20 Q240 36 170 22 T20 24" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="22 18" stroke-linecap="round" opacity=".9"/><path d="M300 30 Q220 44 140 32" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 14" stroke-linecap="round" opacity=".7"/></svg>${boca('monta_der','der','Itá nada con Kapi en el lomo')}${boca('monta_izq','izq')}</div>`,'','','',esc); ita.id='ita';
+const vueloTata=`<div class="alasTata" role="img" aria-label="Tatarendy, la guacamaya roja" style="background-image:url(${TIRA.tata_vuelo[0]})"></div>`;   /* item 243: el vuelo del kit */
+const tata=el(vueloTata,'','','',esc); tata.id='tata';
+function deco(){ // camalotes y embalsados sueltos por la laguna (cada vez más adelante)
+  while(decoHasta<cam+2200){ decoHasta+=260+Math.random()*260;
+    if(esc.querySelector('.titulo')) continue;
+    const k=Math.random()<.5?'embalsado':'camalote', y=314+Math.random()*18, w=k==='embalsado'?90+Math.random()*50:110+Math.random()*40;
+    const d=el(im(k),'w deco',decoHasta,y,mundo); d.style.width=w+'px'; d.style.zIndex=1; d.style.opacity=.72; }
+  mundo.querySelectorAll('.deco').forEach(d=>{ if(parseFloat(d.style.left)<cam-400) d.remove(); });
+}
+function frente(){ const f=$('#frente'); if(f.dataset.ok) return; f.dataset.ok=1;
+  for(let i=0;i<6;i++){ const j=el(im('juncos'),'w',i*480+120,628,f); j.style.width='110px'; j.dataset.x=i*480+120; } }
+const reducir=matchMedia('(prefers-reduced-motion:reduce)');
+function tick(ahora){
+  const dt=Math.min(.05,(ahora-ultimoT)/1000); ultimoT=ahora;
+  if(!pausado && objetivo!=null){ const d=objetivo-cam, paso=Math.sign(d)*Math.min(Math.abs(d), vel*dt); cam+=paso;
+    if(Math.abs(objetivo-cam)<.5){ cam=objetivo; objetivo=null; ita.classList.remove('nada'); const f=alLlegar; alLlegar=null; f&&f(); } }
+  if(!pausado) $('#olas').style.backgroundPositionX=(-cam - (reducir.matches?0:ahora*.012))+'px';
+  mundo.style.transform=`translateX(${-cam}px)`;
+  $('#frente').querySelectorAll('.w').forEach(j=>{ let x=(+j.dataset.x - cam*1.35)%2880; if(x<-200) x+=2880; j.style.left=x+'px'; });
+  const p=Math.max(0,Math.min(1,cam/FIN_VIAJE)); $('#mapa .yo').style.left=(22+p*(420-52))+'px';
+  deco();
+  requestAnimationFrame(tick);
+}
+function nadarHasta(x, v=220){ ita.classList.toggle('atras', x<cam-1); return new Promise(r=>{ objetivo=x; vel=v; alLlegar=()=>{ ita.classList.remove('atras'); r(); }; ita.classList.add('nada'); }); }
+// minimapa
+const HITOS=[['pez_izq',.12],['rana_sentada',.3],['pato_izq',.48],['libreta',.6],['mari',.74],['camalote',.88],['botella',1]];
+/* loop de diseño, vuelta 1 (peso): cada hito de la barra es una miniatura propia (112 px, unos 3 KB) y no el dibujo entero de la actividad
+   (95 KB entre los siete, antes del primer botón, para íconos de 23 px); el pez y la rana, que usaban la tira de habla, ahora se ven en su círculo */
+const HITO_IMG={pez_izq:'recursos-1g-m03/img/hito-pez_izq.webp', rana_sentada:'recursos-1g-m03/img/hito-rana_sentada.webp', pato_izq:'recursos-1g-m03/img/hito-pato_izq.webp', mari:'recursos-1g-m03/img/hito-mari.webp', camalote:'recursos-1g-m03/img/hito-camalote.webp', botella:'recursos-1g-m03/img/hito-botella.webp'};
+HITOS.forEach(([k,p],i)=>{ const h=el(HITO_IMG[k] ? `<img src="${HITO_IMG[k]}" alt="">` : im(k),'hito',null,null,$('#mapa')); h.style.left=(22+p*(420-52))+'px'; h.dataset.i=i; });
+el(im('itaCara'),'yo',null,null,$('#mapa'));
+const marcarHitos=()=>document.querySelectorAll('#mapa .hito').forEach(h=>h.classList.toggle('hecho', +h.dataset.i < E.etapa));
+
+/* ---------- la bolsita de Kapi: marco de diez ---------- */
+const BOLSA={meta:0, n:0, k:'semilla', nombre:'semillas'};
+function pintarBolsa(){ const b=$('#bolsa'); const tot=Math.max(BOLSA.meta, BOLSA.n), marcos=Math.ceil(Math.max(tot,1)/10);
+  let h=`<h3>${im(BOLSA.k)} Juntar <b>${BOLSA.meta}</b></h3>`;
+  for(let m=0;m<marcos;m++){ h+='<div class="marco">'; for(let i=m*10;i<m*10+10;i++) h+=`<i class="${i<BOLSA.n?(i<BOLSA.meta?'lleno':'lleno extra'):(i<BOLSA.meta?'meta':'')}"></i>`; h+='</div>'; }
+  const f=BOLSA.meta-BOLSA.n; h+=`<div class="falta">${f>0?`Faltan ${f}`:'¡Justo!'}</div>`; b.innerHTML=h; }
+function abrirBolsa(k,nombre,meta,n=0){ Object.assign(BOLSA,{k,nombre,meta,n}); pintarBolsa(); $('#bolsa').classList.add('on'); }
+
+/* ---------- juntar del agua: grupitos de 1, 2 y 3 que pasan mientras Itá nada ---------- */
+async function juntar(t, k, meta, tamanos=[1,2,3]){
+  ita.classList.add('recolecta');
+  BOLSA.meta=meta; BOLSA.vuelan=0; pintarBolsa();
+  let resolver; const listo=new Promise(r=>resolver=r);
+  let x=Math.max(cam+1350+LADO(), (window.ZONA_AMIGOS||0)+260), avisoPasa=0;
+  const crearGrupo=()=>{ const n=tamanos[Math.floor(Math.random()*tamanos.length)];
+    const g=el(`<div class="vaiven"><div class="base"></div><div class="pila">${Array.from({length:n},()=>im(k)).join('')}</div><span class="cuantas">${n}</span></div>`,'flota',x,480+Math.random()*70,mundo);
+    g.dataset.n=n; x+=(170+Math.random()*120)*Math.min(1,1.45/zoomAhora());
+    g.onclick=async e=>{ e.stopPropagation(); if(pausado||g.dataset.ido) return; ac(); const n=+g.dataset.n;
+      // 15/12 (item 144): cuenta también lo que todavía vuela a la bolsa: dos toques seguidos ya no se pasan de la meta (trababan el viaje)
+      if(BOLSA.n+BOLSA.vuelan+n>BOLSA.meta){ g.classList.remove('no'); void g.offsetWidth; g.classList.add('no'); SFX.mal();
+        if(Date.now()-avisoPasa>3500){ avisoPasa=Date.now(); decir('kapi','¡Con esas nos pasamos! Buscá otras.'); } return; }
+      g.dataset.ido=1; BOLSA.vuelan+=n; SFX.junta(BOLSA.n);
+      // cada cosita vuela a la bolsa
+      const r=g.getBoundingClientRect(), s=esc.getBoundingClientRect(), sc=s.width/1280;
+      [...g.querySelectorAll('.pila img')].forEach((im_,i)=>{ const v=el(`<img src="${im_.src}" style="width:100%">`,'vuela',(r.left-s.left)/sc+40+i*10,(r.top-s.top)/sc+40); v.style.width='40px';
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          const bolsa=$('#bolsa').getBoundingClientRect(), rect=esc.getBoundingClientRect(), escala=rect.width/1280;
+          mover(v,(bolsa.left+bolsa.width/2-rect.left)/escala,(bolsa.top+bolsa.height/2-rect.top)/escala);
+        })); setTimeout(()=>v.remove(),720); });
+      g.remove(); await esperar(650); BOLSA.vuelan-=n; BOLSA.n+=n; pintarBolsa();
+      if(BOLSA.n===BOLSA.meta){ resolver(); } };
+  };
+  for(let i=0;i<7;i++) crearGrupo();
+  // Itá avanza despacio mientras haya que juntar; siempre aparecen grupitos nuevos adelante
+  const avanzar=async ()=>{ while(vivo(t) && BOLSA.n<BOLSA.meta){
+      while(x<cam+1700) crearGrupo();
+      await nadarHasta(cam+260, 120/zoomAhora());
+      mundo.querySelectorAll('.flota').forEach(g=>{ if(parseFloat(g.style.left)<cam-120) g.remove(); }); } };
+  avanzar();
+  AYUDA=async ()=>{ const f=BOLSA.meta-BOLSA.n; const vis=[...mundo.querySelectorAll('.flota')].filter(g=>{ const xx=parseFloat(g.style.left)-cam; return xx>(zoomAhora()>1?930-560/zoomAhora():420)&&xx<1250; });
+    const sirve=vis.find(g=>+g.dataset.n===f)||vis.find(g=>+g.dataset.n<f); if(sirve){ sirve.classList.add('festeja'); setTimeout(()=>sirve.classList.remove('festeja'),1500); }
+    await decir('tata','Mirá la bolsita: los cuadraditos vacíos son los que faltan.'); };
+  await listo; objetivo=null; ita.classList.remove('nada');
+  await esperar(300); mundo.querySelectorAll('.flota').forEach(g=>g.remove());
+}
+
+/* ---------- preguntar cuánto ---------- */
+function preguntar(opciones, x0=720, y0=235){ return new Promise(res=>{ const ops=[];
+  barajar(opciones).forEach((n,i)=>{ const o=el(String(n),'op',x0+i*150,y0); o.style.setProperty('--pos',i); o.style.animationDelay=(i*.08)+'s'; ops.push(o);
+    o.onclick=()=>{ if(pausado) return; ac(); SFX.toc(); ops.forEach(p=>p.remove()); res(n); }; }); }); }
+
+/* ---------- repartir: uno para cada uno ---------- */
+async function repartir(t, quienes, k, cuantos, alRecibir){
+  let i=0;
+  for(const q of quienes){ if(!vivo(t)) return;
+    if(i<cuantos){ const r=q.getBoundingClientRect(), s=esc.getBoundingClientRect(), sc=s.width/1280;
+      const v=el(im(k,'style="width:100%"'),'vuela',1150,190); v.style.width='44px';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>mover(v,(r.left-s.left+r.width/2)/sc,(r.top-s.top+r.height/2)/sc)));
+      await esperarSinPausa(560); v.remove(); SFX.cuenta(i);
+      el(String(i+1),'marca',null,null,q); alRecibir&&alRecibir(q);
+      BOLSA.n--; pintarBolsa(); }
+    else { el('?','marca no',null,null,q); SFX.mal(); }
+    i++; await esperarSinPausa(160); }
+}
+const limpiarMarcas=qs=>qs.forEach(q=>q.querySelectorAll('.marca').forEach(m=>m.remove()));
+
+/* ---------- un encuentro completo (peces, ranitas, patitos) ----------
+   E = {grupoA, grupoB, cosa, nombreCosa, opciones, ...} */
+const NUMF=['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce'];
+const SING={semillas:'semilla', flores:'flor', lentejitas:'lentejita'};
+const cuantas=(n,pl)=>NUMF[n]+' '+(n===1?SING[pl]:pl);
+/* Auditoría 234 (medios): en celular parado los que se cuentan quedaban chicos y pegados (patitos de 19 px).
+   Mientras se cuentan, el grupo se acerca: se agranda y se abre hacia el agua libre, sin tapar a Itá, y al
+   terminar vuelve a su lugar. Las burbujas sueltas no entran al grupo: ya están lejos entre sí. */
+function acercarGrupo(qs){
+  if(!document.documentElement.classList.contains('vertical')) return null;
+  const st=$('#stage'), e=parseFloat(st.style.getPropertyValue('--e'))||1, META=50/e;   // 50 px de pantalla entre vecinos
+  const s=esc.getBoundingClientRect(), sc=s.width/1280;
+  const pos=q=>{ const r=q.getBoundingClientRect(); return {q, x:(r.left+r.width/2-s.left)/sc, y:(r.top+r.height/2-s.top)/sc, w:r.width/sc, h:r.height/sc}; };
+  const P=qs.map(pos), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const cerca=P.filter(a=>P.some(b=>b!==a && dist(a,b)<META)); if(cerca.length<2) return null;
+  let d=Infinity; cerca.forEach(a=>cerca.forEach(b=>{ if(a!==b) d=Math.min(d,dist(a,b)); }));
+  const caja=g=>[Math.min(...g.map(a=>a.x-a.w/2)),Math.max(...g.map(a=>a.x+a.w/2)),Math.min(...g.map(a=>a.y-a.h/2)),Math.max(...g.map(a=>a.y+a.h/2))];
+  // el grupo es lo que está alrededor de los que se cuentan (la mamá pata, la hoja, las burbujas): se acerca todo junto
+  const [c0,c1]=caja(cerca);
+  const grupo=[...mundo.querySelectorAll(':scope>.sig,:scope>.burbuja')].map(pos).filter(a=>a.w && a.x>c0-220 && a.x<c1+220);
+  P.forEach(a=>{ if(!grupo.some(g=>g.q===a.q)) grupo.push(a); });
+  const cx=cerca.reduce((v,a)=>v+a.x,0)/cerca.length, cy=cerca.reduce((v,a)=>v+a.y,0)/cerca.length;
+  const alto=innerHeight/e, pie=Math.min(330,Math.max(180,alto*.125)), abajo=(alto-560-pie)*.41;
+  const ri=$('#ita').getBoundingClientRect(), itaDer=(ri.right-s.left)/sc+12, itaPie=(ri.bottom-s.top)/sc+8;
+  const Z=zoomAhora(), [x0,x1,y0,y1]=caja(grupo), fondo=Z>1?CERCA.opy-124:640+abajo*.33, tope=Math.min(2.2, META/d);
+  // A: al lado de Itá, a la misma altura. B: más abajo, en el agua libre, a todo lo ancho.
+  const A={izq:itaDer, arriba:330}, B={izq:60, arriba:Math.max(330,itaPie)};
+  [A,B].forEach(o=>o.f=Math.min(tope,(1230-o.izq)/(x1-x0),(fondo-o.arriba)/(y1-y0)));
+  const o=B.f>A.f+.05?B:A, f=o.f; if(f<1.08) return null;
+  const nx=a=>cx+(a.x-cx)*f, ny=a=>cy+(a.y-cy)*f;
+  const n0=Math.min(...grupo.map(a=>nx(a)-a.w*f/2)), n1=Math.max(...grupo.map(a=>nx(a)+a.w*f/2));
+  const m0=Math.min(...grupo.map(a=>ny(a)-a.h*f/2)), m1=Math.max(...grupo.map(a=>ny(a)+a.h*f/2));
+  const dx=n0<o.izq?o.izq-n0:(n1>1230?1230-n1:0), dy=m0<o.arriba?o.arriba-m0:(m1>fondo?fondo-m1:0);
+  return grupo.map(a=>{ const q=a.q, antes={q, left:q.style.left, top:q.style.top, scale:q.style.scale, tr:q.style.transition, or:q.style.transformOrigin};
+    q.style.transition='left .7s ease-in-out, top .7s ease-in-out, scale .7s ease-in-out'; q.style.transformOrigin='0 0';
+    q.style.left=(parseFloat(q.style.left)+(nx(a)+dx-a.x)/Z)+'px'; q.style.top=(parseFloat(q.style.top)+(ny(a)+dy-a.y)/Z)+'px'; q.style.scale=f;
+    return antes; });
+}
+function alejarGrupo(g){ if(!g) return;
+  g.forEach(a=>{ a.q.style.left=a.left; a.q.style.top=a.top; a.q.style.scale=a.scale;
+    setTimeout(()=>{ a.q.style.transition=a.tr; a.q.style.transformOrigin=a.or; },750); }); }
+async function encuentro(t, C){
+  window.ZONA_AMIGOS=Math.max(...C.todos().map(q=>parseFloat(q.style.left)||0));
+  // 1) cuántos hay que juntar
+  consigna(C.consigna, C.consignaOral);
+  await decir('narrador', C.consignaOral, {sub:false}); if(!vivo(t)) return false;
+  let contando=0;
+  const cerca=acercarGrupo(C.todos());
+  C.todos().forEach(q=>{ q.classList.add('toca'); q.onclick=()=>{ if(pausado||q.querySelector('.marca')) return; contando++; SFX.cuenta(contando); el(String(contando),'marca',null,null,q); }; });
+  AYUDA=C.ayudaContar;
+  const total=C.total;
+  let pedido=await preguntar(C.opciones);
+  C.todos().forEach(q=>{ q.classList.remove('toca'); q.onclick=null; }); limpiarMarcas(C.todos());
+  alejarGrupo(cerca);
+  consigna(null);
+  // 2) juntar justo esa cantidad mientras Itá nada (los amigos van al lado)
+  abrirBolsa(C.cosa, C.nombreCosa, pedido);
+  await decir('ita', C.aJuntar); if(!vivo(t)) return false;
+  C.acompanar && C.acompanar();
+  consigna(`Tocá las ${C.nombreCosa} del agua. Juntá <b>justo ${pedido}</b>.`, `Juntá justo ${cuantas(pedido,C.nombreCosa)}.`);
+  await juntar(t, C.cosa, pedido, C.tamanos); if(!vivo(t)) return false;
+  consigna(null); AYUDA=null;
+  // 3) repartir y ver si alcanzó
+  while(true){
+    C.antesDeRepartir && await C.antesDeRepartir();
+    ita.classList.remove('recolecta');
+    await decir('narrador', C.repartir); if(!vivo(t)) return false;
+    const qs=C.todos(); const tenia=BOLSA.n;
+    await repartir(t, qs, C.cosa, tenia, C.alRecibir); if(!vivo(t)) return false;
+    if(tenia===total){ break; }
+    if(tenia<total){ // faltaron: ¿cuántas más?
+      $('#bolsa').classList.remove('on');
+      await decir('kapi', C.faltan); if(!vivo(t)) return false;
+      consigna(`¿Cuántas ${C.nombreCosa} <b>más</b> hay que juntar?`, `¿Cuántas ${C.nombreCosa} más hay que juntar?`);
+      await decir('narrador', `¿Cuántas ${C.nombreCosa} más hay que juntar?`, {sub:false}); if(!vivo(t)) return false;
+      const f=total-tenia; AYUDA=async ()=>{ await decir('tata','Contá los que tienen un signo de pregunta.'); };
+      const mas=await preguntar([f, f+1, Math.max(1,f-1)===f?f+2:Math.max(1,f-1)]);
+      consigna(null);
+      limpiarMarcas(qs); C.reiniciarRegalos && C.reiniciarRegalos();
+      abrirBolsa(C.cosa, C.nombreCosa, tenia+mas, tenia);
+      consigna(`Juntá las que faltan: <b>${mas} más</b>.`, `Juntá ${cuantas(mas,C.nombreCosa)} más.`);
+      await juntar(t, C.cosa, tenia+mas, C.tamanos); if(!vivo(t)) return false; consigna(null);
+      continue; }
+    // sobraron
+    await decir('kapi', C.sobran); if(!vivo(t)) return false; break;
+  }
+  limpiarMarcas(C.todos());
+  $('#bolsa').classList.remove('on');
+  // 4) la suma escrita
+  const cu=el(`${C.a} + ${C.b} = <span class="r">${total}</span>`,'cuenta',780,180);
+  if(!E.cuentas.includes(C.texto)) E.cuentas.push(C.texto); guardar();
+  SFX.bien(); await decir('tata', C.suma); if(!vivo(t)) return false;
+  await esperar(500); cu.remove();
+  return true;
+}
+
+/* =====================================================================
+   PANTALLAS
+   ===================================================================== */
+const PANT={};
+async function ir(id, o={}){ TURNO++; const t=TURNO;
+  // 14/12: la pantalla espera el final de la frase que está sonando (si todavía no empezó, p. ej. falta el primer toque, no se espera)
+  if(o.cortar || !SONANDO) callar(); else { await COLA; if(!vivo(t)) return; }
+  Adelantar.reiniciar();
+  AYUDA=null; consigna(null); subtitulo('','');
+  const v=$('#velo'); v.classList.add('on'); await esperar(350);
+  mundo.innerHTML=''; esc.querySelectorAll('.titulo,.etiqueta,.accion,.op,.cuenta,.libretaFin,.cartelFin,.mapaPedazo,.sig,.burbuja,.vuela').forEach(e=>e.remove());
+  $('#bolsa').classList.remove('on'); $('#niebla').classList.remove('on'); $('#cielo').classList.remove('niebla');
+  marcarHitos(); v.classList.remove('on'); PANT[id](t); }
+
+PANT.portada=async t=>{
+  cam=0; decoHasta=0; objetivo=null; ita.style.top='540px'; mover(tata,1030,213);
+  el('Primer grado · Matemática','etiqueta'); el('El viaje de Itá','titulo');
+  boton('JUGAR', 760, 470, ()=>ir('viaje'));
+  await esperar(400); if(!vivo(t)) return;
+  await decir('narrador','El viaje de Itá. Tocá JUGAR.');
+};
+
+/* En la orilla: recién cuando Kapi se sube al lomo de Itá empieza el viaje.
+   20/12 (item 256): la orilla es la APERTURA COMO CORTOMETRAJE (js/apertura.js + js/apertura-1g-m03.js): nueve planos de
+   un mismo lugar pintado por capas, con los recortes del kit. No cambian la narrativa, los textos, su orden ni los tiempos
+   de los docentes (zambullida 3 s, asoma 1,3 s, salto 0,75 s, salida 2 s); la puesta en escena es la de ellos: Itá espera
+   en la orilla con la laguna a sus espaldas y Tatarendy ya está en el aire. Los cortes a mitad de frase caen en las pausas
+   reales de las grabaciones (3,5 s del narrador y 2,1 s de Itá). */
+async function orilla(t){
+  const o=el('','orilla'); paisaje();
+  ita.style.display='none'; tata.style.display='none';
+  const ap=Apertura.montar(AP_1G_M03, o); ap.plano(1);
+  const salir=()=>{ ap.quitar(); o.remove(); paisaje(); ita.style.display=''; tata.style.display=''; };
+  const ok=await charla(t,[
+    ['narrador','Kapi tiene que cruzar la laguna para llegar a una botella con un pedazo de su mapa.', ()=>{ ap.plano(1); ap.alSonar(3500, 2); }],
+    ['kapi','¡Pero yo todavía no nado muy bien!', ()=>ap.plano(3)],
+    ['ita','¡Hola, Kapi! Soy Itá. Subite a mi lomo, que yo te llevo nadando.', ()=>{ ap.plano(4); ap.alSonar(2100, 5); }]]); if(!ok){ salir(); return false; }
+  // Itá se da vuelta y se zambulle en la laguna
+  ap.plano(6); setTimeout(()=>{ if(o.isConnected) SFX.chapuzon(); }, 2200);
+  await esperarSinPausa(3000); if(!vivo(t)) return false;
+  // asoma cerca de la orilla, salpicando, para que Kapi suba
+  ap.plano(7); SFX.chapuzon();
+  await esperarSinPausa(1300); if(!vivo(t)) return false;
+  // Kapi salta al lomo de Itá
+  SFX.salto();
+  await esperarSinPausa(750); if(!vivo(t)) return false;
+  ap.plano(71); SFX.chapuzon();
+  if(!await charla(t,[['tata','¡Yo los guío desde el aire! ¡Vamos!', ()=>ap.plano(8)]])) return false;
+  // dan la vuelta y salen nadando: la orilla queda atrás
+  ap.plano(9);
+  await esperarSinPausa(2000); if(!vivo(t)) return false;
+  $('#velo').classList.add('on'); await esperar(400); salir();
+  ita.style.transition='none'; ita.style.left='-200px'; $('#velo').classList.remove('on');
+  await esperar(50); ita.style.transition='left 1.4s ease-out, top .5s'; ita.style.left='360px'; ita.classList.add('nada'); await esperar(1400); ita.classList.remove('nada');
+  return vivo(t);
+}
+PANT.viaje=async t=>{ precargarModulo();
+  cam=0; decoHasta=0; ita.style.top='520px'; mover(tata,201,182);
+  if(E.etapa===0){ if(!await orilla(t)) return; }
+  else await decir('kapi','¡Seguimos viaje!');
+  // se va retomando por etapas
+  const etapas=[etapaPeces, etapaRanitas, etapaPatitos, etapaCuadros, etapaMariposas, etapaNiebla];
+  for(let e=E.etapa; e<etapas.length; e++){ if(!vivo(t)) return;
+    cam=Math.max(cam, [0,2400,4800,7000,7000,9400][e]);
+    const ok=await etapas[e](t); if(!ok||!vivo(t)) return;
+    E.etapa=e+1; guardar(); marcarHitos(); marcarActividad(e); }
+  ir('final');
+};
+
+/* ---------- 1. LOS PECES ---------- */
+async function etapaPeces(t){
+  const wx=cam+1700;
+  const pecesA=[], pecesB=[];
+  const posA=[[-190,423],[-70,423],[50,423],[-129,540],[-8,540]], posB=[[203,423],[321,423],[262,540]];
+  posA.forEach(([dx,dy])=>{ const p=el(`<div class="nado">${im('pez_izq')}</div>`,'sig w',wx+dx,dy,mundo); p.style.width='102px'; pecesA.push(p); });
+  await nadarHasta(wx-880, 230); if(!vivo(t)) return false;
+  await decir('pez','¡Hola! Conocemos el camino. Esperen, que ya vienen nuestros amigos.'); if(!vivo(t)) return false;
+  posB.forEach(([dx,dy],i)=>{ const p=el(`<div class="nado">${im('pez_izq')}</div>`,'sig w',wx+700,dy,mundo); p.style.width='102px'; pecesB.push(p);
+    setTimeout(()=>{ p.style.transition='left 1.6s ease-out'; mover(p,wx+dx,dy); }, 200+i*250); });
+  await esperar(2300); if(!vivo(t)) return false;
+  if(!await charla(t,[['kapi','¡Gracias, peces! Les vamos a regalar semillas de camalote, una para cada uno.']])) return false;
+  const todos=()=>[...pecesA,...pecesB];
+  return await encuentro(t,{
+    consigna:'¿Cuántas <b>semillas</b> hay que juntar? Una para cada pez.', consignaOral:'¿Cuántas semillas hay que juntar? Una para cada pez.',
+    todos, total:8, a:5, b:3, texto:'5 + 3 = 8', opciones:[8,5,7], cosa:'semilla', nombreCosa:'semillas', tamanos:[1,2,3],
+    ayudaContar: async ()=>{ await decir('tata','Hay peces de este lado y peces del otro lado. Tocalos y contalos de a uno.'); },
+    aJuntar:'¡A juntar semillas! Están flotando en el agua.',
+    acompanar(){},
+    antesDeRepartir: async ()=>{ await nadarHasta(wx-880, 420); },
+    repartir:'Una semilla para cada pez.',
+    alRecibir:q=>{ q.classList.add('voltea','comio'); },
+    reiniciarRegalos(){ todos().forEach(q=>{ q.classList.remove('voltea','comio'); }); },
+    faltan:'¡Faltaron semillas! Hay peces que se quedaron sin la suya.',
+    sobran:'¡Sobraron semillas! Las que quedan se las damos a Tatarendy.',
+    suma:'Cinco peces y tres peces más: cinco más tres es igual a ocho.'
+  }) && await despedida(t, todos(), ['pez','¡Qué ricas! ¡Gracias! Síganos, que les mostramos el camino.']);
+}
+async function despedida(t, amigos, linea){
+  amigos.forEach(a=>a.classList.add('festeja'));
+  await decir(...linea); if(!vivo(t)) return false;
+  amigos.forEach(a=>{ a.classList.remove('comio'); a.classList.add('voltea'); });
+  amigos.forEach((a,i)=>{ a.style.transition='left 2.4s ease-in, top 2.4s'; mover(a, parseFloat(a.style.left)+1300+i*30, parseFloat(a.style.top)); });
+  await nadarHasta(cam+700, 260); amigos.forEach(a=>a.remove());
+  return vivo(t);
+}
+
+/* ---------- 2. LAS RANITAS (las que se ven y las escondidas) ---------- */
+async function etapaRanitas(t){
+  const wx=cam+1800;
+  /* 19/12 (item 253): Itá dice «las ranitas nos esperan en su hoja» y la libreta, «Sobre la hoja»: las ranitas están sobre una hoja grande
+     de camalote (antes, un embalsado sin hoja a la vista). Se ajusta el dibujo, no el texto de los docentes; sigue sin haber irupé. */
+  el('<svg data-pieza="hoja_camalote" aria-hidden="true" viewBox="0 0 365 214"><path d="M48 92C30 60 52 34 84 40c26 5 36 30 24 52-12 20-44 22-60 0Z" fill="#7FA63E" stroke="#2F4A22" stroke-width="5" stroke-linejoin="round"/><path d="M58 84c10-12 24-22 40-28" fill="none" stroke="#C9DB7A" stroke-width="4" stroke-linecap="round"/><path d="M262 70c2-30 34-44 58-28 20 14 18 42-2 54-22 12-56 2-56-26Z" fill="#7FA63E" stroke="#2F4A22" stroke-width="5" stroke-linejoin="round"/><path d="M276 76c12-10 26-16 42-18" fill="none" stroke="#C9DB7A" stroke-width="4" stroke-linecap="round"/><path d="M20 122C14 70 92 34 186 34c88 0 150 34 160 80 2 8 0 12-6 16-30 44-98 70-164 70C98 200 26 172 20 122Z" fill="#55863A" stroke="#2F4A22" stroke-width="6" stroke-linejoin="round"/><path d="M24 120C120 112 240 112 342 120" fill="none" stroke="#A9C86A" stroke-width="4" stroke-linecap="round"/><path d="M52 114C120 78 240 72 318 104M52 126C120 164 240 168 318 134M86 108C140 56 230 52 290 82M86 132C140 186 230 188 290 156" fill="none" stroke="#3F6E2C" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>','sig w roseta',wx,482,mundo);
+  const ranas=[], burbujas=[];
+  [[-92,-43],[0,-43],[92,-43],[-92,60],[0,60],[92,60]].forEach(([dx,dy])=>{ const r=el(im('rana_sentada'),'sig w',wx+dx,470+dy,mundo); r.style.width='63px'; r.style.zIndex=dy>0?14:13; ranas.push(r); });
+  [[-250,560],[250,570],[300,450]].forEach(([dx,y])=>{ const b=el('<i style="left:16px;top:30px;width:28px;height:28px"></i><i style="left:44px;top:14px;width:18px;height:18px;animation-delay:.6s"></i><i style="left:30px;top:44px;width:13px;height:13px;animation-delay:1.1s"></i>','burbuja',wx+dx,y,mundo); burbujas.push(b); });
+  await nadarHasta(wx-880, 230); if(!vivo(t)) return false;
+  if(!await charla(t,[['rana','¡Hola! Somos las ranitas del camalote. ¡Algunas están jugando abajo del agua!'],
+    ['tata','Cada burbuja es una ranita escondida.'],
+    ['kapi','¡Les regalamos una flor de camalote a cada una!']])) return false;
+  const todos=()=>[...ranas,...burbujas];
+  return await encuentro(t,{
+    consigna:'¿Cuántas <b>flores</b> hay que juntar? Una para cada ranita.', consignaOral:'¿Cuántas flores hay que juntar? Una para cada ranita, también para las escondidas.',
+    todos, total:9, a:6, b:3, texto:'6 + 3 = 9', opciones:[9,6,8], cosa:'flor', nombreCosa:'flores', tamanos:[1,2,3],
+    ayudaContar: async ()=>{ await decir('tata','Contá las ranitas que se ven y las burbujas. Tocalas de a una.'); },
+    aJuntar:'¡A juntar flores! Las ranitas nos esperan en su hoja.',
+    acompanar(){ /* las ranitas se quedan en su camalote: Itá da una vuelta y vuelve */ },
+    antesDeRepartir: async ()=>{ await nadarHasta(wx-880, 420); },
+    repartir:'Una flor para cada ranita.',
+    alRecibir:q=>{ if(q.classList.contains('burbuja') && !q.querySelector('img')){
+      q.querySelectorAll('i').forEach(i=>i.remove()); q.insertAdjacentHTML('afterbegin',im('rana_asoma')); SFX.chapuzon();
+    }
+    q.classList.add('conFlor'); },
+    reiniciarRegalos(){ todos().forEach(q=>q.classList.remove('conFlor')); },
+    faltan:'¡Faltaron flores! Hay ranitas escondidas que se quedaron sin la suya.',
+    sobran:'¡Sobraron flores! Esta se la regalamos a mamá pata.',
+    suma:'Seis ranitas arriba y tres escondidas: seis más tres es igual a nueve.'
+  }) && await (async ()=>{ ranas.forEach(r=>r.classList.add('festeja')); await decir('rana','¡Gracias por las flores! Por aquí se llega a la botella.'); if(!vivo(t)) return false; await zambullida(ranas, burbujas, wx); if(!vivo(t)) return false; await nadarHasta(cam+1300, 260); return vivo(t); })();
+}
+
+/* Las ranitas saltan del embalsado hacia adelante y se zambullen: Kapi e Itá siguen sus burbujas hasta la botella. */
+async function zambullida(ranas, burbujas, wx){
+  ranas.forEach(r=>r.classList.remove('festeja'));
+  const salto=(r,i)=>new Promise(res=>setTimeout(()=>{
+    const x1=wx+210+i*48, y1=540+(i%2)*16;
+    r.style.transition='left .85s ease-out, top .85s cubic-bezier(.3,-1.5,.6,1)'; mover(r, x1, y1); SFX.salto();
+    setTimeout(()=>{ SFX.chapuzon(); r.style.transition='opacity .25s, transform .25s'; r.style.opacity=0;
+      const b=el('<i style="left:16px;top:30px;width:26px;height:26px"></i><i style="left:44px;top:16px;width:16px;height:16px;animation-delay:.4s"></i>','burbuja',x1,y1-10,mundo);
+      b.style.transition='left 2.4s ease-in, opacity .6s 1.8s'; setTimeout(()=>{ mover(b, x1+520, y1-30); b.style.opacity=0; },60); setTimeout(()=>b.remove(),2600); res(); }, 860);
+  }, i*220));
+  burbujas.forEach(b=>{ b.style.transition='left 2.6s ease-in, opacity .6s 2s'; mover(b, parseFloat(b.style.left)+600, parseFloat(b.style.top)-20); b.style.opacity=0; });
+  await Promise.all(ranas.map(salto)); await esperarSinPausa(500);
+}
+
+/* ---------- 3. LOS PATITOS (los que se quedaron y los que se fueron) ---------- */
+async function etapaPatitos(t){
+  const wx=cam+1800;
+  const mama=el(`<div class="nado">${im('mama_nada')}</div>`,'sig w voltea',wx-160,470,mundo); mama.style.width='159px';
+  const patos=[];
+  for(let i=0;i<11;i++){ const p=el(`<div class="nado">${im('pato_izq')}</div>`,'sig w',wx-32+(i%6)*78,(i<6?422:530)+(i%2)*8,mundo); p.style.width='69px'; patos.push(p); }
+  await nadarHasta(wx-880, 230); if(!vivo(t)) return false;
+  if(!await charla(t,[['pata','¡Hola! Soy la mamá de estos patitos. Ya es la hora de su merienda.']])) return false;
+  // siete se van a explorar
+  const seVan=patos.slice(4), quedan=patos.slice(0,4);
+  seVan.forEach((p,i)=>{ p.style.transition='left 3s ease-in, top 3s, opacity .8s 2.2s'; setTimeout(()=>{ p.classList.add('voltea'); mover(p, wx+700+i*50, 400+(i%3)*40); p.style.opacity=0; }, i*120); });
+  quedan.forEach((p,i)=>{ p.style.transition='left 1.2s, top 1.2s'; p.style.zIndex=13; mover(p, wx-20+i*87, 489); });
+  await decir('narrador','¡Uy! Siete patitos se fueron a explorar.'); if(!vivo(t)) return false;
+  if(!await charla(t,[['kapi','¡Les juntamos lentejitas de agua! Una para cada patito, también para los que se fueron.']])) return false;
+  let volvieron=false;
+  const todos=()=>volvieron?[...quedan,...seVan]:quedan;
+  const C={
+    consigna:'¿Cuántas <b>lentejitas</b> hay que juntar?', consignaOral:'¿Cuántas lentejitas hay que juntar? Una para cada patito, también para los que se fueron.',
+    todos:()=>quedan, total:11, a:4, b:7, texto:'4 + 7 = 11', opciones:[11,4,7], cosa:'lenteja', nombreCosa:'lentejitas', tamanos:[1,2,3,5],
+    ayudaContar: async ()=>{ await decir('tata','Se quedaron cuatro y se fueron siete. ¡Contá todos!'); },
+    aJuntar:'¡A juntar lentejitas! Mamá pata nos espera.',
+    acompanar(){},
+    antesDeRepartir: async ()=>{ await nadarHasta(wx-880, 420); if(!volvieron){ volvieron=true; C.todos=todos;
+        seVan.forEach((p,i)=>{ p.style.transition='none'; p.classList.remove('voltea'); mover(p, cam+1350+LADO()+i*40, 420+(i%3)*50); p.style.opacity=1; });
+        await esperar(60); seVan.forEach((p,i)=>{ p.style.transition='left 2s ease-out, top 2s'; p.style.zIndex=i<4?12:14; mover(p, wx+23+(i%4)*87, i<4?387:591); }); await esperar(1900);
+        await decir('pata','¡Volvieron todos mis patitos!'); } },
+    repartir:'Una lentejita para cada patito.',
+    alRecibir:q=>{ q.classList.add('comio'); },
+    reiniciarRegalos(){ todos().forEach(q=>q.classList.remove('comio')); },
+    faltan:'¡Faltaron lentejitas! Nos olvidamos de algunos patitos.',
+    sobran:'¡Sobraron lentejitas! Las guardamos para mañana.',
+    suma:'Cuatro que se quedaron y siete que se fueron: cuatro más siete es igual a once.'
+  };
+  return await encuentro(t,C) && await (async ()=>{ [mama,...patos].forEach(p=>p.classList.add('festeja')); await decir('pata','¡Gracias! Mis once patitos merendaron juntos.'); if(!vivo(t)) return false; if(!await estrategias(t)) return false; await nadarHasta(cam+1300, 260); return vivo(t); })();
+}
+
+
+
+/* =====================================================================
+   LA SUMA, CON SU NOMBRE (institucionalización)
+   Después de los peces, Tatarendy dice qué es una suma y cómo se leen los signos + e =.
+   En cada encuentro, el chico escribe la suma en la libreta de Kapi: toca los números
+   y los signos y los pone en los casilleros (sin arrastrar). Valen los dos órdenes.
+   ===================================================================== */
+const NOMBRE_N={'3':'tres','4':'cuatro','5':'cinco','6':'seis','7':'siete','8':'ocho','9':'nueve','11':'once','15':'quince'};
+const leerSuma=v=>{ const [a,,b,,c]=v.split(' '); const x=NOMBRE_N[a]; return x[0].toUpperCase()+x.slice(1)+' más '+NOMBRE_N[b]+' es igual a '+NOMBRE_N[c]+'.'; };
+async function explicarSuma(t, C){
+  const veloS=el('','velito'); mover(tata,1190,335); tata.style.zIndex=43;
+  const f=el(`<span>${C.a}</span><span class="sg">+</span><span>${C.b}</span><span class="sg">=</span><span>${C.total}</span>`,'formula',730,200);
+  const [s1,s2]=f.querySelectorAll('.sg');
+  if(!await charla(t,[['tata','Cuando juntamos grupos para saber cuántos hay en total, hacemos una suma.']])) return false;
+  s1.classList.add('pulsa');
+  if(!await charla(t,[['tata','Este es el signo más. Quiere decir que juntamos los dos grupos.']])) return false;
+  s1.classList.remove('pulsa'); s2.classList.add('pulsa');
+  if(!await charla(t,[['tata','Y este es el signo igual. Después del igual va cuántos son en total.']])) return false;
+  s2.classList.remove('pulsa');
+  if(!await charla(t,[['tata','Se lee así: cinco más tres es igual a ocho.']])) return false;
+  f.classList.add('sale'); await esperar(500); f.remove(); veloS.remove(); tata.style.zIndex='';
+  return vivo(t);
+}
+async function escribirSuma(t, D){
+  consigna(D.consigna, D.oral);
+  const veloS=el('','velito'); mover(tata,1190,335); tata.style.zIndex=43;
+  const panel=el(`<div class="arm-cab">${im('libreta')}<span>Libreta de Kapi</span></div><div class="casillas"></div>`,'armar',730,185);
+  const fichas=el('','fichas',730,325);
+  const cas=[0,1,2,3,4].map(i=>{ const c=document.createElement('button'); c.className='casilla'+(i%2?' signo':''); c.setAttribute('aria-label','Casillero '+(i+1)); panel.querySelector('.casillas').appendChild(c); return c; });
+  const val=[null,null,null,null,null];
+  const fb=D.fichas.map(f=>{ const b=document.createElement('button'); b.className='ficha'+(/[+=]/.test(f)?' sg':''); b.textContent=f; b.dataset.v=f; fichas.appendChild(b); return b; });
+  const pintar=()=>{ cas.forEach((c,i)=>{ c.textContent=val[i]??''; c.classList.toggle('llena',val[i]!=null); }); fb.forEach(b=>b.classList.toggle('usada',val.includes(b.dataset.v))); };
+  fb.forEach(b=>b.onclick=()=>{ if(pausado) return; ac(); const v=b.dataset.v;
+    const ya=val.indexOf(v); if(ya>=0){ val[ya]=null; SFX.toc(); pintar(); return; }
+    const i=val.indexOf(null); if(i<0) return; val[i]=v; SFX.junta(i); pintar(); });
+  cas.forEach((c,i)=>c.onclick=()=>{ if(pausado||val[i]==null) return; val[i]=null; SFX.toc(); pintar(); });
+  pintar();
+  await decir('narrador', D.oral, {sub:false}); if(!vivo(t)) return null;
+  AYUDA=async ()=>{ cas[1].classList.add('pista'); cas[3].classList.add('pista'); await decir('kapi','Primero va un grupo, después el signo más, el otro grupo, el signo igual y el total.'); cas[1].classList.remove('pista'); cas[3].classList.remove('pista'); };
+  let fallos=0;
+  while(true){
+    await new Promise(res=>{ const b=boton('LISTO',1150,185,()=>{ b.remove(); res(); },{icono:'i-listo',clase:'verde grande'}); });
+    if(!vivo(t)) return null;
+    const txt=val.join(' ');
+    if(val.includes(null)){ SFX.mal(); await decir('kapi','Faltan casilleros. ¡Completalos todos!'); continue; }
+    if(D.validas.includes(txt)) break;
+    fallos++; SFX.mal(); panel.classList.remove('niega'); void panel.offsetWidth; panel.classList.add('niega');
+    const signosBien = val[1]==='+' && val[3]==='=';
+    await decir('tata', signosBien? 'Volvamos a mirar el cuadro: ¿cuántos había en cada grupo y cuántos son en total?' : 'Revisá el orden: la cantidad de un grupo, el signo más, la cantidad del otro grupo, el signo igual y el total. Probá de nuevo.');
+    if(!vivo(t)) return null;
+    val.fill(null); pintar(); if(fallos>=2) AYUDA();
+  }
+  AYUDA=null; consigna(null); fichas.remove(); panel.classList.add('hecha'); SFX.bien();
+  const txt=val.join(' ');
+  E.escritas=E.escritas||[]; if(!E.escritas.includes(txt)) E.escritas.push(txt); guardar();
+  await decir('tata','¡Lo escribiste! '+leerSuma(txt)); if(!vivo(t)) return null;
+  await esperar(400); mover(tata,201,182); tata.style.zIndex=''; veloS.remove();
+  window.__panelSuma=panel; if(!t.__mantener) setTimeout(()=>{ if(panel.isConnected && !panel.dataset.queda) panel.remove(); }, 200);
+  return txt;
+}
+/* los patitos: si se cambian de lugar los grupos, el total no cambia */
+async function cambiarOrden(t, v, q, linea){
+  const [a,,b,,c]=v.split(' ');
+  const veloS=el('','velito'); mover(tata,1190,335); tata.style.zIndex=43;
+  const panel=el(`<div class="arm-cab">${im('libreta')}<span>Libreta de Kapi</span></div><div class="casillas"></div>`,'armar hecha',730,185);
+  const cs=[a,'+',b,'=',c].map((x,i)=>{ const e=document.createElement('span'); e.className='casilla llena'+(i%2?' signo':''); e.textContent=x; panel.querySelector('.casillas').appendChild(e); return e; });
+  await esperar(500);
+  cs[0].classList.add('cambia'); cs[2].classList.add('cambia'); await esperar(450); cs[0].textContent=b; cs[2].textContent=a; SFX.junta(3);
+  await decir(q, linea); const otra=`${b} + ${a} = ${c}`; if(!E.cuentas.includes(otra)) E.cuentas.push(otra); guardar();
+  await esperar(300); panel.remove(); mover(tata,201,182); tata.style.zIndex=''; veloS.remove(); return vivo(t);
+}
+
+/* =====================================================================
+   ¿CÓMO PENSÓ CADA UNO? Mamá pata quiere aprender a hacerlo sola.
+   Tres explicaciones para 7 que se fueron y 4 que se quedaron:
+     Kapi      → cuenta todos de a uno (conteo de todo): 1, 2, … 11
+     Tatarendy → se guarda el 7 y sigue contando (sobreconteo): 8, 9, 10, 11
+     Itá       → empieza en el 7 y cuenta los cuatro: 7, 8, 9, 10 (error lógico: cuenta el 7 dos veces)
+   El chico toca las que le sirven a mamá pata y después LISTO.
+   ===================================================================== */
+const PAL=['Cero.','Uno.','Dos.','Tres.','Cuatro.','Cinco.','Seis.','Siete.','Ocho.','Nueve.','Diez.','Once.'];
+async function estrategias(t){
+  if(!await charla(t,[['pata','¿Cómo supieron cuántas lentejitas traer? Quiero aprender, así mañana lo hago yo sola.']])) return false;
+  const velo=el('','velito');
+  const PJ={kapi:['Kapi','kapiCara'],tata:['Tatarendy','tataCara'],ita:['Itá','itaCara']};
+  const cartas={};
+  ['kapi','tata','ita'].forEach((q,i)=>{
+    const c=el(`<div class="cab">${im(PJ[q][1])}<span>${PJ[q][0]}</span><button class="ver" aria-label="Ver otra vez">${PARL}</button></div>
+      <div class="grupos"><div class="grupo ga"><small>Se fueron 7</small>${'<div class="pat">'+im('pato_izq')+'</div>'.repeat(1)}</div><div class="grupo gb"><small>Se quedaron 4</small></div></div><div class="res"></div>`,'carta',225+i*415,0);
+    c.style.top='112px'; c.style.animationDelay=(i*.12)+'s';
+    const ga=c.querySelector('.grupo.ga'), gb=c.querySelector('.grupo.gb'); ga.innerHTML='<small>Se fueron 7</small>'; 
+    for(let k=0;k<7;k++) ga.insertAdjacentHTML('beforeend',`<div class="pat">${im('pato_izq')}</div>`);
+    for(let k=0;k<4;k++) gb.insertAdjacentHTML('beforeend',`<div class="pat">${im('pato_izq')}</div>`);
+    c.dataset.q=q; cartas[q]=c;
+    c.onclick=e=>{ if(pausado||c.dataset.ocupada) return; if(e.target.closest('.ver')){ e.stopPropagation(); mostrar(q); return; } ac(); SFX.toc(); c.classList.toggle('elegida'); };
+  });
+  const limpiarCarta=c=>{ c.querySelectorAll('.pat b,.piensa').forEach(x=>x.remove()); const r=c.querySelector('.res'); r.innerHTML=''; r.classList.remove('mal'); };
+  async function mostrar(q){ const c=cartas[q]; if(c.dataset.ocupada) return; c.dataset.ocupada=1; limpiarCarta(c); c.classList.add('habla');
+    const pa=[...c.querySelectorAll('.grupo.ga .pat')], pb=[...c.querySelectorAll('.grupo.gb .pat')];
+    const num=(p,n,mal)=>{ p.insertAdjacentHTML('beforeend',`<b class="${mal?'mal':''}">${n}</b>`); SFX.cuenta(n); };
+    if(q==='kapi'){ await decir('kapi','Yo conté todos los patitos de a uno.');
+      const todos=[...pa,...pb]; for(let n=1;n<=11;n++){ if(!vivo(t)) break; num(todos[n-1],n); await decir('kapi',PAL[n]); }
+      c.querySelector('.res').innerHTML='Son<span>11</span>'; await decir('kapi','¡Son once!'); }
+    if(q==='tata'){ await decir('tata','Yo me guardé el siete en la cabeza, porque se fueron siete.');
+      c.querySelector('.grupo.ga').insertAdjacentHTML('beforeend','<div class="piensa">7</div>'); SFX.cuenta(7);
+      await decir('tata','Y seguí contando los que se quedaron.');
+      for(let n=8;n<=11;n++){ if(!vivo(t)) break; num(pb[n-8],n); await decir('tata',PAL[n]); }
+      c.querySelector('.res').innerHTML='Son<span>11</span>'; await decir('tata','¡Son once!'); }
+    if(q==='ita'){ c.querySelector('.grupo.ga').insertAdjacentHTML('beforeend','<div class="piensa">7</div>');
+      await decir('ita','Yo empecé en el siete y conté los que se quedaron.');
+      for(let n=7;n<=10;n++){ if(!vivo(t)) break; num(pb[n-7],n,false); await decir('ita',PAL[n]); }
+      const r=c.querySelector('.res'); r.innerHTML='Son<span>10</span>'; await decir('ita','¡Son diez!'); }
+    c.classList.remove('habla'); delete c.dataset.ocupada; }
+  await decir('narrador','Mirá cómo pensó cada uno.'); if(!vivo(t)) return false;
+  for(const q of ['kapi','tata','ita']){ await mostrar(q); if(!vivo(t)) return false; await esperarSinPausa(300); }
+  consigna('Tocá las explicaciones que le <b>sirven</b> a mamá pata. Después, LISTO.','Tocá las explicaciones que le sirven a mamá pata. Después, tocá LISTO.');
+  await decir('narrador','Tocá las explicaciones que le sirven a mamá pata. Después, tocá LISTO.',{sub:false}); if(!vivo(t)) return false;
+  AYUDA=async ()=>{ await decir('tata','Mirá cada explicación otra vez. ¿Cuántos patitos tiene mamá pata en total?'); };
+  while(true){
+    await new Promise(res=>{ const b=boton('LISTO',640,548,()=>{ b.remove(); res(); },{icono:'i-listo',clase:'verde grande'}); });
+    if(!vivo(t)) return false;
+    const el_=q=>cartas[q].classList.contains('elegida');
+    if(el_('ita')){ SFX.mal();
+      await decir('kapi','Mirá lo que hizo Itá: el siete ya estaba contado y lo volvió a decir. ¡Contó el siete dos veces!'); if(!vivo(t)) return false;
+      cartas.ita.classList.add('habla'); [cartas.ita.querySelector('.piensa'), cartas.ita.querySelector('.grupo.gb .pat b')].forEach(x=>{ x&&x.classList.add('festeja'); });
+      await decir('ita','¡Uy, es cierto! Tendría que haber empezado en el ocho.'); if(!vivo(t)) return false;
+      cartas.ita.classList.remove('habla','elegida'); continue; }
+    if(!(el_('kapi')&&el_('tata'))){ SFX.mal();
+      await decir('narrador', (el_('kapi')||el_('tata'))? 'Hay otra explicación que también le sirve a mamá pata. ¡Mirala otra vez!':'Tocá las explicaciones que le sirven a mamá pata.'); if(!vivo(t)) return false; continue; }
+    break;
+  }
+  consigna(null); AYUDA=null; SFX.bien();
+  if(!await charla(t,[['pata','¡Ahora entiendo! Puedo contar todos de a uno, o guardarme el siete y seguir contando. ¡Gracias!'],
+    ['tata','Guardarse el número más grande y seguir contando es más rápido.']])) return false;
+  Object.values(cartas).forEach(c=>c.remove()); velo.remove();
+  return true;
+}
+
+
+/* =====================================================================
+   LOS CUADROS DE LA LIBRETA (después de los tres encuentros)
+   Kapi guarda en su libreta un cuadro de cada amigo. El chico escribe el mensaje de números
+   de cada cuadro: elige los números, el signo + y el signo = (tocando, sin arrastrar).
+   ===================================================================== */
+function anotarEscrita(txt, ic){ E.escritas=(E.escritas||[]).filter(e=>!(e[0]===txt&&e[1]===ic)); E.escritas.push([txt,ic]); guardar(); }
+function escenaCuadro(k){
+  const f=n=>Array.from({length:n},()=>`<img src="${A.pez_izq}">`).join('');
+  if(k==='peces') return `<div class="gru"><small>Había</small>${f(5)}</div><div class="gru"><small>Llegaron</small>${f(3)}</div>`;
+  if(k==='ranitas') return `<div class="gru ir"><small>Sobre la hoja</small>${Array.from({length:6},()=>`<img src="${A.rana_sentada}">`).join('')}</div><div class="gru"><small>Bajo el agua</small>${Array.from({length:3},()=>'<i class="bur"></i>').join('')}</div>`;
+  return `<div class="gru"><small>Se quedaron</small>${Array.from({length:4},()=>`<img src="${A.pato_izq}">`).join('')}</div><div class="gru fue"><small>Se fueron</small>${Array.from({length:7},()=>`<img src="${A.pato_izq}">`).join('')}</div>`;
+}
+const CUADROS=[
+  {k:'peces', ic:'pez_izq', tit:'Los peces', fichas:['5','8','+','3','=','6'], validas:['5 + 3 = 8','3 + 5 = 8'], oral:'Escribí el mensaje de números de los peces.', grupos:'Cinco peces y tres peces más.'},
+  {k:'ranitas', ic:'rana_sentada', tit:'Las ranitas', fichas:['9','6','+','4','=','3'], validas:['6 + 3 = 9','3 + 6 = 9'], oral:'Escribí el mensaje de números de las ranitas.', grupos:'Seis ranitas arriba y tres escondidas.'},
+  {k:'patitos', ic:'pato_izq', tit:'Los patitos', fichas:['7','11','+','4','=','3'], validas:['4 + 7 = 11','7 + 4 = 11'], oral:'Escribí el mensaje de números de los patitos.', grupos:'Cuatro que se quedaron y siete que se fueron.'}
+];
+async function armarEn(t, caja, fichasXY, listoXY, D){
+  const cas=[0,1,2,3,4].map(i=>{ const c=document.createElement('button'); c.className='casilla'+(i%2?' signo':''); caja.appendChild(c); return c; });
+  const val=[null,null,null,null,null];
+  const fichas=el('','fichas',fichasXY[0],fichasXY[1]);
+  const fb=D.fichas.map(f=>{ const b=document.createElement('button'); b.className='ficha'+(/[+=]/.test(f)?' sg':''); b.textContent=f; b.dataset.v=f; fichas.appendChild(b); return b; });
+  const pintar=()=>{ cas.forEach((c,i)=>{ c.textContent=val[i]??''; c.classList.toggle('llena',val[i]!=null); }); fb.forEach(b=>b.classList.toggle('usada',val.includes(b.dataset.v))); };
+  fb.forEach(b=>b.onclick=()=>{ if(pausado) return; ac(); const v=b.dataset.v; const ya=val.indexOf(v); if(ya>=0){ val[ya]=null; SFX.toc(); pintar(); return; }
+    const i=val.indexOf(null); if(i<0) return; val[i]=v; SFX.junta(i); pintar(); });
+  cas.forEach((c,i)=>c.onclick=()=>{ if(pausado||val[i]==null) return; val[i]=null; SFX.toc(); pintar(); });
+  pintar();
+  AYUDA=async ()=>{ cas[1].classList.add('pista'); cas[3].classList.add('pista'); await decir('kapi','Primero va un grupo, después el signo más, el otro grupo, el signo igual y el total.'); cas[1].classList.remove('pista'); cas[3].classList.remove('pista'); };
+  let fallos=0;
+  while(true){
+    await new Promise(res=>{ const b=boton('LISTO',listoXY[0],listoXY[1],()=>{ b.remove(); res(); },{icono:'i-listo',clase:'verde grande'}); });
+    if(!vivo(t)) return null;
+    if(val.includes(null)){ SFX.mal(); await decir('kapi','Faltan casilleros. ¡Completalos todos!'); continue; }
+    const txt=val.join(' ');
+    if(D.validas.includes(txt)){ fichas.remove(); cas.forEach(c=>c.onclick=null); AYUDA=null; SFX.bien();
+      anotarEscrita(txt, D.ic); return txt; }
+    fallos++; SFX.mal(); caja.classList.remove('niega'); void caja.offsetWidth; caja.classList.add('niega');
+    const signosBien = val[1]==='+' && val[3]==='=';
+    await decir('tata', signosBien? 'Volvamos a mirar el cuadro: ¿cuántos había en cada grupo y cuántos son en total?' : 'Revisá el orden: la cantidad de un grupo, el signo más, la cantidad del otro grupo, el signo igual y el total. Probá de nuevo.');
+    if(!vivo(t)) return null; val.fill(null); pintar(); if(fallos>=2) AYUDA();
+  }
+}
+async function etapaCuadros(t){
+  await nadarHasta(cam+300, 260); if(!vivo(t)) return false;
+  const velo=el('','velito');
+  if(!await charla(t,[['kapi','¡Quiero guardar en mi libreta lo que pasó con cada amigo!']])) return false;
+  const cards=CUADROS.map((c,i)=>{ const d=el(`<h3>${c.tit}</h3><div class="esc">${escenaCuadro(c.k)}</div><div class="msj"><span class="ph">Mensaje</span></div>`,'cuadro',225+i*415,110); d.style.animationDelay=(i*.12)+'s'; return d; });
+  await esperar(600);
+  // los signos, con su nombre
+  const sig=el('<span class="sg">+</span><span class="sg">=</span>','signos',640,500);
+  const [mas,igual]=sig.querySelectorAll('.sg');
+  if(!await charla(t,[['tata','Cada cuadro se puede contar con un mensaje de números: una suma. Para escribirla usamos dos signos.']])) return false;
+  mas.classList.add('pulsa');
+  if(!await charla(t,[['tata','El signo más quiere decir que juntamos dos grupos.']])) return false;
+  mas.classList.remove('pulsa'); igual.classList.add('pulsa');
+  if(!await charla(t,[['tata','Y después del signo igual va cuántos son en total.']])) return false;
+  igual.classList.remove('pulsa'); sig.remove();
+  for(let i=0;i<CUADROS.length;i++){ const D=CUADROS[i], card=cards[i];
+    cards.forEach((c,j)=>c.classList.toggle('apagado', j!==i)); card.classList.add('activo');
+    const msj=card.querySelector('.msj'); msj.innerHTML='';
+    // Tatarendy cuenta qué hay en cada grupo mientras se iluminan: así no hace falta leer los carteles
+    const grus=card.querySelectorAll('.gru'); grus[0].classList.add('senala');
+    const cambio=setTimeout(()=>{ grus[0].classList.remove('senala'); grus[1].classList.add('senala'); }, 1150);
+    await decir('tata', D.grupos); clearTimeout(cambio); grus.forEach(g=>g.classList.remove('senala')); if(!vivo(t)) return false;
+    consigna(`Escribí el <b>mensaje de números</b> de ${D.tit.toLowerCase()}.`, D.oral);
+    await decir('narrador', D.oral, {sub:false}); if(!vivo(t)) return false;
+    const txt=await armarEn(t, msj, [640,500], [1150,500], D); if(!txt) return false;
+    consigna(null); card.classList.remove('activo'); card.classList.add('listo');
+    await decir('tata','¡Lo escribiste! '+leerSuma(txt)); if(!vivo(t)) return false;
+  }
+  cards.forEach(c=>c.classList.remove('apagado'));
+  if(!await charla(t,[['kapi','¡Mi libreta ya tiene un mensaje para cada amigo!']])) return false;
+  cards.forEach(c=>c.remove()); velo.remove();
+  return true;
+}
+
+/* =====================================================================
+   DESAFÍO DE LAS MARIPOSAS: si se cambian de lugar, ¿siguen siendo las mismas?
+   ===================================================================== */
+async function etapaMariposas(t){
+  const wx=cam+1650;
+  const tallos=`<svg aria-hidden="true" viewBox="0 0 240 137" class="hojas">
+    ${[48,120,192].map(x=>`<g transform="translate(${x} 0)" stroke="#304923" stroke-linejoin="round">
+      <g class="altas"><path d="M2 115 Q-26 60 0 21" fill="none" stroke-width="8"/>
+      <path d="M2 115 Q-26 60 0 21" fill="none" stroke="#92b94c" stroke-width="3"/>
+      <path d="M0 23 Q-29 9 -26 24 Q-18 37 0 28 Q26 33 26 16 Q18 11 0 23Z" stroke-width="3" fill="#b9d955"/></g>
+      <path d="M0 92 Q-33 77 -31 93 Q-20 109 0 100 Q29 105 30 84 Q22 80 0 92Z" stroke-width="3" fill="#a7ca55"/>
+    </g>`).join('')}</svg>`;
+  const c1=el(im('embalsado')+tallos,'sig w tallos',wx-200,527,mundo);
+  const c2=el(im('embalsado')+tallos,'sig w tallos doble',wx+200,527,mundo);
+  [c1,c2].forEach(c=>{ c.style.width='240px'; c.style.zIndex=11; });
+  const mar=[];
+  const lugar=(lado,i,n)=>{ const cols=3, x=(lado?wx+200:wx-200)+((i%cols)-(Math.min(n,cols)-1)/2)*72, y=492-Math.floor(i/cols)*70; return [x,y]; };
+  for(let i=0;i<9;i++){ const lado=i<3?0:1, k=lado?i-3:i, [x,y]=lugar(lado,k,lado?6:3);
+    const m=el(im('mari'),'sig w',x,y,mundo); m.style.width='62px'; m.style.zIndex=13; m.dataset.lado=lado; mar.push(m); }
+  await nadarHasta(wx-880, 230); if(!vivo(t)) return false;
+  if(!await charla(t,[['tata','¡Miren! Mariposas en los camalotes. Tres de un lado y seis del otro.']])) return false;
+  // 1) escribir la suma
+  const velo=el('','velito'); velo.style.background='#2F5D5022';
+  const panel=el(`<div class="arm-cab">${im('libreta')}<span>Libreta de Kapi</span></div><div class="casillas"></div>`,'armar',730,170);
+  consigna('Escribí la suma de las <b>mariposas</b>.','Escribí la suma de las mariposas.');
+  await decir('narrador','Escribí la suma de las mariposas.',{sub:false}); if(!vivo(t)) return false;
+  const v1=await armarEn(t, panel.querySelector('.casillas'), [730,300], [1150,170], {fichas:['3','9','+','6','=','8'], validas:['3 + 6 = 9','6 + 3 = 9'], ic:'mari'}); if(!v1) return false;
+  consigna(null); panel.classList.add('hecha'); await decir('tata','¡Lo escribiste! '+leerSuma(v1)); if(!vivo(t)) return false;
+  // 2) las mariposas se cambian de lugar
+  if(!await charla(t,[['kapi','¡Uy! Las mariposas se están cambiando de lugar.']])) return false;
+  const izq=mar.filter(m=>m.dataset.lado==='0'), der=mar.filter(m=>m.dataset.lado==='1');
+  der.forEach((m,k)=>{ const [x,y]=lugar(0,k,6); m.style.transition='left 1.6s ease-in-out, top 1.6s cubic-bezier(.3,-1.2,.6,1)'; m.innerHTML=im('mari_vuela'); mover(m,x,y); });
+  izq.forEach((m,k)=>{ const [x,y]=lugar(1,k,3); m.style.transition='left 1.6s ease-in-out, top 1.6s cubic-bezier(.3,-1.2,.6,1)'; m.innerHTML=im('mari_vuela'); mover(m,x,y); });
+  c1.classList.add('doble'); c2.classList.remove('doble');
+  await esperarSinPausa(1700); mar.forEach(m=>m.innerHTML=im('mari'));
+  // 3) el desafío: sin contar
+  const [a,,b]=v1.split(' '); const nuevo=`${b} + ${a} = ?`;
+  const q=el(`${b} + ${a} = <span class="hueco"></span>`,'cuenta desafio',590,290);
+  consigna('<b>¡Desafío!</b> ¿Cuántas mariposas hay ahora? ¡Sin contar!','¡Desafío! Las mariposas se cambiaron de lugar. ¿Cuántas hay ahora? Respondé sin contar.');
+  await decir('narrador','¡Desafío! Las mariposas se cambiaron de lugar. ¿Cuántas hay ahora? Respondé sin contar.',{sub:false}); if(!vivo(t)) return false;
+  AYUDA=async ()=>{ panel.classList.add('pulsaP'); await decir('tata','Mirá lo que escribiste en la libreta. ¿Llegó o se fue alguna mariposa?'); panel.classList.remove('pulsaP'); };
+  while(true){
+    const n=await preguntar([9,10,8], 820, 290); if(!vivo(t)) return false;
+    if(n===9) break;
+    SFX.mal(); await decir('kapi','Volvamos a mirar: son las mismas mariposas. Ninguna llegó y ninguna se fue, solo se cambiaron de lugar.'); if(!vivo(t)) return false;
+  }
+  q.querySelector('.hueco').outerHTML='<span class="r">9</span>'; SFX.bien(); consigna(null); AYUDA=null;
+  anotarEscrita(`${b} + ${a} = 9`, 'mari');
+  panel.querySelectorAll('.casilla')[4].classList.add('pulsa');
+  if(!await charla(t,[['tata','¡Sí! Siguen siendo nueve. Tres más seis es nueve, y seis más tres también es nueve.'],
+    ['ita','Si cambiamos de lugar los números de una suma, el total no cambia.']])) return false;
+  panel.remove(); q.remove();
+  // 4) desafío rápido con lo que ya sabemos
+  const q2=el('4 + 7 = 11','cuenta',640,175); const q3=el('7 + 4 = <span class="hueco"></span>','cuenta desafio',590,290);
+  consigna('<b>¡Otro desafío!</b> Si 4 + 7 = 11, ¿cuánto da 7 + 4?','Otro desafío. Si cuatro más siete es once, ¿cuánto da siete más cuatro?');
+  await decir('narrador','Otro desafío. Si cuatro más siete es once, ¿cuánto da siete más cuatro?',{sub:false}); if(!vivo(t)) return false;
+  AYUDA=async ()=>{ await decir('tata','Acordate de los patitos: cuatro se quedaron y siete se fueron. Son los mismos números, cambiados de lugar.'); };
+  while(true){ const n=await preguntar([11,12,10], 820, 290); if(!vivo(t)) return false; if(n===11) break;
+    SFX.mal(); await decir('kapi','Mmm… son los mismos números, solo cambiaron de lugar. ¡Probá otra vez!'); if(!vivo(t)) return false; }
+  q3.querySelector('.hueco').outerHTML='<span class="r">11</span>'; SFX.bien(); consigna(null); AYUDA=null;
+  anotarEscrita('7 + 4 = 11', 'pato_izq');
+  if(!await charla(t,[['tata','¡Muy bien! ¡Ya casi llegamos! ¡A la misión final!']])) return false;
+  q2.remove(); q3.remove(); velo.remove();
+  mar.forEach((m,i)=>{ m.innerHTML=im('mari_vuela'); m.style.transition='left 2.5s ease-in, top 2.5s ease-in'; mover(m, parseFloat(m.style.left)+900, 80+i*10); });
+  await nadarHasta(cam+1100, 260); mar.forEach(m=>m.remove());
+  return vivo(t);
+}
+
+/* ---------- 4. LA NIEBLA: de camalote en camalote hasta el 15 ---------- */
+async function etapaNiebla(t){
+  $('#niebla').classList.add('on'); $('#cielo').classList.add('niebla');
+  const x0=cam+900, paso=132; const cams={};
+  const FILA=432;   // 19/12 (item 237): la fila sube 56 px para que AYUDA no tape el camalote que quedó atrás (antes 488)
+  for(let n=1;n<=15;n++){ const c=el(im('camalote')+`<span class="n">${n}</span>`,'camN',x0+(n-1)*paso,FILA+(n%2)*8,mundo); cams[n]=c; }
+  const bot=el(im('botella'),'w',x0+14*paso+49,FILA-42,mundo); bot.style.width='57px'; bot.style.zIndex=4;
+  if(!await charla(t,[['tata','Con esta niebla casi no se ve… ¡Pero veo la botella! Está en el camalote quince.']])) return false;
+  await nadarHasta(x0-360, 230); if(!vivo(t)) return false;
+  // el chico toca el camalote que sigue y Itá salta con Kapi, de a uno, hasta el 9
+  ita.style.top=(FILA-47)+'px'; ita.classList.add('enNiebla');   // la cabeza sobre el camalote: el que sigue queda a la vista
+  if(!await charla(t,[['ita','Vamos saltando de camalote en camalote. ¡Tocá el que sigue!']])) return false;
+  consigna('Tocá el <b>camalote que sigue</b> para que Itá salte.','Tocá el camalote que sigue para que Itá salte.');
+  let pos=0;
+  const saltarA=async n=>{ ita.classList.remove('salta'); void ita.offsetWidth; ita.classList.add('salta'); SFX.salto(); cams[n].classList.add('pasado'); SFX.cuenta(n);
+    await nadarHasta(x0+(n-1)*paso-360, 600); await esperarSinPausa(200); };
+  AYUDA=async ()=>{ cams[pos+1]?.classList.add('brilla'); await decir('tata','Tocá el camalote que brilla.'); };
+  while(pos<9){ if(!vivo(t)) return false;
+    const sig=cams[pos+1]; sig.classList.add('siguiente');
+    await new Promise(res=>{ Object.values(cams).forEach(c=>c.onclick=null); sig.onclick=()=>{ if(pausado) return; ac(); sig.onclick=null; res(); }; });
+    sig.classList.remove('siguiente','brilla'); await saltarA(pos+1); pos++; }
+  consigna(null); AYUDA=null;
+  if(!await charla(t,[['kapi','Ya estamos en el nueve. Tatarendy, ¿cuánto falta para llegar a la botella?'],
+    ['tata','La niebla no me deja ver bien… Parece que faltan seis… o siete… o cinco.']])) return false;
+  while(true){
+    consigna('Estamos en el <b>9</b> y la botella está en el <b>15</b>. ¿Cuánto falta? Elegí la opción correcta.','Estamos en el nueve y la botella está en el quince. ¿Cuánto falta para llegar? Elegí la opción correcta.');
+    await decir('narrador','Estamos en el nueve y la botella está en el quince. ¿Cuánto falta para llegar? Elegí la opción correcta.',{sub:false}); if(!vivo(t)) return false;
+    AYUDA=async ()=>{ for(let n=10;n<=15;n++){ cams[n].classList.add('brilla'); SFX.cuenta(n-9); await esperarSinPausa(380); } await decir('tata','Contá los camalotes que brillan, desde el diez hasta el quince.'); for(let n=10;n<=15;n++) cams[n].classList.remove('brilla'); };
+    const s_=await preguntar([6,7,5], 760); consigna(null);
+    if(s_===6) break;
+    SFX.mal(); await decir('kapi', s_===7?'Mmm… con siete saltos nos pasamos de la botella. ¡Probá otra vez!':'Mmm… con cinco saltos no llegamos a la botella. ¡Probá otra vez!'); if(!vivo(t)) return false;
+    await AYUDA(); if(!vivo(t)) return false;
+  }
+  AYUDA=null; SFX.bien();
+  await decir('ita','¡Seis saltos! ¡Allá vamos!'); if(!vivo(t)) return false;
+  for(let n=10;n<=15;n++){ const nn=el(String(n-9),'cuenta',360,280); nn.style.fontSize='40px'; setTimeout(()=>nn.remove(),450); await saltarA(n); if(!vivo(t)) return false; }
+  const cu=el('9 + 6 = <span class="r">15</span>','cuenta',780,180); if(!E.cuentas.includes('9 + 6 = 15')) E.cuentas.push('9 + 6 = 15'); guardar();
+  SFX.bien(); await decir('kapi','¡Llegamos! Nueve más seis es igual a quince.'); if(!vivo(t)) return false; cu.remove();
+  ita.classList.remove('enNiebla'); return true;
+  /*fin*/
+}
+
+/* ---------- FINAL ---------- */
+PANT.final=async t=>{
+  cam=0; decoHasta=0; ita.style.top='540px'; mover(tata,1182,232);   /* H054: arriba y a la derecha de la libreta, entera */
+  el('¡Llegaste a la botella!','cartelFin');
+  const m=el(`<svg viewBox="0 0 120 90"><path d="M6 10 L110 4 L114 80 L10 86Z" fill="#F3E2B8" stroke="#9C7A57" stroke-width="4"/><path d="M20 60 q20-30 40-10 t40-20" fill="none" stroke="#A3262A" stroke-width="4" stroke-dasharray="7 6"/><path d="M92 24l8 8m0-8l-8 8" stroke="#A3262A" stroke-width="4"/></svg>`,'mapaPedazo',330,250);
+  await decir('kapi','¡Es un pedazo de mi mapa! ¡Gracias por acompañarnos!'); if(!vivo(t)) return;
+  el(`<h2>Las sumas que escribiste</h2><ul>${(E.escritas||[]).filter(e=>Array.isArray(e)).map(([c,k])=>`<li>${im(k||'flor')} ${c}</li>`).join('')}</ul>`,'libretaFin');
+  await decir('narrador','Mirá todas las sumas que escribiste en la libreta de Kapi.'); if(!vivo(t)) return;
+  boton('VIAJAR OTRA VEZ', 1210, 560, ()=>{ E={etapa:0,cuentas:[],escritas:[]}; guardar(); ir('viaje'); }, {icono:'i-otra-vez'});
+  // item 237: VOLVER AL MAPA dentro del sitio
+  if(EN_MARCO) boton('VOLVER AL MAPA', 1210, 425, ()=>{ avisarSitio('aventuras'); }, {icono:'i-mapa', clase:'grande'});
+};
+
+/* ---------- escalado y arranque ---------- */
+const CERCA={z:1, zm:1, opy:0, fondo:0, e:1};   // el acercamiento del celular parado (lo calcula ajustar)
+const zoomAhora=()=>document.documentElement.classList.contains('cerca') && !esc.querySelector('.camN') ? CERCA.z : 1;
+function paisaje(){
+  const capa=$('#cielo'), raiz=document.documentElement;
+  const vertical=raiz.classList.contains('vertical'), costa=!!esc.querySelector('.orilla');
+  // Pulido 2: el lienzo se pinta con la proporción exacta de la capa (antes se estiraba hasta un 61 % en tablet).
+  // u: píxeles del escenario por unidad de dibujo. En vertical el dibujo va más grande, para que el paisaje ocupe el cielo.
+  const ph=capa.offsetHeight, arriba=-capa.offsetTop; if(!ph) return;
+  const H=vertical?500:ph, u=ph/H, W=Math.round((capa.offsetWidth||1280)/u), en=y=>Math.round((y+arriba)/u);
+  const nitidez=Math.min(2,Math.max(1,Math.round(innerWidth*(window.devicePixelRatio||1)/W*2)/2));
+  const clave=[vertical,costa,W,H,arriba,nitidez,raiz.dataset.paisaje].join('-');
+  if(capa.dataset.clave===clave) return;
+  pintarCamalotal(capa,vertical,costa,raiz.dataset.paisaje,en(vertical?520:518),{ancho:W,alto:H,horizonte:en(284),pie:en(vertical?610:624),nitidez,despejado:true,soloAgua:true,islas:vertical&&!costa,escalaPalmeras:vertical?.72:1});
+  capa.dataset.clave=clave;
+}
+function ajustar(){
+  const w=innerWidth, h=innerHeight, vertical=h>=w;
+  const stage=$('#stage'), escala=vertical?w/1280:Math.min(w/1280,h/720);
+  const extra=vertical?0:Math.max(0,Math.round(h/escala-720));   // apaisado más alto que 16:9 (tablet): el cielo sigue hacia arriba, sin barras
+  document.documentElement.classList.toggle('vertical',vertical);
+  document.documentElement.classList.toggle('alta',extra>0);
+  document.documentElement.classList.toggle('acostado',!vertical&&escala<.7);   // 20/12: celular acostado (el escenario queda a menos de 0,7): lo que pide otra distribución para que la letra llegue a 16 px
+  stage.style.setProperty('--alto',h/escala+'px');
+  stage.style.setProperty('--extra',extra+'px');
+  stage.style.setProperty('--e',escala.toFixed(4));
+  { const alto=h/escala, pie=Math.min(330,Math.max(180,alto*.125));   // lugar para apilar los tres cuadros en vertical, entre la botonera y los subtítulos
+    stage.style.setProperty('--kc',Math.max(1,Math.min(3,(alto-pie-370-250)/(3*218+68))).toFixed(3));   // loop de diseño, vuelta 1 (H057): 40 px más abajo, sin pisar la tira del viaje
+    /* loop de diseño, vuelta 1 (H048, H049): con el celular parado el encuadre se acerca. La laguna (#mundo) se agranda Z veces y
+       baja a una fila propia debajo de Itá, que queda en su lugar: los amigos, lo que flota y las mariposas se ven y se tocan
+       más grandes, en el agua que antes quedaba vacía. Z sale del lugar que hay entre Itá y las opciones (--opy); en la niebla
+       no se acerca (hacen falta a la vista los camalotes del 9 al 15). ZM es el de las mariposas, que comparten el lugar con
+       las fichas y LISTO. */
+    const fono=vertical && w/h<=2/3, abajo=(alto-640-pie)*.41;
+    let z=fono?Math.min(1.75,(abajo-140)/276):1; if(z<1.2) z=1;
+    let zm=fono?Math.min(1.75,(abajo-150-48/escala)/202):1; if(zm<1.15) zm=1;
+    const tl=Math.min(150,Math.max(98,abajo*.3));
+    Object.assign(CERCA,{z, zm, opy:Math.max(640+abajo*.48, 660+276*z), fondo:540+276*z, e:escala});
+    const R=document.documentElement; R.classList.toggle('cerca',z>1); R.classList.toggle('cercaM',zm>1);
+    const P=(k,v)=>stage.style.setProperty(k,v);
+    P('--z',z.toFixed(3)); P('--zx',(640-930*z).toFixed(1)+'px'); P('--zy',(540-350*z).toFixed(1)+'px'); P('--opy',CERCA.opy.toFixed(1)+'px');
+    P('--zdeco',((27*z-215)/z).toFixed(1)+'px');
+    P('--zm',zm.toFixed(3)); P('--zmx',(640-880*zm).toFixed(1)+'px'); P('--zmy',(540-391*zm).toFixed(1)+'px');
+    P('--mfy',(540+202*zm+25+24/escala).toFixed(1)+'px'); P('--mly',(540+202*zm+25+48/escala+44+tl/2).toFixed(1)+'px'); P('--mlt',tl.toFixed(1)+'px'); }
+  /* loop de diseño, vuelta 1 (H046): si la pantalla es más ancha que el escenario (celular acostado), el paisaje se pinta al
+     ancho real: --lado es lo que sobra de cada lado, en unidades del escenario */
+  const lado=vertical?0:Math.max(0,(w/escala-1280)/2);
+  document.documentElement.classList.toggle('ancha',lado>1); stage.style.setProperty('--lado',lado.toFixed(1)+'px');
+  paisaje();
+  stage.style.transformOrigin='50% 50%';
+  stage.style.transform=`translate(-50%,-50%) scale(${escala})`;
+}
+addEventListener('resize',ajustar); ajustar(); frente(); requestAnimationFrame(tick);
+/* ---------- puente con el sitio EducaPlay Primaria ----------
+   Las seis paradas del viaje son las cinco actividades del módulo: la libreta (parada 4) y las mariposas (parada 5)
+   forman la actividad 4. El avance se guarda aparte para que el sitio marque la aventura como jugada. */
+const EN_MARCO = new URLSearchParams(location.search).get('marco')==='descubrir' && parent!==window;   // 18/12: dentro de Descubrir
+const CLAVE_SITIO='educaplay_1G-M03_modulo', ACT_DE_ETAPA=[1,2,3,0,4,5];
+function avisarSitio(tipo,extra){ try{ if(parent!==window) parent.postMessage(Object.assign({educaplay:1, modulo:'1G-M03', tipo},extra||{}),'*'); }catch(e){} }
+function marcarActividad(e){ const n=ACT_DE_ETAPA[e]; if(!n) return; let h=[];
+  try{ h=(JSON.parse(localStorage.getItem(CLAVE_SITIO)||'{}').hechas)||[]; }catch(err){}
+  if(!h.includes(n)) h.push(n); try{ localStorage.setItem(CLAVE_SITIO, JSON.stringify({hechas:h})); }catch(err){}
+  avisarSitio('avance',{hechas:h}); }
+avisarSitio('listo');
+/* 14/12: para jugar sin internet, al arrancar el viaje se pide al service worker que guarde el resto del módulo
+   (modulos/recursos-1g-m03/precarga.json, herramientas/generar_precarga.py), como hacen los otros juegos. */
+let precargaPedida=false;
+function precargarModulo(){ if(precargaPedida || !HTTP || !('serviceWorker' in navigator)) return; precargaPedida=true;
+  navigator.serviceWorker.ready.then(r=>{ (r.active||navigator.serviceWorker.controller)?.postMessage({tipo:'precargar', lista:'modulos/recursos-1g-m03/precarga.json'}); }).catch(()=>{}); }
+if(HTTP && 'serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(()=>{});   // integración 184: abierto suelto, como los otros juegos
+const pedida=new URLSearchParams(location.search).get('p');
+if(pedida==='peces') E.etapa=0; if(pedida==='ranitas') E.etapa=1; if(pedida==='patitos') E.etapa=2; if(pedida==='cuadros') E.etapa=3; if(pedida==='mariposas') E.etapa=4; if(pedida==='niebla') E.etapa=5;
+/* 19/12 (item 253): dentro del sitio también se muestra la portada, como en el juego de los docentes */
+ir(pedida==='final'?'final': (pedida&&pedida!=='portada'?'viaje':'portada'));
+</script>
+</body>
+</html>

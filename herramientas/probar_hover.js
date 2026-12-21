@@ -4,7 +4,7 @@ const puppeteer = require('puppeteer-core');
 const levantar = require('./auditoria-proyecto-2026-12/medir/servidor_pages.js');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 (async () => {
-  const srv = await levantar(8788); const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new' }); let total = 0;
+  const srv = await levantar(8788); const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--mute-audio'] }); let total = 0;
   for (const u of ['index.html#/', 'modulos/1G-M01-tesoros-en-el-ibera.html?prueba', 'materiales/tarjetas-tesoros-en-el-ibera.html']) {
     const p = await b.newPage(); await p.goto('http://localhost:8788/EducaPlay-Primaria-/' + u, { waitUntil: 'networkidle2' });
     const sueltos = await p.evaluate(() => { const r = [];

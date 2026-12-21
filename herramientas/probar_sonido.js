@@ -37,6 +37,20 @@ assert.ok(!/Para jugar, elegí Descubrir/.test(sonido));assert.ok(!/cuaderno/i.t
 t=setup();t.events.pointerdown({type:'pointerdown'});t.run("orientarVoz(['inicio']);");assert.equal(t.utterances[0].text,'¿Cómo querés entrar hoy? Si venís a jugar, tocá Descubrir.');
 t=setup({manifest:{'yarara|Soy Mbyja. ¡Vamos a explorar juntos!':'arte/voces/mbyja.mp3'}});t.events.pointerdown({type:'pointerdown'});
 t.run(vistas.match(/const presentacionAmigo = .*;/)[0]+"speak(presentacionAmigo('Mbyja'),{personaje:'yarara',manual:true});");await tick();assert.equal(t.audios[0].src,'arte/voces/mbyja.mp3');
+// El primer toque en Tatarendy le da la palabra sin arrancar el saludo en espera.
+// Si se tocan más compañeros mientras habla, termina su frase y sigue el último elegido.
+t=setup();
+t.run(vistas.slice(vistas.indexOf('const BIENVENIDA_AMIGOS'),vistas.indexOf('/* ---------- Selección de entrada')));
+t.run("orientarVoz([])");
+t.events.pointerdown({type:'pointerdown',target:{closest:s=>s.includes('.amigo-toque')}});
+t.run("presentarAmigo('guacamayo'); presentarAmigo('tortuga'); presentarAmigo('kapi')");
+assert.deepEqual(t.utterances.map(u=>u.text),['Soy Tatarendy. ¡Vamos a explorar juntos!']);
+assert.equal(t.figuras[1].on,true);
+t.utterances[0].onend();
+assert.equal(t.figuras[0].on,true);
+assert.equal(t.utterances[1].text,'Soy Kapi. ¡Vamos a explorar juntos!');
+t.utterances[1].onend();
+assert.equal(t.utterances.length,2);
 // Habitar lo digital: voces nuevas con nombre, personaje que se mueve mientras habla y guía de la sección.
 const hablan=t=>t.figuras.filter(f=>f.on).map(f=>f.dataset.hablapj);
 t=setup();t.events.pointerdown({type:'pointerdown'});t.run("speak('Mirá estas situaciones.',{personaje:'htortuga'});");assert.match(t.caption.textContent,/^La tortuga: /);assert.deepEqual(hablan(t),['htortuga']);t.utterances[0].onend();assert.deepEqual(hablan(t),[]);

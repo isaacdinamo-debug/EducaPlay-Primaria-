@@ -5,7 +5,7 @@
 const puppeteer = require('puppeteer-core'), path = require('path');
 const BASE = process.env.MEDIR_BASE || 'http://localhost:8791/';
 (async () => {
-  const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
+  const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--mute-audio'] });
   for (const f of ['tarjetas-una-pista-una-aventura', 'cuadernillo-cuidado-con-el-tronco-que-respira']) {
     const p = await b.newPage(); await p.goto(BASE + 'materiales/' + f + '.html', { waitUntil: 'networkidle0' });
     await p.evaluateHandle('document.fonts.ready');

@@ -29,7 +29,7 @@ window.addEventListener('message', e=>{
   const marco=document.querySelector('.kmod-html'), fr=marco && marco.querySelector('iframe');
   if(!fr || e.source!==fr.contentWindow) return;
   if(m.tipo==='listo') marco.classList.add('cargado');   // cambios 2/12 (4): la barra del sitio (Mapa y Para casa) queda siempre visible
-  else if(m.tipo==='aventuras'){ const a=marco.querySelector('.kbar a.kb-btn'); if(a) location.href=a.href; }
+  else if(m.tipo==='aventuras'){ const a=marco.querySelector('.kbar a.kb-btn'); if(a) a.click(); }   // auditoría A 14/12: el mismo camino que «Mapa» (volverSinApilar)
   else if(m.tipo==='paraCasa'){ if(typeof ACT!=='undefined' && ACT.share) ACT.share(); }
   else if(m.tipo==='avance' && typeof sincronizarModulosHTML==='function'){
     // se usa lo que trae el mensaje: el localStorage del marco puede llegar un instante después
@@ -44,7 +44,7 @@ window.addEventListener('message', e=>{
    módulo, como en la referencia de los docentes: «Mapa» (o «Volver a la guía») y «Para casa», cada uno con su nombre. */
 function vModuloHTML(g, d, n){
   const vuelta = state.volverA ? 'volver' : 'mapa';
-  return `<div class="kmod kmod-html"><header class="kbar"><a class="kb-btn" href="${volverAventuras()}" aria-label="${volverAventurasTexto()}">${boton(vuelta)}<span>${state.volverA?'Volver a la guía':'Mapa'}</span></a>
+  return `<div class="kmod kmod-html"><header class="kbar"><a class="kb-btn" data-volver href="${volverAventuras(g)}" aria-label="${volverAventurasTexto()}">${boton(vuelta)}<span>${state.volverA?'Volver a la guía':'Mapa'}</span></a>
     <div class="grow kb-title">${glifo(d.icon)}<span>${esc(d.title)}</span></div>
     <button class="kb-btn" data-act="share" aria-label="Llevar esta misión a casa">${boton('casa')}<span>Para casa</span></button></header>
    <main class="modulo-html" id="main" tabindex="-1"><h1 class="sr">${esc(d.title)}</h1><iframe src="${srcModuloHTML(d,n,'descubrir')}" title="${esc(d.title)}: módulo ${d.numero} de ${ordinal(d.grade)} grado" allow="autoplay; fullscreen"></iframe></main></div>`;

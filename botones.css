@@ -1,164 +1,185 @@
-/* Madera del estero: contorno castaño, vetas suaves, canto de madera
-   y pequeños brotes. Familia elegida en prueba-botones.html. */
-/* (los tonos de la madera están en tokens.css) */
-
-#app :where(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp){
-  --ficha-color:#dfbb85;
-  --ficha-borde:#b88851;
-  --ficha-tinta:var(--tinta);
-  --ficha-alto:5px;
-  position:relative;
-  border:3px solid var(--ficha-marco);
-  border-radius:14px 19px 15px 20px;
-  background:repeating-linear-gradient(176deg,transparent 0 13px,#24361c0b 14px 15px,transparent 16px 25px),
-    linear-gradient(180deg,color-mix(in srgb,var(--ficha-color),white 22%),var(--ficha-color));
-  color:var(--ficha-tinta);
-  box-shadow:inset 0 3px 0 #ffffff45,inset 0 0 0 2px var(--ficha-borde),inset 0 -3px 0 #24361c26,
-    0 var(--ficha-alto) 0 var(--ficha-base),0 calc(var(--ficha-alto) + 3px) 0 var(--ficha-marco),
-    0 calc(var(--ficha-alto) + 6px) 8px -3px var(--ficha-sombra);
-  margin-bottom:calc(var(--ficha-alto) + 3px);
-  transition:transform 180ms var(--empuje),box-shadow 140ms,filter 140ms;
-  -webkit-tap-highlight-color:transparent;
+/* Contorno de monte, canto de dos colores y desplazamiento táctil de 5 px */
+#app :is(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp,.voz-accion,.paso){
+  --cara:var(--papel);--base:#a4cdbb;--alto:5px;position:relative;
+  border:3px solid var(--tinta);border-radius:32px;background:var(--cara);color:var(--tinta);
+  font-family:var(--fuente-titulo);text-shadow:none;
+  box-shadow:0 var(--alto) var(--base),0 calc(var(--alto) + 3px) var(--tinta),inset 0 4px #fff6;
+  margin-bottom:calc(var(--alto) + 3px);transition:transform 110ms,box-shadow 110ms;
+  -webkit-tap-highlight-color:transparent}
+#app :is(.intro-go,.btn-accion,.btn-sun,.btn-play,.btn-primary,.paso.actual){--cara:var(--lapacho);--base:var(--lapacho-canto)}
+#app .btn{font-size:1.1rem;line-height:1.15;padding:.55em 1.15em}
+#app .btn-big{min-height:64px;font-size:clamp(1.25rem,2.6vw,1.55rem)}
+#app .kb-btn{min-height:64px;min-width:64px;gap:8px;padding:0 14px}
+#app .kb-btn .bico{width:34px;height:34px;animation:none}
+#app .kb-yo{padding:0}
+#app .kb-voz:not(.on){--cara:var(--papel-sombra);opacity:.8}
+#app .btn-oir,#app .pop-x,#app .sheet .x{width:64px;height:64px;min-width:64px;font-size:26px}
+#app :is(.pop-x,.sheet .x){position:absolute}
+#app :is(.marker,.ans){min-height:64px;padding:.4em .85em}
+#app :is(.comp.elegida,.marker[aria-pressed="true"],button.pcard.sel){--cara:var(--estero-suave);outline:3px solid var(--estero-oscuro);outline-offset:2px}
+#app :is(.ans.good,button.pcard.matched,.paso.hecho){--cara:var(--oliva-suave)}
+#app :is(.ans.bad,button.pcard.bad){--cara:#dcd3ff}
+#app :is(button.pcard.matched,.ans.good)::after{content:"✓";position:absolute;right:-7px;top:-10px;display:grid;place-items:center;width:28px;height:28px;border:3px solid var(--papel);border-radius:50%;background:var(--oliva);color:var(--papel)}
+#app :is(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp,.voz-accion,.paso):focus-visible{outline:4px solid var(--tinta);outline-offset:5px}
+#app :is(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp,.voz-accion,.paso):not(:disabled):active{transform:translateY(var(--alto));box-shadow:0 3px var(--tinta)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #app :is(.btn,.intro-go,.kb-btn):hover .ico{rotate:-7deg}
+}
+#app .kbar{background:#d8f5ef;border:0;box-shadow:none}
+#app .kb-title{font:600 clamp(20px,3.3vw,34px)/1.06 var(--fuente-titulo);color:var(--tinta)}
+#app .kb-title span{white-space:normal;text-wrap:balance}
+#app[data-zone="descubrir"]:has(>.pick,>.mapscreen){background:var(--respaldo-palmar)}
+#app[data-zone="descubrir"]:has(>.pick,>.mapscreen)>.kbar{background:var(--cielo-palmar)}
+#app .pick{padding-top:8px}
+#app .pick.elegir{max-width:950px}
+#app .comp-grid{gap:clamp(10px,2vmin,24px)}
+#app .comp{min-width:0;padding:10px 3px;gap:2px;font-size:clamp(19px,3vh,26px);border-radius:26px}
+#app .comp .comp-vivo{height:clamp(76px,calc(50dvh - 206px),180px);max-width:100%;background:radial-gradient(ellipse 50% 8% at 50% 96%,#b7db77 94%,transparent)}
+#app .mapscreen{height:auto;flex:1;display:flex;flex-direction:column-reverse}
+#app .mapfoot{padding:0 4vw 8px;border:none;min-height:0;background:transparent;justify-content:center;flex-wrap:nowrap}
+#app .mission{font:700 clamp(16px,2.3vw,23px)/1.3 var(--fuente-texto);max-width:64ch;color:var(--tinta);width:fit-content;padding:.25em .7em;margin-inline:-.7em;border-radius:18px;background:#fff8ecc4}   /* 19/12 (item 237): papel claro detrás, para que el sol del fondo no quede detrás del texto */
+#app .mapfoot .riel{width:auto}
+#app .mapwrap{background:none;padding:0;display:grid;min-height:min-content;align-content:start}
+/* Cada hito pertenece al botón. El sendero pasa por debajo de las islas. */
+#app .mapscreen .map{height:auto;width:min(100%,1440px);aspect-ratio:auto;padding:0 2vw 32px;--isla:clamp(78px,min(13vw,21vh),182px);--salto:clamp(85px,26vh,235px)}
+#app .senda{display:grid;position:relative;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0;margin:auto;max-width:none;list-style:none}
+#app .senda li{min-width:0;margin:0;padding:0 4%}
+#app .senda li:nth-child(odd){padding-top:var(--salto)}
+#app .senda li:nth-child(2){--col:25%}
+#app .senda li:nth-child(3){--col:50%}
+#app .senda li:nth-child(4){--col:75%}
+#app .senda li:nth-child(5){--col:100%}
+.trayecto{position:relative}
+.camino{position:absolute;left:10%;top:calc(.64 * var(--isla));width:80%;height:var(--salto);overflow:visible;pointer-events:none}
+.camino path{stroke:#106760;stroke-width:5;stroke-linecap:round;stroke-dasharray:2 12;fill:none;vector-effect:non-scaling-stroke}
+#app .paso{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px 8px;min-height:68px;text-align:left;border-radius:24px;--alto:3px;margin-top:calc(.75 * var(--isla))}
+#app .paso::before{content:"";position:absolute;bottom:100%;left:50%;translate:-50% 0;width:var(--isla);aspect-ratio:4/3;background:url(arte/ibera/lugares.svg) var(--col,0%) var(--fila,0%)/500% 200% no-repeat}
+#app .paso.pronto{--cara:#e8f4df;border:2px dashed #41635a;box-shadow:none;color:#365653}
+#app .paso.pronto::before{filter:saturate(.35)}
+.paso .paso-ico{display:grid;place-items:center;position:relative;flex:none;width:clamp(29px,3.1vw,48px);aspect-ratio:1;line-height:1;background:white;border:2px solid;border-radius:50%;font-size:clamp(20px,2.3vw,32px)}
+.paso-tilde{position:absolute;width:24px;height:24px;bottom:-6px;right:-8px}
+#app .paso-txt b{display:block;font-size:clamp(17px,1.7vw,26px);line-height:1.08;text-wrap:balance}
+#app .paso-txt small{display:block;margin-top:4px;font:700 clamp(16px,1.2vw,17px)/1.2 var(--fuente-texto);color:inherit}
+@media(min-width:741px) and (max-width:1000px) and (orientation:landscape){
+ #app .paso{flex-direction:column;text-align:center;padding:6px 3px;gap:2px}
+ #app .mapscreen .map{--salto:clamp(48px,16vh,120px)}
+}
+#app .map .pop{position:fixed;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;width:min(440px,94vw);max-height:90dvh;overflow:auto;z-index:65;background:var(--papel);border-color:var(--tinta);box-shadow:0 8px var(--tinta),0 0 0 150vmax #153f4059}
+#app .pop .pop-x{position:absolute!important}
+#app .pop h3{margin-right:64px}
+@media(max-width:740px),(orientation:portrait){
+ #app .kbar{gap:7px}
+ #app .kbar .kb-btn{padding:0}
+ #app>.kbar .kb-btn>span:not(.comp-vivo){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #app .mapfoot .riel{position:absolute;clip-path:inset(50%)}
+ #app .mapscreen .map{padding:1vh 4vw 6vh;--isla:clamp(68px,min(23vw,14vh),142px)}
+ #app .senda{grid-template-columns:1fr;max-width:510px;gap:clamp(12px,2.3vh,30px)}
+ #app .camino{display:none}
+ #app .senda::before{content:"";position:absolute;top:6%;bottom:6%;left:50%;border-left:6px dotted #106760}
+ #app .senda li:nth-child(n){padding:0 0 0 var(--isla)}
+ #app .senda li:nth-child(even){margin-left:9%}
+ #app .senda li:nth-child(odd){margin-right:9%}
+ #app .paso{min-height:clamp(64px,10.5vh,114px);margin-top:0;justify-content:start;gap:10px}
+ #app .paso::before{bottom:50%;left:auto;right:100%;translate:-3px 50%}
+ #app .paso-txt b{font-size:clamp(17px,5.2vw,25px)}
+ #app .comp-grid{grid-template-columns:repeat(2,1fr)}
+ #app .comp .comp-vivo{height:clamp(54px,calc(33dvh - 183px),174px)}
+}
+/* 19/12 (item 237): en tablet parada el mapa ocupa el alto (antes quedaba chico arriba y la mitad de abajo, vacía) */
+@media(min-width:741px) and (min-height:1000px) and (orientation:portrait){
+ #app .mapscreen .map{padding-top:3vh;--isla:clamp(142px,15vh,190px)}
+ #app .senda{max-width:min(660px,80vw);gap:clamp(30px,4.2vh,56px)}
+ #app .paso{min-height:clamp(114px,11.5vh,150px);padding:12px 18px;gap:14px}
+ #app .paso-txt b{font-size:clamp(28px,3.6vw,36px)}
+ #app .paso-txt small{font-size:19px}
+ #app .paso .paso-ico{width:46px;font-size:28px}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #app .mapscreen .map{--isla:62px;padding:0 3vw 12px}
+ #app .senda{gap:8px}
+ #app .senda li:nth-child(n){margin:0 2% 0 0}
+ #app .senda li:nth-child(even){margin:0 0 0 4%}
+ #app .paso{min-height:51px;padding:5px 7px;gap:6px}
+ #app .paso-txt small{margin-top:2px}
+ #app .mission{font-size:14px}
+}
+@media(max-height:470px) and (orientation:landscape){
+ #app .mapscreen .map{padding-top:4px}
+ #app .mission{font-size:16px}
+ #app .mapscreen .map{--salto:12vh;padding-bottom:12px}
+ #app .comp-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #app .pick.elegir{padding:0 12px}
+ #app .pick .sub{margin-bottom:8px}
+ #app .comp small{font-size:16px;line-height:1.1}
+ #app .pick h1{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app :is(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp,.voz-accion,.paso){transition:none}
+}
+#app .gcard{border-color:var(--tinta);background:var(--papel);box-shadow:0 5px var(--tinta);padding:18px}
+#app .gcard .gart{background:radial-gradient(ellipse 48% 6% at 50% 94%,#b7db77 92%,transparent);bottom:16px}
+#app .gart .kapi-pose{animation:none}
+#app .gname{font-size:clamp(23px,3vw,34px);max-width:70%;line-height:1.08}
+#app .gsub{font:700 16px/1.25 var(--fuente-texto);margin:6px 0 12px;max-width:68%}
+#app .gcard .gir{font-size:22px;min-height:58px;padding:.4em .85em}
+#app .btn-big{text-transform:none;letter-spacing:normal}
+#app .kb-yo .comp-vivo{display:block}
+#app .kbar a.kb-btn>span{display:inline}
+@media(max-height:470px) and (orientation:landscape){
+ #app .gcard{min-height:196px;padding:10px 14px}
+ #app .gcard .gart{width:27%}
+ #app .gnum{font-size:34px}
+ #app .gname{font-size:21px}
+ #app .gsub{font-size:14px}
+ #app .gcard .gir{min-height:50px}
+}
+#app .comp .comp-vivo{position:relative}
+#app .comp .comp-vivo img{max-width:100%}
+@media(max-width:740px){
+ #app .pick.elegir{padding:4px 16px 14px}
+ #app .elegir .sub{font-size:16px;margin-bottom:12px}
+ #app .comp small{font-size:16px}
 }
 
-#app .btn{font-family:var(--fuente-titulo);font-size:1.12rem;line-height:1.2;padding:.55em 1.2em}
-
-#app :is(.btn-accion,.btn-sun,.btn-play){--ficha-color:var(--oliva);--ficha-borde:var(--accion-canto);--ficha-tinta:var(--papel)}
-
-/* Botones con letra papel (familia «Entrar»): brillo de arriba más suave para que el texto pase AA
-   en todo el alto del botón (oliva 5,0:1, estero 4,6:1, barro 4,5:1 en lo más claro). */
-#app :is(.btn-accion,.btn-sun,.btn-play,.btn-zona,.btn-primary,.kb-btn){   /* D-01: + la barra de los chicos */
-  background:repeating-linear-gradient(176deg,transparent 0 13px,#24361c0b 14px 15px,transparent 16px 25px),
-    linear-gradient(180deg,color-mix(in srgb,var(--ficha-color),white 9%),var(--ficha-color));
-  text-shadow:0 1px 0 #00000030}
-
-#app :is(.btn-zona,.btn-primary){--ficha-color:var(--zona);--ficha-borde:var(--zona-canto);--ficha-tinta:var(--papel)}
-
-#app .btn-big{--ficha-alto:7px;min-height:68px;border-width:3px;border-radius:16px 21px 17px 22px;font-size:clamp(1.25rem,2.6vw,1.55rem);letter-spacing:.01em;text-transform:none}
-
-#app .btn-sm{font-size:1rem;min-height:46px;border-width:3px;border-radius:17px}
-
-#app:is([data-zone="proyectar"],[data-zone="acompanar"]) .btn{--ficha-alto:3px;border-width:3px;border-radius:17px}
-
-#app .intro-go{--ficha-color:#617944;--ficha-borde:var(--oliva-canto);--ficha-tinta:var(--papel);--ficha-alto:7px;
-  min-height:96px;gap:18px;padding:10px 25px 10px 12px;border-width:3px;
-  border-radius:18px 24px 19px 25px;font-size:clamp(1.6rem,2.6vw,2rem);letter-spacing:.01em;filter:none}
-
-#app .intro-go-ico{flex:0 0 58px;width:58px;height:58px;border:0;border-radius:14px 19px 15px 20px;
-  background:var(--papel);box-shadow:inset 0 2px 1px #fff,0 3px 0 #c88a1d,0 5px 6px #8a5a3433}
-
-#app .intro-go-ico svg{fill:var(--oliva);stroke:var(--oliva-canto);filter:drop-shadow(0 2px 0 #fff)}
-
-#app .intro-go-arrow{width:24px;height:24px;margin-left:0}
-
-#app .kb-btn{--ficha-color:var(--oliva);--ficha-borde:var(--oliva-canto);--ficha-tinta:var(--papel);   /* D-01: oliva #52633b, papel 5,06:1 arriba */
-  min-height:68px;min-width:68px;border-width:3px;border-radius:14px 19px 15px 20px;padding:0 16px;gap:10px}
-
-#app .kb-btn .bico{width:32px;height:32px;filter:drop-shadow(0 2px 0 var(--ficha-borde)) drop-shadow(0 -1px 0 #ffffff60)}
-
-#app .kb-btn.kb-yo{--ficha-color:var(--lapacho-suave);--ficha-borde:var(--lapacho-canto);padding:0 3px}
-
-#app .kb-btn.kb-voz{--ficha-color:#dfbb85;--ficha-borde:#b88851;--ficha-tinta:var(--tinta);text-shadow:none}   /* D-01: voz apagada con tinta (7,5:1) */
-
-#app .kb-btn.kb-voz.on{--ficha-color:var(--estero-oscuro);--ficha-borde:var(--estero-canto);--ficha-tinta:var(--papel)}
-
-#app .kb-voz:not(.on) .bico{opacity:1;filter:drop-shadow(0 1px 0 #fff)}
-
-#app .kb-voz.on .bico{animation:none}
-
-#app .kbar .badge{position:absolute;right:-8px;top:-9px;min-width:28px;height:28px;padding:0 5px;
-  display:grid;place-items:center;border:3px solid var(--papel);background:var(--lapacho);color:var(--tinta);
-  box-shadow:0 3px 0 var(--lapacho-canto);font:800 .95rem/1 var(--fuente-titulo)}
-
-#app .btn-oir{--ficha-color:#dfbb85;--ficha-borde:#b88851;--ficha-tinta:#513322;
-  width:68px;height:68px;min-width:68px;border-width:3px;border-radius:16px 21px 17px 22px;font-size:1.6rem}
-
-#app :is(.pop-x,.sheet .x){--ficha-color:var(--barro);--ficha-borde:var(--barro-canto);--ficha-tinta:var(--papel);
-  position:absolute;width:64px;height:64px;border-width:3px;border-radius:24px}
-
-#app :is(.pop-x,.sheet .x) .bico{width:30px;height:30px;filter:drop-shadow(0 2px 0 var(--barro-canto))}
-
-#app .ans{min-height:68px;border-width:3px;border-radius:14px 19px 15px 20px;--ficha-alto:6px}
-
-#app .ans.good{--ficha-color:var(--oliva-suave);--ficha-borde:var(--oliva)}
-
-#app .ans.bad{--ficha-color:#f6dcd6;--ficha-borde:#b8473a}
-
-/* Elecciones de personaje, herramientas y tarjetas que se pueden tocar. */
-#app .comp{--ficha-color:var(--blanco);--ficha-borde:#b88851;--ficha-alto:6px;
-  min-width:0;border-width:3px;border-radius:18px 24px 19px 25px;padding:16px 10px 14px}
-#app .comp .comp-vivo{max-width:100%}
-#app .comp.elegida{--ficha-color:var(--estero-suave);--ficha-borde:var(--estero-oscuro)}
-#app .marker{display:inline-flex;align-items:center;gap:.5em;min-height:64px;
-  padding:.4em .85em;border-width:3px;border-radius:23px;font-size:1.1rem}
-#app .marker[aria-pressed="true"]{--ficha-color:var(--estero-suave);--ficha-borde:var(--estero-oscuro);
-  outline:3px solid var(--estero-oscuro);outline-offset:2px}
-#app button.pcard{--ficha-color:var(--blanco);--ficha-alto:6px;border-width:3px;border-radius:16px 21px 17px 22px}
-#app button.pcard.sel{--ficha-color:var(--estero-suave);--ficha-borde:var(--estero-oscuro);
-  outline:3px solid var(--estero-oscuro);outline-offset:3px}
-#app button.pcard.matched{--ficha-color:var(--oliva-suave);--ficha-borde:var(--oliva)}
-#app button.pcard.bad{--ficha-color:#f6dcd6;--ficha-borde:#b8473a}
-#app button.pcard.matched:disabled{opacity:1;filter:none}
-/* Las tarjetas también llevan una señal legible sin depender del color. */
-#app :is(button.pcard.matched,.ans.good)::after{content:"✓";position:absolute;right:-7px;top:-10px;
-  display:grid;place-items:center;width:28px;height:28px;border:3px solid var(--papel);
-  border-radius:50%;background:var(--oliva);color:var(--papel);font:800 18px/1 var(--fuente-titulo);
-  box-shadow:0 2px 0 var(--oliva-canto);pointer-events:none}
-
-@media (hover:hover){
-#app :is(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp):not(:disabled):not([aria-disabled="true"]):hover{transform:translateY(-3px);filter:brightness(1.04)}
-
-#app .intro-go:hover .intro-go-ico{transform:rotate(-6deg)}
-
-#app .intro-go:hover .intro-go-arrow{transform:translateX(4px)}
-
+#app .comp-vivo.apoyo{position:relative}
+#app .pop-guia .apoyo{height:110px;margin:auto;background:radial-gradient(ellipse 50% 8% at 50% 96%,#b7db77 94%,transparent)}
+#app .kb-yo .apoyo{height:48px}
+@media(min-width:741px) and (min-height:471px){
+ #app .comp .comp-vivo{height:clamp(82px,calc(50dvh - 235px),180px)}
 }
-#app :is(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp):not(:disabled):not([aria-disabled="true"]):active{
-  transform:translateY(var(--ficha-alto));filter:brightness(.98);
-  box-shadow:inset 0 2px 4px #00000018,inset 0 0 0 2px var(--ficha-borde),0 1px 0 var(--ficha-base),0 3px 0 var(--ficha-marco);
+#app .kmod-html .kbar .kb-btn{padding-inline:12px}
+#app .kmod-html .kbar .kb-btn span{display:inline}
+#app .kmod-html .kbar .kb-title{font-size:clamp(16px,2vw,25px)}
+#app .tcard .tcard-ir{border-radius:24px;color:var(--tinta);background:var(--papel);border-color:var(--tinta)}
+@media(max-width:700px){
+ #app .kmod-html .kbar{justify-content:space-between}
+ #app .kmod-html .kbar .kb-btn{font-size:16px}
+ #app .kmod-html .kbar .kb-btn .bico{width:25px;height:25px}
 }
 
-#app :is(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp):focus-visible{outline:3px solid var(--tinta);outline-offset:5px}
-
-#app :is(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp):is(:disabled,[aria-disabled="true"]){
-  opacity:.58;filter:grayscale(.5);cursor:not-allowed;transform:none;animation:none;
+/* ---------- Item 244 (pasada de estética): el estero «Sol del palmar» de los juegos, de fondo en la bienvenida y en Descubrir ----------
+   Lo pinta js/palmar-sitio.js en un lienzo fijo. Sin el lienzo queda la orilla dibujada de más arriba. */
+#palmar{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none}
+body.con-palmar #palmar{display:block}
+#palmar canvas{position:absolute;inset:0;width:100%;height:100%}
+body.con-palmar #app[data-zone="descubrir"]:has(>.pick,>.mapscreen),body.con-palmar .intro-ibera{background:none}
+@media(prefers-reduced-motion:no-preference){
+ #palmar :is(.aire-nube,.aire-ave){animation:brisa linear infinite alternate}
+ #palmar :is(.aire-brillo,.aire-onda){animation:destello ease-in-out infinite alternate}
+ #palmar .aire-viento{transform-origin:50% 95%;animation:tallo ease-in-out infinite alternate}
 }
-
-#app #next:not([hidden]){animation:asoma var(--t-festejo) var(--empuje) backwards}
-
-@media (max-width:560px){
-#app .intro-go{min-height:88px;padding:8px 18px 8px 10px;gap:12px;border-radius:18px 24px 19px 25px}
-
-#app .kb-btn{padding:0 10px}
-
-#app .kb-yo>.comp-vivo{display:block}
-
-#app .comp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-
-}
-@media (prefers-reduced-motion:reduce){
-#app :is(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp),
-#app .intro-go-ico,
-#app .intro-go-arrow{animation:none!important;transition:none!important}
-
-#app :is(.btn,.intro-go,.kb-btn,.btn-oir,.pop-x,.sheet .x,.ans,.marker,button.pcard,.comp):hover,
-#app .intro-go:hover .intro-go-ico,
-#app .intro-go:hover .intro-go-arrow{transform:none}
-
-}
-
-/* Brotes discretos en navegación y acciones principales. */
-#app :is(.btn-accion,.intro-go,.kbar a.kb-btn)::after{
-  content:"";position:absolute;right:-8px;top:-7px;width:23px;height:12px;
-  background:#a0b46a;border:2px solid #513322;border-radius:2px 100% 2px 100%;
-  transform:rotate(-30deg);box-shadow:-12px -5px 0 -2px #6a8748;pointer-events:none;
-}
-
-#app .door:is(.proyectar,.acompanar) .door-go{
-  position:relative;right:auto;bottom:auto;align-self:flex-end;
-  margin:8px 0 8px;padding:.4em .85em;min-height:40px;
-  font-size:.95rem;--ficha-alto:3px;
-}
-
-/* D-03: el botón de voz de los chicos se mantiene apretado para silenciar: sin menú del sistema ni selección */
-#app .kb-btn.kb-voz{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+@keyframes brisa{to{translate:22% 0}}
+@keyframes destello{to{opacity:.24}}
+@keyframes tallo{from{rotate:-2deg}to{rotate:2deg}}
+@media print{#palmar{display:none!important}}
+/* La barra de Descubrir deja ver el cielo del estero; el título conserva su tinta sobre el lila del atardecer. */
+body.con-palmar #app[data-zone="descubrir"]:has(>.pick,>.mapscreen)>.kbar{background:linear-gradient(#c9afd6e6,#c9afd600)}
+/* Las fotos de las puertas (aula y galería) reciben la misma luz de atardecer. */
+.door-foto::after,.descubrir-grupo>.estero~i{content:"";position:absolute;inset:0;background:var(--luz-palmar);mix-blend-mode:multiply;pointer-events:none}
+.descubrir-grupo>.estero{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.descubrir-grupo>.estero canvas{position:absolute;inset:0;width:100%;height:100%}
+.descubrir-grupo:has(>.estero){background:none}
+.descubrir-grupo img{isolation:isolate;filter:drop-shadow(0 3px 0 #153f4033)}
+/* Sobre el cielo del estero, el renglón de ayuda lleva papel detrás (como la misión del mapa). */
+body.con-palmar #app .pick .sub{width:fit-content;padding:.2em .7em;margin-inline:-.7em;border-radius:18px;background:#fff8ecc4;color:var(--tinta)}
+body.con-palmar #app .pick h1{text-shadow:0 0 12px #fff8ec,0 0 3px #fff8ec}

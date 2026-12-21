@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 560" width="1280" height="560">
+ <defs>
+  <linearGradient id="cielo" x2="0" y2="1"><stop stop-color="#f9b394"/><stop offset="1" stop-color="#fff0ad"/></linearGradient>
+  <linearGradient id="agua" x2="0" y2="1"><stop stop-color="#ffdc9a"/><stop offset="1" stop-color="#72beb4"/></linearGradient>
+  <linearGradient id="hoja" x2="0" y2="1"><stop stop-color="#e7cd6f"/><stop offset="1" stop-color="#448467"/></linearGradient>
+  <g id="espiga">
+   <path stroke="#59613e" stroke-width="4" d="M0 0Q-3-132 15-236" fill="none"/>
+   <path d="M8-200Q0-215 9-232L5-229Q9-253 25-273L23-250L29-255Q27-232 17-218L22-222Q18-208 8-200Z" fill="#e59954" stroke="#9d603c" stroke-width="2"/>
+   <path d="M10-218L20-256" stroke="#ffe3a6" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="mata">
+   <use xlink:href="#espiga" transform="rotate(-18) scale(.88)"/><use xlink:href="#espiga" transform="rotate(8)"/>
+   <path fill="url(#hoja)" stroke="#446a49" stroke-width="2" stroke-linejoin="round" d="M-38 0Q-64-94-125-126Q-63-112-33-62Q-49-151-91-197Q-30-155-10-55Q-27-147-4-220L6-76Q26-157 90-190Q40-147 26-68Q61-125 109-127Q58-89 37 0Z"/>
+   <path fill="#94b755" stroke="#446a49" stroke-width="2" d="M-45 0Q-60-52-102-72Q-50-67-20-28L-36-109Q-5-81 0-30Q13-93 48-122L18-31Q51-81 92-76Q53-53 39 0Z"/>
+  </g>
+  <g id="orilla">
+   <use xlink:href="#mata" transform="translate(194 355) scale(.55)"/>
+   <use xlink:href="#mata" transform="translate(74 374) scale(.94)"/>
+   <use xlink:href="#mata" transform="translate(154 387) scale(-.72 .72)"/>
+   <use xlink:href="#mata" transform="translate(6 408) scale(-1.42 1.42)"/>
+   <use xlink:href="#mata" transform="translate(86 430) scale(.62)"/>
+  </g>
+  <path id="pasto" fill="#74994f" d="M0 0l-13-14 15 7 3-19 5 19 14-7-11 14z"/>
+ </defs>
+ <path fill="url(#cielo)" d="M0 0H1280V265H0z"/>
+ <circle cx="320" cy="192" r="54" fill="#fff9c9"/>
+ <path fill="#ffe9bc" d="M189 150q16-22 46-19 27-46 68 2 48-6 58 17zM870 111q20-30 56-22 43-56 85 3 31-6 56 19z"/>
+ <path fill="#7f9b6a" d="M0 247Q95 194 211 232Q248 215 279 237Q324 221 365 235Q452 202 598 242T898 226Q952 191 1065 224Q1134 173 1280 241V268H0Z"/>
+ <path fill="url(#agua)" d="M0 253H1280V460H0z"/>
+ <path stroke="#fff4c5" stroke-width="5" stroke-linecap="round" d="M272 261h87m-57 9h44m-70 10h49m18 0h28m-68 15h52m-64 19h39m-96-13h28m95 37h75m-220 21h74m647-87h93m-73 20h48m-94 33h74m-21 20h66"/>
+ <path fill="#6f984d" d="M0 352Q170 355 273 406Q523 340 920 396Q1091 365 1280 355V560H0Z"/>
+ <use xlink:href="#orilla"/><use xlink:href="#orilla" transform="translate(1280 15) scale(-1 1)"/>
+ <path fill="#bcd376" d="M0 423Q274 396 471 414T904 409Q1090 398 1280 449V560H0Z"/>
+ <path fill="#ecc17a" d="M0 525Q387 445 632 460T1280 494V534Q917 507 635 512T0 560Z"/>
+ <ellipse cx="659" cy="541" rx="190" ry="11" fill="#7c9b4f"/>
+ <path d="M685 364Q792 446 979 440l48-23-23 23 88 2Q904 489 685 403Z" fill="#995d39" stroke="#503c2c" stroke-width="3"/>
+ <use xlink:href="#pasto" x="95" y="478"/><use xlink:href="#pasto" x="268" y="451"/><use xlink:href="#pasto" x="376" y="462"/><use xlink:href="#pasto" x="1098" y="478"/><use xlink:href="#pasto" x="1180" y="546"/>
+</svg>

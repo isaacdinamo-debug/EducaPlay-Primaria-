@@ -121,7 +121,7 @@ function sonarGrabada(url, h){
   let listo=false, sonando=false;
   const vale=()=>!listo && h.vale();
   const yo={vale};
-  const soltar=()=>{ if(Voz.audio===a){ a.onended=a.onerror=a.ontimeupdate=a.onplaying=null; } };
+  const soltar=()=>{ if(Voz.audio===a){ a.onended=a.onerror=a.ontimeupdate=a.onplaying=a.onpause=null; } };
   const respaldo=()=>{ if(!vale()) return; listo=true; soltar(); if(Voz.audio===a){ try{ a.pause(); }catch(e){} }
     if(window.__respaldos) window.__respaldos.push(url); h.aRespaldo(); };
   const tocar=src=>{
@@ -134,6 +134,9 @@ function sonarGrabada(url, h){
     a.onended=()=>{ if(!vale()) return; listo=true; soltar(); h.alTerminar(); };
     a.onplaying=()=>{ a.onplaying=null; if(vale() && h.alSonar) h.alSonar(); };
     a.onerror=respaldo;
+    // item 242: una pausa que no pidió el juego (llamada, auriculares, tecla de pausa, bloqueo) ya no congela la partida
+    a.onpause=()=>{ if(!vale() || Voz.audio!==a || a.ended || (typeof Pausa!=='undefined' && Pausa.on)) return;
+      retomarVoz(a, ()=>vale() && Voz.audio===a, ()=>{ if(!vale()) return; listo=true; soltar(); h.alTerminar(); }); };
     a.ontimeupdate=h.alAvanzar ? ()=>{ if(vale()) h.alAvanzar(a); } : null;
     a.src=src;
     const p=a.play();
@@ -151,3 +154,127 @@ function sonarGrabada(url, h){
     reiniciar(){ if(!vale() || !sonando) return; try{ a.currentTime=0; a.play().catch(respaldo); }catch(e){} },
     parar(){ const v=!listo; listo=true; if(v && Voz.audio===a){ soltar(); try{ a.pause(); }catch(e){} } } };
 }
+
+/* RETOMAR SOLO (item 242, auditoría profunda del 18/12: «si algo pausa el sonido desde afuera, el juego queda congelado»).
+   Si la grabación se pausa sin que el juego lo pida (entra una llamada, se desconectan los auriculares, la tecla de pausa
+   del teclado o de los auriculares, el celular se bloquea o se cambia de pestaña), la frase sigue desde donde quedó: enseguida
+   si la pantalla está a la vista, al volver a la pestaña o con el primer toque. Mientras el juego está en PAUSAR no se toca:
+   lo retoma «Seguir jugando». Si después de 8 s a la vista no hubo forma de que vuelva a sonar, la frase se da por
+   terminada (su subtítulo ya se vio) y el juego sigue: nunca queda trabado esperando una voz que no va a terminar. */
+const RETOMAR_TOPE = 8000;
+function retomarVoz(a, sigue, terminar){
+  if(a.__retomando) return; a.__retomando=true;
+  const pausado=()=>typeof Pausa!=='undefined' && Pausa.on;
+  let tope=null, avisado=false; const T=['pointerup','touchend','click','keydown'];
+  const quitar=()=>{ a.__retomando=false; clearTimeout(tope); clearTimeout(t1);
+    document.removeEventListener('visibilitychange', intentar); T.forEach(t=>removeEventListener(t, intentar, true)); };
+  const intentar=()=>{
+    if(!sigue() || !a.paused || a.ended){ quitar(); return; }
+    if(pausado() || document.hidden) return;
+    if(AC && AC.state!=='running' && AC.state!=='closed') try{ AC.resume(); }catch(e){}
+    let p; try{ p=a.play(); }catch(e){ p=null; }
+    if(p && p.then) p.then(()=>{ if(!a.paused) quitar(); }, ()=>{ if(!avisado){ avisado=true; aviso('Tocá la pantalla para escuchar.'); } });
+  };
+  document.addEventListener('visibilitychange', intentar); T.forEach(t=>addEventListener(t, intentar, true));
+  const t1=setTimeout(intentar, 300);
+  let visto=0;   // se cuenta sólo el tiempo con la pantalla a la vista y fuera de PAUSAR
+  const vigilar=()=>{ if(!sigue() || !a.paused || a.ended){ quitar(); return; }
+    if(!document.hidden && !pausado()) visto+=1000;
+    if(visto>=RETOMAR_TOPE){ quitar(); terminar(); return; }
+    tope=setTimeout(vigilar, 1000); };
+  tope=setTimeout(vigilar, 1000);
+}
+/* ADELANTAR (item 242, tanda 2; js/adelantar.js): cómo se termina ya la frase de relato que está sonando, sin tocar la
+   cola (Voz.gen no cambia: la consigna que espera detrás suena igual). Vale para los juegos con Voz.pend. */
+if(typeof Adelantar!=='undefined') Adelantar.cortar=()=>{
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  if(typeof Voz==='undefined') return;
+  if('run' in Voz) Voz.run++;
+  if(Voz.pend){ const p=Voz.pend; Voz.pend=null; p(); }
+};
+/* Los efectos de Web Audio (y las voces incrustadas de la versión de doble clic) también vuelven solos si el sistema los
+   suspendió: al volver a la pestaña o con el primer toque, salvo que el juego esté en PAUSAR. */
+function retomarAudio(){ if(AC && AC.state!=='running' && AC.state!=='closed' && !document.hidden && !(typeof Pausa!=='undefined' && Pausa.on)) try{ AC.resume(); }catch(e){} }
+document.addEventListener('visibilitychange', retomarAudio);
+['pointerup','touchend','keydown'].forEach(t=>addEventListener(t, retomarAudio, true));
+
+/* AIRE ENTRE VOCES (item 242: «las frases van pegadas: 0,07 s entre un personaje y el otro»). Cuando cambia el que habla,
+   la frase nueva espera 0,4 s desde que terminó la anterior, para que el chico alcance a mirar quién empieza. El mismo
+   personaje sigue sin pausa extra. Cada juego llama a aireVoz(quien) antes de una frase y a vozDicha(quien) al terminarla. */
+const AIRE_VOZ = 400, VozAire = {quien:null, t:0};
+function aireVoz(quien){
+  const falta = VozAire.quien && VozAire.quien!==quien ? AIRE_VOZ-(Date.now()-VozAire.t) : 0;
+  return falta>0 ? new Promise(r=>setTimeout(r, falta/((typeof VEL!=='undefined' && VEL>0) ? VEL : 1))) : Promise.resolve();
+}
+function vozDicha(quien){ VozAire.quien=quien; VozAire.t=Date.now(); }
+
+/* SEÑAL INMEDIATA AL TOCAR LISTO (item 242: «la devolución llega hasta 4 s tarde porque espera a la frase anterior»).
+   En el mismo toque, antes de que hable nadie: un aro amarillo del kit que se abre desde el botón y un segundo tono corto
+   (se suma al del botón: «tin-tin», distinto del toque común). El aro va en una capa propia, así se ve aunque el juego
+   quite el botón enseguida. Con «reducir movimiento» el aro aparece quieto y se quita a los 0,7 s. */
+function senalListo(b){
+  try{ const r=b.getBoundingClientRect(); if(!r.width) return;
+    const d=Math.max(r.width, r.height), x=document.createElement('div'); x.className='senal-listo'; x.setAttribute('aria-hidden','true');
+    x.style.cssText=`left:${r.left+r.width/2-d/2}px;top:${r.top+r.height/2-d/2}px;width:${d}px;height:${d}px`;
+    document.body.appendChild(x); setTimeout(()=>x.remove(), 700);
+  }catch(e){}
+  try{ if(typeof tono==='function') tono(990,.1,'sine',.14,.08); }catch(e){}
+}
+addEventListener('click', e=>{
+  const b=e.target && e.target.closest && e.target.closest('button[data-boton="LISTO"], button[aria-label="LISTO"]');
+  if(!b || b.disabled || (typeof Pausa!=='undefined' && Pausa.on)) return;
+  senalListo(b);
+}, true);
+document.head.insertAdjacentHTML('beforeend', '<style id="senal-listo">.senal-listo{position:fixed;z-index:9999;pointer-events:none;border-radius:50%;border:7px solid #ffce54;box-shadow:0 0 0 2px #153f40,inset 0 0 0 2px #153f40;animation:senalListo .55s ease-out forwards}@keyframes senalListo{from{transform:scale(1);opacity:1}to{transform:scale(1.6);opacity:0}}@media(prefers-reduced-motion:reduce){.senal-listo{animation:none!important}}</style>');
+
+/* Las cuatro botoneras conservan sus referencias <use>, incluso en file://.
+   El viewBox cuadrado centra el trazo en las cajas de los controles. */
+const senalesIbera = {
+  'adelante':'<path fill="#106760" d="M12 10Q12 5 17 8L39 21Q44 24 39 27L17 40Q12 43 12 37Z"/><path stroke="white" d="M17 15v11"/>',
+  'atras':'<path d="M20 12L6 25l14 13v-8q15-1 21 8 1-19-21-18Z" fill="#ffce54"/><path fill="#b7db77" d="M28 20q0-12 12-13-1 12-12 13Z"/>',
+  'oir':'<path fill="#90dcd6" d="M5 18h8l12-10v32L13 30H5Z"/><path d="M13 18v12m19-13q6 7 0 14m6-20q11 13 0 26"/>',
+  'musica':'<g transform="rotate(-8 24 24)"><path fill="#dcd3ff" d="M5 9h9v30H5zm29 0h9v30h-9z"/><path fill="#ffce54" d="M14 14l5-3 5 3 5-3 5 3v20l-5 3-5-3-5 3-5-3Z"/><path d="M19 12v24m5-21v18m5-21v24M9 17v1m0 6v1m29-7h4m-4 6h4m-4 6h4"/></g>',
+  'mapa':'<path fill="#b7db77" d="M4 11l13-5 14 5 12-5v31l-12 5-14-5-13 5Z"/><path d="M17 6v9m0 16v6m14-26v9m0 14v8M9 30q9-17 22-4" stroke-dasharray="2 5"/><path d="M29 30q5-10 10 0z" fill="#ffce54"/><path d="M29 23v.1m5-3v.1m5 3v.1"/>',
+  'ayuda':'<path fill="#ffce54" d="M10 34C-2 17 17 2 31 8s15 29-7 31l-12 5z"/><path d="M19 19c0-9 16-6 10 1l-5 5v1m0 5v.2"/>',
+  'pausa':'<rect x="10" y="10" width="10" height="30" rx="5" fill="#ffce54"/><rect x="28" y="10" width="10" height="30" rx="5" fill="#ffce54"/><path fill="#b7db77" d="M15 10Q6 11 5 3q9-1 10 7Z"/>',
+  'listo':'<path fill="#b7db77" d="M4 23l7-6 9 9L38 7l6 7-24 27Z"/><path fill="#90dcd6" d="M19 18Q9 15 12 5q10 4 7 13Z"/>',
+  'otra-vez':'<path d="M9 19a16 16 0 1 1 1 13M4 9l4 12 13-5" fill="none"/>',
+  'casa':'<path d="M5 22L24 5l19 17h-5v19H11V22Z" fill="#b7db77"/><path d="M20 41V27h8v14" fill="#ffce54"/>',
+  'subtitulos':'<rect x="4" y="9" width="40" height="30" rx="6" fill="#90dcd6"/><path d="M11 30h9m6 0h10m-21-7h17"/>'
+};
+document.querySelector('#senales-ibera').insertAdjacentHTML('beforeend',
+  Object.entries(senalesIbera).map(([nombre,dibujo]) =>
+    `<symbol id="i-${nombre}" viewBox="0 0 48 48"><g stroke="#153f40" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round">${dibujo}</g></symbol>`
+  ).join(''));
+
+/* Compañeros sobre el pastizal en los diálogos, detrás de los protagonistas.
+   El grupo desaparece junto con la escena antes de habilitar los objetos. */
+function orillaConAmigos(ids, lugar){
+  return `<div class="vecinos ${lugar}" aria-hidden="true">${ids.map(id =>
+    `<span><img src="../arte/ibera/${id}.webp" alt=""></span>`).join('')}</div>`;
+}
+
+/* Teclado y pulsador en los cuatro juegos (D-06; auditoría A del 14/12/2026: 1G-M02, 2G-M01 y 2G-M02 no se jugaban
+   con teclado). Cada pieza tocable de la escena (role=button que no sea un <button>, más lo que el juego sume en
+   Teclado.sel) entra en el orden de Tab; Enter o Espacio hacen lo mismo que un toque (pointerdown, pointerup y
+   click, como un dedo): sirve igual para las piezas que responden al click, al pointerdown o a arrastrar y soltar.
+   Si la pieza ya atiende sus teclas (y llama a preventDefault), no se repite. aria-pressed refleja lo elegido. */
+const Teclado = { sel:'#escena [role="button"]:not(button)', marca:'.tarjeta, .num, .carta, .celda' };
+function prepararTeclado(){
+  document.querySelectorAll(Teclado.sel).forEach(el=>{
+    if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+    if(el.matches(Teclado.marca)){ const v=String(el.matches('.sel, .elegida')); if(el.getAttribute('aria-pressed')!==v) el.setAttribute('aria-pressed', v); }
+  });
+}
+new MutationObserver(prepararTeclado).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
+addEventListener('keydown', e=>{
+  if(e.defaultPrevented || e.repeat || (e.key!=='Enter' && e.key!==' ' && e.key!=='Spacebar')) return;
+  const el=e.target && e.target.closest && e.target.closest(Teclado.sel); if(!el || el.tagName==='BUTTON') return;
+  e.preventDefault();
+  const r=el.getBoundingClientRect(), o={bubbles:true, cancelable:true, isPrimary:true, pointerId:1, pointerType:'mouse', clientX:r.left+r.width/2, clientY:r.top+r.height/2};
+  el.dispatchEvent(new PointerEvent('pointerdown', o));
+  el.dispatchEvent(new PointerEvent('pointerup', o));
+  el.click();
+});
+/* Foco visible para las piezas que entran por teclado (los botones ya lo tienen en cada juego). */
+document.head.insertAdjacentHTML('beforeend', '<style id="foco-teclado">:where(#escena [role="button"][tabindex="0"]):focus{outline:none}:where(#escena [role="button"][tabindex="0"]):focus-visible{outline:5px solid #246e78;outline-offset:5px;border-radius:14px;box-shadow:0 0 0 9px #fffaf0cc}</style>');

@@ -1,0 +1,849 @@
+{
+  "formato": "ficha-educaplay/1",
+  "modulo": {
+    "codigo": "1G-M02",
+    "grado": 1,
+    "numero": 2,
+    "titulo": "Una pista, una aventura",
+    "area": "Lengua"
+  },
+  "version": 1,
+  "fecha": "2026-12-19",
+  "autores": [
+    "Ejemplo de producción, con los textos de los docentes (entrega del 14/12)"
+  ],
+  "cambios": "Ejemplo: 1.º M2 pasado a ficha desde el registro de fidelidad (docs/fidelidad/1G-M02.json), de la portada a P4-02. P1-03 (M06) y P2-02 (M07) quedan como pantallas de boceto.",
+  "estado": "borrador",
+  "personajes": [
+    {
+      "id": "kapi",
+      "nombre": "Kapi"
+    },
+    {
+      "id": "tata",
+      "nombre": "Tatarendy"
+    },
+    {
+      "id": "yvoty",
+      "nombre": "Yvoty"
+    }
+  ],
+  "portada": {
+    "titulo": "El morral perdido",
+    "subtitulo": "Primer grado · Lengua · Módulo 2 · Actividad 1",
+    "texto": "Kapi perdió su morral… ¡y adentro está el mapa! Ayudalo a encontrarlo.",
+    "frases": [
+      {
+        "quien": "narrador",
+        "texto": "El morral perdido. Tocá COMENZAR para empezar."
+      }
+    ],
+    "boton": "COMENZAR",
+    "ayuda": [
+      {
+        "quien": "narrador",
+        "texto": "Tocá COMENZAR para empezar."
+      }
+    ]
+  },
+  "pantallas": [
+    {
+      "id": "P1-01",
+      "tipo": "M01 · Escena para escuchar",
+      "variante": "diálogo entre personajes",
+      "se_ve": "De día, en el estero. Kapi pasea, cuelga su morral en una rama y se acerca a algo que brilla. Sopla el viento y se lleva el morral. Baja Tatarendy.",
+      "dialogo": [
+        {
+          "quien": "narrador",
+          "texto": "Una mañana, Kapi sale a pasear por los Esteros del Iberá. Mientras camina tranquilamente, ve algo brillante."
+        },
+        {
+          "quien": "kapi",
+          "texto": "¿Qué es eso?"
+        },
+        {
+          "quien": "narrador",
+          "texto": "Kapi deja su morral colgado en una rama y se acerca para mirar mejor."
+        },
+        {
+          "quien": "narrador",
+          "texto": "Pero mientras Kapi investiga aquel misterioso brillo, el viento comienza a soplar cada vez más fuerte."
+        },
+        {
+          "quien": "narrador",
+          "texto": "Las ramas se mueven, las hojas vuelan y, de repente…"
+        },
+        {
+          "quien": "narrador",
+          "texto": "¡El viento desprende el morral de la rama y se lo lleva!"
+        },
+        {
+          "quien": "kapi",
+          "texto": "¡¿Y mi morral?!"
+        },
+        {
+          "quien": "narrador",
+          "texto": "En ese momento, Tatarendy, la guacamaya roja, baja rápidamente para ayudarlo."
+        },
+        {
+          "quien": "tata",
+          "texto": "¿Qué te pasó, Kapi?"
+        },
+        {
+          "quien": "kapi",
+          "texto": "¡El viento se llevó mi morral! Y adentro está mi mapa. ¡Necesito encontrarlo para no perderme!"
+        },
+        {
+          "quien": "tata",
+          "texto": "Tranquilo. Desde arriba yo puedo ver mucho mejor. Vamos a buscarlo juntos."
+        },
+        {
+          "quien": "tata",
+          "texto": "Desde acá arriba veo algunas cosas que se pueden confundir con tu morral. Yo te voy diciendo cómo son y vos me ayudás a identificar cuál es el morral."
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Escuchá la historia de Kapi. Cuando termine, tocá CONTINUAR."
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P1-03"
+      },
+      "nota": "No existe P1-02 en el módulo de los docentes."
+    },
+    {
+      "id": "P1-03",
+      "tipo": "M06 · Buscar en la escena",
+      "variante": "mirar de a uno con ELEGIR, REPETIR y VER OTRO",
+      "se_ve": "Vista desde el aire: barro, laguna con flores, matas y pastizales. Hay cuatro cosas marrones: una caja, un tronco, un tatú mulita y el morral.",
+      "consigna": [
+        {
+          "quien": "narrador",
+          "texto": "¡Ayudá a Kapi!"
+        },
+        {
+          "quien": "narrador",
+          "texto": "Tocá sobre un elemento del paisaje y escuchá lo que dice Tatarendy para descubrir cuál es el morral de Kapi."
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Tocá un elemento del paisaje y escuchá lo que dice Tatarendy."
+          },
+          {
+            "quien": "narrador",
+            "texto": "Si creés que es el morral, tocá ELEGIR. Si no, tocá VER OTRO."
+          }
+        ],
+        "inactividad": [
+          {
+            "segundos": 20,
+            "frases": [
+              {
+                "quien": "narrador",
+                "texto": "Mirá bien la escena y tocá lo que creas que es el morral de Kapi."
+              }
+            ]
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P1-04"
+      },
+      "nota": "M06 todavía no se juega en el gris de la etapa 0: queda como pantalla de boceto con su consigna."
+    },
+    {
+      "id": "P1-04",
+      "tipo": "M01 · Escena para escuchar",
+      "se_ve": "Kapi abre el morral junto a los pastizales: el mapa no está. Cerca del morral se ven huellas en el barro.",
+      "dialogo": [
+        {
+          "quien": "narrador",
+          "texto": "Finalmente, lo que estaba entre los pastizales ¡era el morral de Kapi!"
+        },
+        {
+          "quien": "narrador",
+          "texto": "Pero al abrirlo descubre que adentro ¡ya no está el mapa!"
+        },
+        {
+          "quien": "kapi",
+          "texto": "Pero… el mapa no está."
+        },
+        {
+          "quien": "tata",
+          "texto": "Esperá, Kapi… hay huellas cerca del morral."
+        },
+        {
+          "quien": "narrador",
+          "texto": "Una nueva pista espera."
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Mirá lo que pasó con el morral. Después tocá CONTINUAR para seguir."
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P2-01"
+      }
+    },
+    {
+      "id": "P2-01",
+      "tipo": "M01 · Escena para escuchar",
+      "se_ve": "Kapi y Tatarendy miran las huellas al lado del morral.",
+      "dialogo": [
+        {
+          "quien": "narrador",
+          "texto": "Kapi y Tatarendy encontraron unas huellas al lado del morral. ¿Podrán descubrir de qué animal es?"
+        },
+        {
+          "quien": "tata",
+          "texto": "Este animal abrió tu morral, Kapi, quizá en busca de comida. Seguramente se llevó el mapa. Debemos encontrarlo."
+        },
+        {
+          "quien": "kapi",
+          "texto": "¿De qué animal serán estas huellas?"
+        },
+        {
+          "quien": "tata",
+          "texto": "¡Usemos la memoria para recordar cómo son las patas de los animales de la zona!"
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Escuchá a Kapi y a Tatarendy. Después tocá CONTINUAR."
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P2-02"
+      }
+    },
+    {
+      "id": "P2-02",
+      "tipo": "M07 · Memotest",
+      "variante": "3 pares: huella y su descripción",
+      "se_ve": "Seis tarjetas boca abajo: tres huellas y tres descripciones.",
+      "consigna": [
+        {
+          "quien": "narrador",
+          "texto": "Kapi y Tatarendy deben recordar de qué animal es cada huella. Ayudalos con el juego de la memoria."
+        },
+        {
+          "quien": "narrador",
+          "texto": "Tocá dos tarjetas para darlas vuelta. Buscá cada huella con su descripción."
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Tocá dos tarjetas para darlas vuelta. Si son una huella y su descripción, quedan dadas vuelta."
+          }
+        ],
+        "inactividad": [
+          {
+            "segundos": 20,
+            "frases": [
+              {
+                "quien": "narrador",
+                "texto": "Tocá dos tarjetas para darlas vuelta. Buscá cada huella con su descripción."
+              }
+            ]
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "frases": [
+          {
+            "quien": "narrador",
+            "texto": "Tocá CONTINUAR para mirar la huella que estaba junto al morral y cuál es la que coincide."
+          }
+        ],
+        "sigue": "P2-03"
+      },
+      "nota": "M07 todavía no se juega en el gris de la etapa 0: queda como pantalla de boceto. Las parejas y sus frases se cargan en la etapa 2."
+    },
+    {
+      "id": "P2-03",
+      "tipo": "M03 · Elegir la respuesta",
+      "variante": "3 opciones con dibujo",
+      "se_ve": "De día. Kapi piensa a un costado y Tatarendy mira desde una rama. Arriba queda a la vista la huella encontrada.",
+      "consigna": [
+        {
+          "quien": "narrador",
+          "texto": "De estas tres, ¿cuál te parece que es como la que encontraron cerca del morral?"
+        }
+      ],
+      "rondas": [
+        {
+          "items": [
+            {
+              "id": "a",
+              "texto": "Garza",
+              "dibujo": "la garza y su huella: tres dedos largos y finos y uno atrás",
+              "error": [
+                {
+                  "quien": "tata",
+                  "texto": "Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "texto": "Ciervo de los pantanos",
+              "dibujo": "el ciervo y su huella: dos gotas largas y finas"
+            },
+            {
+              "id": "c",
+              "texto": "Aguará guazú",
+              "dibujo": "el aguará guazú y su huella: cuatro dedos redondos con uñas",
+              "error": [
+                {
+                  "quien": "tata",
+                  "texto": "Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?"
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "b"
+          ],
+          "acierto": [
+            {
+              "quien": "tata",
+              "texto": "¡Coincide! La forma y las partes nos dieron una pista."
+            },
+            {
+              "quien": "kapi",
+              "texto": "Es de un ciervo de los pantanos. ¡Vayamos a buscarlo!"
+            }
+          ]
+        }
+      ],
+      "reglas": {
+        "mezclar": true
+      },
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Mirá la forma y las partes de la huella. Tocá el animal que tiene una huella igual."
+          }
+        ],
+        "inactividad": [
+          {
+            "segundos": 20,
+            "frases": [
+              {
+                "quien": "narrador",
+                "texto": "¿Seguimos buscando? Mirá nuevamente las huellas."
+              }
+            ]
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P2-04"
+      }
+    },
+    {
+      "id": "P2-04",
+      "tipo": "M01 · Escena para escuchar",
+      "se_ve": "Las huellas llevan hasta una sombra entre los pastos.",
+      "dialogo": [
+        {
+          "quien": "narrador",
+          "texto": "Las huellas nos llevaron hasta acá."
+        },
+        {
+          "quien": "kapi",
+          "texto": "¿Quién será ese extraño personaje?"
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Escuchá con atención. Cuando aparezca CONTINUAR, tocalo para seguir."
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P3-01"
+      }
+    },
+    {
+      "id": "P3-01",
+      "tipo": "M01 · Escena para escuchar",
+      "se_ve": "La sombra es Yvoty, el ciervo de los pantanos, parado entre los pastos. Kapi y Tatarendy lo saludan.",
+      "dialogo": [
+        {
+          "quien": "narrador",
+          "texto": "Kapi y Tatarendy siguen el rastro de huellas y ven una sombra que es de…"
+        },
+        {
+          "quien": "tata",
+          "texto": "¡Hola, Yvoty, el ciervo de los pantanos! ¿Viste un morral?"
+        },
+        {
+          "quien": "yvoty",
+          "texto": "¡Sí!, pero ¿saben qué?, no tenía nada de comida."
+        },
+        {
+          "quien": "kapi",
+          "texto": "¿Había algún papel dentro?"
+        },
+        {
+          "quien": "yvoty",
+          "texto": "¿Papel? Ah, sí, pero como no parecía muy rico lo dejé. Se lo llevó el viento. ¡Ay! y cuando el viento lleva algo… puede terminar en el agua, enganchado en alguna rama de un árbol o entre pastizales…"
+        },
+        {
+          "quien": "yvoty",
+          "texto": "¿Dónde lo vi?"
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Escuchá a Yvoty, a Kapi y a Tatarendy. Después tocá CONTINUAR."
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P3-02"
+      }
+    },
+    {
+      "id": "P3-02",
+      "tipo": "M04 · Escuchar y elegir",
+      "variante": "una grabación por ronda y opciones con dibujo; la pieza correcta completa la silueta de la palmera",
+      "se_ve": "Yvoty recuerda. Al costado, la silueta vacía de una palmera que se completa con cada pieza correcta.",
+      "consigna": [
+        {
+          "quien": "narrador",
+          "texto": "Escuchá lo que recuerda Yvoty y tocá la pieza que describe."
+        }
+      ],
+      "rondas": [
+        {
+          "escuchar": [
+            {
+              "quien": "yvoty",
+              "texto": "Estaba en una isla, con agua alrededor y muchos pastizales."
+            }
+          ],
+          "items": [
+            {
+              "id": "isla",
+              "texto": "Isla con pastizales",
+              "dibujo": "una isla con agua alrededor y pastizales"
+            },
+            {
+              "id": "orilla",
+              "texto": "Orilla con juncos",
+              "dibujo": "una orilla con juncos",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Eso es una orilla. Yo recuerdo una isla, con agua alrededor."
+                }
+              ]
+            },
+            {
+              "id": "camalote",
+              "texto": "Camalote flotando",
+              "dibujo": "un camalote flotando en el agua",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Eso flota en el agua. Buscá una isla con pastizales."
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "isla"
+          ],
+          "acierto": [
+            {
+              "quien": "yvoty",
+              "texto": "¡Sí! Era una isla, con agua alrededor y pastizales."
+            }
+          ]
+        },
+        {
+          "escuchar": [
+            {
+              "quien": "yvoty",
+              "texto": "Tenía un tronco muy largo y finito, con rayitas."
+            }
+          ],
+          "items": [
+            {
+              "id": "largo",
+              "texto": "Tronco largo y finito",
+              "dibujo": "un tronco largo, finito y con rayitas"
+            },
+            {
+              "id": "grueso",
+              "texto": "Tronco grueso y torcido",
+              "dibujo": "un tronco grueso y torcido",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Ese tronco es grueso y torcido. El que vi era largo y finito."
+                }
+              ]
+            },
+            {
+              "id": "corto",
+              "texto": "Tronco corto con espinas",
+              "dibujo": "un tronco corto con espinas",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Ese tronco es corto. El que vi era muy largo."
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "largo"
+          ],
+          "acierto": [
+            {
+              "quien": "yvoty",
+              "texto": "¡Muy bien! El tronco era largo, finito y con rayitas."
+            }
+          ]
+        },
+        {
+          "escuchar": [
+            {
+              "quien": "yvoty",
+              "texto": "Arriba de todo tenía hojas muy largas y finas, como plumas verdes."
+            }
+          ],
+          "items": [
+            {
+              "id": "plumas",
+              "texto": "Hojas largas como plumas",
+              "dibujo": "hojas largas y finas como plumas verdes"
+            },
+            {
+              "id": "chiquitas",
+              "texto": "Hojas chiquitas y redondas",
+              "dibujo": "hojas chiquitas y redondas",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Esas hojas son chiquitas. Buscá hojas largas, como plumas."
+                }
+              ]
+            },
+            {
+              "id": "anchas",
+              "texto": "Hojas anchas y grandes",
+              "dibujo": "hojas anchas y grandes",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Esas hojas son anchas. Las que vi eran largas, como plumas."
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "plumas"
+          ],
+          "acierto": [
+            {
+              "quien": "yvoty",
+              "texto": "¡Eso es! Las hojas eran largas, como plumas."
+            }
+          ]
+        },
+        {
+          "escuchar": [
+            {
+              "quien": "yvoty",
+              "texto": "Debajo de las hojas colgaban muchas frutitas redondas y anaranjadas."
+            }
+          ],
+          "items": [
+            {
+              "id": "frutitas",
+              "texto": "Frutitas anaranjadas",
+              "dibujo": "un racimo de frutitas redondas y anaranjadas"
+            },
+            {
+              "id": "flores",
+              "texto": "Flores rojas",
+              "dibujo": "flores rojas",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Esas son flores rojas. Yo vi frutitas anaranjadas."
+                }
+              ]
+            },
+            {
+              "id": "chauchas",
+              "texto": "Chauchas marrones",
+              "dibujo": "chauchas marrones",
+              "error": [
+                {
+                  "quien": "yvoty",
+                  "texto": "Esas son chauchas marrones. Buscá frutitas redondas y anaranjadas."
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "frutitas"
+          ],
+          "acierto": [
+            {
+              "quien": "yvoty",
+              "texto": "¡Sí! Tenía frutitas anaranjadas debajo de las hojas."
+            }
+          ]
+        }
+      ],
+      "reglas": {
+        "escuchar_antes": true,
+        "mezclar": true
+      },
+      "acierto": [
+        {
+          "quien": "yvoty",
+          "texto": "¡Ahora me acuerdo! Es una palmera pindó. ¡Ahí vi el papel!"
+        },
+        {
+          "quien": "kapi",
+          "texto": "¡Vamos a la isla a buscar mi mapa!"
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Tocá la pieza que tiene lo que dice Yvoty."
+          }
+        ],
+        "inactividad": [
+          {
+            "segundos": 20,
+            "frases": [
+              {
+                "quien": "narrador",
+                "texto": "Escuchá otra vez a Yvoty y tocá una pieza."
+              }
+            ],
+            "repite_escuchar": true
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "frases": [
+          {
+            "quien": "narrador",
+            "texto": "Tocá CONTINUAR para ir a la isla."
+          }
+        ],
+        "sigue": "P4-01"
+      }
+    },
+    {
+      "id": "P4-01",
+      "tipo": "M01 · Escena para escuchar",
+      "se_ve": "Kapi y Tatarendy hacen un alto en el camino.",
+      "dialogo": [
+        {
+          "quien": "tata",
+          "texto": "Hagamos un alto en el camino. ¡Ya seguimos muchas pistas! Vamos a recordar qué preguntas nos ayudaron a descubrir cuál era el morral, de quién era la huella y dónde podría estar el mapa."
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Escuchá a Tatarendy. Después tocá CONTINUAR."
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P4-02"
+      }
+    },
+    {
+      "id": "P4-02",
+      "tipo": "M05 · Marcar todas las que van",
+      "variante": "tarjetas con preguntas; las elegidas bien se guardan en el morral",
+      "se_ve": "Siete tarjetas con preguntas y el morral abierto, listo para guardar las que sirvieron.",
+      "consigna": [
+        {
+          "quien": "narrador",
+          "texto": "Seleccioná las preguntas que nos ayudaron en la aventura."
+        }
+      ],
+      "rondas": [
+        {
+          "items": [
+            {
+              "id": "forma",
+              "texto": "¿Qué forma tiene?",
+              "acierto": [
+                {
+                  "quien": "narrador",
+                  "texto": "¡Excelente! Esa pregunta nos ayudó a encontrar el morral."
+                }
+              ]
+            },
+            {
+              "id": "tamano",
+              "texto": "¿Qué tamaño tiene?",
+              "acierto": [
+                {
+                  "quien": "narrador",
+                  "texto": "¡Muy bien! Esa pregunta nos ayudó con la palmera."
+                }
+              ]
+            },
+            {
+              "id": "partes",
+              "texto": "¿Qué partes tiene?",
+              "acierto": [
+                {
+                  "quien": "narrador",
+                  "texto": "¡Así es! Esa pregunta nos ayudó con las huellas y la palmera."
+                }
+              ]
+            },
+            {
+              "id": "donde",
+              "texto": "¿Dónde está?",
+              "acierto": [
+                {
+                  "quien": "narrador",
+                  "texto": "¡Excelente! Esa pregunta nos ayudó con el morral y el mapa en la isla."
+                }
+              ]
+            },
+            {
+              "id": "come",
+              "texto": "¿Qué come?",
+              "error": [
+                {
+                  "quien": "narrador",
+                  "texto": "Parece que esa no la usamos: no hablamos de comida. Probá con otra."
+                }
+              ]
+            },
+            {
+              "id": "anios",
+              "texto": "¿Cuántos años tiene?",
+              "error": [
+                {
+                  "quien": "narrador",
+                  "texto": "Parece que esa no la usamos: no hablamos de la edad. Probá con otra."
+                }
+              ]
+            },
+            {
+              "id": "casa",
+              "texto": "¿Cómo es su casa?",
+              "error": [
+                {
+                  "quien": "narrador",
+                  "texto": "Parece que esa no la usamos: no hablamos de una casa. Probá con otra."
+                }
+              ]
+            }
+          ],
+          "correctas": [
+            "forma",
+            "tamano",
+            "partes",
+            "donde"
+          ]
+        }
+      ],
+      "reglas": {
+        "confirmar": "cada_una",
+        "avisar_cuantas": false,
+        "mezclar": true
+      },
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Escuchá cada pregunta. Si nos ayudó a encontrar el morral, la huella o el mapa, tocá ELEGIR."
+          }
+        ],
+        "inactividad": [
+          {
+            "segundos": 10,
+            "frases": [
+              {
+                "quien": "narrador",
+                "texto": "¿Viste las tarjetas? Tocá una tarjeta para escuchar la pregunta."
+              }
+            ]
+          },
+          {
+            "segundos": 30,
+            "frases": [
+              {
+                "quien": "narrador",
+                "texto": "Escuchá cada pregunta. Si nos ayudó a encontrar el morral, la huella o el mapa, tocá ELEGIR."
+              }
+            ]
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "fin"
+      },
+      "nota": "En el juego de los docentes cada tarjeta se oye al tocarla y se confirma con ELEGIR; en el gris de la etapa 0 se elige con un toque. El módulo sigue en P4-03; el ejemplo termina acá."
+    }
+  ],
+  "final": {
+    "cartel": {
+      "titulo": "¡Actividad completada!",
+      "texto": "Kapi recuperó una parte de su mapa. ¡La aventura continúa!"
+    },
+    "frases": [
+      {
+        "quien": "kapi",
+        "texto": "¡Gracias por ayudarnos!"
+      }
+    ],
+    "boton": "REINICIAR"
+  },
+  "observaciones": []
+}

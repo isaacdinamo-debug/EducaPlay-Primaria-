@@ -47,6 +47,8 @@ animales siempre apoyados en algo. Qué se cambió: `herramientas/camalotal-12-0
 | `arte/kapi/` | Kapi de cuerpo entero en seis poses. El reposo sale del original de 1080×1440; las otras cinco, de una lámina generada con ese original como referencia. |
 | `arte/marca/` | El wordmark oficial de Educaplay (el mismo archivo que usa Secundaria) y el ícono de pestaña, que es su "E". |
 
+**Kapi del inicio (16/12/2026, item 207):** `arte/ibera/kapi.webp` es ahora `arte/kapi/saluda.webp` (el Kapi de Isaac) reducido a 365 × 490 px, el tamaño en que se ve (30 KB). Antes era el dibujo docente con el morral repintado. Se usa la copia reducida y no el original de 560 px para que el inicio quede en 485 KB (con el original llegaba a 502). Rediseño: `herramientas/rediseno-2026-12-16/` (auditoría, plan y lámina de la etapa 0).
+
 Las herramientas de corte necesitan Python con Pillow, NumPy y SciPy.
 `node herramientas/probar_vistas.js` renderiza las 72 pantallas y avisa si falta una imagen o queda un emoji.
 
@@ -82,7 +84,7 @@ del 9/12), por encima del MDDI y de lo que tenía el sitio. Si los prototipos no
 
 Isaac eligió la dirección **D · «Cuaderno de Tatarendy»** de `herramientas/tipografia/PROPUESTAS.html`.
 
-- **Letra**: Playpen Sans (letra de mano escolar, SIL OFL), en `fuentes/playpen-sans-500.woff2` y `-700.woff2` (subconjunto del español, 25 KB cada una; `herramientas/tipografia/armar_fuentes.py`). El sitio y el juego usan los mismos archivos, así se bajan una sola vez y entran en la precarga para jugar sin internet.
+- **Letra**: Playpen Sans (letra de mano escolar, SIL OFL), en `fuentes/playpen-sans-700.woff2` (subconjunto del español, 25 KB; `herramientas/tipografia/armar_fuentes.py`), la usan los materiales para imprimir. El peso 500, las copias de `modulos/recursos-1g-m01/fuentes/playpen-*` y Nunito 400/800 se borraron el 14/12/2026 por no usarse (`herramientas/peso-2026-12-14/PLAN.html`); `armar_fuentes.py` puede volver a armarlas.
 - **Sitio**: títulos, botones, nombres del mapa y la barra en Playpen Sans (`--fuente-titulo` en `estilos.css`); el texto corrido sigue en Nunito.
 - **Juego del módulo 1**: la consigna es una hoja de cuaderno con margen rojo y cinta, en Playpen; la palabra clave (cada, tantos, iguales, grupo, número) va encerrada en un círculo rojo, como lo haría la maestra; el parlante va pegado a la consigna y la vuelve a decir; títulos en rojo ceibo con subrayado ondulado; nombres de los botones en etiquetas de papel. Los números siguen en Andika Edu (la grafía escolar acordada). Va en el bloque «Tipografía elegida por Isaac» del HTML del juego (`<html data-tipo="D">`).
 - **Materiales docentes**: las tarjetas para imprimir (`materiales/tarjetas-tesoros-en-el-ibera.html` y su PDF, regenerado) tienen los títulos en Playpen y los números grandes en Andika Edu; la guía docente toma la letra del sitio.
@@ -279,6 +281,87 @@ Informe con el antes y el después (apaisado y parado), el mapa nuevo, los créd
 - **Pruebas:** `herramientas/modulos-nivel-1/partidas/jugar.js` juega cada módulo entero con errores y aciertos y controla las devoluciones;
   `fotos.js` saca capturas rápidas de cualquier pantalla y tamaño.
 
+### Entrega de los docentes del 14/12/2026
+
+Material: `02_DOCENTES_Y_MINISTERIO/prototipos_de_los_docentes/2026-12-14_version_vigente` (conversación con Chris y seis copias
+del sitio, cada una con un módulo). Análisis previo: `herramientas/entrega-2026-12-14/MODIFICACIONES.html` (rama de análisis).
+Lo visual (estética, ilustración, tamaños, estilos) no se toca: queda listado abajo, en «Para diseño».
+
+- **Pedidos de Chris:** sin «MDDI» en los textos visibles de las guías (`js/vistas.js`, 14 textos); consignas sin círculos ni trazos
+  (1G-M01 sin la marca de las palabras clave ni el margen rojo; 1G-M02, 2G-M01 y 2G-M02 sin la línea roja; parlante sin punteado);
+  2G-M01: botón ESCUCHAR LA HISTORIA en la actividad 2 (vuelve a P1-02 sólo a escuchar y regresa a ordenar; respeta la cola de voces);
+  «Mona carayá» en las tarjetas imprimibles de 1G-M02 (html y pdf).
+- **1G-M03 «En el camalotal»** (abierto sólo en la copia local; sale de lo publicado por `publicacion.txt`): juego
+  `modulos/1G-M03-en-el-camalotal.html` con sus recursos en `modulos/recursos-1g-m03/` (8,4 MB → 116 KB el HTML), guía `js/modulo-1g-m03.js`,
+  imprimible `materiales/cartas-y-fichas-en-el-camalotal.(html|pdf)` (el mazo y las fichas son las hojas 2-6 y 7-8 del mismo PDF).
+  Mapa de 1.º: n3 «La laguna», ícono yacaré. El juego es propio (no usa el motor común: sus nombres chocan); se le cambió el bloque de
+  voz por uno con cola sin cortes (descarga entera, `ir()` espera la frase salvo los toques de VOZ y el parlante).
+  Sin arena: la orilla usa el pastizal de 1G-M02 y la «hoja de irupé» pasó a ser el embalsado de camalote del sitio.
+  Voces: 168 regrabadas con nuestro banco (`recursos-1g-m03/voces/catalogo.json`; voces fijas nuevas para el pez, la rana y mamá pata,
+  clonadas de las grabaciones de los docentes: `herramientas/voces/referencias/`). Irupé → camalote (16/12, item 144, decisión de
+  Isaac: el irupé no es propio del Iberá): «semillas de camalote», «flor de camalote» y «ranitas del camalote» en el juego, con sus
+  3 voces regrabadas con `generar_voces.py` (Seed Audio 1.5, clones de Kapi y de la rana; las de los docentes, a
+  `herramientas/voces/descartadas/1g-m03-docentes/`), y «camalote» en la guía (actividades 1 y 2 y el desafío). El colgante de Yrupe
+  y las imágenes van por diseño.
+- **2G-M03 «Adivina adivinador»** (abierto sólo en la copia local): juego `modulos/2G-M03-adivina-adivinador.html` pasado al motor común
+  (`herramientas/peso-y-motor-12-09/portar_al_motor.js`: sale lo igual a `js/motor-juego*.js`; toma del motor la voz con cola, la cámara,
+  salir y terminar), recursos en `modulos/recursos-2g-m03/` (12,2 MB → ~300 KB el HTML), guía `js/modulo-2g-m03.js` (código 2G-M03),
+  imprimible `materiales/tarjetas-adivina-adivinador.(html|pdf)` (PDF 1,9 MB → 0,7 MB). Mapa de 2.º: m3 «El monte», ícono brote.
+  Voces: las 119 de la entrega más 95 frases que el juego dice y la entrega dejó sin grabar, todas con nuestro banco; voces fijas nuevas
+  para Morotí, la aguará y el yacaré; Mbyja con la voz de 1G-M02; la mona con la de Yvytu. Kapi en el susto del yacaré: los cuadros
+  tristes de la tira pasan a sorprendido. Peso: tiras de 30 cuadros a 15 (mismo tiempo), video de pajas en cuadros pares, imágenes
+  compartidas con 2G-M02.
+- **Peso (precarga sin red, `generar_precarga.py`):** 1G-M03 4,91 MB (voces 2,45 · imágenes 1,72) dentro del tope de 5 MB.
+  **2G-M03 8,55 MB: se pasa** (voces 3,44 MB con 215 frases; imágenes 4,1 MB: el video de las pajas, 25 cuadros de 960 × 540, ya pesa
+  1,1 MB, y las tiras de Mbyja, Morotí, Yvy y el yacaré). Para llegar a 5 MB hace falta rehacer esas animaciones (diseño) y, si sigue
+  sin alcanzar, acortar textos largos del narrador (contenido, con los docentes).
+- **Pruebas (14/12):** `verificar.js --rapido` sin fallas (49 vistas, con 1G-M03 y 2G-M03 en `probar_vistas.js`); partidas completas de
+  1G-M02, 2G-M01 y 2G-M02; 2G-M01 ESCUCHAR LA HISTORIA vuelve a P1-02 y regresa a P2-02; 1G-M03 (6 paradas) y 2G-M03 (28 pantallas)
+  sin errores y sin voz del dispositivo; las voces nuevas, escuchadas con whisper (sólo difieren nombres propios y números).
+
+- **Para diseño (Codex, después):** 1G-M01: la etiqueta CONTINUAR arriba de la semilla (pedido de los docentes) y el subrayado
+  ondulado de los títulos; 2G-M01: los corrimientos de casilleros y columnas de la entrega y el lugar de ESCUCHAR LA HISTORIA
+  (quedó en la escena, sobre el cartel); 2G-M02: COMENZAR al pie «para no tapar a los alguaciles» y el ajuste de SUBE5.
+  1G-M03: no tiene diseño vertical propio (parado gira el escenario) ni la paleta Mañana; animaciones de Itá pesadas y a saltos
+  (se dejó uno de cada dos cuadros: hay que redibujarlas livianas); la rana sostiene una flor tipo nenúfar; el recorte de flor de
+  camalote es provisorio; el embalsado de las ranitas; Tatarendy siempre volando (no apoyada); márgenes de cuaderno en la libreta.
+  2G-M03: tampoco tiene diseño vertical ni paleta Mañana; el suelo del sendero es tierra seca (confirmar que no se lea como arena);
+  el estero de la actividad 2 tiene hojas redondas flotando (confirmar que no sean irupé); tiras de animación y video de pajas
+  livianos (hoy en cuadros alternos), y dos animaciones de Itá en 1G-M03 que pasan de 150 KB.
+
+## Gestos, pistas y entrega del 14/12 · 15/12/2026 (item 144)
+
+`node herramientas/probar_gestos.js` (dentro de `verificar.js --completo`) juega los seis módulos con piezas de verdad, parado
+(390×844) y acostado (844×390), con los guiones de `herramientas/modulos-nivel-1/partidas/` (el 1G-M01, con el dedo, en
+`auditoria-m1/fase-b/probar_fase_b.js`). Cada toque pasa por un «dedo» (`elementFromPoint`: la pieza tiene que estar en la pantalla y
+sin otra capa encima); cada vez que se elige una pieza, y cada 6 toques, se gira el celular antes de ponerla; después de cada paso, lo
+tocable tiene que seguir en la pantalla y entrar en el orden de Tab. Además desliza el dedo de verdad en el tablero de 2G-M02 (par que
+suma 10, par que no, y girando con el dedo apoyado) y, pantalla por pantalla, espera la pista por inactividad y toca AYUDA: tiene que
+decirse algo, con grabación y en la franja de subtítulos. `verificar.js` ahora le da a cada prueba un puerto libre (antes, un servidor
+viejo de otra copia del sitio en el mismo puerto hacía medir esa otra copia).
+
+- **Arreglado (sin cambiar cómo se ve):** 2G-M01 P3-02: el parlante de cada compañero no respondía al dedo (`pointer-events:none`
+  heredado de cuando era decorativo). 1G-M01 P1-03: acostado, la rama del nido tapaba los escondites del pajonal y del tronco (el
+  dedo tocaba la rama): la rama ya no atrapa toques. 2G-M02: el acomodo vertical de la actividad 4 (un observador que nunca se apagaba) seguía vivo
+  en la actividad 5 y, parado, bajaba la cadena sobre las tarjetas de número: el lugar del número quedaba tapado. 2G-M02 P1-01: la
+  AYUDA del tablero era sólo la mano, sin voz; ahora también dice la consigna (grabación existente). 2G-M02: el arrastre del
+  tablero termina también si el sistema cancela el gesto o se gira la pantalla. 1G-M03: no se jugaba con teclado (grupitos, opciones,
+  cartas, camalotes y lo que se cuenta no entraban en el orden de Tab); ahora sí, con Enter o Espacio, como en los otros juegos.
+- **Entrega del 14/12:** cotejados juegos, guías e imprimibles de los seis módulos frase por frase y el orden de pantallas: coinciden,
+  salvo los nombres ya decididos (la mona carayá, la guacamaya roja, la jabirú, Yrupe, 1G-M02, 2G-M03). Los cuatro pedidos de Chris ya
+  estaban. Dudas de contenido de los dos M3, sumadas a `herramientas/incongruencias-2026-12-14/LISTADO.html` (puntos 12 a 15).
+- **Para Isaac (visual, no se tocó):** 1G-M03 parado: los grupitos que flotan miden unos 36×29 px en un celular de 390 px (el escenario
+  gira entero): chicos para un dedo de 1.º. 2G-M02: COMENZAR al pie y SUBE5 de P5-03 (puntos 15 y 16 de MODIFICACIONES) siguen como
+  estaban. El foco de teclado de 1G-M03 usa el mismo contorno azul que ya tenían sus botones. Irupé en 1G-M03: resuelto el 16/12
+  (pasa a «camalote», item 144).
+
+### Módulos 4 y 5: estructura lista · 16/12/2026 (item 203)
+
+Sumar un módulo se hace con `herramientas/nuevo_modulo.py` (paso a paso en `herramientas/NUEVO_MODULO.md`). 1G-M04, 1G-M05,
+2G-M04 y 2G-M05 ya tienen su esqueleto «En proceso» (juego provisorio, recursos, precarga, service worker, mapa, índice y guion
+de partida vacío), sin contenido: en el mapa se ven igual que antes. Cuando lleguen, se carga lo de los docentes y se corre
+`nuevo_modulo.py --grado G --numero N --abrir`.
+
 ## Pendiente
 
 ### Correcciones de contenido frente a MDDI · 24/11/2026
@@ -427,3 +510,47 @@ Referencias: [W3C · control de audio](https://www.w3.org/WAI/WCAG21/Understandi
 
 La sala de escucha del equipo está en `herramientas/escucha-voces.html`. Se reconstruye
 y verifica con `python3 herramientas/revisar_voces.py`; no reproduce audio al abrirla.
+
+## 2.º M03 · pulido del rearmado (17/12/2026, item 207)
+
+Lámina de antes y después: `herramientas/rediseno-2026-12-16/pulido-2g-m03/index.html` (se arma con `armar_lamina.js`).
+
+- **Escenario C, «Sol del palmar»** (decisión de Isaac): `data-paisaje="C"` en el juego. `js/escenario-camalotal.js` es el mismo archivo de 2.º M1 (commit `a39dba5`): sólo cambia el valor de C en tres llamadas a `color()` (paleta: `tinta`, `osc`, `foll`, `verde`, `lima`; `borde()`: `luzP` y `sombra`; `ribera()`: el degradé del agua). A, B y neutro no cambian.
+- **Parado**: el estero se pinta con el lienzo vertical, de arriba al pie, y la escena se amplía con `zoom` sobre el foco de cada pantalla (`CAM` y `camara()` en el juego). Las piezas conservan sus coordenadas de 1280 × 560; lo que no se mueve se acerca al foco con `--dx`.
+- **Enredadera** en guías que cuelgan de una rama (dos planos, huecos); **decisiones en la escena**: carteles atados a la enredadera y tablitas en escaleras de liana.
+- **Aprobado por Isaac (18/12)**: `recursos-2g-m03/img/yvy-espaldas.webp` y `tata-vuelo.webp` (`pulido-2g-m03/elenco.js`).
+- La precarga no creció (3,08 MB): salió del juego la tabla `IDS_VOZ`, que se borraba al cargar, y de `LOCUCION` quedaron sólo las frases que se pronuncian distinto de como se escriben.
+- **Segunda pasada (18/12)**, sobre las debilidades anotadas en el informe del pulido:
+  - *Enredadera*: las guías son lianas finas que ondulan y el cuerpo lo hacen las hojas (`guiaSVG`); ya no hay columnas verdes gruesas.
+  - *Parado, quién entra en el cuadro*: `CAM` y los `--dx` por pantalla dejan a la vista a Kapi e Yvy en P1-03, a Tatarendy y Kapi en P3-06, a los tres en el arroyo (P4-01 a P4-05, con las luciérnagas enteras) y a Yvy en el ombú. En las sombras (P2-01 y P2-02) no entran al lado de las seis formas: Kapi e Yvy miran desde la orilla de adelante (`--dy`, nuevo: corre una pieza hacia abajo).
+  - *Parado, lectura*: el versito de P3-02 pasa de 39 a 50 px y ESCUCHAR queda dentro del cartel sin tapar palabras; las dos respuestas crecen 22 %; las opciones de A5, de 44 a 50 px.
+  - *Tabletas paradas*: `camara()` no baja el aumento de 1,5 mientras queden 650 px para botones y consignas (antes 1,09 en 768 × 1024). El cartel «¡Es la mona carayá!» no sube más allá de las huellas.
+  - *Celular bajo (360 × 640)*: el título de la portada no pisa las huellas y LISTO no pisa la última opción de A5.
+  - *Peso*: se borraron las 59 imágenes del prototipo docente que ya nadie usaba (`recursos-2g-m03/img/`) y 10 KB de CSS de piezas que ya no existen; el código propio volvió a entrar en el presupuesto (0,43 MB).
+- **Pulido 2 (18/12)**, sobre 5e2f904. Lámina: `herramientas/rediseno-2026-12-16/pulido2-2g-m03/index.html` (`armar_lamina.js`; las mediciones salen de `revisar.js`, que avisa textos de menos de 16 px de pantalla y personajes cortados por el borde).
+  - *Tabletas paradas*: `camara()` tiene una rama propia para las pantallas de 2/3 o más anchas: los carteles van sobre el cielo de la escena (debajo de los botones) y el aumento llega a lo que deja el alto (1,95 en 768 × 1024 y 2,05 en 820 × 1180 en la portada; antes 1,5 fijo).
+  - *A2 parado*: 1,5 → 1,8. Los seis escondites se juntan en dos filas de profundidad con `--dx` (clase `a2s`); P2-03 usa el mismo encuadre y el yacaré sale donde se asomaba. *A5 parado*: 1,2 → 1,7 (el aumento baja solo si el elenco deja de verse entre las dos listas, como en 360 × 640).
+  - *Textos*: `--u` es un píxel de pantalla y `--m` el mínimo de 16 px en el lienzo; con ellos suben los rótulos de las listas, las palabras del tronco (de a dos, apiladas debajo de sus luciérnagas), los nombres de «¿Quién soy?» (las tres respuestas a lo ancho), los carteles de las claves y los rótulos de los botones. En el celular bajo (360 × 640) el texto corrido queda en 14 px, las opciones de A5 en 13 y los nombres de «¿Quién soy?» en 9.
+  - *Tableta acostada (1024 × 768)*: `--mh` (16 px de pantalla en el lienzo acostado) sube los rótulos de los botones, las palabras de las luciérnagas y los carteles de las frutas, que quedaban en 11–14 px; en 1366 no cambian.
+  - *Palmeras*: `pintarCamalotal` acepta un sexto argumento optativo, `opciones.palmeras` (lista de `[posición, alto, escala]`, solo paisaje C). 2.º M3 lo usa acostado con una palmera baja por borde; sin él, el lienzo pinta las cuatro de siempre (1.º M3 no cambia). Los colores de C no se tocaron.
+  - *Peso*: se podaron 8 KB de CSS de piezas que ya no existen; el código propio y la precarga quedan por debajo de 5e2f904.
+
+## Rediseño integrado y versión de doble clic (18/12/2026, item 207)
+
+Isaac aprobó el rediseño entero: los seis juegos de 1.º y 2.º en Sol del palmar, los redibujos de 1.º M1, Yvy, la garza y la
+Tatarendy del kit. Se unieron las ramas `rearmado-1g-m03-207` (kit, escenarios, uniones y 1.º M1–M3), `rearmado-2g-m01-207`,
+`rearmado-2g-m02-207` y `rearmado-2g-m03-207`; ya no quedan marcas de «provisorio» del rediseño en el código.
+
+- **`pintarCamalotal(marco, vertical, orilla, direccion, costa, ajustes)`**: una sola firma; `ajustes` es un único objeto
+  optativo con `ancho`, `alto`, `horizonte`, `pie`, `nitidez`, `despejado`, `islas`, `soloAgua` (con la costa alta no dibuja
+  camalotes sobre el pasto: lo piden los tres de 1.º) y `palmeras` (lista que reemplaza las palmeras de apoyo de C; `[]` = ninguna).
+  Sin una clave, el dibujo de siempre. 2.º M2 (`js/ibapoy.js`) pasa ahora su horizonte como `ajustes.horizonte`.
+- **Paridad**: `herramientas/rediseno-2026-12-16/integracion-207/paridad.js` y `comparar.py` capturan las 202 pantallas de los
+  seis juegos (390 × 844 y 1366 × 768) en cada rama y en la integración: los 202 lienzos del escenario dan la misma huella
+  exacta; las diferencias de píxeles son del avance de diálogos y animaciones, del mismo tamaño que entre dos corridas del mismo
+  código (`resultado.txt`).
+- **Versión de doble clic**: `python3 herramientas/armar_doble_clic.py <carpeta fuera del repo>` arma `index.html` (una
+  tarjeta por juego; el juego se abre debajo de una barra con «Volver a los juegos») y `juegos/` (copia de lo que usan los
+  seis). Los juegos ya funcionan con file:// (voces por elemento de audio, sin service worker ni JSON); lo único en línea son
+  las poses de Kapi que 2.º M1 usa como máscara del barro (CSS mask pide CORS). `node herramientas/probar_doble_clic.js
+  <carpeta>` la prueba con file:// en Chrome: juega el primer momento de cada juego con las voces y vuelve al índice.

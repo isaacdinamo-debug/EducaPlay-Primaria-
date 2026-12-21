@@ -1,0 +1,172 @@
+{
+  "formato": "ficha-educaplay/1",
+  "modulo": {
+    "codigo": "1G-M02",
+    "grado": 1,
+    "numero": 2,
+    "titulo": "Una pista, una aventura",
+    "area": "Lengua"
+  },
+  "version": 1,
+  "fecha": "2026-12-19",
+  "autores": [
+    "Ejemplo de producción, con los textos de los docentes (entrega del 14/12)"
+  ],
+  "cambios": "Ejemplo de M01 (Escena para escuchar), con P1-01 y P1-04 de 1.º M2.",
+  "estado": "borrador",
+  "personajes": [
+    {
+      "id": "kapi",
+      "nombre": "Kapi"
+    },
+    {
+      "id": "tata",
+      "nombre": "Tatarendy"
+    },
+    {
+      "id": "yvoty",
+      "nombre": "Yvoty"
+    }
+  ],
+  "portada": {
+    "titulo": "El morral perdido",
+    "subtitulo": "Primer grado · Lengua · Módulo 2 · Actividad 1",
+    "texto": "Kapi perdió su morral… ¡y adentro está el mapa! Ayudalo a encontrarlo.",
+    "frases": [
+      {
+        "quien": "narrador",
+        "texto": "El morral perdido. Tocá COMENZAR para empezar."
+      }
+    ],
+    "boton": "COMENZAR",
+    "ayuda": [
+      {
+        "quien": "narrador",
+        "texto": "Tocá COMENZAR para empezar."
+      }
+    ]
+  },
+  "pantallas": [
+    {
+      "id": "P1-01",
+      "tipo": "M01 · Escena para escuchar",
+      "variante": "diálogo entre personajes",
+      "se_ve": "De día, en el estero. Kapi pasea, cuelga su morral en una rama y se acerca a algo que brilla. Sopla el viento y se lleva el morral. Baja Tatarendy.",
+      "dialogo": [
+        {
+          "quien": "narrador",
+          "texto": "Una mañana, Kapi sale a pasear por los Esteros del Iberá. Mientras camina tranquilamente, ve algo brillante."
+        },
+        {
+          "quien": "kapi",
+          "texto": "¿Qué es eso?"
+        },
+        {
+          "quien": "narrador",
+          "texto": "Kapi deja su morral colgado en una rama y se acerca para mirar mejor."
+        },
+        {
+          "quien": "narrador",
+          "texto": "Pero mientras Kapi investiga aquel misterioso brillo, el viento comienza a soplar cada vez más fuerte."
+        },
+        {
+          "quien": "narrador",
+          "texto": "Las ramas se mueven, las hojas vuelan y, de repente…"
+        },
+        {
+          "quien": "narrador",
+          "texto": "¡El viento desprende el morral de la rama y se lo lleva!"
+        },
+        {
+          "quien": "kapi",
+          "texto": "¡¿Y mi morral?!"
+        },
+        {
+          "quien": "narrador",
+          "texto": "En ese momento, Tatarendy, la guacamaya roja, baja rápidamente para ayudarlo."
+        },
+        {
+          "quien": "tata",
+          "texto": "¿Qué te pasó, Kapi?"
+        },
+        {
+          "quien": "kapi",
+          "texto": "¡El viento se llevó mi morral! Y adentro está mi mapa. ¡Necesito encontrarlo para no perderme!"
+        },
+        {
+          "quien": "tata",
+          "texto": "Tranquilo. Desde arriba yo puedo ver mucho mejor. Vamos a buscarlo juntos."
+        },
+        {
+          "quien": "tata",
+          "texto": "Desde acá arriba veo algunas cosas que se pueden confundir con tu morral. Yo te voy diciendo cómo son y vos me ayudás a identificar cuál es el morral."
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Escuchá la historia de Kapi. Cuando termine, tocá CONTINUAR."
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "P1-04"
+      }
+    },
+    {
+      "id": "P1-04",
+      "tipo": "M01 · Escena para escuchar",
+      "se_ve": "Kapi abre el morral junto a los pastizales: el mapa no está. Cerca del morral se ven huellas en el barro.",
+      "dialogo": [
+        {
+          "quien": "narrador",
+          "texto": "Finalmente, lo que estaba entre los pastizales ¡era el morral de Kapi!"
+        },
+        {
+          "quien": "narrador",
+          "texto": "Pero al abrirlo descubre que adentro ¡ya no está el mapa!"
+        },
+        {
+          "quien": "kapi",
+          "texto": "Pero… el mapa no está."
+        },
+        {
+          "quien": "tata",
+          "texto": "Esperá, Kapi… hay huellas cerca del morral."
+        },
+        {
+          "quien": "narrador",
+          "texto": "Una nueva pista espera."
+        }
+      ],
+      "pistas": {
+        "ayuda": [
+          {
+            "quien": "narrador",
+            "texto": "Mirá lo que pasó con el morral. Después tocá CONTINUAR para seguir."
+          }
+        ]
+      },
+      "salida": {
+        "boton": "CONTINUAR",
+        "sigue": "fin"
+      }
+    }
+  ],
+  "final": {
+    "cartel": {
+      "titulo": "¡Actividad completada!",
+      "texto": "Kapi recuperó una parte de su mapa. ¡La aventura continúa!"
+    },
+    "frases": [
+      {
+        "quien": "kapi",
+        "texto": "¡Gracias por ayudarnos!"
+      }
+    ],
+    "boton": "REINICIAR"
+  },
+  "observaciones": []
+}
