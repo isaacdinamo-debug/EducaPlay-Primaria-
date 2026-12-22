@@ -15,7 +15,9 @@ const AP_2G_M02 = (()=>{
   const [PX,PY]=arbol(.515,.105);                            // el papel, enganchado en la copa
   const HX=600, HY=604;                                      // el higo de energía, colgado de la rama baja
   const paj=(x,esp)=>({src:R+'ap-pajonal.webp', x, y:384, w:2000, css:esp?'transform:scaleX(-1)':''});
-  const JUEGO=[650,662,1400], JUEGOV=[440,400,860];          // el encuadre del juego: Kapi abajo a la izquierda, Yvytu en la rama baja
+  const JUEGO=[650,662,1400], F=(fono,tableta)=>innerWidth*3<=innerHeight*2 ? fono : tableta;   /* item 275: con el celular parado, la cámara más cerca */
+  const JV=()=>F([374,641,600],[440,400,860]);          // el encuadre del juego: Kapi abajo a la izquierda, Yvytu en la rama baja
+  const PIES=w=>KY-.27*w*VISTA.EH/VISTA.W;              // con el celular parado, los pies de Kapi al 77 % del cuadro
   const fijos={papel:{x:PX, y:PY, z:5}, higo:{x:HX, y:HY, z:700}};
   const con=o=>Object.assign({}, fijos, o);
   const hojas=Array.from({length:9},(_,i)=>`<i style="left:${(i*211)%1500}px;animation-delay:${-(i*1.7)}s;animation-duration:${9+i%4*2}s"></i>`).join('');
@@ -28,7 +30,8 @@ const AP_2G_M02 = (()=>{
     const capa=raiz.querySelector('[data-c="laguna"]'), tablero=document.createElement('div');
     if(!capa || typeof pintarCamalotal!=='function') return;
     pintarCamalotal(tablero, false, true, 'C', 497, {nitidez:LQ});
-    const base=tablero.querySelector('canvas:not([class])'), agua=document.createElement('canvas'), c=agua.getContext('2d'), p=new Path2D(LEJOS+CERCA+'Z');
+    const base=tablero.querySelector('canvas:not([class])'), agua=document.createElement('canvas'), p=new Path2D(LEJOS+CERCA+'Z');
+    let c=agua.getContext('2d');
     agua.width=LW*LQ; agua.height=LH*LQ; agua.style.cssText=`left:${LX0}px;top:${LY0}px;width:${LW}px;height:${LH}px`;
     c.scale(LQ,LQ); c.translate(-LX0,-LY0); c.lineJoin='round';
     c.save(); c.clip(p); c.drawImage(base, 240*LQ, 372*LQ, 886*LQ, 112*LQ, LX0, 734, LW, 120); c.restore();
@@ -40,6 +43,11 @@ const AP_2G_M02 = (()=>{
     for(let l=0,L=g.getTotalLength();l<L;l+=r(16,62)){ const q=g.getPointAtLength(l), n=Math.round(r(3,6)), h=r(9,19);
       for(let i=0;i<n;i++){ const t=i-(n-1)/2; hoja(q.x+t*5, q.y+5, h*(1-Math.abs(t)*.17)*r(.85,1.1), t*3.4, 2.8, verdes[~~r(0,4)]); } }
     capa.append(agua);
+    /* con el celular parado se ve más pasto debajo de los pies: matas sueltas del mismo trazo, que asoman por el borde de abajo */
+    if(F(1,0)){ const m=document.createElement('canvas'); m.width=720*LQ; m.height=250*LQ; m.style.cssText='left:0;top:980px;width:720px;height:250px'; c=m.getContext('2d'); c.scale(LQ,LQ); c.translate(0,-980); c.lineJoin='round'; c.strokeStyle='#27402f';
+      for(const [x,y,h] of [[92,1068,40],[318,1074,46],[40,1160,40],[236,1190,48],[448,1130,38],[560,1206,46],[640,1100,34]])
+        for(let i=-3;i<4;i++) hoja(x+i*6, y+Math.abs(i), h*(1-Math.abs(i)*.16)*r(.85,1.1), i*5, 3.6, verdes[~~r(0,4)]);
+      capa.append(m); }
     const flota=[...tablero.querySelectorAll('.aire-flota')], onda=[...tablero.querySelectorAll('.aire-onda')];
     /* [cuál, x, línea de agua, escala] */
     [[0,-10,800,.86],[1,430,806,.84],[0,592,775,.56]].forEach(([k,x,y,s],i)=>[[onda[k],232,26,6],[flota[k],226,125,112]].forEach(([o,w,h,alto],j)=>{
@@ -78,30 +86,30 @@ const AP_2G_M02 = (()=>{
     },
     planos:{
       /* 1 · plano general con la cámara baja: Kapi llega siguiendo el rastro y frena al pie del árbol */
-      1:{luz:'tarde', clima:{rayos:0}, cam:[640,690,1500], camV:[470,560,1000], a:{cam:[650,680,1420], camV:[470,550,960], ms:2600, curva:'ease-out'},
+      1:{luz:'tarde', clima:{rayos:0}, cam:[640,690,1500], get camV(){ return F([465,545,800],[470,560,1000]); }, a:{cam:[650,680,1420], get camV(){ return F([420,576,700],[470,550,960]); }, ms:2600, curva:'ease-out'},
          act:con({kapi:{pose:'kapi.corre', x:KX-330, y:KY, esp:true, clase:'trota', a:{x:KX, ms:1900, curva:'ease-out'}}}),
          luego:[[1950, ap=>ap.poner('kapi',{pose:'kapi.mira', clase:''})]]},
       /* 2 · contrapicado: la mirada sube de la raíz a la copa, donde flamea el papel a contraluz (vuelta 3: la cámara termina un poco más arriba y el papel queda en el cielo libre, no pegado a los botones de arriba) */
       2:{luz:'tarde', clima:{rayos:1}, cam:[1000,560,1300], camV:[1000,400,950], a:{cam:[1010,-850,1250], camV:[1010,-640,1100], ms:2300, curva:'cubic-bezier(.45,0,.25,1)'},
          act:con({kapi:{pose:'kapi.mira', x:KX, y:KY}, kapiF:{pose:'kapi.espaldas', x:900, y:1040, esc:1.35, v:{x:960, y:1180}}, yvytu:{pose:'yvytu.sola', x:RX, y:RY, esp:true}})},
       /* 3 · plano medio en la copa: Yvytu, entre los higos */
-      3:{luz:'tarde', clima:{rayos:1}, cam:[RX-150,RY-150,1050], camV:[RX-110,RY-190,640], a:{cam:[RX-170,RY-130,1000], camV:[RX-110,RY-170,620], ms:1400, curva:'linear'},
+      3:{luz:'tarde', clima:{rayos:1}, cam:[RX-150,RY-150,1050], get camV(){ return F([RX-50,RY-134,500],[RX-110,RY-190,640]); }, a:{cam:[RX-170,RY-130,1000], get camV(){ return F([RX-50,RY-126,470],[RX-110,RY-170,620]); }, ms:1400, curva:'linear'},
          act:con({kapi:{pose:'kapi.mira', x:KX, y:KY}, yvytu:{pose:'yvytu.sola', x:RX, y:RY, esp:true, clase:'atenta'}})},
       /* 3b · baja de un salto hasta la rama baja, con la cámara que baja con ella (2,4 s) */
-      31:{luz:'tarde', clima:{rayos:0}, suave:2400, curva:'cubic-bezier(.5,0,.4,1)', cam:JUEGO, camV:JUEGOV,
+      31:{luz:'tarde', clima:{rayos:0}, suave:2400, curva:'cubic-bezier(.5,0,.4,1)', cam:JUEGO, get camV(){ return JV(); },
          act:con({kapi:{pose:'kapi.mira', x:KX, y:KY}, yvytu:{pose:'yvytu.sola', x:YX, y:YY, clase:'salta'}})},
       /* 4 · plano medio de Kapi, en picado suave: señala hacia arriba */
-      4:{luz:'tarde', clima:{rayos:0}, cam:[KX+70,826,700], camV:[KX,830,292], a:{cam:[KX+76,822,670], camV:[KX,826,282], ms:5200, curva:'linear'},   /* vuelta 2: con el celular parado el cuadro se cierra sobre Kapi; antes asomaba Yvytu cortada en la esquina, debajo de AYUDA */
+      4:{luz:'tarde', clima:{rayos:0}, cam:[KX+70,826,700], get camV(){ return F([KX,PIES(292),292],[KX,830,292]); }, a:{cam:[KX+76,822,670], get camV(){ return F([KX,PIES(282),282],[KX,826,282]); }, ms:5200, curva:'linear'},   /* vuelta 2: con el celular parado el cuadro se cierra sobre Kapi; antes asomaba Yvytu cortada en la esquina, debajo de AYUDA */
          act:con({kapi:{pose:'kapi.habla', x:KX, y:KY}, yvytu:{pose:'yvytu.rama', x:YX, y:YY}})},
       /* 5 · plano conjunto: es el encuadre del juego */
-      5:{luz:'tarde', clima:{rayos:0}, cam:JUEGO, camV:JUEGOV,
+      5:{luz:'tarde', clima:{rayos:0}, cam:JUEGO, get camV(){ return JV(); },
          act:con({kapi:{pose:'kapi.mira', x:KX, y:KY}, yvytu:{pose:'yvytu.rama', x:YX, y:YY}})},
       /* 6 · primer plano de Yvytu */
       6:{luz:'tarde', clima:{rayos:0}, cam:[YX+60,YY-70,760], camV:[YX+56,YY-70,360],   /* vuelta 2: parado, sólo Yvytu (antes asomaba media cabeza de Kapi en la esquina de abajo) */
          act:con({kapi:{pose:'kapi.mira', x:KX, y:KY}, yvytu:{pose:'yvytu.rama', x:YX, y:YY}})},
       /* 7 · detalle del higo de energía, que brilla; el plano se abre y queda listo para el tablero */
       7:{luz:'tarde', clima:{rayos:0, higo:1}, cam:[HX-50,HY-52,690],   /* vuelta 4: un poco más abierto y más alto, para que la cabeza de Yvytu no quede cortada por la barra de arriba */
-         camV:[HX-60,HY-10,440], a:{cam:JUEGO, camV:JUEGOV, ms:3600, curva:'cubic-bezier(.5,0,.3,1)'},
+         camV:[HX-60,HY-10,440], a:{cam:JUEGO, get camV(){ return JV(); }, ms:3600, curva:'cubic-bezier(.5,0,.3,1)'},
          act:con({kapi:{pose:'kapi.mira', x:KX, y:KY}, yvytu:{pose:'yvytu.rama', x:YX, y:YY}})}
     },
     css:`

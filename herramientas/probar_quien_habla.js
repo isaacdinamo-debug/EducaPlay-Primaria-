@@ -11,6 +11,10 @@
 // botón AYUDA cuando Kapi no está en la escena).
 //   NODE_PATH=<carpeta con puppeteer-core> node herramientas/probar_quien_habla.js [1g-m01] … [2g-m03] [--cuadros <carpeta>]
 // Con --cuadros guarda, por juego, tres capturas del que habla mientras suena (para la lámina del antes y después).
+// Con --demora [ms] (22/12, item 275; 1800 si no se dice) cada grabación tarda eso en llegar, como con señal floja: falla
+// si alguien mueve la boca antes de que empiece su voz.
+// Con --vueltas aprieta PAUSAR (y sigue) y AYUDA mientras habla un personaje de cada pantalla: falla si al volver la
+// frase se retoma y el personaje no se anima, o si se anima en silencio.
 // Sin argumentos corre los seis. Levanta solo el servidor de prueba (herramientas/auditoria-m1/fase-c/servidor.js).
 const { servidor, navegador } = require('./navegador_prueba.js');   // 22/12 (item 274): tapa cerrada, navegador cerrado desde afuera, puerto ocupado
 const fs = require('fs'), path = require('path');
@@ -30,6 +34,7 @@ const JUEGOS = {
 const SEGUNDOS = +(process.env.SEGUNDOS || 22);
 const args = process.argv.slice(2);
 const iC = args.indexOf('--cuadros'), CUADROS = iC >= 0 ? path.resolve(args[iC + 1]) : null;
+const iD = args.indexOf('--demora'), DEMORA = iD >= 0 ? (+args[iD + 1] || 1800) : 0, VUELTAS = args.includes('--vueltas');
 const pedidos = args.filter(a => JUEGOS[a]), CORRER = pedidos.length ? pedidos : Object.keys(JUEGOS);
 
 function instrumentar(RATE) {
@@ -63,9 +68,9 @@ function instrumentar(RATE) {
     const rg = window.rutaGrabada;
     if (typeof rg === 'function') window.rutaGrabada = function (quien) { const g = rg.apply(this, arguments); if (g && g.src) Q.porUrl[g.src] = quien; return g; };
     const sg = window.sonarGrabada;
-    if (typeof sg === 'function') window.sonarGrabada = function (url) { Q.pend = Q.porUrl[url] || '?'; return sg.apply(this, arguments); };
+    if (typeof sg === 'function') window.sonarGrabada = function (url) { Q.pend = Q.porUrl[url] || '?'; Q.pide = ahora(); return sg.apply(this, arguments); };
     const h0 = window.hablar;   // 1G-M03
-    if (typeof h0 === 'function' && typeof VOZ === 'object') window.hablar = function (q) { Q.pend = q; return h0.apply(this, arguments); };
+    if (typeof h0 === 'function' && typeof VOZ === 'object') window.hablar = function (q) { Q.pend = q; Q.pide = ahora(); return h0.apply(this, arguments); };
   });
   const NOMBRES = /^(habla|hablar|hablaK|charla|charlaK|charlaY|consulta|preguntar|pico|abreBoca|rebotaHabla|hablaApoyo|dice|diceKapi|diceIta|diceVuelo|boca3|boca3o|boca3y|bocaK5|bocaI5|aleteoHabla|apHabla|apRebotaHabla|apPico)$/;   // ap…: los actores de las aperturas (js/apertura.js)
   const marcados = () => {
@@ -92,7 +97,15 @@ function instrumentar(RATE) {
   // un problema cuenta si se repite en dos muestras seguidas (200 ms): justo al cambiar de clase la animación tarda un cuadro en arrancar
   const anotar = (q, err) => { const ok = !err || err !== Q.antes; Q.antes = err; Q.muestras.push({ q, ok, err }); };
   setInterval(() => {
-    const t = ahora(), m = marcados(), q = Q.suena;
+    const t = ahora(), m = marcados(), q = Q.suena, mk = m.map(([k]) => k).join();
+    if (mk !== Q.mk) { Q.mk = mk; Q.marca = t; }   // desde cuándo está esta marca
+    // en pausa la marca queda, pero con la animación detenida: sólo falla si alguien se mueve
+    if ((typeof Pausa === 'object' && Pausa.on) || (typeof pausado !== 'undefined' && pausado === true)) {
+      if (!Q.enPausa) { Q.enPausa = t; } const mm = t - Q.enPausa > 400 ? m.filter(([, e]) => anima(e)) : [];
+      if (mm.length) anotar('(nadie)', 'en pausa y se anima ' + mm.map(([k]) => k).join(', ')); else Q.antes = '';
+      Q.sale = t; return;
+    }
+    Q.enPausa = 0; if (t - (Q.sale || -1e9) < 400) return;
     if (q && t - Q.desde > 150) {
       const otros = m.filter(([k]) => k !== q).map(([k]) => k);
       const suyo = m.filter(([k]) => k === q);
@@ -105,7 +118,9 @@ function instrumentar(RATE) {
       }
       Q.vistos[q] = (Q.vistos[q] || 0) + 1;
       anotar(q, err.join('; '));
-    } else if (!q && t - Q.termino > 400 && m.length) anotar('(nadie)', `terminó la voz y sigue animado ${m.map(([k]) => k).join(', ')}`);
+    } else if (!q && t - Q.termino > 400 && m.length) {
+      anotar('(nadie)', (Q.marca > Q.termino + 60 ? 'todavía no empezó la voz y ya se anima ' : 'terminó la voz y sigue animado ') + mk);
+    }
     else Q.antes = '';
   }, 100);
 }
@@ -122,13 +137,29 @@ function instrumentar(RATE) {
     await page.setViewport({ width: 1366, height: 768 });
     page.on('pageerror', e => errs.push(e.message));
     await page.evaluateOnNewDocument(instrumentar, RATE);
+    if (DEMORA) {
+      await page.setBypassServiceWorker(true); await page.setCacheEnabled(false); await page.setRequestInterception(true);
+      page.on('request', async r => { if (/voces[^?]*\.mp3/.test(r.url())) await dormir(DEMORA); r.continue().catch(() => {}); });
+    }
     let fotos = 0;
+    // --vueltas: con un personaje hablando, PAUSAR y seguir; con el próximo, AYUDA
+    const habla = () => page.evaluate(() => { const Q = window.__qh; return !!Q.suena && !['narrador', '?'].includes(Q.suena) && performance.now() - Q.desde > 200; }).catch(() => false);
+    const toca = sel => page.evaluate(s => { const b = document.querySelector(s); if (b) b.click(); return !!b; }, sel).catch(() => false);
+    // con --demora además: PAUSAR mientras la voz de un personaje todavía no llegó (nadie se tiene que mover en la pausa)
+    const espera = () => page.evaluate(() => { const Q = window.__qh; return !Q.suena && !!Q.pend && !['narrador', '?'].includes(Q.pend) && Q.pide > Q.desde && performance.now() - Q.pide > 300; }).catch(() => false);
+    const pausa = async ms => { if (!await toca('#btnPausa')) return; await dormir(ms); if (await toca('.velo-pausa .grande, #pausaPlay')) resumen.pausas = (resumen.pausas || 0) + 1; else errs.push('PAUSAR: no se encontró cómo seguir'); };
     for (const p of J.p) {
       const url = BASE + 'modulos/' + J.html + '.html?p=' + p;
       try { await page.goto(url, { waitUntil: 'load', timeout: 60000 }); } catch (e) { errs.push(p + ': ' + e.message); continue; }
       const t0 = Date.now();
+      let paso = VUELTAS ? 0 : 9, falta = VUELTAS && DEMORA;
       while (Date.now() - t0 < SEGUNDOS * 1000) {
-        await dormir(400);
+        await dormir(paso < 2 || falta ? 100 : 400);
+        if (falta && await espera()) { falta = false; await pausa(DEMORA + 1200); }
+        else if (paso < 2 && await habla()) {
+          if (paso++ === 0) { await pausa(1500); await dormir(1200); }
+          else if (await toca('#ayuda')) resumen.ayudas = (resumen.ayudas || 0) + 1;
+        }
         if (CUADROS && fotos < 3) {
           const listo = await page.evaluate(() => { const Q = window.__qh; return Q.suena && Q.suena !== 'narrador' && Q.suena !== '?' && performance.now() - Q.desde > 250 ? Q.suena : null; }).catch(() => null);
           if (listo) { fotos++; await page.screenshot({ path: path.join(CUADROS, `${j}-${fotos}-${listo}.png`) }); await dormir(1200); }
@@ -142,9 +173,10 @@ function instrumentar(RATE) {
     return { resumen, errs };
    }).catch(e => ({ resumen: { muestras: 0, bien: 0, quienes: {}, errores: {} }, errs: ['recorrido: ' + e.message.split('\n')[0]] }));
     const malos = Object.entries(resumen.errores).concat([...new Set(errs)].map(e => ['error de la página: ' + e, 1]));
+    if (VUELTAS && !(resumen.pausas && resumen.ayudas)) malos.push(['no se llegó a probar PAUSAR y AYUDA con un personaje hablando', 1]);
     const ok = !malos.length && resumen.muestras > 0;
     if (!ok) fallas++;
-    console.log(`${ok ? 'ok   ' : 'FALLA'} ${j}: ${resumen.bien}/${resumen.muestras} muestras bien; sonaron ${Object.entries(resumen.quienes).map(([k, n]) => `${k} ${n}`).join(', ') || 'nadie'}` +
+    console.log(`${ok ? 'ok   ' : 'FALLA'} ${j}: ${resumen.bien}/${resumen.muestras} muestras bien; sonaron ${Object.entries(resumen.quienes).map(([k, n]) => `${k} ${n}`).join(', ') || 'nadie'}${VUELTAS ? ` · ${resumen.pausas || 0} pausas, ${resumen.ayudas || 0} AYUDA` : ''}` +
       (malos.length ? '\n      ' + malos.map(([e, n]) => `${e} (×${n})`).join('\n      ') : ''));
   }));
   await nav.cerrar(); srv.kill();

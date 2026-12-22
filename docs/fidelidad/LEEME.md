@@ -6,11 +6,11 @@ Línea de base para saber, sin repetir la comparación entera, cuánto se parece
 
 | Módulo | Juego | Archivo de los docentes | Estructura fiel | Narrativa fiel | Vueltos | Pendientes | Aceptadas |
 |---|---|---|---|---|---|---|---|
-| [1G-M01](1G-M01.md) | Tesoros en el Iberá | 2026-12-14 18:40 | 100 % (17 de 17) | 100 % (17 de 17) | 1 | 0 | 16 |
-| [1G-M02](1G-M02.md) | Una pista, una aventura | 2026-12-14 17:58 | 100 % (19 de 19) | 100 % (19 de 19) | 5 | 0 | 20 |
-| [1G-M03](1G-M03.md) | En el camalotal | 2026-12-11 21:38 (dentro de la entrega del 14/12) | 100 % (10 de 10) | 80 % (8 de 10) | 2 | 0 | 19 |
+| [1G-M01](1G-M01.md) | Tesoros en el Iberá | 2026-12-14 18:40 | 100 % (17 de 17) | 100 % (17 de 17) | 1 | 0 | 17 |
+| [1G-M02](1G-M02.md) | Una pista, una aventura | 2026-12-14 17:58 | 100 % (19 de 19) | 100 % (19 de 19) | 5 | 0 | 23 |
+| [1G-M03](1G-M03.md) | En el camalotal | 2026-12-11 21:38 (dentro de la entrega del 14/12) | 100 % (10 de 10) | 80 % (8 de 10) | 2 | 0 | 22 |
 | [2G-M01](2G-M01.md) | ¡Cuidado con el tronco que respira! | 2026-12-14 18:11 | 100 % (16 de 16) | 88 % (14 de 16) | 2 | 2 | 15 |
-| [2G-M02](2G-M02.md) | Misión en las alturas | 2026-12-14 18:18 | 93 % (14 de 15) | 100 % (15 de 15) | 4 | 1 | 17 |
+| [2G-M02](2G-M02.md) | Misión en las alturas | 2026-12-14 18:18 | 93 % (14 de 15) | 100 % (15 de 15) | 4 | 1 | 19 |
 | [2G-M03](2G-M03.md) | Adiviná, adivinador | 2026-12-14 18:35 | 100 % (25 de 25) | 96 % (24 de 25) | 2 | 0 | 27 |
 
 - Versión de los docentes: entrega del 14/12/2026, en `02_DOCENTES_Y_MINISTERIO/prototipos_de_los_docentes/2026-12-14_version_vigente/` (la ruta completa de cada archivo está en su registro).
@@ -108,6 +108,8 @@ El 22/12/2026 (item 274) se aplicaron en 1.º M1 las propuestas 1 y 3 que aprob�
 
 El 22/12/2026 (loop de diseño, vuelta 5, 1.º M1) se pulió 1.º M1: en P1-03 los frutos salen de la canasta de arriba para abajo, los que sobran quedan apoyados adentro y Kapi señala la canasta cuando dice que sobran; el pico de Tatarendy no se hunde en el nido, y los claros del ceibo son verdes. En P2-02 los frutos festejan sin vaciar la canasta. En P3-01 la tarjeta que Kapi tiene en la mano se lee al derecho. En P4-04 y P5-02 el bolsito abierto se apoya en el pasto con su sombra, del lado de Tatarendy, sin tapar la mano de Kapi. En la apertura, Tatarendy no pasa por detrás de los botones, el tronco tiene borde limpio y sombra, Kapi no queda cortado en el plano 6 y CONTINUAR aparece cuando ya salieron. Con el celular acostado, los personajes entran y salen por el borde de la pantalla, sin cortarse antes. Es estética (diferencia 1G-M01-a16, tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
 
+El 22/12/2026 (item 275) se aplicó en 1.º M1 la propuesta que aprobó Isaac: mientras la bolsa grande está abierta (P4-04 y P5-02), Kapi no lleva puesta la carterita, que vuelve a su lugar al cerrarse. Es estética (diferencia 1G-M01-a17, tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
 ## Método
 
 ### Si cambia algo nuestro
@@ -144,6 +146,10 @@ El 22/12/2026 (cierre del loop de diseño) las hojas de la enredadera de 2.º M3
 
 El 22/12/2026 (item 274) se aplicaron en 2.º M3 las propuestas 18, 19, 20 y 21 aprobadas por Isaac: la rama se va con la enredadera y el tronco del celular parado es el del kit (2G-M03-a30), el par de luciérnagas que riman se posa sobre el tronco (2G-M03-a31) y la mona carayá se ve de cerca, con las tarjetas más grandes en el celular parado (2G-M03-a32). Además, con el celular acostado los costados siguen el paisaje también de tarde y de noche, y se oscurecen en la pausa (2G-M03-a33). Es estética (tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
 
+El 22/12/2026 (item 275) en P5-02 de 2.º M3, en el celular parado, las listas Pistas y Cierre que rima van una al lado de la otra: las opciones miden 47 px o más, con letra de 16 px o más, y LISTO ya no tapa ninguna (2G-M03-a34). Es estética (tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
+El 22/12/2026 (item 275, propuestas 16, 17 y 23) en 2.º M3, con el celular parado, el encuadre se acerca en todas las escenas: los personajes se ven en plano medio y la acción llena la pantalla (2G-M03-a35). Es estética (tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
 ## La ficha v1 del armador para docentes
 
 Desde el item 250 (19/12/2026) hay un formato de ficha para que los docentes manden la estructura sin estética: [`armador/FICHA_V1.md`](../../armador/FICHA_V1.md), con su esquema y un ejemplo por mecánica. Usa los mismos campos que este registro (pantallas y su orden, mecánica, rondas e ítems, acierto, error, pistas, salida, textos y final), y cada frase va con `quien` y `texto`, igual que `textos_clave`. Si acá cambia el nombre de un campo, hay que cambiarlo también en `armador/ficha-v1.schema.json` y en la tabla de `armador/FICHA_V1.md`.
@@ -153,3 +159,19 @@ El 22/12/2026 (propuestas de diseño, item 274) 2.º M2 suma dos cambios de est�
 El 22/12/2026 (item 274, propuestas aprobadas 7 a 11) en 1.º M3 las palabras resaltadas y los «?» van en verde petróleo, el cuadro que se escribe queda solo y grande con el celular acostado, mamá pata asoma al costado de las tarjetas mientras habla, la lista del final lleva un solo pez y una sola ranita, y las ranitas están sobre un embalsado de camalote (1G-M03-a20). No cambian textos, voces ni mecánica.
 
 El 22/12/2026 (item 274, vuelta 5 del loop de diseño) se revisó 1.º M3 después de aplicar las propuestas: el camalote y la flor quedaron con el recorte limpio, en la apertura Itá flota en el agua, los embalsados de las mariposas se alejan en vez de que Itá los atraviese, y los botones, los signos y la libreta del final no tapan a los personajes. Es estética (diferencia 1G-M03-a21, tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
+El 22/12/2026 (item 275) se cambió en 1.º M3 el lado del sol de la apertura: ahora está a la derecha, como en el viaje, con su brillo en el agua y las sombras de contacto acompañando. Además, al juntar, Tatarendy cruza por detrás de Kapi, y con el celular acostado la bolsita no tapa los «?» al repartir. Es estética (diferencia 1G-M03-a22, tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
+El 22/12/2026 (item 275) en 1.º M2 la consigna de P5-03 ya no tapa los caminos con el celular parado y la cámara acompaña a Yvytu sin que pase por detrás de ella; en P1-04 y P2-01 CONTINUAR ya no queda sobre un arbusto. Es estética (diferencia 1G-M02-a26, tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
+El 22/12/2026 (item 275, segunda parte) en 1.º M2 ninguna mata queda debajo de CONTINUAR, ni debajo de AYUDA en P2-01, y el que habla mueve la boca recién cuando suena su grabación. Es estética (diferencia 1G-M02-a27, tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
+El 22/12/2026 (item 275, celular chico) en 1.º M2 los textos de las tarjetas se leen enteros en los celulares parados de hasta 760 px de alto, con la consigna en la franja de abajo, y ninguna mata queda debajo de AYUDA. Es estética (diferencia 1G-M02-a28, tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
+El 22/12/2026 (item 275, la boca y la voz) en los seis juegos el personaje se anima recién cuando empieza a sonar su grabación, y en la pausa se queda quieto. Es estética: no hay diferencias nuevas con la entrega de los docentes y los porcentajes quedan igual.
+
+El 22/12/2026 (item 275) 2.º M2 lleva a todas sus escenas el encuadre del celular parado aprobado por Isaac (2G-M02-a19), y una revisión independiente corrigió detalles: los botones del pie no tapan el subtítulo, la pista de P1-01 señala el casillero correcto en pantallas chicas, Kapi e Yvytu no desaparecen a 320 px y los botones de P4 no se corren al tocarlos (2G-M02-a20). Es estética, tipo a: no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
+El 22/12/2026 (item 275) una revisión independiente del encuadre del celular parado corrigió detalles de 2.º M3: el versito de la fruta, los subtítulos y las consignas se leen a 16 px, lo que se toca mide 46 px o más, los carteles no tapan a los personajes, el giro del celular acomoda todo enseguida, y AYUDA en P3-01, P3-06 y P5-01 usa la grabación de quien habla (2G-M03-a36). Es estética, tipo a: no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
+El 22/12/2026 (item 275) una revisión independiente del encuadre del celular parado corrigió detalles de 1.º M3: en la niebla la botella no tapa el 15, la libreta de las mariposas late en su lugar con AYUDA, Tatarendy se ve entera en los desafíos, y en los celulares bajos los textos se leen enteros a 16 px y lo que se toca responde en 46 px (1G-M03-a24). Es estética, tipo a: no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.

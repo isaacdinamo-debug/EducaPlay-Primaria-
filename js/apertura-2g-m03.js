@@ -22,6 +22,7 @@ const AP_2G_M03 = (()=>{
   const semillas=Array.from({length:14},(_,i)=>`<i style="left:${(i*137)%1000}px;top:${(i*71)%330}px;animation-delay:${-(i*.9)}s;animation-duration:${7+i%5}s"></i>`).join('');
   /* de espaldas por el sendero: cuanto más lejos, más arriba y más chicos */
   const KX=845, YX=958, KXV=900, YXV=1010;
+  const F=(fono,tableta)=>innerWidth*3<=innerHeight*2 ? fono : tableta;   /* item 275 */
   const dos=(y, esc, o={})=>({
     kapi:Object.assign({pose:'kapi.espaldas', x:KX, y, esc, clase:o.anda?'anda':'', v:{x:KXV}}, o.a ? {a:{y:o.a[0], esc:o.a[1], ms:o.a[2], curva:'linear'}} : {}),
     yvy:Object.assign({pose:'yvy.espaldas', x:YX, y:y+6, esc, clase:o.anda?'anda a2':'', v:{x:YXV}}, o.a ? {a:{y:o.a[0]+6, esc:o.a[1], ms:o.a[2], curva:'linear'}} : {}) });
@@ -37,7 +38,7 @@ const AP_2G_M03 = (()=>{
         /* la paja sigue a los costados, fuera de la placa, y más abajo del sendero (se ve con el celular parado) */
         mata('ap-paja-1.webp',-330,330,400), mata('ap-paja-1.webp',1930,330,400,1,'m2'),
         mata('ap-paja-3.webp',640,850,140,0,'m3'), mata('ap-paja-3.webp',1240,860,140,1),
-        mata('ap-paja-1.webp',380,880,390,0,'m2'), mata('ap-paja-1.webp',1235,885,390,1,'m3'), mata('ap-paja-1.webp',700,925,380,1), mata('ap-paja-1.webp',960,905,380,0,'m2'),
+        mata('ap-paja-1.webp',380,880,390,0,'m2'), mata('ap-paja-1.webp',1235,885,390,1,'m3'), mata('ap-paja-1.webp',700,925,380,1,'v'), mata('ap-paja-1.webp',960,905,380,0,'m2 v'),
         mata('ap-paja-1.webp',180,950,400,1,'m3'), mata('ap-paja-1.webp',1450,940,400),
         mata('ap-paja-1.webp',520,1230,400,0,'m2'), mata('ap-paja-1.webp',860,1260,400,1), mata('ap-paja-1.webp',1180,1240,400,0,'m3')]},
       {id:'bruma', p:1, html:`<div class="ap-bruma-t"></div><div class="ap-bruma-t b2"></div><div class="ap-bruma-t b3"></div>`},
@@ -52,20 +53,20 @@ const AP_2G_M03 = (()=>{
     },
     planos:{
       /* 0 · el mismo gran plano general, quieto, mientras se presentan los botones (sólo la primera vez) */
-      0:{luz:'tarde', clima:{viento:1, semillas:0}, cam:[1000,440,2000], camV:[1000,400,760], act:Object.assign({}, abierto, dos(700, .55))},
-      /* 1 · gran plano general: el pajonal y el sendero; la cámara baja despacio; Kapi e Yvy, chiquitos, entran */
-      1:{luz:'tarde', clima:{viento:1, semillas:0}, cam:[1000,440,2000], camV:[1000,400,760], a:{cam:[1000,520,1840], camV:[1000,500,700], ms:5200, curva:'ease-out'},
+      0:{luz:'tarde', clima:{viento:1, semillas:0}, cam:[1000,440,2000], get camV(){ return F([957,480,430],[1000,400,760]); }, act:Object.assign({}, abierto, dos(700, .55))},
+      /* 1 · gran plano general: el pajonal y el sendero; la cámara baja despacio; Kapi e Yvy entran */
+      1:{luz:'tarde', clima:{viento:1, semillas:0}, cam:[1000,440,2000], get camV(){ return F([957,480,430],[1000,400,760]); }, a:{cam:[1000,520,1840], get camV(){ return F([957,448,380],[1000,500,700]); }, ms:5200, curva:'ease-out'},
          act:Object.assign({}, abierto, dos(700, .55, {anda:1, a:[648, .47, 5200]}))},
       /* 2 · plano medio de espaldas, con la cámara baja que los sigue: el plano de los docentes */
-      2:{luz:'tarde', clima:{viento:1, semillas:1}, cam:[960,620,900], camV:[955,570,540], a:{cam:[962,600,860], camV:[955,550,520], ms:5600, curva:'linear'},
+      2:{luz:'tarde', clima:{viento:1, semillas:1}, cam:[960,620,900], get camV(){ return F([953,556,430],[955,570,540]); }, a:{cam:[962,600,860], get camV(){ return F([953,535,410],[955,550,520]); }, ms:5600, curva:'linear'},
          act:Object.assign({}, abierto, dos(792, 1, {anda:1, a:[760, .93, 5600]}))},
       /* 3 · cámara quieta: una ráfaga, y las pajas se corren desde los dos lados, como un telón (3,2 s) */
-      3:{luz:'tarde', clima:{viento:2, semillas:1}, cam:[975,606,960], camV:[962,545,580],
+      3:{luz:'tarde', clima:{viento:2, semillas:1}, cam:[975,606,960], get camV(){ return F([953,535,410],[962,545,580]); },
          act:Object.assign({}, dos(760, .93),
            {telonI:Object.assign({}, abierto.telonI, {a:Object.assign({}, cerrado.telonI, {ms:3200, curva:'cubic-bezier(.5,0,.3,1)'})}),
             telonD:Object.assign({}, abierto.telonD, {a:Object.assign({}, cerrado.telonD, {ms:3200, curva:'cubic-bezier(.5,0,.3,1)'})})})},
       /* 4 · el mismo encuadre, con el sendero cerrado: Kapi empuja las pajas, se mecen y no ceden (lo mueve el juego) */
-      4:{luz:'tarde', clima:{viento:1, semillas:1}, cam:[975,606,960], camV:[962,545,580],
+      4:{luz:'tarde', clima:{viento:1, semillas:1}, cam:[975,606,960], get camV(){ return F([953,535,410],[962,545,580]); },
          act:Object.assign({}, cerrado, dos(760, .93))}
     },
     css:`
@@ -96,6 +97,7 @@ html.vertical #stage #escena>.ap.ap{zoom:1;margin:0;inset:auto;left:50%;translat
 @keyframes ap-rafaga-t{from{rotate:-1deg}to{rotate:4.5deg}}
 @keyframes ap-sacude-t{from{rotate:-3.5deg}to{rotate:3.5deg}}
 .ap[data-ap="2g-m03"] .ap-mece.osc{filter:brightness(.72) saturate(.9)}
+@media(max-aspect-ratio:2/3){.ap-mece.v{margin-top:-145px}}
 .ap-telon{left:0;top:0;width:0;height:0}.ap-telon img{position:absolute;max-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),#0000);mask-image:linear-gradient(#000 calc(100% - 22px),#0000)}
 .ap-telon .ap-pie-t{position:absolute;overflow:visible}
 /* semillas en el aire */

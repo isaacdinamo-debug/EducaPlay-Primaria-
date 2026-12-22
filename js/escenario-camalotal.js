@@ -404,7 +404,7 @@ function pintarCamalotal(marco, vertical, orilla, direccion, costa, ajustes) {
  function borde(){
   let luzP=color('#d6ed72','#d0e67b','#dbe36c'),sombra=color('#67af42','#45a34e','#5fa348')
   let D=x=>suelo+sen(x/W*PI*3)*10+sen(x/W*PI*7)*4
-  c.beginPath();c.moveTo(0,alto)
+  c.beginPath();c.moveTo(-10,alto);c.lineTo(-10,D(-10))   // el contorno cierra fuera del lienzo: arrancando en 0 quedaba una línea oscura en el borde izquierdo
   for(let x=0;x<=W+9;x+=7)c.lineTo(x,D(x)+r(-2,2))
   c.lineTo(W+10,alto);c.closePath()
   trazo(grad(suelo-12,alto,sombra,luzP,luzP,verde),tinta,V?2:3)

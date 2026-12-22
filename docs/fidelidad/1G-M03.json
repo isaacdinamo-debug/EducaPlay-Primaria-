@@ -919,6 +919,45 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a22",
+   "pantalla": "orilla (apertura) y juntar y repartir (peces, ranitas y patitos)",
+   "categoria": "a",
+   "docente": "No aplica: son ajustes de estética sobre nuestra versión (dibujos, lugares y despedidas). La estética es de Isaac y sale del kit.",
+   "nuestro": "En la apertura el sol está a la derecha, como en el viaje, con su brillo en el agua y las sombras de contacto apenas hacia el otro lado. Al empezar a juntar, Tatarendy cruza por detrás de Kapi. Con el celular acostado, al repartir, la bolsita de un marco va a lo ancho y no tapa los «?».",
+   "donde": "main local (item 275, 1g-m03, 22/12/2026)",
+   "motivo": "Item 275, aprobado por Isaac: propuesta P5-01 y detalles V5-14 y V5-15 de loop-diseno-2026-12-20/vuelta-5/1g-m03. Una sola luz en todo el juego y nada tapado.",
+   "como_volver": "En js/apertura-1g-m03.js, volver --sol a 620px y quitar el margen de las sombras de contacto; en modulos/1G-M03-en-el-camalotal.html, quitar el bloque «Item 275». No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a23",
+   "pantalla": "todas, sólo con el celular parado",
+   "categoria": "a",
+   "docente": "No aplica: son ajustes de estética sobre nuestra versión (dibujos, lugares y despedidas). La estética es de Isaac y sale del kit.",
+   "nuestro": "Con el celular parado hay un solo encuadre desde la portada hasta el final: Itá con Kapi miden siempre lo mismo (algo más de la mitad del ancho) y nadan en la misma línea de agua, a tres cuartos del cuadro. Los amigos, lo que se junta, las mariposas y los camalotes van debajo; la consigna, la bolsita, las opciones y la libreta, arriba. En la niebla los camalotes son más grandes y la fila hace una onda, siempre en orden. La apertura acerca la cámara. En el final, el mapa, la libreta y los botones no se tapan.",
+   "donde": "main local (item 275, 1g-m03, 22/12/2026)",
+   "motivo": "Item 275, propuestas 12 y 23 de loop-diseno-2026-12-20/index-loop.html, aprobadas por Isaac: «sí, llevá el encuadre al resto de las escenas». Regla: loop-diseno-2026-12-20/muestra-celular-parado/REGLA.md.",
+   "como_volver": "En modulos/1G-M03-en-el-camalotal.html, quitar el bloque «item 275 · encuadre del celular parado» y lo que ajustar() y acercarGrupo() hacen con «fono»; en js/apertura-1g-m03.js, dejar en cada camV el segundo valor de F(). No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a24",
+   "pantalla": "todas, sólo con el celular parado",
+   "categoria": "a",
+   "docente": "No aplica: son ajustes de estética sobre nuestra versión (dibujos, lugares y despedidas). La estética es de Isaac y sale del kit.",
+   "nuestro": "Revisión con ojos nuevos del encuadre del celular parado. En la niebla la botella ya no tapa el 15. Con AYUDA la libreta de las mariposas late en su lugar, sin taparse con la cuenta. Tatarendy se ve entera en los desafíos y cruza por detrás de Kapi. Los patitos que se cuentan no quedan sobre los juncos. En los celulares bajos (360 y 320 px) las explicaciones, los cuadros, la pausa, los subtítulos y los números se leen enteros a 16 px y lo que se toca responde en 46 px; a 320, la tira del viaje se oculta sólo mientras se eligen las explicaciones.",
+   "donde": "main local (item 275, revisión de 1g-m03, 22/12/2026)",
+   "motivo": "Item 275, revisión independiente del encuadre del celular parado. Regla: loop-diseno-2026-12-20/muestra-celular-parado/REGLA.md. Hallazgos: loop-diseno-2026-12-20/vertical-escenas/1g-m03/revision/hallazgos.json.",
+   "como_volver": "En modulos/1G-M03-en-el-camalotal.html, quitar el bloque «item 275, revisión · celular parado» y, en acercarGrupo(), volver a contar las burbujas en la caja del grupo. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

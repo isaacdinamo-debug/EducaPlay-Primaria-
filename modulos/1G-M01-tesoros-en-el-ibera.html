@@ -569,6 +569,7 @@ html.retrato .fin p{text-align:center;margin:0 16px}
 @media (prefers-reduced-motion:no-preference){.pj.habla .kbox>.ksp.khabla{animation:boca3 .6s step-end infinite}}
 .pj[data-tipo=kapi].camina>.in{animation:none}
 .kstill{transition:opacity .15s}
+.kstill.kcon{transition:opacity .2s}
 /* 2/12 */
 html[data-tipo][data-tipo] .b .etq,html[data-tipo][data-tipo].retrato .b .etq{font-size:15px;letter-spacing:.01em;padding:2px 8px}
 html[data-tipo][data-tipo] .b.grande .etq{font-size:16px}
@@ -742,12 +743,14 @@ function bolsitoKapi(kapi, w=100){
   // Fase B: el lugar se calcula en los dos acomodos (apaisado y vertical) a partir de donde está Kapi
   const lugar=()=>{ const kx=lx(kapi), ky=ly(kapi)||545, [vx,vy]=vDe(kapi), dir=kapi.classList.contains('izq')?1:-1;
     const L=(x,y,dx,dy)=>[x+dx*dir, y+dy];
-    return {c:L(kx,ky,42,-37-h*.22), cv:L(vx,vy,42,-37-h*.22), o:[kx+(54+w*.62)*lado(), ky-41-h*.22], ov:[vx+(54+w*.62)*lado(), vy-41-h*.22]}; };   // en su cadera · afuera, a su lado
+    return {c:L(kx,ky,25,-37-h*.22), cv:L(vx,vy,25,-37-h*.22), o:[kx+(54+w*.62)*lado(), ky-41-h*.22], ov:[vx+(54+w*.62)*lado(), vy-41-h*.22]}; };   // en su cadera · afuera, a su lado
   dibujo(false);
-  api.abrir=()=>{ dibujo(false); const L=lugar(); b.style.transition='none'; mover(b,...L.c,L.cv); void b.offsetWidth; b.style.transition='';
+  for(const k in KSIN){ const i=new Image(); i.src=KSIN[k].src; if(i.decode) i.decode().catch(()=>{}); (api.previas=api.previas||[]).push(i); }
+  api.abrir=()=>{ dibujo(false); carteritaAfuera(kapi,true); const L=lugar(); b.style.transition='none'; mover(b,...L.c,L.cv); void b.offsetWidth; b.style.transition='left .45s ease-out,top .45s ease-out,transform .45s cubic-bezier(.3,1.4,.5,1),opacity .07s';   /* item 275: aparece entera sobre la carterita, que se va por detrás */
     api.x=L.o[0]; api.y=L.o[1]-h*.08; api.v=[L.ov[0], L.ov[1]-h*.08]; b.style.opacity='1'; mover(b,...L.o,L.ov); b.style.transform='translate(-50%,-50%) scale(1)';
     setTimeout(()=>{ dibujo(true); b.classList.add('apoyado'); }, 260/VEL); SFX.hojas(); };   /* vuelta 5: abierto queda apoyado en el pasto, con su sombra, y no le tapa la mano a Kapi */
-  api.cerrar=()=>{ dibujo(false); SFX.guardar(); setTimeout(()=>{ const L=lugar(); mover(b,...L.c,L.cv); b.classList.remove('apoyado'); b.style.transform='translate(-50%,-50%) scale(.3)'; b.style.opacity='0'; }, 700/VEL); };
+  api.cerrar=()=>{ Gesto.orientar(kapi); dibujo(false); SFX.guardar(); setTimeout(()=>{ const L=lugar(); b.style.transition='left .45s ease-in-out,top .45s ease-in-out,transform .45s ease-in-out,opacity .16s linear .36s'; setTimeout(()=>carteritaAfuera(kapi,false), 330/VEL);   /* item 275: llega a la cadera y ahí vuelve a ser la carterita */
+    mover(b,...L.c,L.cv); b.classList.remove('apoyado'); b.style.transform='translate(-50%,-50%) scale(.3)'; b.style.opacity='0'; }, 700/VEL); };
 
   api.irse=api.cerrar;
   return api;
@@ -1061,11 +1064,22 @@ function subtitulo(quien, texto){
   /* loop de diseño, vuelta 1 (H008): parado, sin saltos fijos (cada renglón de 40 letras se partía otra vez y quedaban 4 líneas
      fuera de la franja): el texto se envuelve al ancho real, hasta 3 líneas; si igual no entra, baja a 17 o 16 px, nunca menos */
   s.innerHTML=lineas.map((l,i)=> i===0 && pref ? `<b style="color:${quien==='kapi'?'#86532C':'#2F5D50'}">${esc(pref.trim())}</b> ${esc(l.slice(pref.length))}` : esc(l)).join(VISTA.ret ? ' ' : '<br>');
-  if(s._base){ s.style.fontSize=s._base+'px'; s.style.lineHeight='';
-    if(VISTA.ret){ const alto=$('footer').clientHeight-2;
-      if(s.offsetHeight>alto) s.style.lineHeight='1.12';   /* franja baja (celulares chicos): primero se juntan los renglones */
-      for(let px=s._base; px>16 && s.offsetHeight>alto; ){ px=Math.max(16, px-1); s.style.fontSize=px+'px'; } } }
+  entrarSub();
 }
+/* el texto entra entero en la franja. Item 275: si con 16 px todavía le sobra un renglón (320 px de ancho, con ADELANTAR),
+   la franja le da sus márgenes (clase justo): cuatro renglones pasan a tres */
+function entrarSub(){
+  const s=$('#sub'), f=$('footer'); if(!s._base) return;
+  f.classList.remove('justo'); s.style.fontSize=s._base+'px'; s.style.lineHeight='';
+  if(!VISTA.ret) return;
+  const alto=f.clientHeight-2;
+  if(s.offsetHeight>alto) s.style.lineHeight='1.12';   /* franja baja (celulares chicos): primero se juntan los renglones */
+  for(let px=s._base; px>16 && s.offsetHeight>alto; ){ px=Math.max(16, px-1); s.style.fontSize=px+'px'; }
+  if(s.offsetHeight>alto) f.classList.add('justo');
+}
+/* item 275: si ADELANTAR aparece con el subtítulo ya puesto, el texto se angosta y suma un renglón: se vuelve a acomodar */
+addEventListener('load', ()=>{ const s=$('#sub'), f=$('footer'); if(s && f && window.ResizeObserver) new ResizeObserver(()=>{
+  if(VISTA.ret && s.textContent && s.offsetHeight>f.clientHeight-2 && !f.classList.contains('justo')) entrarSub(); }).observe(s); });
 /** Dice un texto con la voz del personaje, con su subtítulo. Devuelve promesa.
     o.subtitulo=false: el texto ya está escrito en pantalla (consigna, título): no va en la franja.
     COLA: si ya hay alguien hablando, espera a que termine (las voces no se pisan ni se cortan entre sí).
@@ -1128,8 +1142,8 @@ function decirTramo(quien, texto, o={}){
   const miGen=Voz.gen;
   return new Promise(res=>{
     const fin=()=>{ clearTimeout(Voz.guardia); Voz.hablando=false; Voz.pend=null; if(Voz.audio){ Voz.audio.onended=Voz.audio.onerror=Voz.audio.ontimeupdate=null; } Voz.audio=null; Voz.reanudar=null; Voz.reiniciar=null; if(conSub) subtitulo(null,''); musica.bajar(false); Gesto.fin(); Apertura.voz(quien, false); res(); };
-    Voz.hablando=true; Gesto.inicio(quien, texto); Apertura.voz(quien, true);   /* item 256 */
-    const empezo=()=>{ Apertura.suena(); if(o.alSonar){ const f=o.alSonar; o.alSonar=null; try{ f(); }catch(e){} } };   // cambios 2/12 (8)
+    Voz.hablando=true; let boca=()=>{ boca=()=>{}; Gesto.inicio(quien, texto); Apertura.voz(quien, true); };   /* item 275: el personaje se anima recién cuando suena, no mientras baja la grabación */
+    const empezo=()=>{ boca(); Apertura.suena(); if(o.alSonar){ const f=o.alSonar; o.alSonar=null; try{ f(); }catch(e){} } };   // cambios 2/12 (8)
     const lectura=()=>{ empezo(); const arma=ms=>{ clearTimeout(Voz.guardia); Voz.guardia=setTimeout(fin, ms); }; arma(tiempoLectura(texto)/VEL); Voz.reanudar=()=>arma(1500/VEL); Voz.pend=()=>{clearTimeout(Voz.guardia); fin();}; };
     if(!Voz.on){ lectura(); Voz.reiniciar=()=>lectura(); return; }
     const sintetizar=()=>{
@@ -1329,6 +1343,35 @@ function caminarKapi(d, x0, x1, ms, alLlegar){
   const fin=()=>{ if(d._camina!==tok) return; d._camina=null; if(v){ v.pause(); } if(lay) lay.style.backgroundPosition=CK.parar*100/(CK.n-1)+'% 0'; if(d.isConnected) aplicarPos(d); alLlegar(); };
   requestAnimationFrame(paso);
 }
+/* item 275 (aprobado por Isaac el 22/12/2026): mientras la bolsa grande está abierta, Kapi no lleva puesta la carterita. Es el mismo dibujo:
+   un recorte sin carterita (herramientas/loop-diseno-261/kapi_sin_carterita.py) reemplaza sólo ese rectángulo, y el rectángulo original,
+   encima, se desvanece al abrir y vuelve al cerrar. Hay recorte para las dos poses que usa con la bolsa abierta. */
+const KSIN = { anima:{src:'recursos-1g-m01/img/kapi-anima-sin.webp', t:[323,480], r:[30,194,282,420]},
+               celebra:{src:'recursos-1g-m01/img/kapi-celebra-sin.webp', t:[378,480], r:[16,183,290,402]} };
+function ksinCapas(pose, src, h, iw, puesta){
+  const {src:rec, t:[W,H], r:[x0,y0,x1,y1]}=KSIN[pose], X=v=>(v/W*100).toFixed(3)+'%', Y=v=>(v/H*100).toFixed(3)+'%', m=9;   // m: las dos partes se montan 9 px, sin costura
+  const hueco=`polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${X(x0+m)} ${Y(y0+m)},${X(x1-m)} ${Y(y0+m)},${X(x1-m)} ${Y(y1-m)},${X(x0+m)} ${Y(y1-m)},${X(x0+m)} ${Y(y0+m)})`;
+  const html=`<img class="kstill ksin" src="${rec}" alt="" draggable="false" style="height:${h}px;width:${iw}px;max-width:none;margin-left:${-iw/2}px">`
+    +`<img class="kstill kcon" src="${src}" alt="" draggable="false" style="height:${h}px;width:${iw}px;max-width:none;margin-left:${-iw/2}px;opacity:${puesta?1:0};clip-path:inset(${Y(y0+m)} ${X(W-x1+m)} ${Y(H-y1+m)} ${X(x0+m)})">`;
+  return {hueco, html};
+}
+/** Kapi se saca (true) o vuelve a tener puesta (false) la carterita, sin salto */
+function carteritaAfuera(kapi, afuera){
+  const kbox=()=>kapi.querySelector('.kbox'), pose=()=>poseKapi(kapi.est);
+  kapi.est.sinBolso=afuera;
+  if(afuera){
+    const k=kbox(), base=k&&k.querySelector('.kstill'), p=pose(); if(!base || !KSIN[p] || k.querySelector('.ksin')) return;
+    const {hueco,html}=ksinCapas(p, base.getAttribute('src'), parseFloat(base.style.height), parseFloat(base.style.width), true);
+    base.insertAdjacentHTML('afterend', html); const [sin,con]=[k.querySelector('.ksin'),k.querySelector('.kcon')];
+    sin.style.visibility='hidden';
+    Promise.all([sin,con].map(i=>i.decode ? i.decode().catch(()=>{}) : 0)).then(()=>{ if(!sin.isConnected) return;
+      if(!sin.naturalWidth || !kapi.est.sinBolso){ sin.remove(); con.remove(); return; }   // si el recorte no llegó, queda el dibujo de siempre
+      sin.style.visibility=''; base.style.clipPath=hueco; void con.offsetWidth; con.style.opacity='0'; });
+    return; }
+  const k=kbox(), con=k&&k.querySelector('.kcon'); if(!con) return;
+  con.style.opacity='1';
+  setTimeout(()=>{ if(kapi.est.sinBolso) return; const b=k.querySelector('.kstill'); b.style.clipPath=''; k.querySelectorAll('.ksin,.kcon').forEach(e=>e.remove()); }, 260);
+}
 function kapiIMG(e){
   const h=Math.round(e.w*1.25), pose=poseKapi(e);
   const sprite = pose==='reposo' && e.expr!=='triste';
@@ -1337,8 +1380,9 @@ function kapiIMG(e){
   const busca = pose==='busca', pi = busca ? 'uy' : pose;   // mientras llega la tira de R16, la pose quieta «¡uy!»
   const [tw,th]=IMG_TAM['kapi_'+pi]||[300,420], iw=Math.round(h*tw/th);
   const cartas = e.brazos==='tarjetas' ? `<svg viewBox="0 0 80 60" width="${h*.39}" class="kcartas" style="position:absolute;left:77%;top:51%" overflow="visible"><g transform="rotate(-10 40 30)"><rect x="6" y="6" width="34" height="46" rx="5" fill="#FFFDF6" stroke="#513322" stroke-width="3"/><rect x="34" y="2" width="34" height="46" rx="5" fill="#FFFDF6" stroke="#513322" stroke-width="3"/><text x="51" y="37" font-size="33" font-weight="700" text-anchor="middle" fill="#2F5D50" font-family="Andika Edu">6</text></g></svg>` : '';
+  const sinB = e.sinBolso && !sprite && KSIN[pi] ? ksinCapas(pi, IMG['kapi_'+pi], h, iw, false) : null;   // item 275
   const quieto = sprite ? capa('kquieta')+capa('khabla')
-    : (`<img class="kstill ${e.expr==='triste'?'triste':''}" src="${IMG['kapi_'+pi]}" alt="Kapi" draggable="false" style="height:${h}px;width:${iw}px;max-width:none;margin-left:${-iw/2}px">`);
+    : (`<img class="kstill ${e.expr==='triste'?'triste':''}" src="${IMG['kapi_'+pi]}" alt="Kapi" draggable="false" style="height:${h}px;width:${iw}px;max-width:none;margin-left:${-iw/2}px${sinB?';clip-path:'+sinB.hueco:''}">${sinB?sinB.html:''}`);
   const tira = busca ? `<div class="ksp kbusca" style="width:${Math.round(h*KSP.kbusca[0]/KSP.kbusca[1])}px;height:${h}px;margin-left:${-Math.round(h*KSP.kbusca[0]/KSP.kbusca[1])/2}px"></div>` : '';
   return `<div class="kbox${sprite?' conSprite':''}${busca?' busca':''}" style="width:${W}px;height:${H}px">${cartas}${quieto}${tira}${capa('kcamina')}</div>`;   /* vuelta 5: las tarjetas van detrás de la mano, y el 6 no se espeja cuando Kapi se da vuelta (css .kcartas) */
 }
@@ -2923,6 +2967,9 @@ html:not(.retrato) #acciones .slot-abajo2 .etq{top:50%;left:calc(100% + 6px);tra
 html:not(.retrato) footer .b.c-adel.izq{right:max(18px,env(safe-area-inset-right),var(--adel-der,0px))}
 /* H008 · con el celular parado el subtítulo se envuelve al ancho real de la franja (sin saltos fijos) */
 html.retrato #sub{line-height:1.25}
+/* item 275 · a 320 px, los subtítulos más largos usan los márgenes de la franja (ADELANTAR no se mueve) */
+html.retrato body footer.justo{padding-left:8px!important;padding-right:8px!important}
+html.retrato body footer.justo:has(.c-adel:not([hidden])){padding-right:70px!important}
 /* H022, H023 y H026 · zonas de toque de 46 px reales como mínimo (--s es la escala del escenario): frutos, pichones y parlante de la consigna */
 html:not(.retrato) #escena .fruto.g::after{inset:auto;left:50%;top:50%;width:max(100% + 8px,47px / var(--s,1));height:max(100% + 12px,47px / var(--s,1));translate:-50% -50%}
 /* en los nidos cada pichón ocupa justo su lugar (74 de ancho, uno al lado del otro): su zona es todo ese ancho, sin pisar la del vecino,
@@ -2973,7 +3020,7 @@ html.retrato #stage #escena .fin p{max-width:520px}
  html:not(.retrato)[data-escena="fin"] #escena .obj:has(>.insignia-kit){translate:0 26px}
 }
 </style>
-<script src="../js/escenario-camalotal.js?v=251abde8"></script>
+<script src="../js/escenario-camalotal.js?v=79ed2867"></script>
 <script>
 /* 207 */
 function pintarPalmar(){

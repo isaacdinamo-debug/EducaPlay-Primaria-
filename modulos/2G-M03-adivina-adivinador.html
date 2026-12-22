@@ -25,10 +25,6 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
 .claves3-lista>div{display:flex;align-items:center;gap:12px}
 .fruta .numF{position:absolute;left:-10px;top:-8px;width:42px;height:42px;border-radius:50%;background:#FFFBF2;border:4px solid #7A3E16;display:grid;place-items:center;font-weight:700;font-size:24px;color:#5A1E06;z-index:2}
 .fruta .etqF{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:19px;padding:3px 12px;border-radius:12px;border:3px solid}
-.fruta .etqF.si{background:#E4F3D6;border-color:#3e5226;color:#2E4D22}
-.fruta .etqF.no{background:#FBE3DC;border-color:#8A3A2A;color:#6E2A1C}
-.fruta.no3>svg{filter:saturate(.45) brightness(.95)}
-.fruta.si3::after{border-color:#3e5226;box-shadow:inset 0 0 0 2px #A9CF84}
 .frutaMini.decide3{width:auto;max-width:700px;min-height:0;padding:18px 34px 18px 74px!important;font-size:33px;z-index:16}
 .frutaMini .numV{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:#7A3E16;color:#FFFBF2;display:grid;place-items:center;font-size:22px;font-weight:700}
 .frutaMini .oirV{position:absolute!important;left:auto!important;top:auto!important;right:-14px;bottom:-30px;transform:none!important;width:max-content}
@@ -42,12 +38,10 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
 .hueco3.lleno{border-bottom-style:solid}
 .cartel .hueco3.rima{background:#FFE7A6;color:#5A1E06;border-radius:6px;box-shadow:0 0 0 3px #F6D27A,0 0 16px 4px rgba(246,210,122,.9)}
 .palabra3{position:absolute;transform:translate(-50%,-50%);z-index:16;width:190px;height:110px;border-radius:24px;background:#FFFDF6;border:5px solid #C99A1A;box-shadow:0 7px 0 rgba(107,78,55,.35);display:grid;place-items:center;cursor:pointer}
-.palabra3 b{font-size:40px;color:#2B2A26}
 .palabra3.sel{box-shadow:0 0 0 6px #F6D27A,0 7px 0 rgba(107,78,55,.35)}
 .palabra3.tiembla{animation:niega3 .45s}
 .palabra3.apagada{opacity:.45}
 .idea.quien3{width:200px;height:220px;z-index:16}
-.idea.quien3 img{height:140px}
 .clave3.resumen3{width:820px}
 .carta3.lee3{box-shadow:0 0 0 5px #F6D27A,0 6px 0 rgba(107,78,55,.35)}
 .consigna.abajo3{font-size:24px;box-shadow:0 4px 0 rgba(107,78,55,.3)}
@@ -79,7 +73,6 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
   width:var(--boton);height:var(--boton);border-radius:50%;border:3px solid var(--contorno);background:var(--c);color:var(--t);
   display:grid;place-items:center;cursor:pointer;position:relative;padding:0;
   box-shadow:0 5px 0 var(--canto);transition:transform .12s ease-out,box-shadow .12s ease-out,filter .2s}
-/* item 237 */
 .b::after{content:"";position:absolute;inset:min(-10px, calc((100% - 46px / var(--s,1)) / 2));border-radius:50%}
 .consigna .parlante::after,.parlante::after{content:"";position:absolute;inset:min(-4px, calc((100% - 46px / var(--s,1)) / 2));border-radius:50%}
 .parlante{position:relative}
@@ -91,7 +84,6 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
 .b.suelta{animation:rebota .38s var(--rebote)}
 .b.verde{--c:#4F7F3A;--t:var(--papel);--canto:#2E4D22}
 .b.laguna{--c:var(--laguna);--t:var(--papel);--canto:#1C3A32}
-.b.grande{width:var(--accion);height:var(--accion)}
 .b.llama{animation:llamaB 2.4s ease-in-out infinite}
 .b.entra{animation:entraB .45s var(--rebote) both}
 .b.resalta{outline:5px solid #F6D27A!important;outline-offset:5px}
@@ -102,16 +94,11 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
   -webkit-mask:radial-gradient(circle var(--r) at 50% var(--cy),#000 calc(var(--r) - .5px),transparent var(--r)),linear-gradient(#000 0 var(--cy),transparent var(--cy));
           mask:radial-gradient(circle var(--r) at 50% var(--cy),#000 calc(var(--r) - .5px),transparent var(--r)),linear-gradient(#000 0 var(--cy),transparent var(--cy))}
 .b.kapi .pregunta{position:absolute;right:-14px;top:-1px;z-index:1;width:28px;height:28px;border-radius:50%;background:#F6D27A;border:3px solid var(--contorno);display:grid;place-items:center;font-weight:700;font-size:16px;line-height:1;color:var(--contorno)}
-.b .tacha{display:none}
-.b.off .tacha{display:inline}
-#btnSonido.off .tacha{display:inline}
 @keyframes rebota{0%{transform:translateY(4px) scale(1.06,.88)}55%{transform:translateY(-4px) scale(.96,1.06)}100%{transform:none}}
 @keyframes llamaB{0%,78%,100%{transform:none}84%{transform:scale(1.1) rotate(-6deg)}90%{transform:scale(1.1) rotate(6deg)}96%{transform:scale(1.04)}}
 @keyframes entraB{from{transform:scale(.2);opacity:0}}
 .b .etq{position:absolute;left:50%;top:calc(100% + 7px);translate:-50% 0;white-space:nowrap;pointer-events:none;z-index:2;
   font-family:"Andika",sans-serif;font-weight:700;font-size:16px;line-height:1.15;letter-spacing:.02em;color:#2B2A26;background:#FFFDF6;border:2px solid #6B4E37;border-radius:4px;padding:3px 10px;rotate:-2deg}
-.b.grande .etq{font-size:18px}
-.b.izq .etq{top:50%;left:auto;right:calc(100% + 8px);translate:0 -50%}
 .accion.b{min-width:0;width:var(--boton);height:var(--boton);padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none;translate:-50% -50%;font-size:0;z-index:20;color:var(--t)}
 .accion.b.grande{width:var(--accion);height:var(--accion)}
 .accion.b:active{transform:none}
@@ -125,7 +112,6 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
 .velo-pausa .hojaP>.b.grande{margin-bottom:34px}
 .velo-pausa .hojaP>.b.grande .etq{white-space:nowrap;max-width:none}
 .velo-pausa .b .etq{white-space:normal;width:max-content;max-width:110px;text-align:center}
-/* auditoría 234 */
 html.vertical #stage .velo-pausa .hojaP{scale:calc(.8 / var(--s,1));padding-inline:78px}
 html.vertical #stage .velo-pausa .fila{display:grid;grid-template-columns:repeat(2,auto);justify-items:center;gap:96px 90px;padding-bottom:84px}
 html.vertical #stage .velo-pausa .fila .b .etq{max-width:none;white-space:nowrap}   /* 19/12 · item 237 */
@@ -135,46 +121,35 @@ html.vertical #stage .velo-pausa .fila .b .etq{max-width:none;white-space:nowrap
 #escena{top:0!important}
 footer{top:560px!important;border:0!important;background:#FFFDF6!important;box-shadow:0 -6px 12px -6px #6b4e3766;display:block!important;padding:0!important}
 #toast{top:110px}
-#titulo{display:none!important}
 #controles .c-pausa{left:26px;top:14px}
 #controles .c-sonido{left:150px;top:14px}   /* 19/12 · item 237 */
 #controles .c-oir{right:16px;top:14px}
 footer .b{position:absolute!important;top:12px!important;width:56px!important;height:56px!important;margin:0;translate:none!important}
-footer .p-ayuda{left:22px!important}
 footer .enPie{right:20px!important;left:auto!important;z-index:5}
-footer .b.der .etq{top:50%;left:calc(100% + 8px);right:auto;translate:0 -50%}
-footer .b.izq .etq{top:50%;right:calc(100% + 8px);left:auto;translate:0 -50%}
 .b.kapi.p-ayuda{--boton:56px}
-/* 20/12 · item 244 */
 html:not(.vertical) footer #ayuda.p-ayuda{top:-442px!important;left:auto!important;right:20px!important;z-index:60}
 html:not(.vertical) footer #ayuda.p-ayuda .etq{top:calc(100% + 7px);left:50%;right:auto;translate:-50% 0}
 footer #sub{position:absolute!important;left:250px;right:236px;top:0;bottom:0;margin:auto!important;height:max-content;max-width:none!important;text-align:center}
-.accion.b .etq{white-space:nowrap!important;max-width:none!important;width:max-content}
 .escuchar.b{position:absolute;width:var(--boton);height:var(--boton);padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:0;transform:none!important;translate:-50% -50%;z-index:16;filter:drop-shadow(0 5px 0 var(--canto))}
 .escuchar.b.suena{filter:drop-shadow(0 5px 0 var(--canto)) drop-shadow(0 0 6px #F6D27A) drop-shadow(0 0 4px #F6D27A)}
-.escuchar.b .etq{font-size:15px}
 .escuchar.b.chico{position:relative;width:48px;height:48px;translate:none;margin-right:170px;flex:none}
 .escuchar.b.chico .etq{top:50%;left:calc(100% + 8px);translate:0 -50%;font-size:14px}
-.fila3 .escuchar.b{left:auto;top:auto}
 .cartel{top:40px;left:722px!important;max-width:900px!important;font-size:31px}
 .cartel.chico{font-size:27px}
-.consigna{top:46px}
 </style>
 <link rel="stylesheet" href="manana.css">
 <style>
 html .accion.b{min-width:0;padding:0}
 html .portada-t{top:54px;width:max-content;max-width:800px;background:var(--papel);padding:15px 38px 20px;
   border-radius:36px;box-shadow:0 5px #153f4038;color:var(--tinta)}
-html .portada-t .chip,html .portada-t p{background:none;color:var(--laguna);border:none;padding:0;box-shadow:none}
 html .portada-t .chip{font-size:21px}
 html .portada-t h2{font-size:66px;line-height:1.08;color:var(--ibera-tinta);text-shadow:none;margin:5px 0}
-html .portada-t p{margin:0;font-size:26px}
 html .titulo-act{top:46px;font-size:39px;line-height:1.14;border:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.pj>.in>div,#huellas svg,.b{animation:none!important}
 }
 </style>
-<link rel="stylesheet" href="../modulos/retrato-m3.css?v=30a0a5ad">
+<link rel="stylesheet" href="../modulos/retrato-m3.css?v=ad22121c">
 </head><body>
 <!DOCTYPE html>
 <html lang="es-AR">
@@ -221,7 +196,6 @@ header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;alig
 .obj.c{transform:translate(-50%,-50%)}
 .pj{position:absolute;transform:translate(-50%,-100%);transition:left 2.2s ease-in-out,top 2.2s ease-in-out;z-index:6;pointer-events:none}
 .pj>.in{transform-origin:50% 100%}
-.pj.izq>.in>*{transform:scaleX(-1)}
 .pj img.triste{filter:saturate(.8) brightness(.97)}
 .pj img.vuelo{animation:aleteo .34s ease-in-out infinite alternate;transform-origin:50% 60%}
 @keyframes aleteo{from{transform:scaleY(1) translateY(0)}to{transform:scaleY(.9) translateY(5px)}}
@@ -261,7 +235,6 @@ header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;alig
   border:3px solid #513322;border-radius:16px 21px 17px 22px;background:linear-gradient(180deg,color-mix(in srgb,var(--c),white 18%),var(--c));color:#F5EEDC;
   font-weight:700;font-size:26px;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:10px;
   box-shadow:0 0 0 4px #F5EEDC,inset 0 3px 0 #ffffff40,inset 0 0 0 2px var(--canto),inset 0 -3px 0 #24361c26,0 7px 0 2px #986139,0 10px 0 3px #513322,0 16px 10px -2px #49332340;transition:filter .2s,opacity .2s}
-.accion svg{width:28px;height:28px;fill:var(--papel)}
 .accion img{height:40px;width:auto;margin:-4px 0}
 .accion:active{transform:translate(-50%,calc(-50% + 3px))}
 .accion:disabled{--c:#B9AE9A;--canto:#9C907A;cursor:default;color:#F5EEDC;filter:saturate(.6)}
@@ -297,17 +270,11 @@ header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;alig
 .num.sel{background:var(--laguna);color:var(--papel);border-color:#1c3a32;transform:translateY(-4px)}
 .num.cuenta{background:#F6D27A;border-color:#C99A1A;color:var(--tinta);transform:scale(1.12)}
 .num.sel.cuenta{background:#F6D27A;color:var(--tinta)}
-.panel{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:980px;height:400px;border-radius:28px;background:#FFFDF6;z-index:10;
-  border:4px solid var(--arena);box-shadow:0 8px 0 rgba(107,78,55,.25);padding:26px 40px;display:flex;flex-direction:column;align-items:center;animation:entra2 .5s ease-out}
-.panel h2{font-size:44px;font-weight:700;color:#2B2B2B;line-height:1.15;text-align:center}
-.panel p{font-size:25px;font-weight:600;line-height:1.3;text-align:center;margin-top:14px;max-width:880px}
 .hoja{position:absolute;z-index:14;transform:translate(-50%,-50%);transition:left 1.2s ease-in-out,top 1.2s ease-in-out,transform 1.2s ease-in-out}
 footer{position:absolute;left:0;top:640px;width:1280px;height:80px;background:rgba(255,255,255,.85);border-top:3px solid var(--arena);display:flex;align-items:center;justify-content:center;padding:0 16px;z-index:30}
-#pieVoz{flex:none}
 #quien{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--laguna);min-width:0}
 #quien:empty{display:none}
 #sub{font-weight:400;font-size:24px;line-height:1.4;color:#2B2B2B;text-align:center}
-#sub b{font-weight:700}
 #ayuda{flex:none}
 #velo{position:absolute;inset:0;background:var(--papel);opacity:0;pointer-events:none;z-index:60;transition:opacity .5s}
 #velo.on{opacity:1}
@@ -315,15 +282,12 @@ footer{position:absolute;left:0;top:640px;width:1280px;height:80px;background:rg
   padding:10px 24px;border-radius:16px;opacity:0;transition:opacity .4s;pointer-events:none}
 #toast.on{opacity:1}
 .portada-t{position:absolute;left:50%;top:44px;transform:translateX(-50%);text-align:center;z-index:12}
-.portada-t .chip{display:inline-block;background:#FFFBF2;color:#2B2B2B;border:3px solid var(--arena);font-weight:400;font-size:24px;border-radius:999px;padding:4px 18px}
-.portada-t h2{font-size:64px;font-weight:700;line-height:1;margin-top:10px;color:var(--tinta);text-shadow:0 3px 0 #FFFBF2}
 .portada-t p{font-size:26px;font-weight:400;margin-top:8px;color:#2B2B2B;background:#FFFBF2;display:inline-block;padding:2px 16px;border-radius:12px}
 .cartel-fin{position:absolute;left:50%;top:22px;transform:translateX(-50%);z-index:15;background:#FFFBF2;border:4px solid #C99A1A;border-radius:24px;padding:8px 34px;
   font-size:44px;font-weight:700;color:#2B2B2B;animation:entra2 .6s ease-out}
 .fin{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(245,238,220,.92)}
 .fin h2{font-size:56px;font-weight:700;color:#2B2B2B;background:#FFFBF2;padding:0 24px;border-radius:18px}
 .fin p{font-size:26px;font-weight:400;background:#FFFBF2;padding:2px 18px;border-radius:12px}
-.madera svg:not([fill]),.tenue svg:not([fill]){fill:currentColor}
 .cara{background-repeat:no-repeat;background-color:#fff}
 .cara.kapi{background-image:var(--img-kapi);background-size:175% auto;background-position:50% 4%}
 .cara.tata{background-image:var(--img-tata);background-size:170% auto;background-position:50% 6%}
@@ -359,8 +323,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 #escena.atenua .zona,#escena.atenua .tarjeta,#escena.atenua .fruto,#escena.atenua .num,#escena.atenua .pichon.toca,#escena.atenua .accion,#escena.atenua .obj.c[role=button]
   {opacity:.45;filter:grayscale(.5) blur(1px);pointer-events:none;transition:opacity .3s,filter .3s}
 .resalta{outline:5px solid #F6D27A!important;outline-offset:5px;animation:llama 1s ease-in-out 3}
-#btnSonido .tacha{display:none}
-#btnSonido.off .tacha{display:inline}
 #btnSonido.off .ondas{display:none}
 #stage.pausado #escena *,#stage.pausado #escena{animation-play-state:paused!important}
 @keyframes sprite{from{background-position:0 0}to{background-position:100% 0}}
@@ -393,9 +355,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .carta .oreja svg{width:17px;height:17px;fill:#6B4E37}
 .carta.suena{box-shadow:0 0 0 5px #F6D27A,0 5px 0 rgba(107,78,55,.3)}
 .carta.titila{animation:titila .5s ease-in-out 6}
-.riel{position:absolute;left:24px;top:98px;width:1232px;height:136px;border-radius:22px;z-index:4;
-  background:linear-gradient(#B5884A,#9C7A57);border:4px solid #6B4E37;box-shadow:inset 0 3px 0 #ffffff40,0 6px 0 rgba(74,46,26,.35)}
-.riel::after{content:'';position:absolute;left:14px;right:14px;top:50%;height:3px;background:repeating-linear-gradient(90deg,#6B4E3780 0 20px,transparent 20px 34px)}
 @keyframes medalla2{from{transform:translate(-50%,-50%) scale(0) rotate(-30deg)}to{transform:translate(-50%,-50%) scale(1) rotate(0)}}
 @keyframes brinca{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.18)}}
 #titulo h1{font-size:19px;white-space:normal;line-height:1.08;max-width:210px}
@@ -404,7 +363,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 #sub.chico{font-size:20px;line-height:1.22}
 .pj>.in{transition:transform .35s ease-out}
 #huellas i{width:46px;height:40px;border-radius:12px}
-#huellas i svg{width:34px;height:28px}
 #huellas i svg .capa{fill:#D9C4A0}
 #huellas i.hecha{background:#FFF3CF;border-color:#C99A1A;box-shadow:0 0 10px 2px rgba(246,210,122,.85)}
 #huellas i.hecha svg .capa{fill:#F6D27A}
@@ -429,10 +387,8 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .cartel::before{left:10px}.cartel::after{right:10px}
 .cartel .p{display:inline-block;padding:0 3px;border-radius:6px;transition:background .15s,color .15s}
 .cartel .p.on{background:rgba(122,46,14,.22);color:#5A1E06;font-weight:800;text-decoration:underline 3px #7A2E0E;text-underline-offset:5px}
-.cartel .p.hondo{color:#2A1408;text-shadow:0 1px 0 #F0D3A0,0 -1px 0 #6B4022}
 .cartel .p.toca{cursor:pointer;background:rgba(255,251,242,.35);margin:2px 1px;position:relative}
 .cartel .p.toca::after{content:'';position:absolute;inset:-14px -8px}
-.cartel .p.rima{background:#FFE7A6;color:#5A1E06;box-shadow:0 0 0 3px #F6D27A,0 0 16px 4px rgba(246,210,122,.9)}
 .cartel .p.apaga{animation:apaga .7s ease-out 1}
 @keyframes apaga{0%{background:rgba(255,251,242,.9)}100%{background:rgba(255,251,242,.35)}}
 .cartel .p.pulsa{animation:pulsa 1.2s ease-in-out infinite}
@@ -443,7 +399,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .escuchar{position:absolute;z-index:16;transform:translate(-50%,-50%);height:58px;padding:0 16px;border-radius:14px 18px 14px 18px;font-weight:700;font-size:19px;
   display:flex;align-items:center;gap:8px;color:#513322;border:3px solid #513322;background:linear-gradient(180deg,#ecd2a8,#dfbb85);
   box-shadow:inset 0 2px 0 #ffffff60,0 4px 0 #986139,0 6px 0 #513322;white-space:nowrap}
-.escuchar svg{width:24px;height:24px;fill:#513322}
 .escuchar:active{transform:translate(-50%,calc(-50% + 3px))}
 .escuchar.suena{box-shadow:0 0 0 4px #F6D27A,0 4px 0 #986139}
 .escuchar.chico{height:46px;padding:0 10px;font-size:15px}
@@ -490,8 +445,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .marca.vos{background:#2F5D50;color:#F5EEDC;border-color:#1c3a32;padding-left:10px}
 .idea{position:absolute;transform:translate(-50%,-50%);z-index:12;width:230px;height:250px;border-radius:26px;background:#FFFDF6;border:5px solid var(--arena);cursor:pointer;
   box-shadow:0 7px 0 rgba(107,78,55,.3);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px}
-.idea img{height:170px;width:auto;max-width:200px;object-fit:contain;pointer-events:none;margin-bottom:auto;margin-top:12px}
-.idea b{font-size:28px;color:#FFFBF2;background:linear-gradient(#7d9a58,#617944);border:3px solid #3e5226;border-radius:14px;padding:2px 20px}
 .idea.decide3 b{font-size:22px;padding:3px 14px;white-space:nowrap}
 .idea.sel{border-color:#C99A1A;box-shadow:0 0 0 6px #F6D27A,0 7px 0 rgba(107,78,55,.3)}
 @keyframes traza{to{stroke-dashoffset:0}}
@@ -515,7 +468,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .pieza{position:relative;min-height:62px;border-radius:14px;background:#FFFDF6;border:4px solid var(--arena);font-size:25px;font-weight:700;color:#2B2B2B;display:flex;align-items:center;padding:4px 14px 4px 62px;cursor:pointer;box-shadow:0 4px 0 rgba(107,78,55,.25);text-align:left}
 .pieza .ic{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:12px;background:linear-gradient(#E8D5AE,#D9C4A0);border:2px solid #9C7A57;display:grid;place-items:center}
 .pieza .ic svg{width:22px;height:22px;fill:#6B4E37}
-.pieza.sel{border-color:#C99A1A;background:#FFF3CF;box-shadow:0 0 0 4px #F6D27A,0 4px 0 rgba(107,78,55,.25)}
 .pieza.suena{box-shadow:0 0 0 4px #9FC3B8}
 .papel3{position:absolute;left:50%;top:50%;z-index:30;transform:translate(-50%,-50%) scale(.2);opacity:0;transition:all 1.2s cubic-bezier(.3,1.2,.5,1);pointer-events:none}
 .papelito3 svg{width:34px;height:25px;display:block}
@@ -527,13 +479,11 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .mona.salta{animation:monaSalta 1.1s ease-in-out infinite}
 @keyframes monaSalta{0%,100%{translate:0 0}50%{translate:0 -40px}}
 @keyframes estrellita{0%{opacity:0;scale:.3}30%{opacity:1;scale:1.2}100%{opacity:0;scale:.8;translate:0 -40px}}
-.portada-t h2{font-size:72px}
 .fruta.llama3{filter:drop-shadow(0 0 10px #FFF3A8) drop-shadow(0 0 4px #F6D27A)}
 .fruta.llama3>svg{animation:latido 1.8s ease-in-out infinite}
 @keyframes latido{0%,100%{scale:1}50%{scale:1.07}}
 .fila3{position:absolute;left:50%;transform:translateX(-50%);z-index:16;width:max-content;display:flex;gap:14px;align-items:center}
 .fila3 .consigna{position:relative;left:auto;top:auto;transform:none;font-size:26px}
-.fila3 .escuchar{position:relative;left:auto;top:auto;transform:none}
 .fila3 .escuchar:active{transform:translateY(3px)}
 #escena .obj{pointer-events:none}
 .esp{position:absolute;transform:translate(-50%,-100%);z-index:6;pointer-events:none;background-repeat:no-repeat;transform-origin:50% 100%}
@@ -546,7 +496,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .luci.farol{z-index:5}
 @keyframes mece3{0%,100%{transform:skewX(0deg)}30%{transform:skewX(-2.6deg)}55%{transform:skewX(.8deg)}80%{transform:skewX(-1.4deg)}}
 .luci.farol{width:112px;height:112px}
-.luci.farol .pal{font-size:18px;padding:0 6px}
 .collar3{width:250px;height:295px;background-image:var(--sp-collar);background-repeat:no-repeat;background-size:800% 100%;animation:sprite 1.5s steps(8,jump-none) infinite alternate;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 .luci.farol .pal{z-index:2;top:calc(50% + 24px);left:calc(50% + 30px)}
 @keyframes pasoTortuga{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -3px;rotate:-1.2deg}}
@@ -586,10 +535,10 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script src="../js/motor-juego.js?v=438701a4"></script>
 <script src="../js/motor-juego-vertical.js?v=89420137"></script>
-<script src="../js/motor-juego-2g.js?v=93a1a404"></script>   <!-- 14/12: motor común, como 2G-M01 y 2G-M02 (lo igual salió del juego; ver LEEME) -->
-<script src="../js/escenario-camalotal.js?v=251abde8"></script>
+<script src="../js/motor-juego-2g.js?v=777fe17f"></script>   <!-- 14/12: motor común, como 2G-M01 y 2G-M02 (lo igual salió del juego; ver LEEME) -->
+<script src="../js/escenario-camalotal.js?v=79ed2867"></script>
 <script type="tarde" src="../js/apertura.js?v=75b27a82"></script>   <!-- item 256: las aperturas como cortometraje -->
-<script type="tarde" src="../js/apertura-2g-m03.js?v=37a46a98"></script>
+<script type="tarde" src="../js/apertura-2g-m03.js?v=3e1ae587"></script>
 <script src="../js/tarde.js?v=97a7d380"></script>   <!-- vuelta 2 (común): la apertura se pide después de la portada -->
 <script>// Rutas literales para que generar_precarga incluya todas las piezas del kit sin conexión.
 const KIT = {
@@ -616,7 +565,6 @@ const KIT = {
   tata:'recursos-1g-m01/img/tata-k-saluda.webp',   /* vuelta 1 · H087 */
   tataCara:'recursos-1g-m01/img/tata-k-cara.webp'
 };
-/* 19/12 · item 243 */
 const TIRA = {
   tata:['../arte/kit/personajes/tatarendy-parada-tira.webp',416,362],
   mbyja:['../arte/kit/personajes/mbyja-habla-tira.webp',189,170],
@@ -626,7 +574,6 @@ const TIRA = {
 };
 const TAM = {moroti:[447,233], aguara:[430,456], yacare:[680,179], asoma:[252,101], carpincho:[468,465], tacuru:[330,272], piedra:[249,186], collar:[251,297], tronco:[304,160], yvy:[256,392], garza:[260,368], mbyja:[189,170], tata:[271,240]};
 const IMG = {};
-/* 14/12 */
 const JUEGO = {codigo:'2G-M03', precarga:'modulos/recursos-2g-m03/precarga.json'};   // lo propio del juego que usa el motor común
 if(SW_OK) navigator.serviceWorker.register('../sw.js').catch(()=>{});
 setTimeout(precargarModulo, 20000);
@@ -657,7 +604,12 @@ const CAM={ portada:[640,2.05], fin:[640,2.05], 'P1-01':[512,1.72], 'P1-02':[512
   'P2-01':[815,1.8,.59,320], 'P2-02':[815,1.8,.59,320], 'P2-03':[815,1.8,.59,320], 'P2-04':[640,1.6], 'P3-01':[640,1.6], 'P3-02':[640,1.6], 'P3-06':[860,1.5], 'P3-07':[640,1.8],
   'P4-01':[655,1.5], 'P4-02':[655,1.5], 'P4-03':[690,1.5], 'P4-04':[640,1.45], 'P4-05':[640,1.45],
   'P4-07':[690,1.7], 'P5-01':[690,1.7], 'P5-02':[660,1.7], 'P5-03':[690,1.7], 'P5-04':[690,1.7], 'P5-05':[690,1.7] };
-const LISTA5=524;   // alto de cada lista de A5 en el celular parado
+/* item 275 · celular parado: [centro, aumento, suelo, Kapi e Yvy, corrimiento de Kapi, de Yvy, de Tatarendy, su tamaño, alto del suelo en el cuadro] */
+const A1=[872,2.4,548,1.6,407,665,0,1], A2=[815,1.8,528,2,347,999,0,1,.7], A3=[640,1.6,550,2.3,-270,-323,207,1.35], A4=[640,1.72,348,2.2,263,253,-299,1.5,.75], A5=[550,1.9,550,2.4,4,0,-198,1.4];
+const CEL={ portada:[640,1.9,540,1.85,143,-133], 'P1-03':A1, 'P1-04':[...A1.slice(0,4),0,0], 'P2-01':A2, 'P2-02':A2, 'P2-03':A2, 'P2-04':A3, 'P3-01':A3, 'P3-02':A3, 'P3-06':[640,1.5,550,2.45,196,166,150,1.35],
+  'P3-07':A4, 'P4-01':A4, 'P4-02':A4, 'P4-03':A4, 'P4-04':[640,1.72,348,2.2,-360,-437,-299,1.5,.75], 'P4-07':A5, 'P5-01':A5, 'P5-02':[660,1.5,560,1.68,6,0,-188,1.3,1], 'P5-03':A5, 'P5-04':A5, 'P5-05':A5 };
+CEL.fin=CEL.portada; CEL['P1-01']=CEL['P1-02']=A1; CEL['P4-05']=CEL['P4-04'];
+const cel=()=>VISTA3.v && VISTA3.alto>1920;
 function camara(){
   const st=$('#stage'), V=VISTA3, id=(typeof S!=='undefined' && S.id) || 'portada';
   V.v=document.documentElement.classList.contains('vertical');
@@ -670,14 +622,10 @@ function camara(){
     const techo=Math.max(90, Math.min(156, V.alto*.067))+105+(id==='P5-02'?124:0);
     K=Math.max(1, Math.min(k, (V.alto-V.pie-techo-base)/560));
     arriba=techo+Math.max(0, V.alto-V.pie-560*K-techo-base)*.35;
-  } else if(V.v && id==='P5-02'){
-    // celular, A5: el ombú se amplía mientras el elenco se vea entre las dos listas
-    const corto=V.alto<2462, fondo=V.alto-V.pie-(corto?212:235)-26-LISTA5, ventana=fondo-505-LISTA5;
-    K=Math.max(1, Math.min(k, ventana/172)); arriba=fondo-560*K;
   } else if(V.v){
-    // celular: el aumento baja solo en pantallas bajas
-    const lim=Math.max((V.alto*.54-V.pie-100)/560, Math.min(1.5, (V.alto-V.pie-650)/560));
-    K=Math.max(1, Math.min(k, lim));
+    const cu=V.alto-V.pie, z=CEL[id]||CEL.portada; cx=z[0];
+    K=z[1]*(id==='P5-02'?1:Math.min(1,cu/2438)); arriba=(z[8]===.75 && cu<2100 ? .73 : z[8]||.77)*cu-z[2]*K;
+    ['--pk','--xk','--xy','--xt','--pt'].forEach((n,i)=>st.style.setProperty(n,(z[i+3]||(i<4?0:1))+(i%4?'px':'')));
   }
   V.K=+K.toFixed(3); V.cx=cx;
   const margen=V.alto-560*V.K-V.pie;
@@ -687,16 +635,22 @@ function camara(){
   const c=$('#escena>.cartel'); if(c) escena().style.setProperty('--hc', c.offsetHeight+'px');
   pintarEstero();
 }
+const piezas3=e=>Object.fromEntries([...e.querySelectorAll('.ombu3,.pj,.luci.amb')].map((p,i)=>[p.dataset.tipo||(p.matches('.luci')?i:'ombu'),[p,p.getBoundingClientRect()]]));
+function moverCamara(antes, e){   // el ombú y los personajes van de un encuadre al otro, sin corte
+  const hoy=piezas3(e); for(const t in hoy){ if(!antes[t]) continue; const [p,b]=hoy[t], a=antes[t][1], k=a.width/b.width, z=b.width/p.offsetWidth||1, u=t==='ombu'?0:.5, v=t==='ombu'?0:p.matches('.luci')?.5:1;
+    if(Math.abs(k-1)<.02 && Math.abs(a.left-b.left)<4) continue; const s=+getComputedStyle(p).scale||1, f=t==='ombu'?innerWidth/1280*VISTA3.K:b.width/p.offsetWidth/s;
+    p.animate([{translate:`${(a.left+a.width*u-b.left-b.width*u)/f}px ${(a.top+a.height*v-b.top-b.height*v)/f}px`, scale:s*k},{translate:'0 0', scale:s}],{duration:900/VEL, easing:'ease-in-out'}); }
+}
 function escenario(luz='dia', orilla=true){
-  const e=escena(); e.innerHTML=''; e.dataset.luz=luz; e.dataset.orilla=orilla?'1':'0'; camara();
+  const e=escena(), antes=luz==='noche' && ir.antes; ir.antes=null; e.innerHTML=''; e.dataset.luz=luz; e.dataset.orilla=orilla?'1':'0'; camara();
   if(luz==='ocaso' || luz==='noche') crear(cieloNoche(luz==='noche'), null, null, 'cielo3');
+  if(antes) requestAnimationFrame(()=>moverCamara(antes, e));
 }
 new MutationObserver(()=>{ Object.keys(ESTEROS).forEach(k=>delete ESTEROS[k]); pintarEstero(); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-paisaje']});
 function cieloNoche(luna){
   let e=''; for(let i=0;i<46;i++){ const r=1+azar(i,3)*1.8; e+=`<circle cx="${n1(azar(i,1)*1280)}" cy="${n1(azar(i,2)*215)}" r="${n1(r)}" opacity="${n1(.35+azar(i,4)*.6)}"${i%5===0?' class="titila"':''} style="animation-delay:${-n1(azar(i,5)*4)}s"/>`; }
   return `<svg viewBox="0 0 1280 560" width="1280" height="560" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff8d6">${e}</g>${luna?'<g class="luna3"><circle cx="1068" cy="92" r="64" fill="#fff6c2" opacity=".2"/><circle cx="1068" cy="92" r="40" fill="#fff8d6" stroke="#e9d999" stroke-width="3"/><circle cx="1055" cy="84" r="7" fill="#f1e3a4"/><circle cx="1080" cy="104" r="5" fill="#f1e3a4"/><circle cx="1076" cy="78" r="3.5" fill="#f1e3a4"/></g>':''}</svg>`;
 }
-/* vuelta 2 */
 let POSES_YA=false;
 const despues=()=>POSES_YA?'':' loading="lazy"';
 function pedirPoses(){ if(POSES_YA) return; POSES_YA=true; document.querySelectorAll('#escena img[loading=lazy]').forEach(i=>{ i.loading='eager'; }); }
@@ -712,11 +666,6 @@ function bichoIMG(tipo, e){
   const voltea = e.mira && NAT[tipo]!=='frente' && e.mira!==NAT[tipo];
   const nombre = tipo==='tata' ? 'Tatarendy, la guacamaya roja' : QUIEN[tipo].nombre;
   const otra = tipo==='yvy' ? `<img class="vecino espalda3" height="${e.w}"${despues()} src="${KIT.yvyEspaldas}" alt="" draggable="false">` : tipo==='tata' ? `<i class="vuelo3${voltea?' voltea':''}" style="height:${Math.round(e.w*1.55)}px;background-image:url(${KIT.tataVuelo})"></i>` : '';
-  // auditoría 234: Tatarendy mueve el pico al hablar. Sin cuadros nuevos: una copia recortada del pico (el de su pose del
-  // kit, ya abierto) baja un poco más mientras suena su voz; quieta, coincide con el dibujo.
-  // 19/12 (item 243): los que hablan se dibujan con su tira de boca del kit (ver TIRA): quietos muestran el primer cuadro, que es
-  // el dibujo del kit, y la boca se mueve sólo mientras suena su voz. Tatarendy pasa del dibujo piloto a la del kit y ya no
-  // necesita la copia recortada del pico (auditoría 234).
   if(TIRA[tipo]){ const [src,cw,ch]=TIRA[tipo]; return `<img class="vecino boca${voltea?' voltea':''}" style="height:${e.w}px;width:${Math.round(e.w*cw/ch)}px" src="${src}" alt="${nombre}" draggable="false">`+otra; }
   return `<img class="vecino${voltea?' voltea':''}" height="${e.w}" src="${KIT[tipo]}" alt="${nombre}" draggable="false">`+otra;
 }
@@ -747,7 +696,6 @@ function matas(x, y, lista, tipo='paja', clase=''){
 const PASO_X=770;   // el centro del sendero entre las pajas
 function pajonal(cerrado){
   const piezas=[];
-  // el sendero: una lengua de pasto que sigue entre las pajas, estero adentro
   /* 19/12 · item 237 · vuelta 2 · Vuelta 3 */
   crear(`<svg viewBox="0 0 260 112" width="260" height="112" aria-hidden="true"><defs><linearGradient id="gSend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9c44" stop-opacity="0"/><stop offset=".3" stop-color="#7f9c44" stop-opacity=".9"/><stop offset=".72" stop-color="#97b04f" stop-opacity=".85"/><stop offset="1" stop-color="#9db552" stop-opacity="0"/></linearGradient>
     <linearGradient id="gSendB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6a2c" stop-opacity="0"/><stop offset=".35" stop-color="#3f6a2c"/><stop offset=".75" stop-color="#3f6a2c" stop-opacity=".8"/><stop offset="1" stop-color="#3f6a2c" stop-opacity="0"/></linearGradient></defs>
@@ -755,7 +703,6 @@ function pajonal(cerrado){
     <path d="M18 112Q64 80 92 44Q108 18 118 2M142 2Q152 18 168 44Q196 80 242 112" fill="none" stroke="url(#gSendB)" stroke-width="3" stroke-linecap="round"/>
     <path d="M112 98q6 -4 12 0M136 82q5 -3 10 0M118 64q4 -3 8 0M134 46q3 -2 6 0" fill="none" stroke="#5f8236" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
     <g fill="#73a536" stroke="#234532" stroke-width="2.4" stroke-linejoin="round"><path d="M22 112q2 -16 8 -4q3 -14 7 2q6 -8 6 2Z"/><path d="M216 112q2 -14 8 -2q4 -16 7 2q6 -8 6 0Z"/><path d="M62 84q2 -12 6 -2q3 -10 6 2Z"/><path d="M186 86q2 -12 6 -2q3 -10 6 2Z"/></g></svg>`, PASO_X, 486, 'set sendero3');
-  // fila de atrás (más alta) y fila de adelante; el paso queda libre entre x 690 y 850
   [[450,[[-40,250,1],[10,285,2],[58,240,3]]],[575,[[-36,270,4],[14,300,5],[60,255,6]]],[965,[[-50,265,7],[0,300,8],[52,250,9]]],[1090,[[-46,280,10],[6,255,11],[60,290,12]]],[1215,[[-40,260,13],[14,295,14],[66,250,15]]]]
     .forEach(([x,l])=>{ const m=matas(x,468,l,'paja','atras'); piezas.push(m); });
   const cortI=matas(650,476,[[-34,270,21],[12,300,22],[52,262,23]],'paja','cortina izq3');
@@ -788,7 +735,6 @@ const HOJA_M='M0 0C-7 -8 -22 -6 -25 -24C-18 -22 -12 -24 -8 -30C-8 -40 -4 -48 0 -
 const GUIAS=[[26,330,44,0],[112,236,40,1],[204,300,40,0],[300,206,36,1],[400,172,44,0],[474,338,38,1],[548,404,42,0],[604,236,34,1],
   [640,128,44,0],[716,352,38,1],[792,420,44,0],[850,296,40,1],[880,172,44,0],[944,432,46,0],[1012,404,44,1],[1078,446,48,0],[1146,380,42,1],[1206,440,46,0],[1262,330,44,1]];
 function guiaSVG(x, largo, ancho, atras, i){
-  // una liana fina que ondula; el cuerpo lo hacen las hojas, no el tallo
   const y0=30, dx=(azar(i,3)-.5)*56, p=t=>{ const u=1-t; return [x+3*u*t*t*dx*1.4+t*t*t*dx - 3*u*u*t*dx*.5 + Math.sin(t*largo/38+i)*7, y0+(largo-y0)*t]; };
   let d=`M${x} ${y0}`; const N=Math.max(6,Math.round(largo/26)); for(let j=1;j<=N;j++){ const [px,py]=p(j/N); d+=`L${n1(px)} ${n1(py)}`; }
   if(atras){ let h=''; const pasos=Math.floor(largo/34); for(let j=1;j<=pasos;j++){ const [px,py]=p(j/pasos), l=j%2?1:-1; h+=`<use href="#hojaM" transform="translate(${n1(px+l*5)} ${n1(py)}) rotate(${n1(l*(70+azar(i,j)*44))}) scale(${n1(1.15+azar(i,j+9)*.5)})"/>`; }
@@ -808,7 +754,6 @@ function guiaSVG(x, largo, ancho, atras, i){
 function enredaderaSVG(lado){
   const x0=lado?640:0, mias=GUIAS.map((g,i)=>[...g,i]).filter(g=>lado?g[0]>=640:g[0]<640);
   const capa=at=>mias.filter(g=>!!g[3]===at).map(([x,l,a,t,i])=>guiaSVG(x-x0,l,a,t,i)).join('');
-  // las hojas que abrazan la rama, arriba de cada guía
   let copa=''; mias.forEach(([x,l,a,t,i])=>{ const c=x-x0; copa+=`<g fill="${t?'#377a5c':['#3f8f4c','#58a548','#4c9a48'][i%3]}" ${t?'':`stroke="${TV}" stroke-width="2.4" stroke-linejoin="round"`}>${[-64,-8,52].map((r,k)=>`<use href="#hojaM" transform="translate(${n1(c+(k-1)*9)} ${n1(36+azar(i,40+k)*6)}) rotate(${n1(r+azar(i,44+k)*22)}) scale(${n1(1.15+azar(i,48+k)*.4)})"/>`).join('')}</g>`; });
   return `<svg viewBox="0 0 640 470" width="640" height="470" overflow="visible" aria-hidden="true">${capa(true)}${capa(false)}${copa}</svg>`;
 }
@@ -833,7 +778,6 @@ function enredaderaMuro(){
 }
 function frutaSVG(){ return `<svg viewBox="-60 -74 120 134" aria-hidden="true"><path d="M0 -50q2 -14 12 -20" stroke="${TV}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M2 -52q24 -10 34 6q-20 8 -34 -6Z" fill="#58a548" stroke="${TV}" stroke-width="3" stroke-linejoin="round"/>
   <ellipse cx="0" cy="2" rx="47" ry="52" fill="#f39a2c" stroke="#8a4512" stroke-width="5"/><path d="M-30 30Q0 58 32 28Q8 44 -30 30Z" fill="#d9761c"/><ellipse cx="-17" cy="-18" rx="11" ry="17" fill="#ffd07a" transform="rotate(18 -17 -18)"/><path d="M-46 4Q-44 46 0 54Q-30 40 -38 4Z" fill="#c9620e" opacity=".5"/><circle cx="-7" cy="18" r="2.4" fill="#ffe2a0" opacity=".85"/><circle cx="31" cy="13" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="-8" cy="12" r="2.4" fill="#ffe2a0" opacity=".85"/><circle cx="3" cy="17" r="2" fill="#ffe2a0" opacity=".85"/><circle cx="12" cy="8" r="2" fill="#ffe2a0" opacity=".85"/><circle cx="26" cy="13" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="26" cy="14" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="12" cy="0" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="-4" cy="19" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="-6" cy="-12" r="2.4" fill="#ffe2a0" opacity=".85"/><circle cx="-12" cy="-2" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="16" cy="20" r="3" fill="#c9620e"/><circle cx="26" cy="2" r="2.5" fill="#c9620e"/><circle cx="-4" cy="30" r="2.5" fill="#c9620e"/><path d="M-24 -40Q-40 -28 -42 -6" stroke="#ffe7b0" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg>`; }   // 19/12 (item 237): pintas claras, sombra al costado y brillo de borde: el mburucuyá con la textura del kit
-/* 21/12 */
 function timbo(h, carta){
   const u=h/100;
   return `<svg class="timbo" viewBox="${carta?'-19 -22 146 146':'0 -52 232 232'}" width="${232*u}" height="${232*u}" overflow="visible" role="img" aria-label="La mona carayá">
@@ -876,7 +820,6 @@ function luciSVG(){ return `<svg viewBox="-56 -56 112 112" aria-hidden="true"><c
   <g stroke="#3b2a1c" stroke-width="2.4" stroke-linejoin="round"><ellipse cx="-14" cy="-11" rx="15" ry="8.5" fill="#eaf7f6" opacity=".9" transform="rotate(-32 -14 -11)"/><ellipse cx="14" cy="-11" rx="15" ry="8.5" fill="#eaf7f6" opacity=".9" transform="rotate(32 14 -11)"/>
   <ellipse cx="0" cy="6" rx="11" ry="17" fill="#5a4030"/><path d="M-10 9Q0 14 10 9Q10 22 0 23Q-10 22 -10 9Z" fill="#fff3a8"/><circle cx="0" cy="-15" r="8.5" fill="#3b2a1c"/></g>
   <circle cx="-3.2" cy="-16" r="2.2" fill="#fff"/><circle cx="3.2" cy="-16" r="2.2" fill="#fff"/></svg>`; }
-/* 21/12 */
 function ombuSVG(){
   const img='href="recursos-2g-m03/img/ombu-mbyja.webp" x="297.1" y="28.6" width="851.4" height="517.1"';
   return `<svg class="ombu3" viewBox="0 0 1280 560" width="1280" height="560" aria-hidden="true">
@@ -903,7 +846,6 @@ document.body.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" style="po
 </defs></svg>`);
            // modo de prueba: sin voz y tiempos cortos
                // factor de velocidad de esperas
-/* 18/12 · auditoría 2 · item 237 */
 const CLAVE = 'educaplay_2G-M03_modulo' + (new URLSearchParams(location.search).get('marco')==='descubrir' && window.parent!==window ? '' : '_visor');
 function ajustar(){
   const w=innerWidth, h=innerHeight, vertical=h>=w;
@@ -916,6 +858,9 @@ function ajustar(){
   stage.style.transformOrigin='50% 50%';
   stage.style.transform=`translate(-50%,-50%) scale(${escala})`;
   camara();
+  // al girar, cada uno al lugar de esa vista; el que iba caminando llega de una (si no, queda segundos con el tamaño de la otra)
+  const vista=vertical+'|'+cel(), giro=ajustar.vista && ajustar.vista!==vista; ajustar.vista=vista;
+  escena().querySelectorAll('.flota,.pj,.palabra3,.escuchar').forEach(p=>{ const pj=giro && p.matches('.pj'); if(pj) p.style.transition='none'; p.pon?.(); if(pj){ p.llego?.(); p.classList.remove('camina'); void p.offsetWidth; p.style.transition=''; } });
 }
 addEventListener('resize', ajustar); addEventListener('orientationchange', ()=>setTimeout(ajustar,250));
 const Inact = {
@@ -975,11 +920,12 @@ function decirTramo(quien, texto, o={}){
       o.paginas.forEach((pg,i)=>{ if(i>0){ const pgx=pg; Voz.tPags.push(setTimeout(()=>{ if(Voz.hablando) subtitulo(quien,pgx); }, acum/tot*dur)); } acum+=pg.length+1; }); }; }
   else if(conSub) subtitulo(quien, o.mostrar||texto);
   // 15/12: o.alSonar() avisa cuando la frase empieza a sonar de verdad (no mientras carga ni mientras espera en la cola)
-  const empieza=()=>{ paginar(); Apertura.suena(); if(o.alSonar) o.alSonar(); };
+  let boca=()=>{ boca=()=>{}; Gesto.inicio(quien, texto); Apertura.voz(quien, true); };   /* item 275: el personaje se anima recién cuando suena, no mientras baja la grabación */
+  const empieza=()=>{ boca(); paginar(); Apertura.suena(); if(o.alSonar) o.alSonar(); };
   musica.bajar(true);
   return new Promise(res=>{
     const fin=()=>{ clearTimeout(Voz.guardia); Voz.hablando=false; Voz.pend=null; Voz.audio=null; Voz.reanudar=null; Voz.reiniciar=null; if(conSub) subtitulo(null,''); musica.bajar(false); Gesto.fin(); Apertura.voz(quien, false); res(); };
-    Voz.hablando=true; Gesto.inicio(quien, texto); Apertura.voz(quien, true);   /* item 256 */
+    Voz.hablando=true;
     const lectura=()=>{ empieza(); const arma=ms=>{ clearTimeout(Voz.guardia); Voz.guardia=setTimeout(fin, ms); }; arma(tiempoLectura(texto)/VEL); Voz.reanudar=()=>arma(1500/VEL); Voz.pend=()=>{clearTimeout(Voz.guardia); fin();}; };
     if(!Voz.on){ lectura(); Voz.reiniciar=()=>lectura(); return; }
     const sintetizar=()=>{
@@ -1045,7 +991,7 @@ function personaje(tipo, x, y, o={}){
       CK.pasos(d,nx-cx); void d.offsetWidth; d.dataset.camina='1'; d.classList.toggle('izq', nx>cx); d.classList.add('camina');
       const llego=()=>{ if(d.dataset.camina!=='1') return; clearTimeout(d._wd); d.removeEventListener('transitionend',tf); d.classList.remove('camina'); delete d.dataset.camina; if(d.isConnected) Gesto.orientar(d); };
       const tf=e=>{ if(e.target===d && e.propertyName==='left') llego(); };
-      d.addEventListener('transitionend',tf); clearTimeout(d._wd);
+      d.llego=llego; d.addEventListener('transitionend',tf); clearTimeout(d._wd);
       d._wd=setTimeout(llego, (parseFloat(getComputedStyle(d).transitionDuration)||2.2)*1000+450);
     } d.style.left=nx+'px'; if(ny!==undefined) d.style.top=ny+'px'; return d; };
   d.poner(); escena().appendChild(d);
@@ -1064,7 +1010,6 @@ const Gesto = {
 IC.reiniciar=`<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.4 5h2.3A6 6 0 1 0 12 6v3L7.5 5 12 1z"/></svg>`;
 IC.salir=`<svg viewBox="0 0 24 24"><path d="M4 2h10v4h-2V4H6v16h6v-2h2v4H4z"/><path d="M15 7l5 5-5 5v-3.5H9v-3h6z"/></svg>`;
 IC.reproducir=`<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>`;
-/* 14/12 */
 const ICB = {
   listo:'<svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-listo"/></svg>',
   flecha:'<svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-adelante"/></svg>',
@@ -1101,7 +1046,6 @@ function consigna(texto, conParlante=true, estilo='', quien='narrador'){
   if(conParlante) c.querySelector('.parlante').onclick=e=>{ e.stopPropagation(); if(Pausa.on) return; Inact.tocar(); Voz.detener(); consignaSuena(c, texto, quien); };
   return c;
 }
-/* auditoría 234 */
 function reiniciarActividad(a){ if(a===2) Estado.d.a2={rail:[]}; if(a===3) Estado.d.a3oidos=[]; if(a===4) Estado.d.a4={col:{}}; if(a===5) Estado.d.a5=null; Estado.guardar(); }
 function huellas(actual){
   const h=$('#huellas'); h.innerHTML='';
@@ -1120,6 +1064,7 @@ async function ir(id, o={}){
   if(Pausa.on) cerrarPausa(); Pausa.soltar();
   Voz.detener(); Adelantar.reiniciar(); Inact.limpiar(); try{ S.alSalir?.(); }catch(e){}
   if(!o.sinVelo && $('#escena').childElementCount){ $('#velo').classList.add('on'); await esperar(450); if(!vivo(turno)) return; }
+  ir.antes=o.sinVelo && cel() && escena().dataset.luz==='noche' && !matchMedia('(prefers-reduced-motion:reduce)').matches && piezas3(escena());
   escena().innerHTML=''; escena().className=''; escena().style.scale='1'; escena().style.translate='0px 0px';
   subtitulo(null,''); S={id}; escena().dataset.pantalla=id;
   S.kapiFrente = id==='portada' || id==='fin' || !id.startsWith('P1');
@@ -1135,7 +1080,8 @@ Object.assign(QUIEN, {
 });
 const U=136, U2=112;   // Kapi en las orillas abiertas (170 px) y en el arroyo y el ombú (140 px)
 const alto=(tipo,u=U)=>Math.round(u*1.25*({yvy:.6, tata:.7, mbyja:.56, moroti:.78, aguara:1.17, garza:1.03, carpincho:.92})[tipo]);
-function camina(pj, x, ms, y){
+function camina(pj, donde, ms, y){   // donde: un lugar, o una función si cambia con la vista
+  const lugar=()=>donde.call ? donde() : donde, x=lugar(); pj.pon=()=>{ pj.style.left=lugar()+'px'; };
   pj.style.transition=`left ${ms/VEL}ms linear, top ${ms/VEL}ms linear, scale ${ms/VEL}ms linear, opacity ${600/VEL}ms`;
   if(pj.dataset.tipo==='kapi') pj.ir(x,y); else { pj.classList.add('camina'); pj.style.left=x+'px'; if(y!==undefined) pj.style.top=y+'px'; setTimeout(()=>pj.classList.remove('camina'), ms/VEL); }
   return esperar(ms+120);
@@ -1150,7 +1096,7 @@ async function entraKapi(kapi, o={}, desde=-140, ms=2800){
 }
 IC.huella = `<svg viewBox="0 0 40 32"><ellipse cx="20" cy="17" rx="12" ry="10" class="capa" stroke="#6B4E37" stroke-width="2"/><path d="M14 12 l6 -3 6 3 0 8 -6 3 -6 -3z" fill="none" stroke="#6B4E37" stroke-width="1.6"/><circle cx="35" cy="16" r="4.5" class="capa" stroke="#6B4E37" stroke-width="2"/><circle cx="36.5" cy="15" r="1" fill="#2B2A26"/><g stroke="#6B4E37" stroke-width="2" stroke-linecap="round"><path d="M11 9 l-4 -4M29 9 l3 -4M11 25 l-4 4M29 25 l3 4M8 17 h-5"/></g></svg>`;
 IC.oreja = `<svg viewBox="0 0 26 24"><path d="M2 8h5l7-6v20l-7-6H2z"/><path d="M18 7q3 5 0 10M21 4q6 8 0 16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
-function rasca(k){ if(!k) return; Gesto.pulso(k,'rasca',900); Gesto.pulso(k,'explica',1100); const q=crear('?', parseFloat(k.style.left)+46, parseFloat(k.style.top)-parseFloat(k.querySelector('.explorador').style.height)-8, 'duda3'); const ek=getComputedStyle(k); ['--dx','--dy'].forEach(v=>q.style.setProperty(v, ek.getPropertyValue(v))); setTimeout(()=>q.remove(), 1100); }
+function rasca(k){ if(!k) return; Gesto.pulso(k,'rasca',900); Gesto.pulso(k,'explica',1100); const ek=getComputedStyle(k), z=cel()?+ek.scale:1; const q=crear('?', parseFloat(k.style.left)+46*z, parseFloat(k.style.top)-(parseFloat(k.querySelector('.explorador').style.height)+(cel()?-18:8))*z, 'duda3'); ['--dx','--dy'].forEach(v=>q.style.setProperty(v, ek.getPropertyValue(v))); setTimeout(()=>q.remove(), 1100); }
 function inactivo(fn){ Inact.fijar([[20000, async()=>{ await fn(); Inact.arrancar(); }]]); }
 const palabras = t => t.split(' ');
 const limpio = w => w.replace(/[¡!¿?.,:;«»"“”]/g,'').toLowerCase();
@@ -1245,13 +1191,12 @@ function collarClaves(hasta, nueva){
 async function ganarClave(turno, n){
   const ya=Estado.d.claves||[]; if(!ya.includes(n)){ ya.push(n); Estado.d.claves=ya; Estado.guardar(); }
   const v=crear('', null, null, 'velo3'); v.style.background='rgba(30,20,30,.5)'; v.style.zIndex='30'; v.style.pointerEvents='auto';
-  const c=crear(`<div class="clave3-tit">Cómo se arma una adivinanza</div>${collarClaves(n, n)}<div class="clave3-txt"><span class="num">${n+1}</span>${CLAVES[n].d}</div>`, 640, 280, 'clave3');
+  const c=crear(`<div class="clave3-tit">Cómo se arma una adivinanza</div>${collarClaves(n, n)}<div class="clave3-txt"><span class="num">${n+1}</span><span>${CLAVES[n].d.replace('¿Quién soy?','<span style="white-space:nowrap">$&</span>')}</span></div>`, 640, 280, 'clave3');
   c.style.zIndex='31'; SFX.campanitas();
   await decir('narrador', CLAVES[n].voz); if(!vivo(turno)) return false;
   await esperar(700); c.style.transition=v.style.transition='opacity .5s'; c.style.opacity='0'; v.style.opacity='0'; await esperar(500); c.remove(); v.remove();
   return vivo(turno);
 }
-/* 20/12 · item 256 */
 PANTALLAS['P1-01'] = async (turno, o={})=>{
   escenario('dia');
   const ap=Apertura.montar(AP_2G_M03); ap.plano(0);
@@ -1263,11 +1208,9 @@ PANTALLAS['P1-01'] = async (turno, o={})=>{
   ap.plano(2);
   await decir('narrador', T1.inicio);
   if(!vivo(turno)) return;
-  // mientras se dice que las pajas les cierran el camino, se corren como un telón y cierran el sendero
   ap.plano(3); SFX.hojas(); setTimeout(()=>SFX.hojas(), 1400/VEL); const cierre=esperar(3300);
   await decir('narrador', T1.obstaculo); if(!vivo(turno)) return;
   await cierre; if(!vivo(turno)) return;
-  // Kapi intenta apartar las pajas, pero no ceden
   ap.plano(4);
   const k=AP_2G_M03.planos[4].act.kapi, kx=ap.vertical() ? k.v.x : k.x;
   ap.poner('kapi', {x:kx+70, y:k.y-34, esc:.86, clase:'anda'}, 1500/VEL); await esperar(1500); if(!vivo(turno)) return;
@@ -1281,8 +1224,7 @@ const FB1 = { yvytu:['caraya','Tengo hocico, pero es redondeado.'], aguara:['agu
 function escenaPajas(abiertas=false){
   escenario('dia');
   const pj=pajonal(!abiertas);
-  // el tacurú, donde están las hormigas que come Morotí
-  const tac=crear(imgK('tacuru',132), 1196, 554, 'set apoyo'); tac.style.zIndex='9';
+  const tac=crear(imgK('tacuru',132), 1196, 554, 'set apoyo'); tac.style.zIndex='9'; tac.classList.add('tac3');
   const yvy=personaje('yvy', 150, 548, {w:alto('yvy')}), kapi=personaje('kapi', 300, 548, {w:U});   // delante del pajonal, donde quedaron
   return {pj,kapi,yvy};
 }
@@ -1311,15 +1253,14 @@ PANTALLAS['P1-02'] = async (turno, o={})=>{
     el.classList.add('toca'); setTimeout(()=>el.classList.remove('toca'),180);
     if(el.dataset.k==='moroti'){ listo=true; Inact.limpiar(); Estado.d.a1={intentos:errores+1}; Estado.guardar(); el.classList.add('bien'); await esperar(400); if(vivo(turno)) ir('P1-03',{sinVelo:true}); return; }
     errores++; el.classList.remove('tiembla'); void el.offsetWidth; el.classList.add('tiembla'); rasca(kapi); pj.mecer();
-    const fb=FB1[el.dataset.k]; if(fb){ el.classList.add('lee3'); el.dataset.habla=fb[0]; await decir(fb[0], fb[1]); el.classList.remove('lee3'); el.removeAttribute('data-habla'); if(!vivo(turno) || listo) return; }
+    const fb=FB1[el.dataset.k]; if(fb){ el.classList.add('lee3'); await decir(fb[0], fb[1], {alSonar:()=>el.dataset.habla=fb[0]}); el.classList.remove('lee3'); el.removeAttribute('data-habla'); if(!vivo(turno) || listo) return; }
     if(errores%3===0){ await esperar(900); if(!vivo(turno) || listo) return; await decir('narrador',T1.otraVez); if(!vivo(turno) || listo) return; await recitar(); }
   }));
 };
 PANTALLAS['P1-03'] = async (turno, o={})=>{
   const {pj,kapi,yvy}=escenaPajas(false);
   const c=cartel(T1.adiv,{hondas:['flaquito','apetito']});
-  // Morotí sale de entre las pajas y festeja con un saltito
-  const m=personaje('moroti', 905, 550, {w:alto('moroti'), mira:'izq'}); m.style.zIndex='9'; m.classList.add('asoma3');
+  const xm=()=>cel()?974:905, m=personaje('moroti', xm(), 550, {w:alto('moroti'), mira:'izq'}); m.pon=()=>{ m.style.left=xm()+'px'; }; m.style.zIndex='9'; m.classList.add('asoma3');
   S.repetir=async()=>{ await leer(c,'narrador',T1.adiv); await decir('narrador',T1.acierto); await decir('moroti',T1.moroti); await decir('narrador',T1.presenta); };
   S.ayudaTxt=T1.presenta;
   guitarra();
@@ -1328,12 +1269,10 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
   m.anim('salta'); kapi.classList.add('explica');
   await decir('narrador',T1.acierto); if(!vivo(turno)) return;
   await decir('moroti',T1.moroti); if(!vivo(turno)) return;   // Morotí habla con su propia voz
-  // las pajas se abren y queda el sendero libre
   pj.abrir(); SFX.hojas(); guitarra(); c.style.transition='opacity .8s'; c.style.opacity='0';
   await esperar(1200); if(!vivo(turno)) return;
   await decir('narrador',T1.presenta); if(!vivo(turno)) return;
   kapi.classList.remove('explica');
-  // Morotí se va caminando hasta el tacurú
   m.poner({mira:'der'}); await camina(m, 1022, 2400); if(!vivo(turno)) return;
   m.classList.add('come');   // llegó al tacurú: hocico en las hormigas
   enciendeTortuguita(1);
@@ -1341,14 +1280,13 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
 };
 PANTALLAS['P1-04'] = async (turno, o={})=>{
   const {pj,kapi,yvy}=escenaPajas(true); morotiCome();
-  if(VISTA3.v){ const izq=VISTA3.cx-640/VISTA3.K; [[yvy,48],[kapi,150]].forEach(([p,d])=>{ p.style.transition='none'; p.style.left=Math.max(parseFloat(p.style.left), Math.round(izq+d))+'px'; void p.offsetWidth; p.style.transition=''; }); }
+  if(cel()){ yvy.style.left='811px'; kapi.style.left='696px'; } else if(VISTA3.v){ const izq=VISTA3.cx-640/VISTA3.K; [[yvy,48],[kapi,150]].forEach(([p,d])=>{ p.style.transition='none'; p.style.left=Math.max(parseFloat(p.style.left), Math.round(izq+d))+'px'; void p.offsetWidth; p.style.transition=''; }); }
   S.ayudaTxt=T1.transicion; S.repetir=()=>decir('narrador',T1.transicion);
   await reingreso(o);
-  // caminan hasta el paso y, de espaldas, se alejan entre las pajas abiertas
   const seVan=(async()=>{
-    camina(yvy, PASO_X-46, 4200); await camina(kapi, PASO_X+34, 3600); if(!vivo(turno)) return;
+    camina(yvy, ()=>PASO_X+(cel()?30:-46), 4200); await camina(kapi, ()=>PASO_X+(cel()?-18:34), 3600); if(!vivo(turno)) return;
     await esperar(700); if(!vivo(turno)) return;
-    [kapi,yvy].forEach(p=>{ p.classList.add('de-espaldas'); p.style.zIndex='4'; p.style.transition=`top ${3000/VEL}ms linear, scale ${3000/VEL}ms linear, opacity ${900/VEL}ms ${2100/VEL}ms`; p.style.top='430px'; p.style.scale='.46'; p.style.opacity='0'; });
+    [kapi,yvy].forEach(p=>{ p.classList.add('de-espaldas'); p.style.zIndex='4'; p.style.transition=`top ${3000/VEL}ms linear, scale ${3000/VEL}ms linear, opacity ${900/VEL}ms ${2100/VEL}ms`; p.style.top='430px'; p.style.scale=cel()?'.74':'.46'; p.style.opacity='0'; });
     await esperar(3000);
   })();
   for(let i=0;i<3;i++) setTimeout(()=>tono(300+Math.random()*80,.18,'sine',.05,0,180), (800+i*900)/VEL);
@@ -1367,7 +1305,6 @@ const T2 = {
 function escenaSombras(){
   escenario('sombra'); escena().classList.add('a2s');
   const F={};
-  // el yacaré espera en el agua, pegado a la orilla: entre los juncos sólo asoman los ojos y el hocico
   F.yacare = crear(imgK('asoma',50), 468, 441, 'forma'); F.yacare.style.zIndex='5';
   F.garza = crear(imgK('garza',alto('garza')), 1040, 480, 'forma apoyo');
   F.tronco = crear(imgK('tronco',82), 618, 520, 'forma apoyo');
@@ -1375,7 +1312,6 @@ function escenaSombras(){
   F.carpincho = crear(imgK('carpincho',alto('carpincho')), 898, 528, 'forma apoyo');
   F.rugoso = crear(troncoMusgo(226), 1152, 556, 'forma apoyo'); F.rugoso.style.zIndex='8';
   Object.entries(F).forEach(([k,el])=>{ el.dataset.k=k; el.setAttribute('role','button'); el.setAttribute('aria-label','Una forma del paisaje'); });
-  // matas de juncos delante del yacaré
   const MATAS=[[392,[[-16,78,3],[22,60,5]]],[452,[[-10,58,7]]],[498,[[6,64,9]]],[556,[[-18,62,11],[20,82,13]]]].map(([x,l],i)=>{ const m=matas(x,452,l,'junco','junco3'); m.style.zIndex='6'; m.dataset.lado=i<2?'-1':'1'; return m; });
   const yvy=personaje('yvy', 88, 550, {w:alto('yvy')});
   const kapi=personaje('kapi', 240, 550, {w:U});
@@ -1421,20 +1357,16 @@ PANTALLAS['P2-02'] = async (turno, o={})=>{
 };
 PANTALLAS['P2-03'] = async (turno, o={})=>{
   const {F,kapi,yvy,MATAS}=escenaSombras();
-  // los juncos se abren hacia los costados y el yacaré sale de las sombras, entero, en el mismo lugar
   requestAnimationFrame(()=>MATAS.forEach((m,i)=>{ m.style.translate=([-128,-96,104,132][i])+'px 0'; }));
   F.yacare.remove();
   const yac=crear(imgK('yacare',80), 470, 441, 'forma yacare3'); yac.style.cursor='default'; yac.style.zIndex='5'; ondas(470,438);
   tono(392,.6,'sine',.12); tono(523,.8,'sine',.1,.15);
-  // Kapi e Yvy se sorprenden al verlo
   kapi.classList.add('sorprendido'); Gesto.pulso(yvy,'retrocede',700);
   S.ayudaTxt=T2.acierto; S.repetir=()=>decir('narrador',T2.acierto);
   await reingreso(o);
   await esperar(800); if(!vivo(turno)) return;
   await decir('narrador',T2.acierto); if(!vivo(turno)) return;
-  // ya tranquilos, vuelven a su postura de siempre
   kapi.classList.remove('sorprendido');
-  // para dejarlos pasar, el yacaré se da vuelta y se mete en el agua
   yac.classList.add('gira3'); await esperar(900); if(!vivo(turno)) return;
   yac.classList.add('hunde3'); ondas(470,438); setTimeout(()=>SFX.splash(), 500/VEL);
   Gesto.pulso(yvy,'asiente',900);
@@ -1456,11 +1388,9 @@ PANTALLAS['P2-04'] = async (turno, o={})=>{
   S.ayudaTxt=T2.transicion; S.repetir=()=>decir('narrador',T2.transicion);
   await reingreso(o);
   requestAnimationFrame(()=>en.style.opacity='1');
-  // cruzan la orilla caminando hasta el otro lado de la enredadera
   const entrada=(async()=>{ camina(yvy, 1010, 6800); await camina(kapi, 1170, 6000); miraFrutas(kapi, 400); await esperar(800); })();
   const p=decir('narrador',T2.transicion);
   await esperar(2600); if(!vivo(turno)) return;
-  // Tatarendy llega y se posa en su tronco, cerca de ellos
   SFX.aleteo(8); const t=personaje('tata', 160, 550-37, {w:alto('tata'), mira:'der'}); t.dataset.apoyo='1'; t.classList.add('llega3'); setTimeout(()=>t.classList.remove('llega3'), 1300);
   await p; if(!vivo(turno)) return;
   await entrada; if(!vivo(turno)) return;
@@ -1493,7 +1423,6 @@ const T3 = {
   transicion:'El sol ya empieza a esconderse. Pero algo brilla entre las raíces, iluminando el paso.'
 };
 const POS_FRUTA=[[400,250],[640,205],[880,250]];
-/* vuelta 1 · H088 */
 function consignaAbajo(c){
   Object.assign(c.style,{position:'absolute', left:'50%', top:'auto', bottom:'16px', transform:'translateX(-50%)', margin:'0', zIndex:'8'}); c.classList.add('abajo3');
 }
@@ -1517,7 +1446,7 @@ function textoEnFruta(i){ $('.consigna')?.classList.add('oculta3'); const d=crea
 PANTALLAS['P3-01'] = async (turno, o={})=>{
   const {t,kapi}=escenaEnredadera();
   const yaEsta=KAPI_YA; KAPI_YA=false;
-  S.ayudaTxt=T3.intro; S.repetir=()=>decir('tata',T3.intro);
+  S.ayuda=S.repetir=()=>decir('tata',T3.intro);
   await reingreso(o);
   const entra=yaEsta?null:entraKapi(kapi,o,1420,2400);   // el titular aparece y suena mientras Kapi entra
   const ok=await dialogo(turno,[()=>tituloAct('¿Te deja adivinar?')]); if(!ok) return;
@@ -1565,13 +1494,10 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
 };
 PANTALLAS['P3-06'] = async (turno, o={})=>{
   const {t,kapi,yvy,en}=escenaEnredadera({sinFrutas:true, kx:330, yx:1010});
-  S.ayudaTxt=T3.cierreN; S.repetir=()=>decir('tata',T3.cierreN);
-  // detrás de la enredadera hay un timbó: la mona carayá está sentada en su rama
+  S.ayuda=S.repetir=()=>decir('tata',T3.cierreN);
   const arbol=crear(timbo(170), 1040, 552, 'set arbol3'); arbol.style.zIndex='3';
   await reingreso(o);
-  // la enredadera se corre sola y aparece la mona carayá
   en.abrir(); SFX.hojas();
-  // Yvy se aparta caminando del tronco para dejarle lugar a la mona
   camina(yvy, 560, 3000);
   setTimeout(()=>{ if(arbol.isConnected) arbol.classList.add('saluda3'); }, 2200/VEL);
   Gesto.aletear(t);
@@ -1582,19 +1508,21 @@ PANTALLAS['P3-06'] = async (turno, o={})=>{
   btnEscuchar(775, 452, ()=>decir('tata',T3.cierreN));   /* vuelta 2 */
   boton('CONTINUAR', null, null, ()=>ir('P3-07'), {icono:'flecha'});
 };
-/* 19/12 · item 237 */
 const esVertical=()=>document.documentElement.classList.contains('vertical');
-const luciX=x=>{ const c=esVertical() && CAM[S.id]; return c ? Math.round(c[0]+(x-c[0])*.74) : x; };
-function enCuadro(x, ancho){ const c=esVertical() && CAM[S.id]; if(!c) return x; const [cx,k]=c, med=640/k, m=ancho/2+14;
+const encuadre=()=>esVertical() && (cel() ? [VISTA3.cx,VISTA3.K] : CAM[S.id]);
+const luciX=x=>{ const c=encuadre(); return c ? Math.round(c[0]+(x-c[0])*.74) : x; };
+const luciCel=([x,y],baja=40)=>cel() ? [640+(x-715)*.86, y<240?-215:-40] : [luciX(x), y+baja];
+function enCuadro(x, ancho){ const c=encuadre(); if(!c) return x; const [cx,k]=c, med=640/k, m=ancho/2+14;
   if(Math.abs(x-cx) > med+ancho/2) return x;   // del todo afuera: no se ve
   return Math.max(cx-med+m, Math.min(cx+med-m, x)); }
 function lucisAmbiente(pos, escalonadas, chicas){
-  pos.forEach(([x,y],i)=>{ const l=crear(luciSVG(), enCuadro(x, chicas?78:150), y, 'luci'); l.classList.add('flota'); if(chicas) l.classList.add('amb'); l.style.setProperty('--d',(-i*.6)+'s'); l.style.pointerEvents='none';
+  const P=()=>pos.call ? pos() : pos;
+  P().forEach((_,i)=>{ const l=crear(luciSVG(), 0, 0, 'luci'); (l.pon=()=>{ const [x,y]=P()[i]; l.style.left=enCuadro(x, chicas?78:150)+'px'; l.style.top=y+'px'; })(); l.classList.add('flota'); if(chicas) l.classList.add('amb'); l.style.setProperty('--d',(-i*.6)+'s'); l.style.pointerEvents='none';
     if(escalonadas){ l.style.opacity='0'; l.style.transition='opacity 1.5s'; setTimeout(()=>l.style.opacity='1', (600+i*400)/VEL); } });
 }
 PANTALLAS['P3-07'] = async (turno, o={})=>{
   escenaArroyo(false);
-  lucisAmbiente([...Array(6)].map((_,i)=>[340+i*120, 190+((i*53)%120)]), true);   /* H079 */
+  lucisAmbiente(()=>cel() ? POS_LUCI.map(p=>luciCel(p,0)) : [...Array(6)].map((_,i)=>[340+i*120, 190+((i*53)%120)]), true);   /* H079 */
   S.repetir=async()=>{};
   await reingreso(o);
   await esperar(3600); if(vivo(turno)) ir('P4-01');
@@ -1656,7 +1584,7 @@ function escenaArroyo(conElenco=true){
 function escenaDesnivel(){ return escenaArroyo(); }
 PANTALLAS['P4-01'] = async (turno, o={})=>{
   const {kapi,t}=escenaDesnivel();
-  lucisAmbiente(POS_LUCI.map(([x,y])=>[luciX(x),y]));
+  lucisAmbiente(()=>POS_LUCI.map(p=>luciCel(p,0)));
   S.ayudaTxt=T4.inicio; S.repetir=async()=>{ for(const k of ['inicio','inicio2','puente1','puente1b']){ await decir('narrador',T4[k]); if(!vivo(turno)) return; } };
   await reingreso(o);
   const entra=entraKapi(kapi,o,-140,2600);   // el titular aparece y suena mientras Kapi entra
@@ -1665,7 +1593,6 @@ PANTALLAS['P4-01'] = async (turno, o={})=>{
   kapi.anim('duda',2400);
   await decir('narrador',T4.inicio); if(!vivo(turno)) return;
   await decir('narrador',T4.inicio2); if(!vivo(turno)) return;
-  // puente: se vuelve a escuchar la adivinanza de Moroti y se marcan las palabras del final
   const c=cartel(T1.adiv,{top:40}); c.style.zIndex='20';   /* H081 */
   await decir('narrador',T4.puente1); if(!vivo(turno)) return;
   await decir('narrador',T4.puente1b); if(!vivo(turno)) return;
@@ -1679,9 +1606,9 @@ PANTALLAS['P4-01'] = async (turno, o={})=>{
 PANTALLAS['P4-02'] = async (turno, o={})=>{
   const {kapi,tramos}=escenaDesnivel();
   const hechos=(Estado.d.a4||{}).pares||[];
-  const cons=consigna(T4.consigna,false); cons.style.fontSize='24px'; cons.style.maxWidth='980px';
+  const cons=consigna(T4.consigna,false); cons.style.fontSize='24px'; cons.style.maxWidth='980px'; $('#sub').dataset.consigna=T4.consigna;
   let elegida=null, n=hechos.length, ocupado=false, fallosL=0;
-  const POS_MIX=posLuciAzar(); const lucis=LUCIS.map((d,i)=>{ const [x,y]=POS_MIX[i]; const l=crear(luciSVG()+`<span class="pal">${d.w.toLowerCase()}</span>`, luciX(x), y+40, 'luci'); l.classList.add('flota'); l.style.setProperty('--d',(-i*.5)+'s'); l.dataset.i=i; l.setAttribute('role','button'); l.setAttribute('aria-label','Luciérnaga'); return l; });
+  const POS_MIX=posLuciAzar(); const lucis=LUCIS.map((d,i)=>{ const l=crear(luciSVG()+`<span class="pal">${d.w.toLowerCase()}</span>`, 0, 0, 'luci'); (l.pon=()=>[l.style.left,l.style.top]=luciCel(POS_MIX[i]).map(v=>v+'px'))(); l.classList.add('flota'); l.style.setProperty('--d',(-i*.5)+'s'); l.dataset.i=i; l.setAttribute('role','button'); l.setAttribute('aria-label','Luciérnaga'); return l; });
   const posar=(par, k)=>{ const ls=lucis.filter(l=>LUCIS[l.dataset.i].par===par); const x0=300+k*226;
     ls.forEach((l,j)=>{ l.classList.remove('flota','prende'); l.classList.add('farol'); l.dataset.j=j; l.style.left=(x0+26+j*118)+'px'; l.style.top='338px'; }); tramos[k].classList.add('luz');
   };
@@ -1714,9 +1641,8 @@ PANTALLAS['P4-03'] = async (turno, o={})=>{
   const lucis=pares.map((pp,k)=>pp.map((i,j)=>{ const l=crear(luciSVG()+`<span class="pal">${LUCIS[i].w.toLowerCase()}</span>`, 326+k*226+j*118, 338, 'luci'); l.classList.add('farol'); l.dataset.j=j; return l; }));
   S.ayudaTxt=T4.rima; S.repetir=async()=>{ await decir('narrador',T4.rima); await nombrarPares(); await decir('narrador',T4.rimaCierre); await decir('narrador',T4.sirve); };
   await reingreso(o);
-  // cruzan el tronco: Kapi primero, Yvy a su ritmo; Tatarendy los espera en la otra orilla
-  camina(kapi, 1105, 5000); setTimeout(()=>camina(yvy, 1010, 10000), 900/VEL); Gesto.aletear(t);
-  // se resalta cada par mientras el narrador lo nombra
+  const xk=()=>cel()?482:1105, xy=()=>cel()?320:1010;
+  camina(kapi, xk, 5000); setTimeout(()=>camina(yvy, xy, 10000), 900/VEL); Gesto.aletear(t);
   async function nombrarPares(){
     await decir('narrador',T4.rimaPares[0]); if(!vivo(turno)) return;
     for(let k=0;k<3;k++){ lucis[k].forEach(l=>l.classList.add('prende','dice4')); tono(1320+k*220,.25,'sine',.08);
@@ -1743,9 +1669,9 @@ PANTALLAS['P4-04'] = async (turno, o={})=>{
   const ult=c.querySelectorAll('.linea')[1]; const hueco=document.createElement('span'); hueco.className='hueco3'; hueco.textContent=' ';
   const pts=[...ult.querySelectorAll('.p')]; const ultimo=pts[pts.length-1]; ultimo.textContent='la'; ult.appendChild(document.createTextNode(' ')); ult.appendChild(hueco);
   const laguna=[...c.querySelectorAll('.p')].find(p=>limpio(p.textContent)==='laguna');
-  const cons=consigna(T4.compCons,false); cons.style.top='auto'; cons.style.bottom='14px'; cons.style.fontSize='25px';
+  const cons=consigna(T4.compCons,false); cons.style.top='auto'; cons.style.bottom='14px'; cons.style.fontSize='25px'; $('#sub').dataset.consigna=T4.compCons;
   const OPS=[{w:'nube'},{w:'luna',ok:true},{w:'leche'}].sort(()=>Math.random()-.5);
-  const cartas=OPS.map((op,i)=>{ const e=crear(`<i class="brillo3"></i><b>${op.w}</b>`, esVertical()?430+i*170:420+i*220, 330, 'palabra3');   /* 19/12 · item 237 · vuelta 1 · H090 */ e.setAttribute('role','button'); e.dataset.w=op.w; e.style.setProperty('--d',(-i*.7)+'s'); return e; });
+  const cartas=OPS.map((op,i)=>{ const e=crear(`<i class="brillo3"></i><b>${op.w}</b>`, 0, 330, 'palabra3'); (e.pon=()=>{ e.style.left=(esVertical()?430+i*170:420+i*220)+'px'; })();   /* 19/12 · item 237 · vuelta 1 · H090 */ e.setAttribute('role','button'); e.dataset.w=op.w; e.style.setProperty('--i',i); e.style.setProperty('--d',(-i*.7)+'s'); return e; });
   const leerTodo=async()=>{ await leer(c,'narrador',T4.compVerso.join(' ')); };
   S.repetir=leerTodo; S.ayuda=()=>decir('narrador',T4.compCons);
   await reingreso(o);
@@ -1760,8 +1686,7 @@ PANTALLAS['P4-04'] = async (turno, o={})=>{
         tono(1320,.25,'sine',.1); tono(1760,.3,'sine',.1,.12); cartas.forEach(x=>x.remove()); await decir('narrador',T4.compBien); res(); }
       else { await decir('narrador',T4.compMal[e.dataset.w]); e.classList.remove('sel'); e.classList.add('apagada'); ocup=false; } })); });
   if(!vivo(turno)) return;
-  // ¿quién soy?
-  cons.querySelector('span').textContent=T4.quienCons;
+  cons.querySelector('span').textContent=$('#sub').dataset.consigna=T4.quienCons;
   const ANS=[{k:'garza',ok:true},{k:'carpincho'},{k:'yacare'}].sort(()=>Math.random()-.5);
   const nom={garza:'GARZA',carpincho:'CARPINCHO',yacare:'YACARÉ'};
   const ops=ANS.map((a,i)=>{ const e=claro(a.k, ({garza:118, carpincho:104, yacare:46})[a.k], 420+i*220, 366, nom[a.k]); e.classList.add('idea','quien3'); e.style.setProperty('--i',i); if(a.k==='yacare') e.classList.add('agua3'); e.dataset.k=a.k; return e; });
@@ -1777,7 +1702,7 @@ PANTALLAS['P4-04'] = async (turno, o={})=>{
 };
 PANTALLAS['P4-05'] = async (turno, o={})=>{
   escenaCartel();
-  const c=crear(`<div class="clave3-tit">Cómo se arma una adivinanza</div>${collarClaves(2,-1)}<div class="claves3-lista">${CLAVES.map((k,i)=>`<div><span class="num">${i+1}</span>${k.d}</div>`).join('')}</div>`, 640, 270, 'clave3 resumen3');
+  const c=crear(`<div class="clave3-tit">Cómo se arma una adivinanza</div>${collarClaves(2,-1)}<div class="claves3-lista">${CLAVES.map((k,i)=>`<div><span class="num">${i+1}</span><span>${k.d.replace(/¿.+/,"<span style='white-space:nowrap'>$&</span>")}</span></div>`).join('')}</div>`, 640, 270, 'clave3 resumen3');
   const leerTodo=async()=>{ await decir('narrador',T4.resumen); if(!vivo(turno)) return; await decir('narrador',T4.puente); };
   S.repetir=leerTodo; S.ayudaTxt=T4.puente;
   await reingreso(o);
@@ -1791,7 +1716,7 @@ PANTALLAS['P4-07'] = async (turno, o={})=>{
   S.ayudaTxt=T4.transicion; S.repetir=()=>decir('narrador',T4.transicion);
   await reingreso(o);
   KAPI_YA=true;
-  camina(kapi, 470, 6000); camina(yvy, 340, 7000);
+  camina(kapi, ()=>cel()?455:470, 6000); camina(yvy, ()=>cel()?286:340, 7000);
   await decir('narrador',T4.transicion); if(!vivo(turno)) return;
   await esperar(1200); if(vivo(turno)) ir('P5-01');
 };
@@ -1826,9 +1751,10 @@ function escenaOmbu(o={}){
   escenario('noche');
   crear(ombuSVG(), null, null, 'set fondo3');
   [[150,[[-18,70,3],[20,92,5]]],[1190,[[-22,88,7],[18,64,9]]]].forEach(([x,l])=>{ const m=matas(x,548,l,'junco'); m.style.zIndex='3'; });
-  lucisAmbiente([[214,250],[1128,214],[330,400],[1180,430],[96,360]], false, true);
+  lucisAmbiente(()=>[[214,250],[1128,214],[330,cel()?290:400],[1180,430],[96,360]], false, true);
   const mb=personaje('mbyja', 645, 536, {w:alto('mbyja',U2)}); mb.style.zIndex='5';
-  const yvy=personaje('yvy', o.yx||300, 550, {w:alto('yvy',U2)}); const kapi=personaje('kapi', o.kx||420, 550, {w:U2});
+  const lugar=(x,c,d)=>()=>cel() && S.id!=='P5-02' && !(x<0) ? c : x||d, xy=lugar(o.yx,286,300), xk=lugar(o.kx,455,420);
+  const yvy=personaje('yvy', xy(), 550, {w:alto('yvy',U2)}), kapi=personaje('kapi', xk(), 550, {w:U2}); yvy.pon=()=>{ yvy.style.left=xy()+'px'; }; kapi.pon=()=>{ kapi.style.left=xk()+'px'; };
   const t=personaje('tata', 1016, 361, {w:alto('tata',U2), mira:'izq'}); t.dataset.apoyo='1';   // posada en la rama baja del ombú
   return {mb,kapi,yvy,t};
 }
@@ -1841,12 +1767,12 @@ PANTALLAS['P5-01'] = async (turno, o={})=>{
   const {mb,kapi}=escenaOmbu({kx:470, yx:340});
   const yaEsta=KAPI_YA; KAPI_YA=false;
   const decirTodo=async()=>{ await decir('mbyja',T5.pres); };
-  S.repetir=decirTodo; S.ayudaTxt=T5.pres;
+  S.ayuda=S.repetir=decirTodo;
   await reingreso(o);
   const entra=yaEsta?null:entraKapi(kapi,o);   // el titular aparece y suena mientras Kapi entra
   const ok=await dialogo(turno,[()=>tituloAct('Una adivinanza para Mbyja')]); if(!ok) return;
   if(entra){ await entra; if(!vivo(turno)) return; }
-  camina(kapi, 525, 3000);
+  camina(kapi, ()=>cel()?478:525, 3000);
   SFX.siseo(1.2); await esperar(1400); if(!vivo(turno)) return;
   await decirTodo(); if(!vivo(turno)) return;
   btnEscuchar(175, 505, decirTodo);
@@ -1899,16 +1825,20 @@ PANTALLAS['P5-02'] = async (turno, o={})=>{
   else if(a==null && v==null) Inact.fijar([[5000, leerOpciones]]);
   else inactivo(()=>decir('narrador',T5.consigna));
 };
+// ESCUCHAR DE NUEVO: con la pantalla parada, en la fila de la consigna; si no, abajo a la derecha. Al girar, cambia de lugar
+function oirBajo(c, cons, fn, enFila){
+  bajoCartel(c, cons, null); const b=btnEscuchar(1040, 488, fn), f=$('.fila3');
+  (b.pon=()=>{ const v=enFila(); (v?f:escena()).appendChild(b); b.classList.toggle('chico',v); b.classList.toggle('der',v); b.style.left=v?'0px':'1040px'; b.style.top=v?'0px':'488px'; })();
+}
 PANTALLAS['P5-03'] = async (turno, o={})=>{
   const {mb,kapi,t}=escenaOmbu();
   const {adj:a=0, ver:v=0}=Estado.d.a5||{};
   const texto=adivinanzaArmada(a,v);
   const c=cartel(texto,{top:40}); c.classList.add('verso5');   /* H084 */
   const recitar=()=>leer(c,'narrador',texto);
-  bajoCartel(c, null, null); btnEscuchar(1040, 505, recitar);   /* vuelta 2 */
+  oirBajo(c, null, recitar, cel);
   S.repetir=recitar; S.ayuda=()=>decir('narrador',T5.sinResp);
   await reingreso(o);
-  // las pistas se resaltan juntas y la pregunta final se agranda, como en la sistematización
   await recitar(); if(!vivo(turno)) return;
   const ps=[...c.querySelectorAll('.p')]; ps.slice(-2).forEach(p=>p.classList.add('grande'));
   await esperar(500); if(vivo(turno)) ir('P5-04',{sinVelo:true});
@@ -1922,7 +1852,7 @@ PANTALLAS['P5-04'] = async (turno, o={})=>{
   const cons=consigna(T5.consRima,false);
   const recitar=()=>leer(c,'narrador',texto);
   /* vuelta 2 */
-  if(VISTA3.v) bajoCartel(c, cons, recitar); else { bajoCartel(c, cons, null); btnEscuchar(1040, 505, recitar); }
+  oirBajo(c, cons, recitar, ()=>VISTA3.v);
   let toc=[], fallos=0, listo=false, ocupado=false;
   ps.forEach(p=>{ p.classList.add('toca'); p.setAttribute('role','button');
     p.addEventListener('click', async ()=>{
@@ -1949,28 +1879,24 @@ PANTALLAS['P5-05'] = async (turno, o={})=>{
   await reingreso(o);
   Gesto.aletear(t); await decir('tata',T5.respuesta); if(!vivo(turno)) return;
   await decir('mbyja',T5.acepta); if(!vivo(turno)) return;
-  // Mbyja se corre despacio a un costado y deja libre la entrada del hueco del ombú
   mb.classList.add('repta3'); mb.style.transition=`left ${2200/VEL}ms ease-in-out`; SFX.siseo(1.4); requestAnimationFrame(()=>{ mb.style.left='812px'; });
   await esperar(2300); if(!vivo(turno)) return; mb.classList.remove('repta3');
   const brillo=crear('',645,490,'destello'); SFX.campanitas();
   await esperar(900); if(!vivo(turno)) return;
   await camina(kapi, 600, 1600); if(!vivo(turno)) return;
-  // Kapi entra al hueco del ombú (de espaldas) ...
+  kapi.pon=null;
   kapi.classList.add('de-espaldas'); kapi.style.zIndex='4';
   kapi.style.transition=`left ${1700/VEL}ms linear, top ${1700/VEL}ms linear, scale ${1700/VEL}ms linear, opacity ${500/VEL}ms ${1300/VEL}ms`;
   kapi.style.left='646px'; kapi.style.top='530px'; kapi.style.scale='.62'; kapi.style.opacity='0';
   await esperar(1800); if(!vivo(turno)) return;
   brillo.remove();
   await esperar(1100); if(!vivo(turno)) return;
-  // ... y sale caminando con el mensaje
   kapi.classList.remove('de-espaldas'); kapi.style.transition='none'; kapi.style.left='640px'; kapi.style.top='546px'; kapi.style.scale=''; void kapi.offsetWidth;
   kapi.style.zIndex='7'; kapi.style.transition=`opacity .4s, left ${1800/VEL}ms linear, top ${1800/VEL}ms linear`; kapi.style.opacity='1';
-  // sale con el papel doblado en las manos, bien visible
   const papelito=document.createElement('div'); papelito.className='papelito3'; papelito.innerHTML=papelDobladoSVG(); kapi.appendChild(papelito);
   kapi.ir(500,550); await esperar(1900); if(!vivo(turno)) return;
   Gesto.pulso(kapi,'brinco',450); Gesto.pulso(yvy,'asiente',900); Gesto.aletear(t);
   await esperar(900); if(!vivo(turno)) return;
-  // el papel sale de las manos de Kapi, sube y se despliega con el mensaje
   const _p=papelito.getBoundingClientRect();
   papelito.remove(); SFX.pagina();
   const papel=crear(papelMensajeSVG(380), null, null, 'papel3 on'); papel.style.transition='none';
@@ -2142,18 +2068,14 @@ html.marco-paisaje:has(#stage.pausado):not(:has(.muro3,.arroyo3,.mata)) body::af
 .pj.camina:not(.susto2,.sorprendido,.de-espaldas) .corre,.pj.de-espaldas:not(.susto2,.sorprendido) .espaldas,.pj.susto2 .sentado,.pj.sorprendido:not(.susto2) .sorpresa,
 .pj:not(.camina,.de-espaldas,.susto2,.sorprendido):is(.habla,.explica) .pose.habla,
 .pj:not(.camina,.de-espaldas,.susto2,.sorprendido,.habla,.explica) .mira{display:block}
-/* auditoría 234 */
 .pj:not([data-tipo=kapi]).habla>.in{animation:hablaK .72s ease-in-out infinite}
 @keyframes hablaK{0%,100%{transform:none}25%{transform:translateY(-7px) rotate(-4deg) scale(1.03,.97)}50%{transform:translateY(-2px)}75%{transform:translateY(-7px) rotate(4deg) scale(1.03,.97)}}
-/* 19/12 · item 243 */
 img.boca{object-fit:cover;object-position:0 0;animation:none;transform:none}   /* 20/12 */
 .pj.habla>.in>.vecino.boca,.carta3[data-habla]>img.boca{object-position:50% 0}
 @keyframes boca3o{0%{object-position:50% 0}18%{object-position:100% 0}36%{object-position:50% 0}52%{object-position:0 0}66%{object-position:100% 0}84%{object-position:50% 0}}
 @media (prefers-reduced-motion:no-preference){.pj.habla>.in>.vecino.boca,html #escena .carta3[data-habla]>img.boca{animation:boca3o .6s step-end infinite}}
-.pj>.in>.vecino.pico3{position:absolute;left:0;top:0;clip-path:inset(24% 52% 58% 30%);transform-origin:50% 27%;pointer-events:none}
 .pj.habla>.in>.vecino.pico3{animation:pico .34s ease-in-out infinite alternate}
 @keyframes pico{from{transform:none}to{transform:scaleY(1.32)}}
-.pj.llega3>.in>.vecino.pico3,.pj.de-espaldas>.in>.vecino.pico3{display:none}
 .pj.aletea>.in{animation:aletea3 .29s ease-in-out 4}
 @keyframes aletea3{50%{transform:translateY(-9px) scale(1.04,.97)}}
 .pj.llega3{animation:llega3 1.25s ease-out both}
@@ -2164,11 +2086,9 @@ img.boca{object-fit:cover;object-position:0 0;animation:none;transform:none}   /
 @keyframes come3{from{rotate:5deg}to{rotate:9deg}}
 .pj.repta3>.in{animation:repta3 .55s ease-in-out infinite}
 @keyframes repta3{50%{transform:scale(1.07,.93)}}
-/* pulido */
 .pj>.in>.vecino.espalda3{display:none;position:absolute;left:0;bottom:0}
 .pj.de-espaldas>.in>.vecino.espalda3{display:block}
 .pj.de-espaldas>.in>.vecino:not(.espalda3):has(~.espalda3){visibility:hidden}
-/* 19/12 · item 243 */
 .vuelo3{display:none;position:absolute;left:50%;bottom:-16%;translate:-50% 0;aspect-ratio:620/600;background-size:300% 100%;background-position:50% 0;background-repeat:no-repeat}
 @keyframes vuela3k{from{background-position:0 0}to{background-position:100% 0}}
 @media (prefers-reduced-motion:no-preference){.pj.llega3 .vuelo3{animation:vuela3k .36s steps(3,jump-none) infinite}}
@@ -2186,7 +2106,6 @@ html #escena .hueco3{border-bottom-color:var(--agua3)}
 html #escena .consigna,html #escena .titulo-act,html #escena .cartel-fin{background:var(--papel3);border:3px solid var(--tinta3);color:var(--tinta3);box-shadow:0 5px 0 #153f4033}
 html #escena .consigna{border-radius:24px}
 html #escena .titulo-act{border-radius:26px;letter-spacing:-.5px}
-/* vuelta 1 · H017 */
 html #escena .portada-t{background:none;border:0;border-radius:0;box-shadow:none;padding-inline:0}
 html #escena .portada-t h2{letter-spacing:-1px}
 html #escena .portada-t p{color:#153f40;background:#fffbee;border-radius:1em;padding:.08em .6em;margin-top:.1em}
@@ -2212,12 +2131,10 @@ html #escena .carta3:nth-of-type(odd){animation-delay:-2.1s}
 .carta3 .borde3{position:absolute;left:-12px;right:-12px;bottom:-10px;width:calc(100% + 24px);overflow:visible;pointer-events:none}
 html #escena .carta3.toca{transform:translate(-50%,-50%) scale(1.06)}
 html #escena .carta3.bien,html #escena .carta3.lee3{box-shadow:0 0 0 7px var(--miel3),0 0 26px 8px #ffd95ecc}
-/* auditoría 234 */
 @media(prefers-reduced-motion:no-preference){
  html #escena .carta3[data-habla]>:not(.suelo3,.borde3,b,.lupa3),html #escena .carta3[data-habla] .monaG{animation:charla .66s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
 }
 @keyframes charla{0%,100%{transform:none}25%{transform:rotate(-4deg) scale(1.04,.96)}50%{transform:translateY(-3px)}75%{transform:rotate(4deg) scale(1.04,.96)}}
-/* item 237 */
 #escena[data-luz=sombra] :is(.forma:not(.yacare3), .pj, .junco3){filter:brightness(.78) saturate(.85)}
 .forma.yacare3{animation:sale3 .9s ease-out both;transition:scale .8s ease-in-out,translate 2s ease-in,opacity 1.2s ease-in .8s,clip-path 2s ease-in;clip-path:inset(-20% -20% 0 -20%)}
 @keyframes sale3{from{opacity:0;translate:0 14px}}
@@ -2227,11 +2144,10 @@ html #escena .onda{border-color:#eaf7f6cc}
 .muro3{left:0;top:0;width:1280px;height:470px;transform:none;z-index:4;transition:opacity 1.2s}
 .rama3{position:absolute;left:0;top:0}
 .mitad3{position:absolute;top:0;width:640px;transition:translate 2.6s ease-in-out;transform-origin:50% 0}
-.mitad3.a{left:0}.mitad3.b{left:640px}
+.mitad3.b{left:640px}
 .muro3.abierto .mitad3.a{translate:-585px 0}.muro3.abierto .mitad3.b{translate:585px 0}
 /* vuelta 4 · cierre: las hojas de la enredadera siguen sobre la franja de cielo de más */
 html.alta:not([data-apertura]) #stage.cielo-alto>#escena:has(>.muro3){clip-path:inset(-80px 0 0 0)}
-.arbol3{z-index:3}
 html #escena .fruta{filter:drop-shadow(0 5px 0 #153f4030)}
 html #escena .fruta .numF{background:var(--papel3);border:3px solid var(--tinta3);color:var(--tinta3);font-family:var(--fuente-titulo)}
 html #escena .fruta .etqF{border-width:3px;border-radius:14px}
@@ -2241,7 +2157,6 @@ html #escena .fruta.oida::after{border-color:var(--tinta3);box-shadow:none}
 html #escena .fruta.si3::after{border-color:#2f7d4a;box-shadow:none}
 html #escena .textoFruta{border-color:#8a4512;color:#3b1a06}
 html #escena .textoFruta .p.on{background:#fff2c3;color:#3b1a06;text-decoration:none}
-/* 19/12 · item 237 */
 html #escena .textoFruta{background:radial-gradient(circle at 40% 35%,#FFC36B,#F08A1E 60%,#C9620E)!important;opacity:1!important}
 html #escena .textoFruta .txt{background:#FFFBF2;border:3px solid #8a4512;border-radius:30px 26px 32px 28px;padding:16px 20px;box-shadow:0 5px 0 #8a451255}
 html #escena .textoFruta .p.on{background:#ffd27a;color:#3b1a06;text-decoration:none}
@@ -2264,20 +2179,16 @@ html #escena .idea.quien3 .suelo3{height:38%;border-radius:0 0 26px 26px}
 html #escena .idea.quien3>img{height:auto;margin:0 0 12px;max-width:none}
 html #escena .idea.quien3>b{position:absolute;left:50%;bottom:-16px;translate:-50% 0;font-size:20px;padding:2px 14px;z-index:2}
 html #escena .idea.quien3 .borde3{display:none}
-html #escena .bandeja3{background:#fffbeeeb;border:3px solid var(--tinta3);border-radius:26px 22px 28px 24px;box-shadow:0 6px 0 #0c223366}
 html #escena .bandeja3::before{content:"";position:absolute;left:18%;right:18%;top:-66px;height:66px;border:solid #c9834b;border-width:0 4px;pointer-events:none;z-index:-1}
 html #escena .bandeja3 .rotulo{background:var(--agua3);border:2px solid var(--tinta3);color:var(--papel3);border-radius:14px}
-html #escena .bandeja3.ilumina5{box-shadow:0 0 0 6px var(--miel3),0 0 30px 10px #ffd95ed9;border-color:var(--tinta3)}
 html #escena .pieza{background:#fff;border:3px solid #2f7d6f;color:var(--tinta3);border-radius:16px;box-shadow:0 4px 0 #153f4030}
 html #escena .pieza .ic{background:#cdf6ee;border:2px solid var(--tinta3);border-radius:50%}
 html #escena .pieza .ic svg{fill:var(--tinta3)}
-html #escena .pieza.sel{background:#fff1b8;border-color:var(--tinta3);box-shadow:0 0 0 4px var(--miel3),0 4px 0 #153f4030}
 html #escena .pieza.suena{box-shadow:0 0 0 4px #7fd3dc}
 .papel3 svg{filter:drop-shadow(0 6px 0 #0c223355)}
 .collar3{display:block;height:236px;width:auto;filter:drop-shadow(0 8px 0 #153f4030)}
 html #escena .parlante{background:#cdf6ee;border:2px solid var(--tinta3);border-radius:50%}
 html #escena .parlante svg{fill:var(--tinta3)}
-html .b .etq{color:var(--tinta3);border-color:var(--tinta3);background:var(--papel3);border-radius:10px}
 html #escena .fruta.no3>svg{filter:saturate(.8)}
 html #escena .luci.amb{width:78px;height:78px}
 html:not(.vertical) #escena .cartel-fin{top:48px}
@@ -2291,7 +2202,6 @@ html #escena .idea.decide3+.idea.decide3{rotate:1.6deg}
 html #escena .idea.decide3{rotate:-1.4deg}
 html #escena .bandeja3{background:none;border:0;box-shadow:none;border-radius:0}
 html #escena .bandeja3::before{left:9%;right:9%;top:-74px;bottom:6px;height:auto;border:solid #8a6a3c;border-width:0 5px;border-radius:0 0 4px 4px;filter:drop-shadow(1px 0 0 #3b2a1c)}
-/* 19/12 · item 237 */
 html #escena .bandeja3::after{content:"";position:absolute;left:calc(9% - 16px);right:calc(9% - 16px);bottom:-22px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 1C24 6 27 18 16 29C6 22 4 9 15 1Z' fill='%2358a548' stroke='%23173d2c' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M15 3Q16 15 16 27' stroke='%23173d2c' stroke-width='1.5' fill='none'/%3E%3Cpath d='M11 8Q9 14 11 20' stroke='%23a6dc6e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 3px 0/30px 30px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 1C24 6 27 18 16 29C6 22 4 9 15 1Z' fill='%2358a548' stroke='%23173d2c' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M15 3Q16 15 16 27' stroke='%23173d2c' stroke-width='1.5' fill='none'/%3E%3Cpath d='M11 8Q9 14 11 20' stroke='%23a6dc6e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") calc(100% - 3px) 0/30px 30px no-repeat;pointer-events:none;z-index:-1}
 html #escena .bandeja3 .rotulo{top:0;border-radius:12px 16px 12px 14px;font-size:20px;padding:3px 18px;box-shadow:0 4px 0 #0c223366}
 html #escena .bandeja3 .pieza{border:3px solid var(--tinta3);background:var(--papel3);border-radius:10px 16px 12px 15px;box-shadow:0 4px 0 #0c223366}
@@ -2304,13 +2214,8 @@ html #escena .bandeja3.ilumina5 .rotulo{box-shadow:0 0 0 5px var(--miel3),0 0 22
 html #escena .bandeja3.ilumina5 .pieza{box-shadow:0 0 0 3px #ffe08a,0 4px 0 #0c223366}
 html #escena .papel3{left:300px;top:190px}
 @media(max-aspect-ratio:2/3){
- html.vertical #stage #escena .bandeja3{top:calc(-1*var(--arriba) + 505px)!important;padding-top:60px!important;gap:9px!important}
- html.vertical #stage #escena .bandeja3+.bandeja3{top:calc(100% + 26px)!important}
- html.vertical #stage #escena .bandeja3+.bandeja3::before{top:-34px}
- html.vertical #stage #escena .bandeja3 .pieza{min-height:86px!important;font-size:44px!important;padding-left:84px}
  html.vertical #stage #escena .bandeja3 .pieza .ic{width:60px;height:60px;left:12px}
  html.vertical #stage #escena .bandeja3 .pieza .ic svg{width:32px;height:32px}
- html.vertical #stage:has(.bandeja3) #escena>.consigna{bottom:auto!important;top:calc(-1*var(--arriba) + 352px)!important}
 }
 html.vertical #stage #escena .papel3{left:50%;top:calc((-.5*var(--arriba) + 190px)/1.9);zoom:1.9}
 html.vertical #stage #escena .cartel-fin{top:calc(-.5*var(--arriba) + 150px);font-size:76px;padding:14px 44px;white-space:nowrap}
@@ -2330,23 +2235,16 @@ html.vertical #stage #escena>.velo3{top:calc(-1*var(--arriba));bottom:auto;heigh
 html.vertical #escena:is([data-pantalla=portada],[data-pantalla=fin]) .pj[data-tipo=kapi]{--dx:172px}
 html.vertical #escena:is([data-pantalla=portada],[data-pantalla=fin]) .pj[data-tipo=yvy]{--dx:-178px}
 html.vertical #escena:is([data-pantalla=P1-01],[data-pantalla=P1-02]) .pj[data-tipo=yvy]{--dx:34px}
-html.vertical #escena:is([data-pantalla=P2-04],[data-pantalla=P3-01],[data-pantalla=P3-02]) :is(.pj[data-tipo=tata],.percha3){--dx:150px}
-html.vertical #escena:is([data-pantalla=P2-04],[data-pantalla=P3-01],[data-pantalla=P3-02]) .pj:is([data-tipo=kapi],[data-tipo=yvy]){--dx:-200px}
 html.vertical #escena[data-pantalla=P1-03] .pj[data-tipo=kapi]{--dx:300px}
 html.vertical #escena[data-pantalla=P1-03] .pj[data-tipo=yvy]{--dx:370px}
 html.vertical #escena[data-pantalla=P3-06] :is(.pj[data-tipo=tata],.percha3){--dx:345px}
 html.vertical #escena[data-pantalla=P3-06] .pj[data-tipo=kapi]{--dx:395px}
 html.vertical #escena[data-pantalla=P3-06] .pj[data-tipo=yvy]{--dx:62px}
-html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) .pj[data-tipo=kapi]{--dx:125px}
-html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) .pj[data-tipo=yvy]{--dx:185px}
-html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) :is(.pj[data-tipo=tata],.percha3){--dx:-212px}
 html.vertical #escena[data-pantalla=P4-03] .pj:is([data-tipo=kapi],[data-tipo=yvy]){--dx:-60px}
 html.vertical #escena[data-pantalla=P4-03] :is(.pj[data-tipo=tata],.percha3){--dx:-166px}
-/* 19/12 · item 237 */
 html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) :is(.palabra3,.quien3){--dx:-120px}
 html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) .pj[data-tipo=yvy]{--dx:-222px}
 html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) .pj[data-tipo=kapi]{--dx:-222px}
-html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) :is(.pj[data-tipo=tata],.percha3){--dx:-214px}
 html.vertical #escena[data-pantalla=P5-01] .pj[data-tipo=yvy]{--dx:30px}
 html.vertical #escena:is([data-pantalla=P5-03],[data-pantalla=P5-04],[data-pantalla=P5-05]) .pj[data-tipo=yvy]{--dx:55px}
 html.vertical #escena:is([data-pantalla=P5-03],[data-pantalla=P5-04]) .pj[data-tipo=yvy]{--dx:70px}
@@ -2356,13 +2254,8 @@ html.vertical #stage #escena .frutaMini.decide3 .numV{width:56px;height:56px;fon
 html.vertical #stage #escena .frutaMini.decide3 .oirV{right:22px;bottom:auto;top:50%;translate:0 -50%;width:104px;height:104px}
 html.vertical #escena .idea.decide3{zoom:1.22;top:400px!important;left:31%!important}
 html.vertical #escena .idea.decide3+.idea.decide3{left:70%!important}
-@media(max-aspect-ratio:2/3){
- html.vertical #stage #escena .bandeja3 .pieza{font-size:50px!important}
-}
 @media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){
  html.vertical #stage #escena>.portada-t{bottom:auto!important;top:calc(-1*var(--arriba) + 388px)!important}
- html.vertical #stage #escena .bandeja3 .pieza{font-size:44px!important}
- html.vertical #stage:has(.bandeja3) footer .enPie{top:-128px!important;--tam:140px}
 }
 html.vertical #escena[data-pantalla=P5-02] :is(.pj[data-tipo=tata],.percha3){--dx:-188px}
 html.vertical #escena[data-pantalla=P5-02] .pj[data-tipo=yvy]{--dx:32px}
@@ -2391,7 +2284,7 @@ html.vertical .a2s :is(.forma[data-k=rugoso],.corteza){--dx:-109px}
  html.vertical #stage .bandeja3 .rotulo{font-size:max(20px,var(--m))}
  html.vertical #stage .fila3 .escuchar .etq{font-size:max(20px,var(--m))}
 }
-html.vertical #stage{--m:calc(16.2*var(--u,3.28px));--mk:calc(var(--m)/var(--K,1));--ec:1.45;--me:calc(var(--m)/var(--ec));--letra:max(clamp(30px,calc(var(--alto)*.019),52px),var(--ml,var(--m)))}
+html.vertical #stage{--m:calc(16.2*var(--u,3.28px));--mk:calc(var(--m)/var(--K,1));--ec:1.45;--me:calc(var(--m)/var(--ec));--letra:max(clamp(30px,calc(var(--alto)*.019),52px),var(--m))}
 html.vertical #stage .b .etq{font-size:var(--letra)}
 html.vertical #stage #escena>.consigna{max-width:1244px!important;padding:14px 18px}
 html #escena .versito3 .cuenta3 i.es-av{width:auto;min-width:66px;padding:0 .5em;border-radius:1em}
@@ -2427,39 +2320,22 @@ html.vertical #stage .luci.farol .pal{font-size:max(17px,var(--mk))}
 }
 html:not(.vertical) #stage{--mh:calc(16.2*var(--u,1px))}
 html:not(.vertical) #stage .b .etq{font-size:max(16px,var(--mh))}
-/* 19/12 · item 237 */
 html:not(.vertical) #stage #escena .numF{font-size:max(22px,var(--mh))}
 html:not(.vertical) #stage .b.grande .etq{font-size:max(18px,var(--mh))}
 html:not(.vertical) #stage .escuchar.b .etq{font-size:max(15px,var(--mh))}
-html:not(.vertical) #stage .escuchar.b.chico .etq{font-size:max(14px,var(--mh))}
 html:not(.vertical) #stage .luci .pal{font-size:max(18px,var(--mh))}
 html:not(.vertical) #stage .luci:not(.farol) .pal{font-size:max(22px,var(--mh))}
 html:not(.vertical) #escena .fruta .etqF{font-size:max(19px,var(--mh))}
 @media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){
- html.vertical #stage{--ml:calc(14*var(--u,3.5px))}
  html.vertical #stage #escena .frutaMini.decide3{width:1220px;max-width:1220px;padding-right:132px!important}
 }
 @media(max-aspect-ratio:13/25){
- html.vertical #stage #escena .bandeja3 .pieza{font-size:max(50px,var(--m))!important}
- html.vertical #escena .idea.quien3{--dx:0px;left:calc(var(--cx) + (var(--i) - 1)*286px)!important;top:522px!important}
- html.vertical #escena .idea.quien3>b{font-size:max(20px,calc(var(--mk)/1.09));bottom:-.9em}
- html.vertical #stage #escena:has(.quien3)>.consigna{top:calc(100% + 196px)!important}
 }
-/* Auditoría 234 */
 html.vertical #stage #escena .bandeja3 .pieza{min-height:max(86px,calc(46px / var(--s,1)))!important}
 html.vertical #stage #escena .bandeja3{gap:max(9px,calc(9px / var(--s,1)))!important}
 html.alta #stage #escena .bandeja3 .pieza{min-height:max(38px,calc(46px / var(--s,1)))!important;font-size:max(19px,calc(16.5px / var(--s,1)))!important}
 html.alta #stage #escena .bandeja3{gap:max(5px,calc(6px / var(--s,1)))!important}
-html.vertical #stage #escena .cartel:has(.p.toca) .linea{line-height:2.75}
-html.vertical #stage #escena .cartel:has(.p.toca) .p{line-height:1.25}
-html.vertical #stage #escena .cartel .p.toca::after{inset:auto -6px;top:50%;height:2.7em;translate:0 -50%}
 html.vertical #stage #escena .forma::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,calc(48px / var(--s,1) / var(--K,1)));height:max(100%,calc(48px / var(--s,1) / var(--K,1)));translate:-50% -50%}
-@media(max-aspect-ratio:13/25){
- html.vertical #stage #escena .bandeja3 .pieza{min-height:max(86px,calc(44px / var(--s,1)))!important}
- html.vertical #stage #escena .bandeja3{gap:max(9px,calc(3px / var(--s,1)))!important}
-  html.vertical #stage #escena .bandeja3+.bandeja3{top:min(calc(100% + 26px),calc(100% + var(--abajo) - 74px - 232px / var(--s,1)))!important}
-}
-/* 20/12 · item 244 */
 @media (orientation:landscape) and (max-height:520px){
  html:not(.vertical) #stage #escena[data-pantalla=P5-02] .bandeja3{top:34px!important;transform:none;left:252px!important;width:384px!important;gap:calc(2px / var(--s,1))!important;padding:calc(24px / var(--s,1)) 0 0!important}
  html:not(.vertical) #stage #escena[data-pantalla=P5-02] .bandeja3~.bandeja3{left:646px!important;width:410px!important}
@@ -2469,7 +2345,6 @@ html.vertical #stage #escena .forma::after{content:"";position:absolute;left:50%
  html:not(.vertical) #stage:has(#escena[data-pantalla=P5-02]) footer #sub:empty::before{content:attr(data-consigna)}
  html:not(.vertical) #escena[data-pantalla=P5-02] .pj[data-tipo=yvy]{margin-left:-235px}
  html:not(.vertical) #escena[data-pantalla=P5-02] .pj[data-tipo=kapi]{margin-left:-250px}
- html:not(.vertical) #escena[data-pantalla=P5-02] .pj[data-tipo=tata]{margin-left:60px}
  html:not(.vertical) #stage footer #sub{font-size:calc(16.5px / var(--s,1));line-height:1.15}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -2477,9 +2352,7 @@ html.vertical #stage #escena .forma::after{content:"";position:absolute;left:50%
  .titila{animation:titila3 3.2s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){#escena *,#escena *::before,#escena *::after{animation:none!important;transition:none!important}}
-/* 20/12 · 21/12 · H011 */
 html.acostado #stage{--min:calc(16.3px / var(--s,1))}
-/* vuelta 1 */
 html.acostado .b:is(.c-pausa,.c-sonido,.c-oir,.c-kapi,.c-reiniciar,.c-casa,.p-ayuda){--boton:calc(46.5px / var(--s,1))}
 html.acostado #stage .b.kapi .pregunta{font-size:var(--min);width:calc(var(--min)*1.3);height:calc(var(--min)*1.3);right:calc(var(--min)*-.62)}
 html.acostado #stage .portada-t :is(.chip,p){font-size:var(--min)}
@@ -2490,72 +2363,52 @@ html.acostado #stage #escena .idea.decide3 b{font-size:var(--min);padding:3px 8p
 html.acostado #stage #escena .idea.quien3>b{font-size:var(--min);bottom:-22px}
 html.acostado #stage #escena :is(.cuenta3 b,.versito3 .es-av,.versito3 .txt-av b,.clave3 .num){font-size:var(--min)}
 html.acostado #stage footer:has(.c-adel:not([hidden])) #sub{left:110px;right:calc(var(--min)*6 + 112px)}
-/* vuelta 1 · H011 · 21/12 */
 html.acostado #controles .c-oir{right:149px}
 html.acostado footer #ayuda.p-ayuda{top:-545px!important;right:30px!important;width:var(--boton)!important;height:var(--boton)!important}
 html.acostado #stage #escena>.cartel{left:652px!important;max-width:790px!important;font-size:max(28px,var(--min))!important;text-wrap:balance}
-/* H014 */
 html.alta footer #ayuda.p-ayuda{top:calc(-430px - var(--extra,0px))!important}
-/* vuelta 1 · H078 · H090 */
-/* H078 */
 html.acostado #stage .luci.farol[data-j="1"] .pal{top:calc(50% + 31px);left:calc(50% - 10px)}
-/* H079 */
 html:not(.vertical):not(.alta) #stage #escena>.titulo-act{max-width:770px;width:max-content;text-wrap:balance;text-align:center}
-/* H080 · 20/12 */
-@media(max-aspect-ratio:2/3){
- html.vertical #stage:has(.bandeja3) #escena>.consigna{top:auto!important;bottom:calc(100% + var(--arriba) - 505px + 12px)!important;padding-top:5px;padding-bottom:5px;line-height:1.1}
-}
-html:not(.vertical):not(.acostado) #stage #escena[data-pantalla=P5-02] .bandeja3 .pieza{min-height:max(38px,calc(46px / var(--s,1)))!important}
 html:not(.vertical):not(.alta):not(.acostado) #stage #escena[data-pantalla=P5-02]>.consigna{max-width:780px!important;text-wrap:balance;text-align:center;top:44px!important}
-/* H082 */
 html.vertical #escena:is([data-pantalla=P2-04],[data-pantalla=P3-01],[data-pantalla=P3-02]) :is(.pj[data-tipo=tata],.percha3){--dx:192px}
 html.vertical #escena:is([data-pantalla=P2-04],[data-pantalla=P3-01],[data-pantalla=P3-02]) .pj:is([data-tipo=kapi],[data-tipo=yvy]){--dx:-234px}
 html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) .pj[data-tipo=kapi]{--dx:152px}
 html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) .pj[data-tipo=yvy]{--dx:212px}
 html.vertical #escena[data-pantalla=P4-03] .pj:is([data-tipo=kapi],[data-tipo=yvy]){--dx:-195px}
 html.vertical #escena[data-pantalla=P4-03] :is(.pj[data-tipo=tata],.percha3){--dx:-178px}
-/* H083 */
 html:not(.vertical) #stage #escena .forma::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,calc(48px / var(--s,1)));height:max(100%,calc(48px / var(--s,1)));translate:-50% -50%}
 html.vertical .a2s [data-k=tronco]{--dy:24px}
-/* H084 */
 html #stage #escena .cartel.verso5 .linea{line-height:max(1.75em,calc(48px / var(--s,1)))!important}
 html #stage #escena .cartel.verso5 .p{line-height:1.3!important;vertical-align:middle;min-width:calc(46px / var(--s,1));box-sizing:border-box;text-align:center;margin:0 1px}
 html #stage #escena .cartel.verso5 .p.toca::after{inset:auto -3px!important;top:50%!important;height:calc(48px / var(--s,1))!important;translate:0 -50%}
-/* H086 */
 html:not(.vertical) #stage #escena>.escuchar.b[style*="top: 488px"]{top:472px!important}
 html:not(.vertical) #stage #escena[data-pantalla=P4-04]>.consigna{min-width:640px;box-sizing:border-box}
 html:not(.vertical) #stage #escena[data-pantalla=P4-04]>.escuchar.b{left:calc(308px - 5.2*max(15px,var(--mh)))!important}
-/* H085 */
 #escena[data-luz=noche] .fondo3:has(.ombu3){filter:brightness(.72) saturate(.85) drop-shadow(2px -3px 0 #cfe0ff59)}
-/* 21/12 */
 #escena[data-luz=noche] .estero{filter:brightness(.5) saturate(.78) hue-rotate(30deg)}
 #escena[data-luz=noche] .estero::after{background:radial-gradient(62% 78% at 83% 14%,#cfdcff40,transparent 70%),linear-gradient(#0e1d4a80,#16305a4d 60%,#0c223380)}
 #escena[data-luz=noche] .ombu3 .arbol-ombu{filter:saturate(.78) hue-rotate(6deg)}
 #escena[data-luz=noche] .pj{filter:brightness(.86) saturate(.92) drop-shadow(1.5px -2px 0 #cfe0ff40)}
 @media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){
- html.vertical #stage #escena .cartel.verso5 .linea{line-height:2.75!important}
- html.vertical #stage #escena .cartel.verso5 .p{min-width:0;line-height:1.25!important}
- html.vertical #stage #escena .cartel.verso5 .p.toca::after{inset:auto -6px!important;height:2.7em!important}
+ html.vertical #stage #escena .cartel.verso5 .linea{line-height:calc(50px / var(--s,1))!important}
+ html.vertical #stage #escena .cartel.verso5 .p{line-height:1.25!important}
+ html.vertical #stage #escena .cartel.verso5 .p.toca::after{inset:auto -1px!important;height:calc(46.6px / var(--s,1))!important}
 }
-@media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){
- html.vertical #stage{--h5:calc((var(--alto) - var(--pie) - 735px)/10)}
- html.vertical #stage #escena[data-pantalla=P5-02] .bandeja3{gap:10px!important;padding-top:60px!important}
- html.vertical #stage #escena[data-pantalla=P5-02] .bandeja3 .pieza{min-height:var(--h5)!important;line-height:1.05}
- html.vertical #stage #escena[data-pantalla=P5-02] .bandeja3+.bandeja3{top:calc(-1*var(--arriba) + 625px + 5*var(--h5))!important}
+@media(max-aspect-ratio:2/3){
+ html.vertical #stage #escena[data-pantalla=P5-02] .bandeja3{--p:calc(1px / var(--s,1));--h:max(47*var(--p),(var(--alto) - 1745px)/5);width:620px!important;left:323px!important;top:calc(-1*var(--arriba) + 345px)!important;gap:calc(5*var(--p))!important;padding-top:calc(25*var(--p))!important}
+ html.vertical #stage #escena[data-pantalla=P5-02] .bandeja3~.bandeja3{left:957px!important}
+ html.vertical #stage #escena[data-pantalla=P5-02] .bandeja3 .pieza{min-height:var(--h)!important;font-size:max(16.3*var(--p),.28*var(--h))!important;line-height:1.05;padding:14px 8px 14px max(84px,26*var(--p))}
+ html.vertical #stage:has(.bandeja3) footer .enPie{top:-300px!important;--tam:140px}
  html.vertical #stage #escena[data-pantalla=P5-02] .pj[data-tipo=tata]{z-index:11!important}
  html.vertical #stage #escena[data-pantalla=P5-02] .percha3{z-index:10!important}
-}
-@media(max-aspect-ratio:13/25) and (max-width:379px){
  html.vertical #stage #escena[data-pantalla=P5-02]>.consigna{visibility:hidden}
  html.vertical #stage:has(#escena[data-pantalla=P5-02]) footer #sub:empty::before{content:attr(data-consigna)}
 }
-/* vuelta 2 · 21/12 */
 .rama3 .tr-v{display:none}
 html.vertical .rama3 .tr-v{display:block;transform:translateX(calc(var(--cx) - 640px/var(--K) + 150px - 52px))}
 html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) :is(.pj[data-tipo=tata],.percha3){--dx:-228px}
 html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) :is(.pj[data-tipo=tata],.percha3){--dx:-230px}
 html.acostado #escena[data-pantalla=P5-02] :is(.pj[data-tipo=tata],.percha3){margin-left:56px}
-/* vuelta 3 */
 html.acostado #stage #escena .cielo3 .luna3{transform:translate(-44px,104px);transition:opacity .4s}
 html.acostado #escena:is([data-pantalla=P5-02],:has(>.cartel)) .cielo3 .luna3{opacity:0}
 html.vertical #escena[data-pantalla=P5-02] .cielo3 .luna3{display:none}
@@ -2566,8 +2419,80 @@ html.vertical .luci.farol{translate:30px 28px}
 html.acostado .luci.farol{translate:0 -5px}
 html.acostado .luci.farol[data-j="1"]{translate:40px 36px}
 @media(max-aspect-ratio:2/3){
- /* propuesta 21 · 22/12 */
- html.vertical #stage #escena .carta3:not(.quien3){scale:1.25;left:calc(var(--cx) + 105px + (var(--c) - .5)*244px)!important;top:calc(146px + var(--r)*254px)!important}
+ /* propuestas 16, 17 y 23 · item 275: el encuadre del celular parado (tabla CEL) */
+ html.vertical #stage{--cu:calc(var(--alto) - var(--pie))}
+ html.vertical #stage #escena :is(.pj,.percha3,.arbol3,[data-k=tacuru]){transform-origin:0 0}
+ html.vertical #stage #escena .pj:is([data-tipo=kapi],[data-tipo=yvy]){scale:var(--pk)}
+ html.vertical #stage #escena .pj[data-tipo=kapi]{--dx:var(--xk)}
+ html.vertical #stage #escena .pj[data-tipo=yvy]{--dx:var(--xy);z-index:8}
+ html.vertical #stage #escena :is(.pj[data-tipo=tata],.percha3){--dx:var(--xt);scale:var(--pt)}
+ html.vertical #stage #escena .pj[data-tipo=tata]{--dy:calc(48px - 48px*var(--pt))}
+ html.vertical #stage #escena .pj[data-tipo=moroti]{--dx:-20px;scale:.85}
+ html.vertical #stage #escena .pj[data-tipo=mbyja]{scale:1.5}
+ html.vertical #stage #escena .tac3{--dx:-82px}
+ html.vertical #stage #escena .arbol3{--dx:-206px;scale:-1.2 1.2}
+ html.vertical #stage #escena>.cartel,html.vertical #stage #escena:not(:has(>.cartel))>.consigna{top:calc(.15*var(--cu) - var(--arriba))!important;bottom:auto!important}
+ html.vertical #stage #escena>.titulo-act{top:calc(.2*var(--cu) - var(--arriba))!important;bottom:auto!important}
+ html.vertical #stage #escena:has(.decide3,.textoFruta) .etqF{visibility:hidden}
+ html.vertical #stage #escena .textoFruta{width:900px;height:780px;top:calc(.35*var(--cu) - var(--arriba))}
+ html.vertical #stage #escena .textoFruta .txt{width:700px;font-size:max(52px,var(--m));line-height:1.25}
+ html.vertical #stage #escena .frutaMini.decide3{top:calc(.21*var(--cu) - var(--arriba))!important}
+ html.vertical #stage #escena .frutaMini.decide3 .oirV{top:50%!important;bottom:auto!important;right:22px!important;left:auto!important;margin:0!important}
+ html.vertical #stage #escena .clave3:not(.versito3,.resumen3){top:calc(.345*var(--cu) - var(--arriba))!important}
+ html.vertical #stage #escena .clave3.resumen3{top:calc(.328*var(--cu) - var(--arriba))!important}
+ html.vertical #stage #escena .resumen3 .claves3-lista{line-height:1.05;gap:6px;margin-top:4px}
+ html.vertical #stage #escena .idea.decide3{top:calc((.41*var(--cu) - var(--arriba))/1.22)!important}
+ html.vertical #stage #escena.a2s .fila3{top:calc(.285*var(--cu) - var(--arriba))!important}
+ html.vertical #stage #escena.a2s .fila3 .escuchar{position:absolute;top:calc(.53*var(--cu))!important;left:calc(50% + 30px)!important;translate:-50% 0;margin:0}
+ html.vertical #stage #escena.a2s .fila3 .escuchar .etq{top:calc(100% + 12px);left:50%;translate:-50% 0;white-space:normal;width:min-content;min-width:7.2em;text-align:center}
+ html.vertical #stage #escena:has(>.cartel)>.consigna{top:calc(.313*var(--cu) - var(--arriba))!important}
+ html.vertical #stage #escena .palabra3{--dx:0px;left:calc(640px + (var(--i) - 1)*229px)!important;top:-72px!important}
+ html.vertical #stage #escena .idea.quien3>b{font-size:max(20px,calc(var(--mk)/1.09));bottom:-.9em}
+ html.vertical #stage #escena .idea.quien3{--dx:0px;left:calc(640px + (var(--i) - 1)*240px)!important;top:-84px!important}
+ html.vertical #stage #escena:is([data-pantalla=P4-03],[data-pantalla=P4-04],[data-pantalla=P4-05])>.escuchar{top:calc(.9*var(--cu) - var(--arriba))!important}
+ html.vertical #stage:has(.enPie) #escena[data-pantalla=P4-04]>.escuchar{left:27%!important}
+ html.vertical #stage:has(#escena:is([data-pantalla=P4-03],[data-pantalla=P4-04],[data-pantalla=P4-05])) footer .enPie{--tam:160px;top:calc(-.1*var(--cu))!important}
+ html.vertical #stage #escena .carta3:not(.quien3){scale:.9;left:calc(var(--cx) + 93px + (var(--c) - .5)*170px)!important;top:calc(126px + var(--r)*173px)!important}
+ html.vertical #stage:has(.bandeja3) footer .enPie{top:-352px!important}
+ html.vertical #stage #escena[data-pantalla=P5-03] .fila3{margin-top:158px}
+ html.vertical #stage #escena.a2s{--dyA2:343px}
+ html.vertical #stage #escena.a2s .pj{--dy:var(--dyA2)}
+ html.vertical #stage #escena :is(.muro3,.fruta){--dy:-220px}
+}
+@media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){   /* celulares bajos: el texto ocupa más */
+ html.vertical #stage #escena>.cartel{padding:18px 20px;max-width:1250px!important}
+ html.vertical #stage #escena>.cartel,html.vertical #stage #escena:not(:has(>.cartel))>.consigna{top:calc(.17*var(--cu) - var(--arriba))!important}
+ html.vertical #stage #escena>.cartel:not(.verso5) .p,html.vertical #stage #escena .hueco3{padding-inline:0;margin-inline:0}
+ html.vertical #stage #escena.a2s .fila3 .escuchar{top:calc(.49*var(--cu))!important}
+ html.vertical #stage footer:not(.mide,:has(.c-adel:not([hidden]))) #sub:empty{text-wrap:wrap;width:1236px;max-width:none!important}
+ html.vertical #stage #escena .frutaMini.decide3{top:calc(.235*var(--cu) - var(--arriba))!important;padding-inline:120px 134px!important}
+ html.vertical #stage #escena .textoFruta{width:1000px;height:700px;top:calc(.35*var(--cu) - var(--arriba))}
+ html.vertical #stage #escena .idea.decide3{top:calc((.41*var(--cu) - var(--arriba))/1.22)!important}
+ html.vertical #stage #escena .fruta[data-i="0"]{--dx:-60px}
+ html.vertical #stage #escena .fruta[data-i="2"]{--dx:60px}
+ html.vertical #stage #escena .carta3:not(.quien3){scale:.84;top:calc(149px + var(--r)*162px)!important}
+ html.vertical #stage #escena.a2s .fila3{top:calc(.315*var(--cu) - var(--arriba))!important}
+ html.vertical #stage:has(.bandeja3) footer .enPie{top:-346px!important;--tam:128px}
+ html.vertical .a2s :is(.forma[data-k=yacare],.yacare3,.junco3,.onda){--dy:-40px}
+ html.vertical .a2s [data-k=garza]{--dx:-46px}
+ html.vertical #stage #escena .fila3{gap:36px}
+ html.vertical #stage #escena[data-pantalla=P5-03] .fila3{margin-top:140px}
+ html.vertical #stage #escena[data-pantalla=portada]>.accion{margin-top:-36px}
+ html.vertical #stage #escena:is([data-pantalla=P4-02],[data-pantalla=P4-04])>.consigna{visibility:hidden}
+ html.vertical #stage:has(#escena:is([data-pantalla=P4-02],[data-pantalla=P4-04])) footer #sub:empty::before{content:attr(data-consigna)}
+ html.vertical #stage footer:has(.c-adel:not([hidden])) #sub,html.vertical #stage footer.mide #sub{margin-left:32px!important;width:1024px}
+ html.vertical #stage:has(#escena[data-pantalla=P4-02]) footer:not(.mide,:has(.c-adel:not([hidden]))) #sub:empty{text-wrap:balance;line-height:1.01;translate:0 -5px}
+ html.vertical #stage #escena[data-pantalla=P4-04]>.cartel{padding-block:8px}
+ html.vertical #stage #escena[data-pantalla=P4-01]>.titulo-act{top:calc(.172*var(--cu) - var(--arriba))!important}
+ html.vertical #stage #escena .portada-t .chip{white-space:nowrap;padding-inline:36px;margin-inline:-200px}
+ html.vertical #stage #escena .idea.quien3{top:-96px!important}
+ html.vertical #stage #escena .palabra3 b{font-size:calc(16.5px / var(--s,1) / var(--K,1))}
+ html.vertical #stage #escena .clave3.resumen3{box-sizing:border-box;width:792px;max-width:none;top:calc(.338*var(--cu) - var(--arriba))!important}
+ html.vertical #stage #escena .resumen3{padding-block:12px 6px}
+ html.vertical #stage #escena .resumen3 .claves3-lista{gap:0;line-height:1;margin-top:0}
+ html.vertical #stage #escena .resumen3 .cuenta3 i{width:74px;height:74px}
+ html.vertical #stage #escena .resumen3 .cuenta3 svg{width:46px;height:46px}
+ html.vertical #stage:has(#escena[data-pantalla=P4-03]) footer .enPie{top:calc(-.09*var(--cu))!important}
 }
 </style>
 </body>

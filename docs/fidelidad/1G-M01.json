@@ -812,6 +812,19 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a17",
+   "pantalla": "P4-04 y P5-02",
+   "categoria": "a",
+   "docente": "Los docentes piden que Kapi guarde en su bolsito lo que aprende y el pedacito de mapa; no definen cómo se dibuja mientras está abierto. Textos, voces y mecánica son los mismos.",
+   "nuestro": "Mientras la bolsa grande está abierta, Kapi no lleva puesta la carterita: es una sola, que sale de su cadera, crece, se abre, y al cerrarse vuelve a su lugar sin salto. Cara, color y pose de Kapi son los mismos.",
+   "donde": "main local (item 275, 22/12/2026)",
+   "motivo": "Isaac aprobó la propuesta P01 de loop-diseno-2026-12-20/vuelta-5/1g-m01 (item 275): se veían dos carteritas a la vez.",
+   "como_volver": "En modulos/1G-M01-tesoros-en-el-ibera.html: quitar KSIN, ksinCapas() y carteritaAfuera() y sus dos llamadas en bolsitoKapi(); borrar kapi-anima-sin.webp y kapi-celebra-sin.webp. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

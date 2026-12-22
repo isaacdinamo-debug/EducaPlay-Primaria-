@@ -295,11 +295,11 @@ html .titulo{top:134px;font:600 66px/1.1 var(--fuente-titulo);color:var(--tinta)
   padding:4px 30px 10px;border-radius:32px;background:var(--papel);box-shadow:0 4px #153f4038}
 html #bolsa h3,html .cartelFin,html .libretaFin h2{font-family:var(--fuente-titulo)}
 </style>
-<link rel="stylesheet" href="../modulos/retrato-m3.css?v=30a0a5ad">
+<link rel="stylesheet" href="../modulos/retrato-m3.css?v=ad22121c">
 <link rel="stylesheet" href="../modulos/caminata.css?v=6af6191c">
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script type="tarde" src="../js/apertura.js?v=75b27a82"></script>   <!-- item 256: la apertura como cortometraje -->
-<script type="tarde" src="../js/apertura-1g-m03.js?v=1c887dcc"></script>
+<script type="tarde" src="../js/apertura-1g-m03.js?v=a23847e4"></script>
 <script src="../js/tarde.js?v=97a7d380"></script>   <!-- vuelta 2 (común): la apertura se pide después de la portada -->
 <script src="../js/motor-juego-caminata.js?v=af2d645e"></script>
 <style>
@@ -858,11 +858,138 @@ html.acostado #stage #escena:has(.carta)>.accion.b{left:calc(1212px + min(var(--
  .vertical #stage #escena .mapaPedazo{top:228px!important}
  .vertical #stage #escena:has(.mapaPedazo) #ita{top:592px!important}
 }
+/* Item 275 · 22/12: al juntar, Tatarendy cruza por detrás de Kapi, no por delante de su cara */
+html:not(.vertical):not(.cerca) #stage #escena:has(#ita.recolecta) #tata{z-index:3}
+/* con el celular acostado, al repartir, la bolsita de un marco va a lo ancho (como la de dos): no tapa los «?» de la fila de arriba */
+html.acostado #stage:has(#ita:not(.recolecta)):has(#bolsa .lleno,.marca) #bolsa.on:not(:has(.marco+.marco)){display:grid;grid-template-columns:auto auto;column-gap:14px;align-items:center}
+html.acostado #stage:has(#ita:not(.recolecta)):has(#bolsa .lleno,.marca) #bolsa.on:not(:has(.marco+.marco)) .marco{grid-column:2;grid-row:1/3}
+html.acostado #stage:has(#ita:not(.recolecta)):has(#bolsa .lleno,.marca) #bolsa.on:not(:has(.marco+.marco)) :is(h3,.falta){margin:0}
 /* V5-11 */
 #stage .carta .res span{vertical-align:baseline}
 html.acostado #stage .carta .piensa{width:68px;height:68px;font-size:42px;top:calc(50% + var(--min)*.62 + 5px)}
+/* item 275 · encuadre del celular parado, en todo el juego (REGLA.md). Una sola cámara: Itá con Kapi miden siempre lo mismo (680) y nadan
+   siempre en la misma línea de agua (--l, a tres cuartos del cuadro; la calcula ajustar); lo que se toca va debajo, y lo que se lee, arriba. */
+@media(max-aspect-ratio:2/3){
+ html.vertical #stage #escena:has(#ita) #ita{left:360px;margin:0;top:var(--l)!important;width:680px;scale:1;transition:top .8s,left .8s,width .8s}
+ html.vertical #stage #escena:has(#tata):not(:has(.cuadro,.carta)) #tata{left:840px!important;top:110px!important;width:270px}
+ html.vertical #stage:has(#bolsa.on) #escena:has(#tata):not(:has(.cuadro,.carta)) #tata{left:590px!important;top:160px!important}
+ html.vertical #stage:has(#bolsa.on .marco+.marco) #escena:has(#tata):not(:has(.cuadro,.carta)) #tata{left:400px!important;top:110px!important}
+ html.vertical #stage #escena:has(#frente) #frente{z-index:4}
+ html.vertical #stage #escena:has(#frente) #frente .w{width:230px!important}
+ html.vertical #stage #bolsa{top:calc(var(--arriba) + var(--l) - 200px);right:50px;translate:0 -100%;transform-origin:100% 100%}
+ html.vertical #stage #escena:has(#ita):not(:has(.camN))>.op{left:calc(600px + var(--pos)*250px)!important;top:calc(var(--l) - 320px)!important;width:200px;height:200px;font-size:104px}
+ html.vertical #stage #escena:has(#ita):not(:has(.camN,.tallos))>.cuenta{left:940px!important;top:calc(var(--l) - 330px)!important}
+ /* portada */
+ html.vertical #stage #escena:has(#ita):has(.titulo) .accion{left:640px!important;top:calc(var(--l) + 210px)!important}
+ /* mariposas: consigna, libreta y fichas arriba; las mariposas, debajo de Itá */
+ html.vertical #stage #escena:has(#ita):has(.tallos) .fichas{top:165px!important}
+ html.vertical #stage #escena:has(#ita):has(.tallos)>.accion.b{--tam:170px;left:1110px!important;top:calc(var(--l) - 330px)!important}
+ html.vertical #stage #escena:has(#ita):has(.tallos):not(:has(.cuadro)):has(.armar) #tata{left:760px!important;top:calc(var(--l) - 310px)!important}
+ html.vertical #stage #escena:has(#ita):has(.tallos):not(:has(.cuadro)):has(.desafio) #tata{left:205px!important;top:215px!important}
+ html.vertical #stage #escena:has(#ita):has(.tallos)>.cuenta{left:800px!important;top:-64px!important;scale:1.24;transform-origin:0 0}
+ html.vertical #stage #escena:has(#ita):has(.tallos)>.cuenta.desafio{top:165px!important}
+ /* final */
+ html.vertical #stage #escena:has(#ita):has(.cartelFin) #ita{left:360px!important}
+ html.vertical #stage #escena:has(#tata):has(.cartelFin) #tata{left:215px!important;top:-115px!important}
+ html.vertical #stage #escena:has(#frente):has(.libretaFin) #frente{display:block}
+ html.vertical #stage #escena:has(#ita)>.mapaPedazo{left:240px!important;top:calc(var(--l) - 540px)!important}
+ html.vertical #stage #escena:has(#ita)>.libretaFin{left:905px;width:485px;top:calc(var(--l) - 200px);translate:0 -100%}
+ html.vertical #stage #escena:has(#ita)>.cartelFin{top:-430px}
+ html.vertical #stage #escena:has(#ita):has(.cartelFin)>.accion{left:640px!important;top:calc(var(--l) + 220px)!important}
+ html.vertical #stage #escena:has(#ita):has(.cartelFin):has(.accion[aria-label="VOLVER AL MAPA"])>.accion{left:950px!important}
+ html.vertical #stage #escena:has(#ita):has(.cartelFin):has(.accion[aria-label="VOLVER AL MAPA"])>.accion[aria-label="VIAJAR OTRA VEZ"]{left:330px!important}
+ /* cuadros: las fichas no pisan el borde del cuadro en las pantallas bajas */
+ html.vertical #stage #escena:has(.cuadro) .fichas{top:max(calc(640px + var(--abajo)*.17),calc(668px + 23px / var(--e)))!important}
+ .vertical #stage .flota .cuantas{font-size:max(24px,calc(var(--min) / 1.45))}
+ .vertical #stage .armar .casilla{position:relative}
+ .vertical #stage .armar .casilla::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(100% + 10px);height:max(100%,calc(46px / var(--e) / 1.62))}
+ /* niebla */
+ html.vertical #stage #escena:has(.camN) #mundo{transform-origin:0 0;scale:.97;translate:71px calc(var(--l) - 349px)}
+ .vertical #stage .camN{width:180px}
+ .vertical #stage .camN:is(.o0,.o2){translate:0 80px;z-index:4}
+ .vertical #stage .camN.o3{translate:0 160px;z-index:5}
+ .vertical #stage .camN.siguiente{z-index:7}
+ .vertical #stage .camN .n{width:86px;height:86px;font-size:60px}
+ .vertical #stage .camN.pasado:not(:has(+.pasado)) .n{box-shadow:0 0 0 9px #fffdf6,0 0 0 13px #2E4D22}
+ .vertical #stage #escena:has(.camN)>.op{top:calc(640px + var(--abajo)*.8)!important}
+ .vertical #stage #escena:has(#ita):has(.camN)>.cuenta{left:640px!important;top:-120px!important;font-size:84px!important}
+ .vertical #stage #escena:has(#ita):has(.camN)>.saltoN{left:620px!important;top:calc(var(--l) - 330px)!important}
+ .vertical #stage .camN~.w{width:88px!important;translate:-49px 88px;z-index:6!important}
+}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:2/3){
+ html.vertical #stage #escena:has(#ita)>.libretaFin{padding-block:9px 7px;top:calc(var(--l) - 190px)}
+ html.vertical #stage #escena:has(#ita)>.cartelFin{top:-412px}
+ .vertical #stage #escena .libretaFin h2{margin-bottom:0;line-height:1}
+ .vertical #stage #escena .libretaFin li{line-height:1.06}
+ #stage #escena .libretaFin li img{height:36px}
+}
+@media(max-width:374px) and (max-aspect-ratio:2/3){.vertical #stage footer:has(.c-adel:not([hidden])) #sub{width:1020px;margin-left:26px!important;line-height:1.1}}
+/* item 275: las tres explicaciones, también en los celulares bajos, con letra de 16 px y parlantes de 46 px */
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:2/3){
+ html.vertical #stage #escena:has(#ita):has(.carta[data-q])>.consigna{bottom:calc(100% + var(--arriba) - 534px)!important;max-width:1262px!important;padding-inline:8px 10px;gap:8px;font-size:var(--min)!important}
+ .vertical #stage .carta[data-q]{top:calc(546px - var(--arriba))!important;height:388px;grid-template-columns:322px 1fr 150px;padding:6px 14px}
+ .vertical #stage .carta[data-q=tata]{top:calc(546px + 394px - var(--arriba))!important}
+ .vertical #stage .carta[data-q=ita]{top:calc(546px + 788px - var(--arriba))!important}
+ .vertical #stage .carta .cab{font-size:var(--min);gap:6px;line-height:1.1}
+ .vertical #stage .carta .ver{width:calc(47px / var(--e));height:calc(47px / var(--e))}   /* el parlante de cada tarjeta responde en 46 px (antes, 29) */
+ .vertical #stage .carta .grupos{flex-direction:column;height:auto;gap:6px;margin-top:0}
+ .vertical #stage .carta .grupo{flex:none;padding:calc(var(--min)*2) 2px 2px;gap:0 10px;flex-wrap:nowrap}
+ .vertical #stage .carta .grupo small{font-size:var(--min)!important;top:0;line-height:1.2}
+ .vertical #stage .carta .pat{width:72px;height:60px;flex:none}
+ .vertical #stage .carta .pat b{font-size:var(--min);width:calc(var(--min)*1.3);height:calc(var(--min)*1.3);top:calc(var(--min)*-.92)}
+ .vertical #stage .carta .piensa{width:calc(var(--min)*2.1);height:calc(var(--min)*2.1);font-size:calc(var(--min)*1.3);top:calc(50% + var(--min)*.6)}
+ .vertical #stage .carta .res{font-size:var(--min);line-height:1.1}
+ .vertical #stage .carta .res span{font-size:calc(var(--min)*1.3);margin:0}
+ html.vertical #stage:has(.carta[data-q]) #escena:has(#ita)>.accion.b{top:calc(1814px - var(--arriba))!important;--tam:168px}
+ .vertical #stage #escena:has(#ita) .pataAsoma{top:calc(100% + var(--abajo)*.56 + 118px)}
+}
+/* item 275, revisión · celular parado */
+@keyframes pulsaL{50%{transform:translate(-53%,-53%) scale(1.06)}}
+@media(max-aspect-ratio:2/3){
+ .vertical #stage .armar.pulsaP{animation-name:pulsaL}   /* la libreta late en su lugar: «pulsa» le quitaba el centrado y la corría sobre la cuenta */
+ .vertical #stage :is(.armar,.cuadro .msj) .casilla.pista{animation-name:pulsaC}
+ .vertical #stage #tata{z-index:14}   /* cruza por detrás de Kapi */
+ .vertical #stage #frente .w{transition:opacity .5s}
+ .vertical #stage #escena:has(.sig[style*="z-index: 14"] [data-pieza=pato_izq]) #frente .w{opacity:0}   /* los patitos que se cuentan no quedan sobre los juncos */
+}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:2/3){
+ .vertical #stage #escena .cuadro:not(.activo){width:520px}
+ .vertical #stage #escena .cuadro:not(.activo) .esc{height:98px}
+ .vertical #stage #escena .cuadro.activo .msj{gap:4px}
+ .vertical #stage #escena .cuadro.activo .msj .casilla{width:64px;position:relative}
+ .vertical #stage #escena .cuadro.activo .msj .casilla::after{content:"";position:absolute;inset:-5px}
+ .vertical #stage .carta .grupo small{top:-13px;line-height:1.1}   /* «Se fueron 7» y «Se quedaron 4» enteros: los círculos ya no pisan la letra */
+ .vertical #stage .carta .pat b{top:calc(var(--min)*-.82)}
+ .vertical #stage .carta .piensa{width:calc(var(--min)*1.75);height:calc(var(--min)*1.75);top:calc(50% + var(--min)*.66)}
+}
+@media(max-width:374px) and (max-aspect-ratio:2/3){.vertical #stage footer #sub{line-height:1.14}}
+@media(max-width:349px) and (max-aspect-ratio:2/3){
+ .vertical #stage footer #sub{font-size:calc(16.1px / var(--e));line-height:1.08;width:1240px;translate:0 -9px}
+ .vertical #stage #escena .cuadro:not(.activo) .msj .casilla{font-size:36px}
+ html.vertical #stage #escena .cartelFin{font-size:var(--min)}
+ .vertical #stage footer:has(.c-adel:not([hidden])) #sub{width:1040px;margin-left:16px!important;line-height:1.08}
+ .vertical #stage .armar .casilla,.vertical #stage .armar .casilla.signo{width:108px}
+ .vertical #stage .b::after{inset:-18px}   /* 46 px de toque en la botonera, LISTO y ADELANTAR */
+ .vertical #stage:has(#mapa) .velo-pausa .hojaP{padding:60px 250px 210px;max-width:1250px}
+ .vertical #stage:has(#mapa) .velo-pausa .hojaP .fila{gap:348px}
+ .vertical #stage:has(#mapa) .velo-pausa .hojaP .etq{max-width:660px}
+ html.vertical #stage{--mc:calc(16px / var(--e))}
+ html.vertical #stage #escena:has(#ita):has(.carta[data-q],.tallos)>.consigna{font-size:var(--mc)!important;gap:0;max-width:1262px!important;padding-inline:8px 10px}
+ html.vertical #stage #escena:has(#ita):has(.carta[data-q])>.consigna{line-height:1.12;padding-block:2px}
+ .vertical #stage:has(.carta[data-q]):has(#escena>.consigna) #mapa{visibility:hidden}   /* la tira del viaje deja su lugar a la consigna, sólo mientras se eligen las explicaciones */
+ .vertical #stage .carta[data-q]{height:408px}
+ .vertical #stage .carta[data-q=tata]{top:calc(546px + 412px - var(--arriba))!important}
+ .vertical #stage .carta[data-q=ita]{top:calc(546px + 824px - var(--arriba))!important}
+ .vertical #stage .carta .cab{font-size:var(--mc);gap:10px}
+ .vertical #stage .camN .n{width:92px;height:92px;font-size:68px}
+ .vertical #stage .carta .grupo{padding-top:calc(var(--mc)*1.95);gap:0 14px}
+ .vertical #stage .carta .grupo small{font-size:var(--mc)!important}
+ .vertical #stage .carta .pat b{font-size:var(--mc);width:calc(var(--mc)*1.25);height:calc(var(--mc)*1.25)}
+ html.vertical #stage:has(.carta[data-q]) #escena:has(#ita)>.accion.b{left:540px!important;top:calc(1886px - var(--arriba))!important;--tam:188px}
+ html.vertical #stage:has(.carta[data-q]) #escena:has(#ita)>.accion.b .etq{left:calc(100% + 16px);top:50%;translate:0 -50%}
+}
 </style>
-<script src="../js/escenario-camalotal.js?v=251abde8"></script>
+<script src="../js/escenario-camalotal.js?v=79ed2867"></script>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -1040,7 +1167,8 @@ function hablar(q,t,o){ return new Promise(async res=>{
   FIN=fin; ULTIMA={q,t}; if(o.sub!==false) subtitulo(q,t);
   const k=q+'|'+t, a=ac();
   if(VOZ[k] && a && HTTP){
-    const b=await bajarVoz(k); if(gen!==GEN||hecho){ fin(); return; }
+    const b=await bajarVoz(k); while(pausado && gen===GEN && !hecho) await new Promise(r=>setTimeout(r,80));   /* item 275: si la grabación llega en la pausa, espera a que se siga (antes se animaba en silencio) */
+    if(gen!==GEN||hecho){ fin(); return; }
     if(b){ if(!GVOZ){ GVOZ=a.createGain(); GVOZ.gain.value=1; GVOZ.connect(a.destination); }
       const src=a.createBufferSource(); src.buffer=b; src.connect(GVOZ); SRC=src; src.onended=()=>{ if(SRC===src) SRC=null; fin(); };
       src.start(); SONANDO=a.state==='running'; HABLA.inicio(q); return; } }
@@ -1216,7 +1344,8 @@ async function repartir(t, quienes, k, cuantos, alRecibir){
   let i=0;
   for(const q of quienes){ if(!vivo(t)) return;
     if(i<cuantos){ const r=q.getBoundingClientRect(), s=esc.getBoundingClientRect(), sc=s.width/1280;
-      const v=el(im(k,'style="width:100%"'),'vuela',1150,190); v.style.width='44px';
+      const de=CERCA.fono&&$('#bolsa').getBoundingClientRect();   // item 275: con el celular parado sale de la bolsita
+      const v=el(im(k,'style="width:100%"'),'vuela',de?(de.left+de.width/2-s.left)/sc:1150,de?(de.top+de.height/2-s.top)/sc:190); v.style.width='44px';
       requestAnimationFrame(()=>requestAnimationFrame(()=>mover(v,(r.left-s.left+r.width/2)/sc,(r.top-s.top+r.height/2)/sc)));
       await esperarSinPausa(560); v.remove(); SFX.cuenta(i);
       el(String(i+1),'marca',null,null,q); alRecibir&&alRecibir(q);
@@ -1250,12 +1379,12 @@ function acercarGrupo(qs){
   const cx=cerca.reduce((v,a)=>v+a.x,0)/cerca.length, cy=cerca.reduce((v,a)=>v+a.y,0)/cerca.length;
   const alto=innerHeight/e, pie=Math.min(330,Math.max(180,alto*.125)), abajo=(alto-560-pie)*.41;
   const ri=$('#ita').getBoundingClientRect(), itaDer=(ri.right-s.left)/sc+12, itaPie=(ri.bottom-s.top)/sc+8;
-  const Z=zoomAhora(), [x0,x1,y0,y1]=caja(grupo), fondo=Z>1?CERCA.opy-124:640+abajo*.33, tope=Math.min(2.2, META/d);
+  const Z=zoomAhora(), [x0,x1,y0,y1]=caja(CERCA.fono?grupo.filter(a=>!a.q.matches('.burbuja')):grupo), fondo=CERCA.fono?CERCA.fondo:Z>1?CERCA.opy-124:640+abajo*.33, tope=Math.min(2.2, META/d);
   // A: al lado de Itá, a la misma altura. B: más abajo, en el agua libre, a todo lo ancho.
-  const A={izq:itaDer, arriba:330}, B={izq:60, arriba:Math.max(330,itaPie)};
+  const A={izq:itaDer, arriba:330}, B={izq:60, arriba:Math.max(330,itaPie-(CERCA.fono?14:0))};
   [A,B].forEach(o=>o.f=Math.min(tope,(1230-o.izq)/(x1-x0),(fondo-o.arriba)/(y1-y0)));
-  const o=B.f>A.f+.05?B:A, f=o.f; if(f<1.08) return null;
-  const nx=a=>cx+(a.x-cx)*f, ny=a=>cy+(a.y-cy)*f;
+  const o=CERCA.fono||B.f>A.f+.05?B:A, f=o.f; if(f<(CERCA.fono?1.02:1.08)) return null;
+  const nx=a=>{ const x=cx+(a.x-cx)*f, m=a.w*f/2; return CERCA.fono&&a.q.matches('.burbuja')?Math.min(1250-m,Math.max(30+m,x)):x; }, ny=a=>cy+(a.y-cy)*f;   /* item 275, revisión: con el celular parado las burbujas no frenan el acercamiento de las ranitas */
   const n0=Math.min(...grupo.map(a=>nx(a)-a.w*f/2)), n1=Math.max(...grupo.map(a=>nx(a)+a.w*f/2));
   const m0=Math.min(...grupo.map(a=>ny(a)-a.h*f/2)), m1=Math.max(...grupo.map(a=>ny(a)+a.h*f/2));
   const dx=n0<o.izq?o.izq-n0:(n1>1230?1230-n1:0), dy=m0<o.arriba?o.arriba-m0:(m1>fondo?fondo-m1:0);
@@ -1812,7 +1941,7 @@ async function etapaNiebla(t){
   $('#niebla').classList.add('on'); $('#cielo').classList.add('niebla');
   const x0=cam+900, paso=132; const cams={};
   const FILA=432;   // 19/12 (item 237): la fila sube 56 px para que AYUDA no tape el camalote que quedó atrás (antes 488)
-  for(let n=1;n<=15;n++){ const c=el(im('camalote')+`<span class="n">${n}</span>`,'camN',x0+(n-1)*paso,FILA+(n%2)*8,mundo); cams[n]=c; }
+  for(let n=1;n<=15;n++){ const c=el(im('camalote')+`<span class="n">${n}</span>`,'camN o'+n%4,x0+(n-1)*paso,FILA+(n%2)*8,mundo); cams[n]=c; }
   const bot=el(im('botella'),'w',x0+14*paso+49,FILA-42,mundo); bot.style.width='57px'; bot.style.zIndex=4;
   if(!await charla(t,[['tata','Con esta niebla casi no se ve… ¡Pero veo la botella! Está en el camalote quince.']])) return false;
   await nadarHasta(x0-360, 230); if(!vivo(t)) return false;
@@ -1863,7 +1992,7 @@ PANT.final=async t=>{
 };
 
 /* ---------- escalado y arranque ---------- */
-const CERCA={z:1, zm:1, opy:0, fondo:0, e:1};   // el acercamiento del celular parado (lo calcula ajustar)
+const CERCA={z:1, zm:1, opy:0, fondo:0, e:1, fono:false};   // el acercamiento del celular parado (lo calcula ajustar)
 const zoomAhora=()=>document.documentElement.classList.contains('cerca') && !esc.querySelector('.camN') ? CERCA.z : 1;
 function paisaje(){
   const capa=$('#cielo'), raiz=document.documentElement;
@@ -1899,12 +2028,16 @@ function ajustar(){
     let z=fono?Math.min(1.75,(abajo-140)/276):1; if(z<1.2) z=1;
     let zm=fono?Math.min(1.75,(abajo-150-48/escala)/202):1; if(zm<1.15) zm=1;
     const tl=Math.min(150,Math.max(98,abajo*.3));
-    Object.assign(CERCA,{z, zm, opy:Math.max(640+abajo*.48, 660+276*z), fondo:540+276*z, e:escala});
+    Object.assign(CERCA,{z, zm, opy:Math.max(640+abajo*.48, 660+276*z), fondo:540+276*z, e:escala, fono});
+    /* item 275: con el celular parado Itá nada siempre en la misma línea (--l) y la laguna que se toca ocupa todo lo que hay debajo */
+    const ln=395+abajo*.5, hueco=640+abajo-ln; let zy=540-350*z, zmy=540-391*zm;
+    if(fono){ z=Math.min(1.75,(hueco-40)/300); zm=Math.min(1.85,(hueco-40)/215); zy=ln+25-344*z; zmy=ln+20-391*zm; Object.assign(CERCA,{z, zm, fondo:640+abajo-20}); }
+    stage.style.setProperty('--l',ln.toFixed(1)+'px');
     const R=document.documentElement; R.classList.toggle('cerca',z>1); R.classList.toggle('cercaM',zm>1);
     const P=(k,v)=>stage.style.setProperty(k,v);
-    P('--z',z.toFixed(3)); P('--zx',(640-930*z).toFixed(1)+'px'); P('--zy',(540-350*z).toFixed(1)+'px'); P('--opy',CERCA.opy.toFixed(1)+'px');
-    P('--zdeco',((27*z-215)/z).toFixed(1)+'px');
-    P('--zm',zm.toFixed(3)); P('--zmx',(640-880*zm).toFixed(1)+'px'); P('--zmy',(540-391*zm).toFixed(1)+'px');
+    P('--z',z.toFixed(3)); P('--zx',(640-930*z).toFixed(1)+'px'); P('--zy',zy.toFixed(1)+'px'); P('--opy',CERCA.opy.toFixed(1)+'px');
+    P('--zdeco',(fono?(362-zy)/z-344:(27*z-215)/z).toFixed(1)+'px');
+    P('--zm',zm.toFixed(3)); P('--zmx',(640-880*zm).toFixed(1)+'px'); P('--zmy',zmy.toFixed(1)+'px');
     P('--mfy',(540+202*zm+25+24/escala).toFixed(1)+'px'); P('--mly',(540+202*zm+25+48/escala+44+tl/2).toFixed(1)+'px'); P('--mlt',tl.toFixed(1)+'px'); }
   /* loop de diseño, vuelta 1 (H046): si la pantalla es más ancha que el escenario (celular acostado), el paisaje se pinta al
      ancho real: --lado es lo que sobra de cada lado, en unidades del escenario */

@@ -764,6 +764,34 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a19",
+   "pantalla": "Todas, solo con el celular parado",
+   "categoria": "a",
+   "titulo": "Encuadre del celular parado: la acción más cerca y sin agua vacía",
+   "docente": "Los docentes no fijan el encuadre del celular parado. LISTO y CONTINUAR van dentro de la escena.",
+   "nuestro": "Muestra aprobada por Isaac y llevada a todas las pantallas (item 275 y propuesta 15). Sin tocar textos, consignas, voces, mecánica ni orden. Los personajes se ven más grandes, el suelo o el agua quedan a la misma altura entre pantallas vecinas y lo que se toca está abajo. P2: las dos ramas con los carteles van una al lado de la otra y los alguaciles llenan el lugar que era solo agua. LISTO de P5-04 y CONTINUAR de P4-04 van al pie; en pantallas bajas (695 px o menos), todos los LISTO y CONTINUAR. P1-01 a 320 px de ancho: mientras está el tablero, Kapi e Yvytu asoman detrás, uno de cada lado (2G-M02-a20). P2-01: Yvytu ya está en su rama y no repite el salto. P4: las cuentas resueltas van en una tira. Computadora, celular acostado y tableta quedan iguales.",
+   "donde": "main local (item 275, 22/12/2026)",
+   "motivo": "Isaac aprobó la muestra del celular parado: «sí, llevá el encuadre al resto de las escenas». Es estética (tipo a).",
+   "como_volver": "En js/ibapoy.js, hacer que fono() devuelva false: todas las medidas vuelven a las de antes. En modulos/2G-M02-mision-en-las-alturas.html, quitar el bloque de estilos «Item 275 (22/12)»; en js/apertura-2g-m02.js, volver los planos 1 y 3 y JUEGOV como en el commit 2938147.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a20",
+   "pantalla": "Todas con el celular parado; P4 y P5 también con el celular acostado",
+   "categoria": "a",
+   "titulo": "Revisión del encuadre del celular parado",
+   "docente": "Los docentes no fijan estos detalles de la vista del celular.",
+   "nuestro": "Revisión independiente del encuadre (item 275). No cambian textos, consignas, voces, mecánica ni orden. Con el celular parado: LISTO, COMENZAR y CONTINUAR del pie llevan el nombre debajo y no tapan el subtítulo; en P1-01, en pantallas chicas, la manito de la pista señala el casillero correcto y a 320 px Kapi e Yvytu asoman detrás del tablero en lugar de desaparecer; en P3-02 el lugar de la tarjeta no salta al elegir y los números de los dibujos quedan separados; en P5-04 la ficha puesta se saca tocándola en todos los tamaños; la apertura muestra a Kapi con los pies más abajo y matas de pasto en el lugar vacío; en P3-01 Yvytu ya está en su rama y no repite el salto. En P4, parado y acostado, el botón de ajuste no se corre al tocarlo. En acostado muy bajo (568x320), la consigna de P4 y P5 no pisa la cuenta. Computadora y tableta quedan iguales.",
+   "donde": "main local (item 275, revisión, 22/12/2026)",
+   "motivo": "Isaac pidió una revisión con ojos nuevos del encuadre aprobado. Es estética (tipo a).",
+   "como_volver": "Revertir los commits «2.º M2 (item 275, revisión)» de la rama revision-celular-parado-2g-m02, o quitar en modulos/2G-M02-mision-en-las-alturas.html los estilos con el comentario «revisión (22/12)» y los que lo siguen.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

@@ -21,6 +21,11 @@
 .vertical #stage #btnVoz{left:auto!important;right:381px}
 .vertical #stage #ayuda{--boton:clamp(90px,calc(var(--alto)*.067),156px);left:auto!important;right:80px}
 .vertical #stage .b .etq{font-size:calc(.85 * var(--letra));line-height:1.1;top:calc(100% + 12px);bottom:auto;right:auto;left:50%;translate:-50% 0;padding:5px 14px}
+/* item 275: con el celular parado los rótulos de arriba no bajan de 16 px reales (en 2.º M3 medían 14; 1.º M3 ya los tenía a 16,5) */
+@media(max-width:480px){html.vertical #stage :is(#btnPausa,#btnSonido,#btnVoz,#ayuda) .etq{font-size:max(var(--min,var(--letra)),var(--m,0px))}}
+@media(max-width:340px){html.vertical #stage :is(#btnPausa,#btnSonido,#btnVoz,#ayuda) .etq{padding-block:0}}   /* y no llegan a pisar las huellas */
+/* el botón se dibuja a 38 px en un celular de 320: la zona de toque llega igual a 46 px reales (en 1.º M3 quedaba en 43) */
+@media(max-width:374px){html.vertical #stage :is(#btnPausa,#btnSonido,#btnVoz,#ayuda)::after{inset:min(-10px,calc((100% - 46.6px / var(--e,var(--s,1))) / 2))}}
 .vertical #stage :is(#mapa,#huellas){top:calc(var(--boton) + 119px);scale:1.6;transform-origin:50% 0;border-radius:18px;border:2px solid var(--marco);margin:0}
 .vertical #stage footer{overflow:visible;top:auto!important;bottom:0;height:var(--pie);width:1280px;display:grid!important;place-items:center;padding:0!important;background:var(--papel)!important;box-shadow:none}
 .vertical #stage footer #sub{position:static!important;width:1200px;max-width:none;font-size:var(--letra);line-height:1.24;text-wrap:balance;color:#153f40}

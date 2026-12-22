@@ -179,7 +179,6 @@ svg.trazo{fill:none!important}
 .elem.devela .camu{opacity:0}
 
 #quien{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--laguna);min-width:0}
-#quien .mini{width:46px;height:46px;border-radius:50%;background-color:#fff;border:3px solid var(--arena);overflow:hidden;display:grid;place-items:center}
 #quien:empty{display:none}
 #sub{flex:1;font-weight:700;font-size:22px;line-height:1.15;color:var(--tinta);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #ayuda{flex:none}
@@ -388,7 +387,7 @@ header .madera svg,header .madera img{width:22px;height:22px}
 .flecha5:focus-visible{outline:4px solid #2F5D50;outline-offset:4px}
 .golpe5{position:absolute;width:190px;height:220px;margin:-110px 0 0 -95px;cursor:pointer;z-index:11;border-radius:40%}
 .obs5{position:absolute;z-index:9;pointer-events:none;transition:opacity .4s}
-.obs5.lejos{opacity:0}   /* loop de diseño, vuelta 4 */
+:is(.obs5,.lazo5,.copa5,.alto5,.mundo5>.obj).lejos{opacity:0}.lazo5,.copa5,.alto5{transition:opacity .4s}   html.retrato .soloH{display:none}   /* vuelta 4 · item 275 */
 .obs5 .zz{transform-box:fill-box;transform-origin:center}
 .obs5.reacciona .zz{animation:zumba .22s linear infinite alternate}
 @keyframes zumba{from{translate:-6px -3px}to{translate:6px 4px}}
@@ -518,10 +517,6 @@ html[data-escena=portada] .tsp:is(.tvuelo,.thabla){background-image:none}
 const IDS_VOZ = {"narrador|Pero mientras Kapi investiga aquel misterioso brillo, el viento comienza a soplar cada vez más fuerte.": "43d7f833f6a17497", "narrador|Las ramas se mueven, las hojas vuelan y, de repente…": "dba44dccd06ac22f", "narrador|¡El viento desprende el morral de la rama y se lo lleva!": "dd3412b1844d3103", "kapi|¡¿Y mi morral?!": "53622f2e26a663a0", "kapi|¡El viento se llevó mi morral! Y adentro está mi mapa. ¡Necesito encontrarlo para no perderme!": "2fe506e370715845", "narrador|Seguí mirando… hay algo más que descubrir.": "8f6050ee40d03471", "narrador|Mirá bien la escena y tocá lo que creas que es el morral de Kapi.": "cad2e94d4e9ee48a", "narrador|Pero al abrirlo descubre que adentro ¡ya no está el mapa!": "0e492d32c14d2336", "kapi|Pero… el mapa no está.": "86871c013b7b330f", "narrador|Una nueva pista espera.": "425fbaf676d1b6e2", "guacamayo|¡Coincide! La forma y las partes nos dieron una pista.": "6a942117ec44a771", "guacamayo|Mirá nuevamente su forma y sus partes. ¿Se parece realmente a la huella encontrada?": "2b62ba6dcb1e818f", "narrador|Mirá la forma y las partes de la huella. Tocá el animal que tiene una huella igual.": "7130923496da22ff", "narrador|¿Seguimos buscando? Mirá nuevamente las huellas.": "d77aa05d66156c40", "narrador|Las huellas nos llevaron hasta acá.": "e66cdc16ff3ce006", "guacamayo|Hagamos un alto en el camino. ¡Ya seguimos muchas pistas! Vamos a recordar qué preguntas nos ayudaron a descubrir dónde estaba el morral y qué camino seguir para encontrar el mapa.": "40cf715e21dfe1b4", "kapi|Hola… Mirá, necesitamos encontrar el mapa. Pero para eso, primero tenemos que saber decir bien cómo son las cosas. ¿Me ayudás?": "169770d0b510263c", "narrador|¡Excelente! Esa es una pista muy clara.": "912fa1d47354ab29", "narrador|Elegí una tarjeta así…": "b567266716a80856", "narrador|Tocá cada tarjeta para escucharla. Guardá en el morral las que nos ayudan a describir.": "3293f9fc67a4a20b", "narrador|¿Viste las tarjetas? Tocá la que te guste más.": "ee7689a8e6262006", "guacamayo|Cuando describimos algo, podemos contar cómo es, de qué color es, qué tamaño tiene, qué forma tiene, dónde está y qué partes tiene. Cuantas más pistas damos, más fácil es reconocerlo.": "4f6ca8d9f1eadd16", "guacamayo|¡Ya tenemos todo lo necesario! Ahora sí, vamos a recuperar el mapa.": "d7a955536e26a975", "narrador|Claro, elegí el que te parezca mejor. Mirá bien las pistas y tocá al que quieras que nos ayude.": "4bbbba588d76ac99", "kapi|¡Exacto! Yvytu es la indicada. Sube veloz, se mueve entre las ramas con destreza y puede tomar el papel con mucho cuidado. ¡Ella nos va a ayudar!": "2d62560890e18452", "kapi|Mirá nuevamente con atención. ¿Tiene todas las cualidades que necesitamos? Fijate si puede subir ágilmente y agarrar con cuidado.": "81cdbb385dd72eda", "kapi|Mirá bien a cada uno, pensá con atención y elegí al que nos puede ayudar más. ¿A quién elegís?": "45b267913b818e7f", "narrador|Recordá: buscamos a quien pueda subir, moverse por las ramas y agarrar con cuidado. ¿Seguimos eligiendo?": "c039046cfe4e2e82", "kapi|¡Todavía tenemos que encontrar el mapa que me lleve de nuevo a casa!": "72054b7876aa3768", "guacamayo|Necesitamos la ayuda de alguien experto. Yo puedo volar hasta ahí, pero mis garras y mi pico pueden romper el papel. Buscamos a alguien que pueda subir, sea rápido, se mueva por las ramas, tenga buena vista y agarre con cuidado.": "357c66d8ef1d5724", "narrador|¡Yvytu llegó rapidísimo! Le costó quedarse quieta, pero lo logró. Fijate… solo es un trozo. Falta el resto.": "b3593eab7c4d0ac4", "caraya|¡Lo tengo! Pero… mirá, Kapi, el mapa está incompleto, solo recuperamos una parte.": "616bea01a7237c0a", "kapi|Con ayuda de Yvytu y todo lo que aprendimos a describir, recuperamos una parte. Todavía faltan otras… ¡La aventura continúa!": "140defd6acbf862c", "narrador|¡Gracias por ayudarnos a elegir! Elegiste bien y eso nos permitió avanzar. Ahora sabemos: describir nos ayuda a conocer, a elegir y a cuidar. Falta encontrar el resto del mapa… y vamos a hacerlo juntos. ¡Nos vemos en la próxima aventura!": "8dcc4b4d229d7545", "kapi|¡Gracias por ayudarnos!": "07af57e561babf8d", "narrador|¿Cómo es?": "25c59a459d9f19b7", "narrador|¿De qué color es?": "7462d493c24325d0", "narrador|¿Qué tamaño tiene?": "2fb423d9f37df2ce", "narrador|¿Qué forma tiene?": "230c55352e9493c7", "narrador|¿Qué partes tiene?": "697dc1dc9f43a1e5", "narrador|¿Dónde está?": "92907546def8aad4", "narrador|Yrupe, la garza: es detallista, cuidadosa, paciente, tiene muy buena vista y agarra con suavidad, pero es muy grande.": "739df7cf556b19e8", "narrador|Elegiste a Yrupe. ¿Estás seguro?": "77c187c42e316e37", "narrador|¡Perfecto! Vamos con Yrupe.": "9e4119fc2593d296", "narrador|Yvytu, la mona carayá: trepa muy rápido, llega a lo más alto, se mueve con agilidad, pero le cuesta quedarse quieta.": "476fdcf16ab134a8", "narrador|Elegiste a Yvytu. ¿Estás seguro?": "81c76d2929a8424e", "narrador|¡Perfecto! Vamos con Yvytu.": "9003af9e2f088162", "narrador|Ñasaindy, la jabirú: vuela muy alto, llega enseguida, pero a veces se distrae y no ve los detalles.": "bb0e0a5cf410097a", "narrador|Elegiste a Ñasaindy. ¿Estás seguro?": "40f85fba8f81f1fd", "narrador|¡Perfecto! Vamos con Ñasaindy.": "325d4bfc34505856", "narrador|Una pista, una aventura. Tocá COMENZAR para empezar la aventura.": "b1be68d08341116e", "narrador|Tocá COMENZAR para empezar la aventura.": "4bb9834f47dff8bd", "guacamayo|Desde acá arriba hay varias cosas que se pueden confundir con tu morral. Yo te voy diciendo cómo son y vos me ayudás a identificar cuál es el morral.": "9579622bda550342", "narrador|Escuchá la historia de Kapi. Cuando termine, tocá CONTINUAR.": "2bdf867aef7a0326", "narrador|Tocá ELEGIR si creés que es el morral, o VER OTRO para seguir buscando.": "e7697051d8b3966b", "kapi|¡Lo encontraste! Seguiste muy bien las palabras de Tatarendy y nos ayudaste con el morral.": "5d92e128c7da49a8", "narrador|Encontraste el morral. Tocá CONTINUAR para seguir.": "8347963dac282d47", "narrador|Tocá un elemento del paisaje y escuchá lo que dice Tatarendy.": "42ab5f8edf516920", "narrador|Si creés que es el morral, tocá ELEGIR. Si no, tocá VER OTRO.": "b66f3c204738c16e", "narrador|Mirá lo que pasó con el morral. Después tocá CONTINUAR para seguir.": "19f3fb05256a3bae", "narrador|Finalmente, lo que estaba entre los pastizales ¡era el morral de Kapi!": "a9f53d91fe7ed994", "guacamayo|Esperá, Kapi… hay huellas cerca del morral.": "7768026bf890d6f2", "guacamayo|Veo algo en el barro; es grande, marrón y cuadrado. ¿Será este el morral?": "b69d62c706a6a9a8", "guacamayo|Ahora que veo bien, este elemento grande, marrón y cuadrado ¡es una caja!": "c7ac15c9f9ccd15d", "guacamayo|Veo algo en la laguna, cerca de unas flores; es un tubo, largo y con ramas. ¿Será este el morral?": "e3232ef4c722c30f", "guacamayo|Ahora que veo bien, este tubo, largo y con ramas, ¡es un tronco!": "3a9f271832ae8f46", "guacamayo|Debajo de unas matas, veo algo marrón, con rayas, que parece una pelota. ¿Será este el morral?": "ad52153fdd0b7c57", "guacamayo|Ahora que veo bien, este elemento marrón, con rayas que parece una pelota, ¡es un tatú mulita!": "4c05878d2ead3fcd", "guacamayo|Entre unos pastizales, veo algo redondo, con una cola larga, de color marrón. ¿Será este el morral?": "6b67a5ea8175b61e", "guacamayo|Ahora que veo bien, este elemento que está entre unos pastizales y es redondo, con una cola larga, de color marrón, ¡es el morral! ¡Vení a buscarlo, Kapi!": "2a3fa1a85aabd30c", "narrador|Escuchá con atención. Cuando aparezca CONTINUAR, tocalo para seguir.": "7e4812eabd0d335f", "guacamayo|¿Qué te pasó, Kapi?": "f6749835dcb5a5cd", "narrador|¡Ayudá a Kapi!": "84ba4e7934db0a86", "narrador|Tocá sobre un elemento del paisaje y escuchá lo que dice Tatarendy para descubrir cuál es el morral de Kapi.": "5744be272bb35b3e", "kapi|¿Qué es eso?": "61e12ecfe1f3f1d5", "narrador|Kapi deja su morral colgado en una rama y se acerca para mirar mejor.": "1cf505d0e854dea0", "guacamayo|Tranquilo. Desde arriba yo puedo ver mucho mejor. Vamos a buscarlo juntos.": "bed49e4b53ea247b", "narrador|Escuchá a Kapi y a Tatarendy. Después tocá CONTINUAR.": "e9229ce01ca05fa1", "narrador|Kapi y Tatarendy encontraron unas huellas al lado del morral. ¿Podrán descubrir de qué animal es?": "72dd903405232c78", "kapi|¿De qué animal serán estas huellas?": "680970f7b2b7729e", "kapi|¡Encontramos todos los pares! Ahora conocemos tres huellas.": "9392bba71d9fc256", "narrador|Tocá CONTINUAR para mirar la huella que estaba junto al morral y cuál es la que coincide.": "60143c31aafc6da6", "narrador|Tocá dos tarjetas para darlas vuelta. Si son una huella y su descripción, quedan dadas vuelta.": "f0722bbb75d77efa", "narrador|Kapi y Tatarendy deben recordar de qué animal es cada huella. Ayudalos con el juego de la memoria.": "85ef63de95aa20d8", "narrador|Tocá dos tarjetas para darlas vuelta. Buscá cada huella con su descripción.": "4fb510aee39c1a62", "narrador|De estas tres, ¿cuál te parece que es como la que encontraron cerca del morral?": "d291f63f914cd129", "narrador|Ahora buscá la huella que va con esta descripción.": "43c5d2bfe6d6429c", "narrador|Ahora buscá la descripción de esta huella.": "a57e6ddd0303de0a", "narrador|Esas dos son huellas. Buscá una huella y una descripción.": "59c54ead02ef639d", "narrador|Esas dos son descripciones. Buscá una huella y una descripción.": "d35d56a25cda2bad", "guacamayo|Mmm… no van juntas. Mirá bien la huella y escuchá otra vez.": "8d5b25a903cf6692", "guacamayo|Todavía no. Fijate si la huella tiene lo que dice la descripción.": "bd6256f0cf01b1e7", "narrador|Tiene tres dedos largos y finos hacia adelante y uno hacia atrás.": "c7f78e9f4c67c34b", "narrador|¡Es la huella de la garza!": "2b61e4ae920b24f1", "narrador|¡Es la huella del ciervo de los pantanos!": "f6a4d989084cc082", "narrador|¡Es la huella del aguará guazú!": "3974bdc4445ce775", "narrador|Escuchá a Yvoty, a Kapi y a Tatarendy. Después tocá CONTINUAR.": "7b5b42274bcc8755", "narrador|Kapi y Tatarendy siguen el rastro de huellas y ven una sombra que es de…": "1c74777c9c0c194a", "guacamayo|¡Hola, Yvoty, el ciervo de los pantanos! ¿Viste un morral?": "88b74e39d585b07e", "yvoty|¡Sí!, pero ¿saben qué?, no tenía nada de comida.": "01f7da0f4055290d", "kapi|¿Había algún papel dentro?": "fcd8cb1fcab801f6", "yvoty|¿Dónde lo vi?": "5cbf917b24ad37a6", "narrador|Escuchá otra vez a Yvoty y tocá una pieza.": "f61f86ed4d98126c", "yvoty|¡Ahora me acuerdo! Es una palmera pindó. ¡Ahí vi el papel!": "9acf6d209c25ffa9", "kapi|¡Vamos a la isla a buscar mi mapa!": "3cbe4a26894869ad", "narrador|Tocá CONTINUAR para ir a la isla.": "21a5965ba9215ecf", "narrador|Tocá la pieza que tiene lo que dice Yvoty.": "c70e7572b4847ee4", "narrador|Escuchá lo que recuerda Yvoty y tocá la pieza que describe.": "7553b22f3d30a986", "yvoty|Estaba en una isla, con agua alrededor y muchos pastizales.": "18a1a6185889ca1f", "yvoty|¡Sí! Era una isla, con agua alrededor y pastizales.": "a0209e87ca7ae94a", "yvoty|Eso es una orilla. Yo recuerdo una isla, con agua alrededor.": "fb663d85583d5f2e", "yvoty|Eso flota en el agua. Buscá una isla con pastizales.": "b5d1314901a978c3", "yvoty|Tenía un tronco muy largo y finito, con rayitas.": "265c0e641b7e7d0d", "yvoty|¡Muy bien! El tronco era largo, finito y con rayitas.": "42ee3c641db963f2", "yvoty|Ese tronco es grueso y torcido. El que vi era largo y finito.": "b80891d5a8c438f5", "yvoty|Ese tronco es corto. El que vi era muy largo.": "a80c293a44b61963", "yvoty|¡Eso es! Las hojas eran largas, como plumas.": "9b6f899c3596b779", "yvoty|Esas hojas son chiquitas. Buscá hojas largas, como plumas.": "ee8b191905da7886", "yvoty|Esas hojas son anchas. Las que vi eran largas, como plumas.": "5a2294a291f62e02", "yvoty|Debajo de las hojas colgaban muchas frutitas redondas y anaranjadas.": "d32381c8df6c838e", "yvoty|¡Sí! Tenía frutitas anaranjadas debajo de las hojas.": "fb5435779ca75fad", "yvoty|Esas son flores rojas. Yo vi frutitas anaranjadas.": "278a5666f9e40eb4", "yvoty|Esas son chauchas marrones. Buscá frutitas redondas y anaranjadas.": "ecec5b40f9b36446", "narrador|Una mañana, Kapi sale a pasear por los Esteros del Iberá. Mientras camina tranquilamente, ve algo brillante.": "73eb0c6954950ddb", "narrador|En ese momento, Tatarendy, la guacamaya roja, baja rápidamente para ayudarlo.": "8c3c46457415ad5f", "guacamayo|Este animal abrió tu morral, Kapi, quizá en busca de comida. Seguramente se llevó el mapa. Debemos encontrarlo.": "7b43c3c25e611b32", "guacamayo|¡Usemos la memoria para recordar cómo son las patas de los animales de la zona!": "65c7faff4f45ebc9", "kapi|Es de un ciervo de los pantanos. ¡Vayamos a buscarlo!": "9bea2f98af99ecbe", "kapi|¿Quién será ese extraño personaje?": "8f5799ef91fec96e", "narrador|Son como dos gotas largas y finas.": "e8e0c825d45d1164", "narrador|Tiene cuatro dedos redondos con uñas.": "5a630e7f5a4743ad", "yvoty|¿Papel? Ah, sí, pero como no parecía muy rico lo dejé. Se lo llevó el viento. ¡Ay! y cuando el viento lleva algo… puede terminar en el agua, enganchado en alguna rama de un árbol o entre pastizales…": "8bbddc177a6e4e53", "yvoty|Arriba de todo tenía hojas muy largas y finas, como plumas verdes.": "39b609dc02a622ca", "narrador|El morral perdido. Tocá COMENZAR para empezar.": "7125e07f6d42f3bb", "narrador|Tocá COMENZAR para empezar.": "3fca1230fb9d2197", "narrador|Siguiendo las huellas. Tocá COMENZAR para empezar.": "48ecd838decdd152", "narrador|La pista escondida. Tocá COMENZAR para empezar.": "e81f8ec5edcc9ee6", "narrador|Kapi corre detrás de él, pero el morral desaparece entre los juncos.": "f9a381cad9cd582b", "narrador|En ese momento, Tatarendy, la guacamaya roja, que vuela por encima de los esteros, escucha el grito de Kapi y baja rápidamente para ayudarlo.": "4d62d5fdcc5131ab", "narrador|Tatarendy levanta vuelo y comienza a observar cuidadosamente todo lo que hay alrededor.": "c9fcfb1cd15b51c7", "kapi|¡Dale, Tatarendy!": "4b8f2b7d8c8a87ed", "narrador|Una mañana, Kapi sale a pasear por los Esteros del Iberá. A él le encanta explorar nuevos lugares, pero a veces se distrae y se pierde. Por eso siempre lleva en su morral un mapa que lo ayuda a regresar a casa.": "e54455ccdd34c9f0", "narrador|Mientras camina tranquilamente, ve algo brillante.": "9df75547470d4263", "guacamayo|Este animal parece haber abierto tu morral, Kapi, quizá en busca de comida. Seguramente se habrá llevado el mapa. Debemos encontrarlo.": "060221b8e5e23482", "guacamayo|¡Sí, usemos la memoria para recordar cómo son las patas de los animales de la zona!": "44459144baf1e574", "kapi|¡Me encanta! Así aprendemos bien cómo es cada huella.": "cd83cbfebf262fed", "kapi|Es de un ciervo de los pantanos. ¡Vayamos a buscarlos!": "3a6948873ed32dca", "narrador|Son como dos gotas largas y finas, una al lado de la otra, con las puntas hacia arriba.": "e2c2c945b3807b59", "narrador|Tiene una almohadilla grande abajo y cuatro dedos redondos con uñas.": "a9943bd2ed7d4740", "yvoty|¿Papel? Ah, sí, pero como no parecía rico lo dejé. Se lo llevó el viento. ¡Ay! y cuando el viento lleva algo…": "a0727fd7210eaaed", "yvoty|Arriba de todo tenía hojas muy largas, como plumas verdes.": "5371b97e02e0ab89", "narrador|El morral de las pistas. Tocá COMENZAR para empezar.": "64e9f3a33e6e78b9", "narrador|Escuchá a Tatarendy. Después tocá CONTINUAR.": "3eba8942f1a787e7", "guacamayo|Hagamos un alto en el camino. ¡Ya seguimos muchas pistas para encontrar el mapa! Vamos a recordar qué preguntas nos ayudaron a descubrir cuál era el morral, de quién era la huella y dónde quedó el mapa.": "769dde27c1e6e3ed", "narrador|Escuchá cada pregunta. Si nos ayudó a encontrar el morral, la huella o el mapa, tocá ELEGIR.": "de3a988d7d25d17a", "narrador|¿Viste las tarjetas? Tocá una tarjeta para escuchar la pregunta.": "feef02a848361440", "narrador|Tocá cada tarjeta y guardá en el morral las preguntas que nos ayudaron en la aventura.": "eda7895efded87b9", "guacamayo|Cuando describimos algo, podemos preguntar: ¿Qué forma tiene? ¿Qué tamaño tiene? ¿Qué partes tiene? ¿Dónde está? Cuantas más pistas damos, más fácil es reconocerlo.": "d175ac1059b2bdcb", "narrador|Escuchá a Tatarendy y a Yvoty. Después tocá CONTINUAR.": "50fca4d18896f46f", "yvoty|¡Sí! Les voy a mostrar dónde está la palmera con el mapa.": "d50f4c344dcbb5a8", "narrador|¿Qué come?": "786f96a4636a4963", "narrador|¿Cuántos años tiene?": "1df57c7d021692f8", "narrador|¿Cómo es su casa?": "e2d837e8cfd5230f", "narrador|Parece que esa no la usamos: no hablamos de comida. Probá con otra.": "33fc52e151792a44", "narrador|Parece que esa no la usamos: no hablamos de la edad. Probá con otra.": "f6a76c7c2c49e2b0", "narrador|Parece que esa no la usamos: no hablamos de una casa. Probá con otra.": "11f5b19044f99af2", "narrador|¡Excelente! Esa pregunta nos ayudó a encontrar el morral.": "75713a27565cbe8c", "narrador|¡Muy bien! Esa pregunta nos ayudó con la palmera.": "0d35727065842e5e", "narrador|¡Así es! Esa pregunta nos ayudó con las huellas y la palmera.": "9a9b84b2f6e50c7e", "narrador|¡Excelente! Esa pregunta nos ayudó con el morral y el mapa en la isla.": "dae78dbb6350d5e4", "narrador|La palmera más alta. Tocá COMENZAR para empezar.": "dbf8978f2e164d80", "narrador|Escuchá a Kapi y a sus amigos. Después tocá CONTINUAR.": "433bf96a37975a81", "yvoty|¡Llegamos! Esta es la isla de las palmeras.": "4e150e8973ddd3da", "kapi|¡Cuántas palmeras! ¿En cuál estará mi mapa?": "7cd6f7431442bdb0", "yvoty|En la más alta de todos los esteros. ¡Miren arriba!": "cd19a3c4ae880a1f", "guacamayo|Está muy alto, entre las hojas. Yo puedo volar hasta ahí, pero con mis garras y mi pico lo puedo romper.": "7075c16c18abb239", "kapi|¿Y ahora? ¿Quién nos puede ayudar?": "3c3d2fcce5370dc8", "yvoty|Yo no puedo trepar. Busquemos a alguien que pueda subir, sea rápido, se mueva por las ramas y agarre con cuidado.": "17985f15ef8068a0", "narrador|Buscá al que puede subir entre las ramas y agarrar con cuidado.": "8360fb4ad2b508ef", "caraya|¡Yo subo! Me encanta trepar.": "d64282b419473fd5", "yrupe|Yo tengo muy buena vista. Desde acá abajo te digo qué hay en cada camino.": "9cf21aa05a03c353", "kapi|¡Entre todos lo vamos a lograr!": "e59567b7034c61cc", "caraya|Despacito… ¡Lo tengo!": "acc9e5437e240522", "narrador|Mirá qué hay en cada camino. Tocá el que no tiene cosas que molesten a Yvytu.": "3d3f7c504a0e33e7", "narrador|Escuchá a Kapi. Después tocá CONTINUAR.": "4dcc5bbba33b3c51", "yrupe|Me encantaría, pero mis alas son grandes y me enredo entre tantas hojas.": "7c505f71659cb1d8", "narrador|Yvytu, la mona carayá. Tiene manos y una cola larga. Trepa rápido entre las ramas y agarra con cuidado.": "344e14d2dd70f504", "narrador|Mbyja, la serpiente. Tiene el cuerpo largo y no tiene patas. Sube enroscada, pero no tiene manos.": "a216672da6e89299", "mbyja|Yo puedo subir, pero no tengo manos para agarrar el papel.": "3c57b2f9ccd24666", "yrupe|De un lado hay enredaderas que se enroscan. Del otro, el tronco está libre.": "183ea4b50aabd23d", "yrupe|Veo hojas secas colgando de un lado. Del otro, hojas verdes y firmes.": "34482f5f31208242", "yrupe|De un lado hay un nido con pichones. Del otro, el camino está libre.": "ee9fdb60355afc50", "yrupe|¡Cuidado! De un lado hay un nido de avispas. Del otro, solo hojas.": "7f24dc9182dbab27", "yrupe|De un lado hay una telaraña grande con su araña. Del otro, solo una ramita.": "24515157eb92ca69", "caraya|¡Bien! Por el tronco libre subo rapidísimo.": "19ba394386457219", "caraya|¡Bien! Las hojas verdes son firmes.": "524690e0864b69e2", "caraya|¡Bien! Así no molestamos a los pichones.": "6ed982ef18f90f4f", "caraya|¡Uf! Lejos de las avispas.": "5709a7b115fc9c8e", "caraya|¡Bien! Paso por arriba de la ramita.": "ade352d7d9658016", "yrupe|Las hojas secas se quiebran. Buscá las hojas verdes.": "965e66696cebef0c", "yrupe|Shh… ahí hay pichones. Mejor no molestarlos. Buscá otro camino.": "2331ad7f3f4c8e48", "yrupe|¡Las avispas! Volvé y buscá el camino con solo hojas.": "cf4cb7bf30524c1b", "yrupe|¡La telaraña es pegajosa! Buscá el camino con la ramita.": "9e66b5ae24d99a61", "mbyja|Y yo me enrosco en el tronco y te hago de escalón para subir.": "d9ed508124df3982", "narrador|Elegí al amigo de los esteros que mejor puede subir a la palmera y agarrar con cuidado el mapa.": "9238effb82571126", "narrador|Escuchá otra vez a Yrupe y tocá el camino más despejado.": "165027292b48ac20", "mbyja|Yo sostengo las hojas para que puedas agarrar mejor el mapa.": "f82694c7ec6c6d50", "narrador|Escuchá a Yrupe, mirá los dos caminos y tocá el más despejado para que Yvytu suba.": "8e89bdf4bf606f6b", "caraya|Mirá, Kapi, aquí tengo tu mapa, pero está incompleto, solo recuperamos una parte.": "b0cd4311b2b2a259", "kapi|Con ayuda de todos y lo que aprendimos describiendo, recuperamos una parte. Describir nos ayuda a conocer bien y a elegir mejor. ¡Gracias a todos! ¡La aventura continúa!": "2f2273a412826713", "narrador|Yrupe, la garza. Tiene alas muy grandes y un pico largo. Entre tantas hojas y racimos, se enreda.": "518bb354eabf0546", "yrupe|Esas enredaderas te atrapan. Buscá el tronco libre.": "5c94ed93978d0f54"};
 /* ARTE — Ilustraciones en SVG con la paleta del Iberá */
 
-
-
-
-
 function fondo(modo='dia', o={}){
   const c=FONDOS[modo]||FONDOS.dia;
   const des = modo==='calma';
@@ -594,8 +589,7 @@ const IC = {
   ayuda:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9.5a3 3 0 1 1 4 2.8c-.8.4-1 1-1 1.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.5" fill="currentColor"/></svg>`,
   musica:`<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/></svg>`,
   volver:`<svg viewBox="0 0 24 24"><path d="M20 10.5H8.5L13 6l-2-2-8 8 8 8 2-2-4.5-4.5H20z"/></svg>`,
-  hoja:`<svg viewBox="0 0 24 24"><path d="M4 20C4 10 10 4 21 3c0 11-6 17-17 17z"/><path d="M4 20L14 10" stroke="#F5EEDC" stroke-width="2"/></svg>`,
-  libro:`<svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="#F5EEDC" stroke="#2F5D50" stroke-width="2"/><path d="M12 6v15" stroke="#2F5D50" stroke-width="2"/></svg>`
+  hoja:`<svg viewBox="0 0 24 24"><path d="M4 20C4 10 10 4 21 3c0 11-6 17-17 17z"/><path d="M4 20L14 10" stroke="#F5EEDC" stroke-width="2"/></svg>`
 };
 
 /* MOTOR — escenario, voz, sonidos, estado y utilidades */
@@ -770,13 +764,8 @@ function subtitulo(quien, texto){
   if(!texto){ s.innerHTML=''; return; }
   const nom = quien && quien!=='narrador' && QUIEN[quien] ? QUIEN[quien].nombre : '';
   const e = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  s.innerHTML = (nom?`<b style="color:${quien==='kapi'?'#86532C':'#2F5D50'}">${e(nom)}:</b> `:'')+e(texto); return;
-  if(!quien){ q.innerHTML=''; s.textContent=texto||''; return; }
-  const cara=QUIEN[quien].cara;
-  q.innerHTML=(!cara?`<span class="mini">${IC.libro}</span>`:`<span class="mini cara" style="background-image:url(${IMG[cara]});background-size:${QUIEN[quien].zoom||'175% auto'};background-position:${QUIEN[quien].foco||'50% 4%'}"></span>`)+`${QUIEN[quien].nombre}:`;
-  s.textContent=texto;
+  s.innerHTML = (nom?`<b style="color:${quien==='kapi'?'#86532C':'#2F5D50'}">${e(nom)}:</b> `:'')+e(texto);
 }
-
 
 function encarar(destinoTata){
   if(!enA1()) return;
@@ -800,13 +789,12 @@ function caminar(p, x, seg){
   p.style.transition=`left ${seg}s linear`; if(modo==='camina') CK.pasos(p,x-cx,seg); void p.offsetWidth; p.style.left=x+'px';
   return new Promise(r=>setTimeout(()=>{ p.classList.remove(modo); p.style.transition=''; delete p.dataset.mira; encarar(); r(); }, seg*1000/VEL));
 }
-function situar(p, x){ p.style.transition='none'; p.classList.remove('camina','trota','paso'); p.style.left=x+'px'; void p.offsetWidth; p.style.transition=''; encarar(); }
 function mirarse(quien){
   const pjs=[...document.querySelectorAll('#escena .pj')];
   pjs.forEach(p=>p.classList.remove('habla'));
   if(!['kapi','tata','yvoty','yvyty','yrupe','mbyja'].includes(quien)) return;
   const yo=pjs.find(p=>p.dataset.tipo===quien); if(!yo) return;
-  const otros=pjs.filter(p=>p!==yo); yo.classList.add('habla');
+  const otros=pjs.filter(p=>p!==yo);
   const x=p=>LX(p);
   if(otros.length){ const o=otros[0];
     const dir = x(o)>x(yo) ? 1 : -1;
@@ -814,6 +802,7 @@ function mirarse(quien){
     otros.forEach(p=>p.style.setProperty('--mira', (x(yo)>x(p)?5:-5)+'deg'));
   }
 }
+const mueveBoca=q=>{ Apertura.voz(q, true); if(enA1()) document.querySelector(`#escena .pj[data-tipo=${q}]`)?.classList.add('habla'); };   /* item 275: recién cuando suena, no mientras baja la grabación */
 function calmarMiradas(){ document.querySelectorAll('#escena .pj').forEach(p=>{ p.classList.remove('habla'); p.style.setProperty('--mira','0deg'); }); encarar(); }
 const EMO_SVG={
   alegria:'<svg viewBox="0 0 70 50" width="70" height="50"><g fill="#F6D27A" stroke="#B88A14" stroke-width="2.5" stroke-linejoin="round"><path d="M14 8l4 9 9 2-9 3-4 9-3-9-9-3 9-2z"/><path d="M50 2l3 7 7 1-7 3-3 7-3-7-7-1 7-3z"/><path d="M40 30l2.5 5 5 1-5 2-2.5 5-2-5-5-2 5-1z"/></g></svg>',
@@ -877,7 +866,6 @@ function decir(quien, texto, o={}){
   if(PRUEBA && vis) (window.__subs=window.__subs||[]).push(...vis.map(x=>[quien,x]));
   if(o.subtitulo===false) subtitulo(null,'');
   Voz.detener();
-  Apertura.voz(quien, true);           /* item 256 */
   musica.bajar(true);
   return new Promise(res=>{
     let activo=true, gen=0, mostrado=-1;
@@ -885,14 +873,15 @@ function decir(quien, texto, o={}){
     const desde = vis ? (()=>{ let acc=0; return vis.map(x=>{ const a=acc/tot; acc+=x.length; return a; }); })() : [0];
     const ver=k=>{ if(!vis || k<=mostrado || k>=vis.length) return; mostrado=k; subtitulo(quien, vis[k]); };
     const verEn=f=>{ let k=0; for(let q=0;q<desde.length;q++) if(f>=desde[q]-1e-6) k=q; ver(k); };
-    const fin=()=>{ if(!activo) return; activo=false; vozDicha(quien); document.querySelectorAll('#escena .pj.habla').forEach(p=>p.classList.remove('habla')); Apertura.voz(quien, false); gen++; if(Voz.pend===cortar) Voz.pend=null; if(Voz.actual===ctl) Voz.actual=null; Voz.hablando=false; Voz.audio=null; $('#pieVoz').classList.remove('suena'); musica.bajar(false); res(); };
+    const calla=()=>{ document.querySelectorAll('#escena .pj.habla').forEach(p=>p.classList.remove('habla')); Apertura.voz(quien, false); };   /* también al parar: si no, seguía animado hasta que la voz volvía */
+    const fin=()=>{ if(!activo) return; activo=false; vozDicha(quien); calla(); gen++; if(Voz.pend===cortar) Voz.pend=null; if(Voz.actual===ctl) Voz.actual=null; Voz.hablando=false; Voz.audio=null; $('#pieVoz').classList.remove('suena'); musica.bajar(false); res(); };
     const cortar=()=>fin();
-    const parar=()=>{ gen++; if('speechSynthesis' in window) speechSynthesis.cancel(); if(Voz.audio){ const a=Voz.audio; a.onended=a.onerror=a.ontimeupdate=null; a.pause(); Voz.audio=null; } };
+    const parar=()=>{ gen++; calla(); if('speechSynthesis' in window) speechSynthesis.cancel(); if(Voz.audio){ const a=Voz.audio; a.onended=a.onerror=a.ontimeupdate=null; a.pause(); Voz.audio=null; } };
     const reproducir=()=>{
       const g0=++gen; mostrado=-1; ver(0);
       const vale=()=>activo && g0===gen;
       Voz.hablando=true; $('#pieVoz').classList.add('suena'); Voz.pend=cortar; Voz.actual=ctl;
-      const lectura=()=>{ const tramos=vis||[texto]; let k=0;
+      const lectura=()=>{ mueveBoca(quien); const tramos=vis||[texto]; let k=0;
         const paso=()=>{ if(!vale()) return; if(k>=tramos.length){ fin(); return; } ver(k); setTimeout(paso, tiempoLectura(tramos[k])/VEL/(o.lento||1)); k++; };
         paso(); };
       if(!Voz.on){ lectura(); return; }
@@ -923,7 +912,7 @@ function decir(quien, texto, o={}){
           guardia=setTimeout(sig, tiempoLectura(u.text)*1.8+2500);
           speechSynthesis.speak(u);
         };
-        speechSynthesis.cancel(); sig();
+        speechSynthesis.cancel(); mueveBoca(quien); sig();
       };
       const g=rutaGrabada(quien, texto);
       if(!g){ if(soloVocesA1()) lectura(); else sintetizar(); return; }
@@ -941,7 +930,7 @@ function decir(quien, texto, o={}){
       const seguir=()=>{ if(!vale() || Voz.audio!==a) return; calcular();
         if(cortes){ let k=0; cortes.forEach((c,q)=>{ if(a.currentTime>=c) k=q+1; }); ver(k); }
         if(!a.paused && !a.ended) requestAnimationFrame(seguir); };
-      sonarGrabada(g.src, { vale:()=>vale() && !respaldo, alSonar:()=>{ Apertura.suena(); requestAnimationFrame(seguir); }, alTerminar:()=>{ if(vale()) fin(); }, aRespaldo, alAvanzar:seguir });
+      sonarGrabada(g.src, { vale:()=>vale() && !respaldo, alSonar:()=>{ mueveBoca(quien); Apertura.suena(); requestAnimationFrame(seguir); }, alTerminar:()=>{ if(vale()) fin(); }, aRespaldo, alAvanzar:seguir });
     };
     const ctl={
       reiniciar(){ if(!activo) return; parar(); reproducir(); },
@@ -1251,17 +1240,9 @@ function huellaSVG(tipo, w=100){
   }[tipo];
   return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" overflow="visible">${cuerpo}</svg>`;
 }
-function pajonal(desde=0, hasta=1280, arriba=440){
-  let g=''; for(let x=desde;x<hasta;x+=9){ const h=70+((x*37)%60), dx=((x*13)%14)-7;
-    g+=`<path d="M${x} 130 Q${x+dx} ${130-h/2} ${x+dx*1.6} ${130-h}" stroke="${['#B5884A','#C8B26A','#6E8B3D','#A9BE7B'][x%4]}" stroke-width="5" fill="none" stroke-linecap="round"/>`; }
-  const d=document.createElement('div'); d.className='capa'; d.style.cssText=`top:${arriba}px;height:${560-arriba}px;z-index:7;pointer-events:none`;
-  d.innerHTML=`<svg viewBox="0 0 1280 130" width="1280" height="${560-arriba}" preserveAspectRatio="none"><rect y="96" width="1280" height="40" fill="#8FAA5E"/>${g}</svg>`;
-  escena().appendChild(d); return d;
-}
 function brillo(x,y,r=40){ return crear(`<div style="width:${r*2}px;height:${r*2}px;border-radius:50%;background:radial-gradient(circle,#FFF6C8 0%,rgba(246,210,122,.65) 35%,rgba(246,210,122,0) 70%);animation:flota 1.4s ease-in-out infinite"></div>`, x, y, 'obj c'); }
 function cartel(txt){ return crear(txt,null,null,'cartel-fin'); }
 function chip(txt){ return `<span style="display:inline-flex;align-items:center;gap:6px;background:#E9F0D8;border:3px solid #6E8B3D;border-radius:999px;padding:4px 14px;font-weight:800;font-size:20px;color:#3E6B2E">${IC.ok.replace('<svg','<svg width="18" height="18" fill="#3E6B2E"')}${txt}</span>`; }
-function paraHumano(t){ return t; }
 
 /* PORTADA */
 
@@ -1298,6 +1279,7 @@ function escenaPintada(modo='dia', extra=''){
   return `<svg class="fondo" viewBox="0 0 1280 560" width="1280" height="560" preserveAspectRatio="none">${extra}</svg>`;
 }
 const arbustoM01=(x,y,w)=>`<image href="${IMG_M01.arbusto}" x="${x-w/2}" y="${y-w*ARB_R}" width="${w}" height="${(w*ARB_R).toFixed(1)}"/>`;
+const soloH=h=>`<g class="soloH">${h}</g>`, ARB_1=soloH(arbustoM01(1222,438,96)), ARB_I=soloH(arbustoM01(196,404,80)), ARB_CONT=ARB_1+arbustoM01(1146,443,128);   /* item 275 */
 /* 20/12 · item 256 */
 PANTALLAS['P1-01'] = async (turno)=>{
   document.documentElement.style.setProperty('--fondo-cielo', '#86cdee'); document.documentElement.style.setProperty('--fondo-arena', '#b8ce6d');
@@ -1356,7 +1338,6 @@ function viento(fuerza=1){ const a=audio(); if(!a) return; const dur=2.4*fuerza,
   const g=a.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12*fuerza,t+dur*.4); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   s.connect(f).connect(g).connect(a.destination); s.start(t); }
 
-
 const ELEM_A1 = {
   A:{n:1, x:648, y:210, nombre:'caja', txt:'Elemento 1: es grande, marrón y cuadrado.',
      audio:'Veo algo en el barro; es grande, marrón y cuadrado. ¿Será este el morral?',
@@ -1388,7 +1369,7 @@ function vistaAerea(){
   return `<svg class="fondo" viewBox="0 0 1280 560" width="1280" height="560">
     <defs><linearGradient id="luzA1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cc55"/><stop offset="1" stop-color="#a9c14c"/></linearGradient></defs>
     ${lamina}
-    ${mata(872,318,.85)}${mata(404,150,.8,'#5E8E45')}${mata(140,470,.9)}${mata(1190,300,.7,'#6E8B3D')}
+    ${mata(872,318,.85)}${mata(404,150,.8,'#5E8E45')}${mata(140,470,.9)}${soloH(mata(1190,300,.7,'#6E8B3D'))}
     ${flores(330,170,7,55)}
     <g transform="translate(806 474)">${Array.from({length:14},(_,i)=>`<ellipse cx="${((i*23)%60)-30}" cy="${((i*19)%40)-20}" rx="16" ry="8" fill="${['#B5884A','#A6532E','#C8B26A'][i%3]}" transform="rotate(${i*40} ${((i*23)%60)-30} ${((i*19)%40)-20})" stroke="#6B4E37" stroke-width="1.5"/>`).join('')}</g>
   </svg>`;
@@ -1518,7 +1499,7 @@ PANTALLAS['P1-03'] = async (turno)=>{
 };
 
 PANTALLAS['P1-04'] = async (turno)=>{
-  escena().innerHTML = escenaPintada('dia', `${arbustoM01(1110,540,190)}${arbustoM01(1215,548,140)}`);
+  escena().innerHTML = escenaPintada('dia', `${ARB_CONT}`);
   const kapi = personaje('kapi',470,545,{expr:'feliz',sin:true});
   const tata = personaje('tata',1300,40,{pose:'vuelo',w:110}); tata.classList.add('vuela');
   const morral = crear(`<div style="background:#FFFBF2;border:4px solid #D9C4A0;border-radius:24px;padding:10px 14px">${morralSVG(200,false,false)}</div>`, 760, 250, 'obj c');
@@ -1546,8 +1527,8 @@ function huellaNeutra(w=70){
     <ellipse cx="50" cy="42" rx="42" ry="32" fill="url(#hn)"/><path d="M28 38 Q40 22 56 26 Q72 30 70 46 Q66 60 48 58 Q30 56 28 38Z" fill="#5A3E2B" opacity=".35"/></svg>`;
 }
 const arbustosA2 = ()=>['P2-02','P2-03'].includes(S.id)
-  ? arbustoM01(40,548,113)+arbustoM01(1250,548,117)
-  : `${arbustoM01(1080,540,190)}${arbustoM01(1200,548,140)}${arbustoM01(60,548,150)}`;
+  ? ARB_I+ARB_1
+  : ARB_I+ARB_CONT;
 
 PANTALLAS['P2-01'] = async (turno)=>{
   escena().innerHTML = escenaPintada('dia', arbustosA2());
@@ -1597,9 +1578,12 @@ PANTALLAS['P2-02'] = async (turno)=>{
   const NO_1='Mmm… no van juntas. Mirá bien la huella y escuchá otra vez.', NO_2='Todavía no. Fijate si la huella tiene lo que dice la descripción.';
   const cajaCons = consigna(CONS, true, 'left:640px;max-width:900px');
   let consAbajo=false; const consignaAbajo=()=>{ if(consAbajo && pares<3 && !Voz.hablando) subtitulo('narrador', CONS); };
+  if(bajita()){ cajaCons.remove(); consAbajo=true; }
   const cartas = mezclar([...MEMO_A2.map(m=>({m,tipo:'huella'})), ...MEMO_A2.map(m=>({m,tipo:'desc'}))]);
   /* loop de diseño, vuelta 1 · H034 */
-  S.vert=(x,y,el)=>{ if(el.classList.contains('memo')) return grillaP(el, +el.dataset.i, 6, 3, 220, 310, 14, VISTA.bot+250); };
+  S.vert=(x,y,el)=>{ if(bajita()){ if(el.classList.contains('memo')) return grillaB(el, 6, 2, 90, pieBajo()-86, 118); if(el===kapi || el===tata) return [(el===kapi?.6:.83)*VISTA.W, VISTA.EH-14/VISTA.s]; }
+    if(el.classList.contains('memo')) return grillaP(el, +el.dataset.i, 6, 3, 220, 310, 14, VISTA.bot+250); };
+  if(bajita()){ retProcesar(); retAplicar(kapi); retAplicar(tata); }
   let abiertas=[], bloqueo=true, primera=true, pares=0, errores=0;
   const ok = `<span class="tilde">${IC.ok.replace('<svg','<svg fill="#FFFDF6"')}</span>`;
   cartas.forEach((c,i)=>{
@@ -1670,7 +1654,7 @@ PANTALLAS['P2-02'] = async (turno)=>{
   await esperar(400); if(!vivo(turno)) return;
   await decir('narrador','Kapi y Tatarendy deben recordar de qué animal es cada huella. Ayudalos con el juego de la memoria.'); if(!vivo(turno)) return;
   bloqueo=false;
-  await decir('narrador', CONS, {subtitulo:false}); if(!vivo(turno)) return;
+  await decir('narrador', CONS, {subtitulo:bajita()?undefined:false}); if(!vivo(turno)) return;
   cajaCons.classList.add('baja'); setTimeout(()=>{ cajaCons.remove(); consAbajo=true; consignaAbajo(); }, 1000/VEL);
   if(!abiertas.length && !pares) fijarInact();
 };
@@ -1682,7 +1666,9 @@ PANTALLAS['P2-03'] = async (turno)=>{
   const CONS='De estas tres, ¿cuál te parece que es como la que encontraron cerca del morral?';
   const cajaCons = consigna(CONS, true, 'left:640px;max-width:900px');
   let consAbajo=false, listo=false; const consignaAbajo=()=>{ if(consAbajo && !listo && !Voz.hablando) subtitulo('narrador', CONS); };
-  S.vert=(x,y,el)=>{ if(el.querySelector(':scope>.cajaHuella')) return [VISTA.W/2, TOPV()+95]; if(el.classList.contains('opcA2')) return grillaP(el, +el.dataset.i, 3, 3, 200, 262, 22, TOPV()+215); };   /* pulido 2 */
+  if(bajita()){ cajaCons.remove(); consAbajo=true; }
+  S.vert=(x,y,el)=>{ if(bajita()){ if(el.querySelector(':scope>.cajaHuella')) return [VISTA.W/2, 118/VISTA.s]; if(el.classList.contains('opcA2')) return grillaB(el, 3, 3, 152, pieBajo()-160, 140); }
+    if(el.querySelector(':scope>.cajaHuella')) return [VISTA.W/2, TOPV()+95]; if(el.classList.contains('opcA2')) return grillaP(el, +el.dataset.i, 3, 3, 200, 262, 22, TOPV()+215); };   /* pulido 2 */
   const cajaH = crear(`<div class="cajaHuella">${huellaSVG('ciervo',86)}<div>Huella encontrada</div></div>`, 640, 196, 'obj c');
   let bloqueo=false, respondio=false;
   const opciones = mezclar(MEMO_A2).map((m,i)=>{
@@ -1717,14 +1703,14 @@ PANTALLAS['P2-03'] = async (turno)=>{
   S.repetir=()=>decir('narrador', CONS, {subtitulo:false});
   S.ayuda=()=>decir('narrador','Mirá la forma y las partes de la huella. Tocá el animal que tiene una huella igual.');
   await esperar(400); if(!vivo(turno)) return;
-  await decir('narrador', CONS, {subtitulo:false}); if(!vivo(turno)) return;
+  await decir('narrador', CONS, {subtitulo:bajita()?undefined:false}); if(!vivo(turno)) return;
   cajaCons.classList.add('baja'); setTimeout(()=>{ cajaCons.remove(); consAbajo=true; consignaAbajo(); }, 1000/VEL);
   if(!respondio) fijarInact();
 };
 
 PANTALLAS['P2-04'] = async (turno)=>{
   S.ancho=1180; S.cx=600;
-  escena().innerHTML = escenaPintada('dia', `<path d="M-40 560 Q260 520 520 470 T1120 420" stroke="#9bc55f" stroke-width="70" fill="none" stroke-linecap="round" opacity=".95"/>${arbustoM01(1215,548,150)}${arbustoM01(60,548,150)}`);
+  escena().innerHTML = escenaPintada('dia', `<path d="M-40 560 Q260 520 520 470 T1120 420" stroke="#9bc55f" stroke-width="70" fill="none" stroke-linecap="round" opacity=".95"/>${ARB_I+ARB_1}`);
   const pasos=[]; for(let i=0;i<9;i++){ const u=i/8, x=120+u*860, y=530-u*104;
     const h=crear(huellaSVG('ciervo',36-u*12), x, y, 'obj c'); h.style.transform=`translate(-50%,-50%) rotate(${74-u*14}deg) scaleY(.6)`; h.style.opacity='0'; h.style.transition='opacity .4s'; pasos.push(h); }
   const halo = crear(`<div style="width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,200,.95) 0%,rgba(246,210,122,.6) 38%,rgba(246,210,122,0) 70%);opacity:0;transition:opacity 2.2s"></div>`, 1090, 361, 'obj c');
@@ -1754,7 +1740,7 @@ PANTALLAS['P2-04'] = async (turno)=>{
 IMG.yvoty_a3 = IMG_A2.yvoty;
 
 PANTALLAS['P3-01'] = async (turno)=>{
-  escena().innerHTML = escenaPintada('dia', `${arbustoM01(60,548,150)}${arbustoM01(1215,548,150)}`);
+  escena().innerHTML = escenaPintada('dia', ARB_I+ARB_CONT);
   const tit = crear(`<div class="tituloAct">La pista escondida</div>`, 640, 74, 'obj c');
   const sacarTitulo=()=>{ tit.style.transition='opacity .6s'; tit.style.opacity='0'; setTimeout(()=>tit.remove(), 700); };
   const halo = crear(`<div style="width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,200,.95) 0%,rgba(246,210,122,.55) 40%,rgba(246,210,122,0) 70%);transition:opacity 1.6s"></div>`, 900, 410, 'obj c');
@@ -1803,6 +1789,13 @@ const PAL = {
   flores:`<path d="M40 128 Q50 80 70 60 M70 60 Q90 70 104 40 M70 60 Q60 30 44 24" stroke="#7A5236" stroke-width="5" fill="none" stroke-linecap="round"/>${[[44,24],[104,40],[70,60],[30,60],[92,92]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0 0 q-8 -18 2 -26 q6 10 -2 26Z M0 0 q10 -12 22 -10 q-8 12 -22 10Z M0 0 q-14 -6 -18 -18 q12 2 18 18Z" fill="#D7263D" stroke="#8E1424" stroke-width="1.6"/></g>`).join('')}`,
   chauchas:`<path d="M20 20 Q70 10 120 26" stroke="#7A5236" stroke-width="5" fill="none" stroke-linecap="round"/>${[[34,22],[62,18],[92,20],[114,26]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i%2?14:-10})"><path d="M0 0 C-22 22 -18 62 6 70 C26 74 30 52 14 46 C2 40 10 18 0 0Z" fill="#7A4A26" stroke="#3A2418" stroke-width="2.5"/></g>`).join('')}`
 };
+/* item 275: celular parado y bajo; medidas en px reales */
+const bajita=()=>VISTA.ret && innerHeight<=760, pieBajo=()=>VISTA.EH*VISTA.s;
+function grillaB(el, n, cols, top, hasta, max, gap=6){
+  const s=VISTA.s, i=+el.dataset.i, filas=Math.ceil(n/cols), w=(innerWidth-20-(cols-1)*gap)/cols, h=Math.min(max, (hasta-top-(filas-1)*gap)/filas), r=Math.floor(i/cols), enFila=Math.min(cols, n-r*cols);
+  el.style.scale=el.style.transformOrigin=''; el._escalaV=true; [['--f',1],['--cw',w/s+'px'],['--ch',h/s+'px']].forEach(([a,b])=>el.style.setProperty(a,b));
+  return [(innerWidth-enFila*w-(enFila-1)*gap)/2/s+(i%cols)*(w+gap)/s, (top+r*(h+gap))/s];
+}
 /* Pulido 2 · 207 */
 function grillaP(el, i, n, cols, w, h, gap=20, top=TOPV(), hasta=VISTA.BASE-200, max=1.6){
   const filas=Math.ceil(n/cols), alto=filas*h+(filas-1)*gap, ancho=cols*w+(cols-1)*gap;
@@ -1847,7 +1840,7 @@ function siluetaPalmera(){
   </svg>`;
 }
 PANTALLAS['P3-02'] = async (turno)=>{
-  escena().innerHTML = escenaPintada('dia', `${arbustoM01(1215,548,150)}`);
+  escena().innerHTML = escenaPintada('dia', soloH(arbustoM01(730,425,90)));
   const CONS='Escuchá lo que recuerda Yvoty y tocá la pieza que describe.';
   consigna(CONS, true, 'left:640px;max-width:960px');
   const silV=()=>{ const f=Math.min(1,(VISTA.BASE-TOPV()-180)/470); return {f, x:Math.round(30+190*f), y:VISTA.BASE-4}; };
@@ -1946,7 +1939,7 @@ const OK4 = {'¿Qué forma tiene?':'¡Excelente! Esa pregunta nos ayudó a encon
   '¿Qué partes tiene?':'¡Así es! Esa pregunta nos ayudó con las huellas y la palmera.',
   '¿Dónde está?':'¡Excelente! Esa pregunta nos ayudó con el morral y el mapa en la isla.'};
 const TODAS4 = [...PREG4.correctas, ...Object.keys(PREG4.distractoras)];
-const arbustos4 = ()=>`${arbustoM01(70,548,150)}${arbustoM01(1210,548,150)}`;
+const arbustos4 = ()=>ARB_I+(S.id==='P4-02' ? arbustoM01(1222,446,84) : ARB_CONT);
 
 PANTALLAS['P4-01'] = async (turno)=>{
   escena().innerHTML = escenaPintada('dia', arbustos4());
@@ -1973,14 +1966,14 @@ PANTALLAS['P4-02'] = async (turno)=>{
   const kapi = personaje('kapi',410,545,{sin:true,w:110,expr:'pensativo'});
   const POS=[[500,112],[740,100],[985,124],[520,236],[770,246],[1010,262],[730,370]];
   S.vert=(x,y,el)=>{ const V=VISTA;
-    if(el.classList.contains('tarjeta')){ if(/scale\(\.25\)/.test(el.style.transform)) return relativoV(bolsa, x, y); return grillaV(el, +el.dataset.i, 7, 2, 214, 96, 22); }
+    if(el.classList.contains('tarjeta')){ if(/scale\(\.25\)/.test(el.style.transform)) return relativoV(bolsa, x, y); if(bajita()) return grillaB(el, 7, 2, 92, pieBajo()-155, 56, 8); return grillaV(el, +el.dataset.i, 7, 2, 214, 96, 22); }
     if(el===bolsa) return [Math.round(V.W/2-230), Math.round(V.BASE-(560-y)*V.KB)];
-    if(el===kapi) return [Math.round(V.W/2+50), Math.round(V.BASE-(560-y))];   /* 19/12 · item 237 */
-    if(el.dataset.boton==='ELEGIR') return [V.W/2+20, V.EH-V.bot/2-64];
-    if(el===bolsa) return [130, V.BASE-(560-y)]; if(el.dataset && el.dataset.tipo==='kapi') return [300, V.BASE-(560-y)]; };
+    if(el===kapi) return [Math.round(bajita() ? V.W-42/V.s : V.W/2+50), Math.round(V.BASE-(560-y))];   /* 19/12 · item 237 */
+    if(el.dataset.boton==='ELEGIR') return [bajita() ? V.W-70/V.s : V.W/2+20, V.EH-V.bot/2-64];
+ };
   const ROT=[-4,3,-2,4,-3,2,-1];
   const orden = mezclar(TODAS4);
-  const guardadas=new Set(); let activa=null, bElegir=null, bloqueo=false, consAbajo=false, fin=false;
+  const guardadas=new Set(); let activa=null, bElegir=null, bloqueo=false, consAbajo=false, fin=false; if(bajita()){ caja.remove(); consAbajo=true; }
   const cards = orden.map((q,k)=>{ const c=tarjetaPregunta(q, POS[k][0], POS[k][1], 214); c.dataset.i=k; c.classList.add('preg4'); c.style.transform=`rotate(${ROT[k]}deg)`;
     c.tabIndex=0; c.setAttribute('role','button'); c.setAttribute('aria-label',q);
     c.addEventListener('pointerup',e=>{ e.preventDefault(); tocar(k); });
@@ -2025,7 +2018,7 @@ PANTALLAS['P4-02'] = async (turno)=>{
   S.repetir=()=>decir('narrador', CONS, {subtitulo: !consAbajo ? false : undefined});
   S.ayuda=()=>decir('narrador','Escuchá cada pregunta. Si nos ayudó a encontrar el morral, la huella o el mapa, tocá ELEGIR.');
   await esperar(400); if(!vivo(turno)) return;
-  await decir('narrador', CONS, {subtitulo:false}); if(!vivo(turno)) return;
+  await decir('narrador', CONS, {subtitulo:bajita()?undefined:false}); if(!vivo(turno)) return;
   caja.classList.add('baja'); setTimeout(()=>{ caja.remove(); consAbajo=true; consignaAbajo(); }, 1000/VEL);
   Inact.fijar([[10000, async ()=>{ await decir('narrador','¿Viste las tarjetas? Tocá una tarjeta para escuchar la pregunta.'); consignaAbajo(); }],
                [30000, async ()=>{ await S.ayuda(); consignaAbajo(); }]]);
@@ -2036,7 +2029,7 @@ PANTALLAS['P4-03'] = async (turno)=>{
   const kapi = personaje('kapi',200,545,{sin:true,expr:'feliz',w:130});
   const tata = personaje('tata',1080,545,{pose:'posada',w:100});
   crear(`<div class="morral4 cierra">${morralSVG(170,false)}</div>`, 640, 548, 'obj');
-  S.vert=(x,y,el)=>{ if(el.classList.contains('tarjeta')) return grillaV(el, +el.dataset.i, 4, 2, 250, 96, 24); };
+  S.vert=(x,y,el)=>{ if(el.classList.contains('tarjeta')) return bajita() ? grillaB(el, 4, 2, 120, pieBajo()-160, 60, 10) : grillaV(el, +el.dataset.i, 4, 2, 250, 96, 24); };
   const lista = PREG4.correctas.map((q,k)=>{ const c=tarjetaPregunta(q, 370+(k%2)*290, 70+Math.floor(k/2)*120, 250); c.dataset.i=k; c.style.opacity='0'; c.style.transition='all .4s'; c.style.cursor='default'; return c; });
   const TX='Cuando describimos algo, podemos preguntar: ¿Qué forma tiene? ¿Qué tamaño tiene? ¿Qué partes tiene? ¿Dónde está? Cuantas más pistas damos, más fácil es reconocerlo.';
   async function explicar(){
@@ -2061,7 +2054,7 @@ function palmeraCompleta(){
 }
 PANTALLAS['P4-04'] = async (turno)=>{
   S.ancho=1000; S.cx=560;
-  escena().innerHTML = escenaPintada('dia', `${arbustoM01(70,548,150)}`);
+  escena().innerHTML = escenaPintada('dia', ARB_I);
   /* loop de diseño, vuelta 1 · H037 */
   const pal = crear(`<div style="transform:scale(.82);transform-origin:50% 100%">${palmeraCompleta()}</div>`, 846, 556, 'obj');
   const kapi = personaje('kapi',215,545,{sin:true,expr:'feliz'});
@@ -2121,7 +2114,7 @@ const PAPEL5 = `<svg viewBox="0 0 60 44" width="54" height="40"><path d="M4 6 L5
 const CIELO5=`<svg width="3840" height="1104" viewBox="0 0 3840 1104" aria-hidden="true"><defs><linearGradient id="nubeC5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b2"/><stop offset=".55" stop-color="#ffbe71"/><stop offset="1" stop-color="#ec8470"/></linearGradient>
 <g id="nube5"><path d="M-102 -12Q-76 -28 -54 -19Q-27 -62 14 -32Q49 -65 84 -37Q104 -21 126 -17Q40 -21 -15 -8Z" fill="url(#nubeC5)" opacity=".9"/></g></defs><use href="#nube5" transform="translate(1470 690) scale(1.43)"/><use href="#nube5" transform="translate(2330 560) scale(1.18)"/><use href="#nube5" transform="translate(1700 330) scale(0.93)"/><use href="#nube5" transform="translate(2480 250) scale(0.81)"/><use href="#nube5" transform="translate(1350 170) scale(0.68)"/><use href="#nube5" transform="translate(2050 140) scale(0.74)"/><use href="#nube5" transform="translate(2200 930) scale(0.87)"/><use href="#nube5" transform="translate(1420 960) scale(0.99)"/></svg>`;
 PANTALLAS['P5-01'] = async (turno)=>{
-  escena().innerHTML = `<div class="cam5"><div class="cielo5">${CIELO5}</div>${escenaPintada('dia', '<defs><linearGradient id="fade5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9DFEF"/><stop offset="1" stop-color="#A9DFEF" stop-opacity="0"/></linearGradient></defs><rect x="0" y="-2" width="1280" height="80" fill="url(#fade5)"/>'+palmeralAtras()+palmaAlta(462,548,95,.78)+palmaAlta(832,548,70,.8)+palmaAlta(645,548,-300,1.25)+palmeralFrente()+arbustoM01(52,548,90)+arbustoM01(1255,548,90))}</div>`;
+  escena().innerHTML = `<div class="cam5"><div class="cielo5">${CIELO5}</div>${escenaPintada('dia', '<defs><linearGradient id="fade5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9DFEF"/><stop offset="1" stop-color="#A9DFEF" stop-opacity="0"/></linearGradient></defs><rect x="0" y="-2" width="1280" height="80" fill="url(#fade5)"/>'+palmeralAtras()+palmaAlta(462,548,95,.78)+palmaAlta(832,548,70,.8)+palmaAlta(645,548,-300,1.25)+palmeralFrente()+ARB_I+ARB_1)}</div>`;
   const cam = escena().querySelector('.cam5');
   S.ancho=900; S.cx=650;
   const copaV=()=>{ if(!VISTA.ret){ cam.style.transformOrigin=''; return; } retEncuadre(); const [x,y]=mapV(papel, 657, -245); cam.style.transformOrigin=`${x}px ${y}px`; };
@@ -2166,18 +2159,18 @@ const CAND5 = [
    no:'Yo puedo subir, pero no tengo manos para agarrar el papel.'}
 ];
 PANTALLAS['P5-02'] = async (turno)=>{
-  escena().innerHTML = escenaPintada('dia', palmasGrupo()+arbustoM01(1215,548,150));
+  escena().innerHTML = escenaPintada('dia', palmasGrupo()+ARB_1);
   const CONS='Elegí al amigo de los esteros que pueda subir mejor a la palmera y agarrar con cuidado el mapa.';
   const cajaCons = consigna(CONS, true, 'left:640px;max-width:900px'); let consAbajo=false; cajaCons.classList.add('larga');
   const consignaAbajo=()=>{ if(consAbajo && !listo && !Voz.hablando) subtitulo('narrador', CONS); };
   S.ancho=1280;
   /* loop de diseño, vuelta 1 · H031 · H034 */
   /* loop de diseño, vuelta 2 */
-  S.vert=(x,y,el)=>{ if(el.classList.contains('cand5')){ const sube=consAbajo?84:0; return grillaP(el, +el.dataset.i, 3, 1, 640, 250, 14, VISTA.bot+232-sube, VISTA.BASE-142-sube); } if(el.dataset.boton==='ELEGIR') return [VISTA.W/2+20, VISTA.EH-VISTA.bot/2-64]; };
+  S.vert=(x,y,el)=>{ if(el.classList.contains('cand5')){ if(bajita()) return grillaB(el, 3, 1, 90, pieBajo()-86, 120); const sube=consAbajo?84:0; return grillaP(el, +el.dataset.i, 3, 1, 640, 250, 14, VISTA.bot+232-sube, VISTA.BASE-142-sube); } if(el.dataset.boton==='ELEGIR') return [bajita() ? VISTA.W-70/VISTA.s : VISTA.W/2+20, VISTA.EH-VISTA.bot/2-64]; };
   const kapi = personaje('kapi',690,545,{w:83,expr:'pensativo'});
   const tata = personaje('tata',938,545,{pose:'posada',w:62});
   const yv = personaje('yvoty',818,545,{w:78,img:'yvoty_a3',alt:'Yvoty'}); yv.style.zIndex=4;
-  let bloqueo=true, bElegir=null, respondio=false, listo=false;
+  let bloqueo=true, bElegir=null, respondio=false, listo=false; if(bajita()){ cajaCons.remove(); consAbajo=true; }
   const orden = mezclar(CAND5);
   const cards = orden.map((c,k)=>{
     const d=document.createElement('div'); d.className='cand5'; d.tabIndex=0; d.setAttribute('role','button'); d.setAttribute('aria-label',c.nombre+', '+c.especie); d.dataset.c=c.id;
@@ -2230,7 +2223,7 @@ PANTALLAS['P5-02'] = async (turno)=>{
   S.ayuda=async ()=>{ await decir('narrador','Buscá al que puede subir entre las ramas y agarrar con cuidado.'); consignaAbajo(); };
   cards.forEach((c,k)=>setTimeout(()=>{ if(vivo(turno)){ c.style.opacity='1'; SFX.pop(); } }, (300+k*350)/VEL));
   await esperar(1400); if(!vivo(turno)) return;
-  await decir('narrador', CONS, {subtitulo:false}); if(!vivo(turno)) return;
+  await decir('narrador', CONS, {subtitulo:bajita()?undefined:false}); if(!vivo(turno)) return;
   cajaCons.classList.add('baja'); setTimeout(()=>{ cajaCons.remove(); consAbajo=true; if(VISTA.ret) cards.forEach(c=>{ if(c.isConnected) retAplicar(c); }); if(!Voz.hablando) consignaAbajo(); }, 1000/VEL);
   bloqueo=false; if(!respondio) fijarInact();
 };
@@ -2268,17 +2261,18 @@ PANTALLAS['P5-03'] = async (turno)=>{
       const yC = 1720 - n*125 - (izq?0:60), s = .5+((q*37)%7)*.045;
       pal.push([x,yC,s, (q%3===0)?.78:1]); }
     pal.sort((a,b)=>a[2]-b[2]).forEach(([x,yC,s,op])=>{ deco+=palmaAlta(x,HW-130,yC,s,op); }); }
-  let ramas='', hojas='';
   const fronda=(px,py,dx,dy,L,q)=>{ const tx=px+dx*L, ty=py+dy*L; let h=`<path d="M${px.toFixed(1)} ${py.toFixed(1)} Q${(px+dx*L*.5-dy*6).toFixed(1)} ${(py+dy*L*.5+dx*6).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="#4F7F3A" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
     for(let v=.2; v<.96; v+=.15){ const mx=px+dx*L*v, my=py+dy*L*v, ll=17*(1-v*.55); [1,-1].forEach(sg=>{ const ca=Math.cos(sg*.9), sa=Math.sin(sg*.9), ex=dx*ca-dy*sa, ey=dx*sa+dy*ca;
       h+=`<path d="M${mx.toFixed(1)} ${my.toFixed(1)} l${(ex*ll).toFixed(1)} ${(ey*ll).toFixed(1)}" stroke="${(q+v*10)%2<1?'#5E8E45':'#6E9E4A'}" stroke-width="4" stroke-linecap="round"/>`; }); }
     return h; };
+  /* item 275 */
+  const lazo=['','','','',''];
   for(let k=0;k<5;k++) ['izq','der'].forEach(l=>{ for(let u=.08,q=0; u<.95; u+=.075,q++){ const [px,py]=punto(k,l,u), [ax,ay]=punto(k,l,Math.max(0,u-.01)), [bx,by]=punto(k,l,Math.min(1,u+.01));
       let tx=bx-ax, ty=by-ay; const m=Math.hypot(tx,ty)||1; tx/=m; ty/=m;
       [1,-1].forEach(sg=>{ let dx=-ty*sg+tx*.35, dy=tx*sg+ty*.35-.25; const mm=Math.hypot(dx,dy); dx/=mm; dy/=mm;
-        hojas+=fronda(px+dx*9,py+dy*9,dx,dy,40+((k*7+q*5)%4)*7,q); }); } });
+        lazo[k]+=fronda(px+dx*9,py+dy*9,dx,dy,40+((k*7+q*5)%4)*7,q); }); } });
   for(let k=0;k<5;k++) ['izq','der'].forEach(l=>{ const a=NODO(k), c=ctrl(k,l), b=NODO(k+1);
-    ramas+=`<path d="M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}" stroke="#7A5A34" stroke-width="22" fill="none" stroke-linecap="round" opacity=".9"/><path d="M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}" stroke="#A9844E" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="2 16"/>`; });
+    lazo[k]+=`<path d="M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}" stroke="#7A5A34" stroke-width="22" fill="none" stroke-linecap="round" opacity=".9"/><path d="M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}" stroke="#A9844E" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="2 16"/>`; });
   const copa = siluetaPalmera().replace(/<(ellipse|path) class="hueco"[^>]*\/>/g,'').replace(/<g class="parte" data-p="(lugar|tronco)">[\s\S]*?<\/g>/g,'').replace(/class="parte"/g,'class="parte puesta"');
   escena().innerHTML = `<div class="mundo5"><div class="cielo5m">${CIELO5}</div><svg viewBox="0 0 1280 ${HW}" width="1280" height="${HW}" style="position:absolute;inset:0">
     <defs><linearGradient id="suelo5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa348"/><stop offset=".22" stop-color="#dbe36c"/><stop offset=".7" stop-color="#dbe36c"/><stop offset="1" stop-color="#7fb347"/></linearGradient></defs>
@@ -2287,17 +2281,22 @@ PANTALLAS['P5-03'] = async (turno)=>{
     <path d="M626 ${HW-120} Q620 1000 632 150 L650 150 Q662 1000 656 ${HW-120}Z" fill="#A89078" stroke="#4A3424" stroke-width="3"/>
     <path d="M646 ${HW-124} Q654 1000 644 154" stroke="#968470" stroke-width="7" fill="none" stroke-linecap="round"/>
     ${Array.from({length:55},(_,q)=>`<path d="M${627-(q%2)} ${176+q*30} q13 4 ${27+(q%2)} 0" stroke="#4A3424" stroke-width="2.6" fill="none"/>`).join('')}
-    ${raizPalma(640,HW-120,1)}${hojas}${ramas}
-    <g transform="translate(${640-193*1.3} ${-40}) scale(1.3)">${copa}</g>
+    ${raizPalma(640,HW-120,1)}${lazo.map((g,k)=>`<g class="lazo5" data-k="${k}">${g}</g>`).reverse().join('')}
+    <g class="alto5 lejos"><path d="M632 156 V-1400 H650 V156" fill="#A89078" stroke="#4A3424" stroke-width="3"/><path d="M644 156 V-1400" stroke="#968470" stroke-width="7"/><path d="${Array.from({length:50},(_,q)=>`M632 ${146-q*30}q9 4 18 0`).join('')}" stroke="#4A3424" stroke-width="2.6" fill="none"/></g>
+    <g class="copa5" transform="translate(${640-193*1.3} ${-40}) scale(1.3)">${copa}</g>
   </svg></div>`;
   const mundo=escena().querySelector('.mundo5');
   const enMundo=(el)=>{ mundo.appendChild(el); return el; };
-  let camY=HW, arriba=false, kAct=0; const todos5=[];
+  let camY=HW, tope=-560, kAct=0; const todos5=[];
   /* loop de diseño, vuelta 4 */
-  const aclarar=()=>{ const c=escena().querySelector('.consigna:not(.baja)'), lim=c ? c.getBoundingClientRect().bottom : -1e9;
-    todos5.forEach(o=>o.classList.toggle('lejos', +o.dataset.k>kAct && o.getBoundingClientRect().top < lim)); };
+  /* item 275 */
+  const aclarar=()=>{ const c=escena().querySelector('.consigna:not(.baja)'), V=VISTA, lim=c ? c.getBoundingClientRect().bottom+6 : -1e9, m=mundo.getBoundingClientRect().top;
+    const tapa=y=>m+y*V.s<lim;
+    todos5.forEach(o=>o.classList.toggle('lejos', +o.dataset.k>kAct && (o.getBoundingClientRect().top<lim || V.ret&&tapa(NODO(+o.dataset.k+1)[1]-14))));
+    mundo.querySelectorAll('.lazo5').forEach(g=>g.classList.toggle('lejos', V.ret && +g.dataset.k>kAct && tapa(NODO(+g.dataset.k+1)[1]-14)));
+    const cop=mundo.querySelector('.copa5'), oc=V.ret && cop.getBoundingClientRect().top<lim; [cop,papel,luz].forEach(e=>e.classList.toggle('lejos', oc)); mundo.querySelector('.alto5').classList.toggle('lejos', !oc); };
   const estero=document.getElementById('estero');
-  const camara=y=>{ camY=y; const V=VISTA, alto=V.ret?V.EH:560, off=Math.max(arriba&&V.ret?-(V.bot+84):0, Math.min(HW-alto, y-(V.ret?V.EH*.62:432)));   /* loop de diseño, vuelta 1 · H038 */ mundo.style.transform=`translate(${V.ret?Math.round(V.W/2-640):0}px,${-off}px)`;
+  const camara=y=>{ camY=y; const V=VISTA, alto=V.ret?V.EH:560, off=Math.max(V.ret?tope:0, Math.min(HW-alto, y-(V.ret?V.EH*.62:432)));   /* loop de diseño, vuelta 1 · H038 */ mundo.style.transform=`translate(${V.ret?Math.round(V.W/2-640):0}px,${-off}px)`;
     estero?.style.setProperty('--sube5', Math.round((HW-alto-off)*V.s)+'px'); aclarar(); };
   S.alGirar=()=>{camara(camY);ubicarAmigos()};
   const papel=enMundo(crear(PAPEL5, 652, 168, 'obj c')); papel.style.zIndex=10; const luz=enMundo(brillo(652,168,30));
@@ -2306,6 +2305,7 @@ PANTALLAS['P5-03'] = async (turno)=>{
   const yr = enMundo(personaje('yrupe',960,HW-90,{w:99,img:'yrupe_a5',alt:'Yrupe'}));
   const mb = enMundo(personaje('mbyja',740,HW-82,{w:105,img:'mbyja',alt:'Mbyja'}));
   const yy = enMundo(personaje('yvyty',540,HW-90,{w:96,img:'yvyty_a5',alt:'Yvytu'}));
+  const PISO=()=>HW-(VISTA.ret?153:90); yy.style.top=PISO()+'px';
   function ubicarAmigos(){
     [kapi,tata,yr].forEach((p,i)=>{
       p.style.left=(VISTA.ret?[448,850,946]:[260,403,955])[i]+'px';
@@ -2324,9 +2324,9 @@ PANTALLAS['P5-03'] = async (turno)=>{
   /* loop de diseño, vuelta 2 */
   const flecha = ang=>`<svg class="sem" aria-hidden="true" viewBox="0 0 48 48"><g transform="rotate(${ang-90} 24 24)"><use href="#i-adelante" width="48" height="48"/></g></svg>`;
   let k=0, bloqueo=true, controles=[], fin=false, respondio=false;
-  const mover = (p, pts, ms)=>new Promise(res=>{ p.classList.add('trota'); p.style.transition='none'; const t0=performance.now(), dur=ms/VEL;
+  const mover = (p, pts, ms)=>new Promise(res=>{ p.classList.add('trota'); p.style.transition=mundo.style.transition='none'; estero?.style.setProperty('--t5','0s'); const t0=performance.now(), dur=ms/VEL;
     const paso=now=>{ if(!vivo(turno)){ res(); return; } const u=Math.min(1,(now-t0)/dur); const [x,y]=pts(u); p.style.left=x+'px'; p.style.top=y+'px'; camara(y-60);
-      if(u<1) requestAnimationFrame(paso); else { p.classList.remove('trota'); res(); } }; requestAnimationFrame(paso); });
+      if(u<1) requestAnimationFrame(paso); else { mundo.style.transition=''; estero?.style.removeProperty('--t5'); p.classList.remove('trota'); res(); } }; requestAnimationFrame(paso); });
   const quitarControles=()=>{ controles.forEach(c=>c.remove()); controles=[]; };
   const decirDesc=()=>{ emocion(yr,'duda',1600); return decir('yrupe', INST5[k].desc); };
   const fijarInact=()=>Inact.fijar([[20000, async ()=>{ await decir('narrador','Escuchá otra vez a Yrupe y tocá el camino más despejado.'); if(vivo(turno) && !fin) await decirDesc(); }]]);
@@ -2334,7 +2334,7 @@ PANTALLAS['P5-03'] = async (turno)=>{
     quitarControles();
     ['izq','der'].forEach(l=>{ const [fx,fy]=punto(k,l,.34), [gx,gy]=punto(k,l,.5);
       const f=document.createElement('div'); f.className='flecha5 b laguna'; f.tabIndex=0; f.setAttribute('role','button'); f.setAttribute('aria-label', l==='izq'?'Camino de la izquierda':'Camino de la derecha');
-      f.style.left=fx+'px'; f.style.top=fy+'px'; f.innerHTML=flecha(l==='izq'?-40:40);
+      f.style.left=fx+'px'; f.style.top=(fy+(VISTA.ret&&k?84:0))+'px'; f.innerHTML=flecha(l==='izq'?-40:40);
       const g=document.createElement('div'); g.className='golpe5'; g.style.left=gx+'px'; g.style.top=gy+'px';
       [f,g].forEach(x=>{ x.addEventListener('pointerup',e=>{ e.preventDefault(); elegir(l); }); mundo.appendChild(x); controles.push(x); });
       f.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); elegir(l); } }); });
@@ -2362,8 +2362,8 @@ PANTALLAS['P5-03'] = async (turno)=>{
   async function llegar(){
     fin=true; Inact.limpiar(); quitarControles();
     /* loop de diseño, vuelta 2 */
-    cajaCons.classList.add('baja'); setTimeout(()=>cajaCons.remove(), 1000/VEL); arriba=true;
-    await mover(yy, u=>[640+u*10, NODO(5)[1]+8-u*110], 900); if(!vivo(turno)) return;
+    cajaCons.classList.add('baja'); setTimeout(()=>cajaCons.remove(), 1000/VEL);
+    { const t0=Math.max(tope, NODO(5)[1]-52-VISTA.EH*.62), t1=-(VISTA.bot+84); await mover(yy, u=>{ tope=t0+(t1-t0)*u; return [640+u*10, NODO(5)[1]+8-u*110]; }, 900); } if(!vivo(turno)) return;
     mb.style.transition='left 1.6s ease-in-out, top 1.6s ease-in-out'; mb.style.left='700px'; mb.style.top='240px';
     await esperar(1700); if(!vivo(turno)) return;
     if(!await dialogo(turno,[
@@ -2378,9 +2378,9 @@ PANTALLAS['P5-03'] = async (turno)=>{
   const bRep = { remove(){} };
   await esperar(500); if(!vivo(turno)) return;
   await decir('narrador', CONS, {subtitulo:false}); if(!vivo(turno)) return;
-  await mover(yy, u=>[540+u*200, HW-90-Math.sin(u*Math.PI)*70], 700); if(!vivo(turno)) return;
+  await mover(yy, u=>[540+u*200, PISO()-Math.sin(u*Math.PI)*70], 700); if(!vivo(turno)) return;
   mb.classList.add('pulso');
-  await mover(yy, u=>[740-u*100, (HW-90)+(NODO(0)[1]+8-(HW-90))*u], 1100); if(!vivo(turno)) return;
+  await mover(yy, u=>[740-u*100, PISO()+(NODO(0)[1]+8-PISO())*u], 1100); if(!vivo(turno)) return;
   ponerControles();
   await decirDesc(); if(!vivo(turno)) return;
   bloqueo=false; if(!respondio) fijarInact();
@@ -2388,7 +2388,7 @@ PANTALLAS['P5-03'] = async (turno)=>{
 
 PANTALLAS['P5-04'] = async (turno)=>{
   S.ancho=1100; S.cx=690;
-  escena().innerHTML = escenaPintada('dia', palmasGrupo()+arbustoM01(52,548,90)+arbustoM01(1255,548,90));
+  escena().innerHTML = escenaPintada('dia', palmasGrupo()+ARB_I+ARB_1);
   const kapi = personaje('kapi',211,545,{w:111,expr:'feliz'});
   const tata = personaje('tata',350,545,{pose:'posada',w:78});
   const yv = personaje('yvoty',938,545,{w:94,img:'yvoty_a3',alt:'Yvoty'});
@@ -2703,7 +2703,7 @@ html[data-escena=P5-03] #estero{background:#5f5396}
 /* item 244 */
 html[data-escena=P5-03] #estero .lienzo{overflow:visible}
 html[data-escena=P5-03] #estero .lienzo::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:100%;background:linear-gradient(#5f5396,#8a6daa 55%,#a178ae)}
-html[data-escena=P5-03] #estero .lienzo{transform:translateY(var(--sube5,0px));transition:transform .9s ease-in-out}
+html[data-escena=P5-03] #estero .lienzo{transform:translateY(var(--sube5,0px));transition:transform var(--t5,.9s) ease-in-out}
 @media (prefers-reduced-motion:reduce){html[data-escena=P5-03] #estero .lienzo{transition:none}}
 html.alta:is([data-escena=P5-01],[data-escena=P5-03]) #stage>#escena{overflow:visible}
 html.alta[data-escena=P5-01] .cam5:not(.sube) .cielo5{visibility:hidden}
@@ -2856,11 +2856,26 @@ html.acostado .memo .nom{line-height:1.02}
 html.alta:is([data-escena=P5-02],[data-escena=P5-04]) #stage>#escena{overflow:visible}
 html.alta:is([data-escena=P5-02],[data-escena=P5-04]) #escena>svg.fondo{overflow:visible}
 .mundo5>svg{overflow:visible}
-.mundo5>.cielo5m{box-shadow:0 -600px 0 0 #5f5396}
+.mundo5>.cielo5m{box-shadow:0 -600px 0 0 #5f5396}html.retrato .mundo5>.cielo5m{background:linear-gradient(#5f5396,#5f539600 420px)}
 html body #escena .flecha5.b{width:var(--boton);height:var(--boton);margin:calc(var(--boton)*-.5) 0 0 calc(var(--boton)*-.5);background:var(--lapacho);border:3px solid var(--tinta);border-radius:50%;box-shadow:0 4px var(--lapacho-canto),0 6px var(--tinta);z-index:13}
 html.retrato .cand5{transition:top .35s ease-out}
+@media (max-aspect-ratio:20/21) and (max-height:760px){   /* item 275: celular bajo */
+html.retrato :is(.memo,.opcA2,.cand5,.tarjeta){width:var(--cw)!important;height:var(--ch)!important}
+html.retrato #sub{-webkit-line-clamp:5;line-height:1.14;font-size:var(--min)}
+html[data-escena=P2-02] #escena>.pj{scale:.85;transform-origin:0 0}
+html[data-escena=P1-03] #escena>.obj.c[role=button]::after{content:"";position:absolute;inset:-8px}
+html.retrato footer{padding:0 calc(var(--boton) + 24px) 0 16px}
+.memo .cara{padding:4px 8px}.memo .desc svg{display:none}.memo .ani{height:56px}.memo.ok .frente{gap:0}
+html.retrato .cajaHuella{flex-direction:row;gap:12px;min-height:0;width:calc(230px / var(--s));height:calc(54px / var(--s));padding:0 10px}
+html.retrato .opcA2 img{height:64px}
+html.retrato .tarjeta span:first-child{font-size:var(--min);line-height:1.1}
+html.retrato .cand5{gap:12px;padding:4px 12px}html.retrato .cand5 img{width:84px;height:120px}
+html.retrato .cand5 b,html.retrato .cand5 p,html.retrato .cand5 small{font-size:var(--min);line-height:1.12;margin-top:0}
+#escena:has(.cand5)>.pj,html[data-escena=P2-02] #escena:has([data-boton=CONTINUAR])>.pj{opacity:0!important}
+}
+@media (max-aspect-ratio:20/21) and (max-height:600px){html[data-escena=portada] #escena .accion{margin-top:calc(34px / var(--s))}html.retrato .portada-t p{line-height:1.25}html.retrato .cand5{gap:8px;padding:2px 8px}html.retrato .cand5 img{width:66px}}
 </style>
-<script src="../js/escenario-camalotal.js?v=251abde8"></script>
+<script src="../js/escenario-camalotal.js?v=79ed2867"></script>
 <script>
 /* 207 · Pulido 2 */
 function pintarPalmar(){

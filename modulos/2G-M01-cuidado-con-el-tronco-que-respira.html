@@ -214,7 +214,7 @@ footer{position:absolute;left:0;top:640px;width:1280px;height:80px;background:rg
 
 /* PAUSAR: dos barras; en pausa cambia a triángulo */
 
-#stage.pausado #escena *,#stage.pausado #escena{animation-play-state:paused!important}
+#stage.pausado #escena *,#stage.pausado #escena,#stage.pausado #escena *::before,#stage.pausado #escena *::after,#stage.pausado #ayuda::before{animation-play-state:paused!important}   /* item 275: la boca y la cara de AYUDA también paran */
 
 .pj.festeja>.in{animation:salta .55s ease-in-out 3}
 /* Yrupe (item 235): la tira cambia de cuadro; el dibujo no se deforma. Habla sólo con .habla (mientras suena su voz),
@@ -391,8 +391,8 @@ svg.fondo.tormenta{filter:grayscale(.55) brightness(.7) contrast(1.05) saturate(
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script src="../js/motor-juego.js?v=438701a4"></script>
 <script src="../js/motor-juego-vertical.js?v=89420137"></script>
-<script src="../js/motor-juego-2g.js?v=93a1a404"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
-<script src="../js/escenario-camalotal.js?v=251abde8"></script>
+<script src="../js/motor-juego-2g.js?v=777fe17f"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
+<script src="../js/escenario-camalotal.js?v=79ed2867"></script>
 <!-- item 256: las aperturas como cortometraje. Loop de diseño, vuelta 2 (peso): van en un <template>, que no las pide; el juego las carga
      cuando la portada ya está en pantalla (aperturaLista) -->
 <template id="guiones-apertura"><script src="../js/apertura.js?v=75b27a82"></script><script src="../js/apertura-2g-m01.js?v=170b3d43"></script></template>
@@ -673,11 +673,12 @@ function decirTramo(quien, texto, o={}){
     paginar=()=>{ paginar=()=>{}; let acum=0; const tot=texto.length, dur=texto.length*64/VEL;
       o.paginas.forEach((pg,i)=>{ if(i>0){ const pgx=pg; Voz.tPags.push(setTimeout(()=>{ if(Voz.hablando) subtitulo(quien,pgx); }, acum/tot*dur)); } acum+=pg.length+1; }); }; }
   else if(conSub) subtitulo(quien, o.mostrar||texto);
-  { const pg0=paginar; paginar=()=>{ Apertura.suena(); pg0(); }; }   /* item 256: la frase empezó a sonar */
+  let boca=()=>{ boca=()=>{}; Gesto.inicio(quien, texto); Apertura.voz(quien, true); };   /* item 275: el personaje se anima recién cuando suena, no mientras baja la grabación */
+  { const pg0=paginar; paginar=()=>{ boca(); Apertura.suena(); pg0(); }; }   /* item 256: la frase empezó a sonar */
   musica.bajar(true);
   return new Promise(res=>{
     const fin=()=>{ clearTimeout(Voz.guardia); Voz.hablando=false; Voz.pend=null; Voz.audio=null; Voz.reanudar=null; Voz.reiniciar=null; if(conSub) subtitulo(null,''); musica.bajar(false); Gesto.fin(); Apertura.voz(quien, false); res(); };
-    Voz.hablando=true; Gesto.inicio(quien, texto); Apertura.voz(quien, true);   /* item 256 */
+    Voz.hablando=true;
     const lectura=()=>{ paginar(); const arma=ms=>{ clearTimeout(Voz.guardia); Voz.guardia=setTimeout(fin, ms); }; arma(tiempoLectura(texto)/VEL); Voz.reanudar=()=>arma(1500/VEL); Voz.pend=()=>{clearTimeout(Voz.guardia); fin();}; };
     if(!Voz.on){ lectura(); Voz.reiniciar=()=>lectura(); return; }
     const sintetizar=()=>{

@@ -3,7 +3,86 @@
 /* Propuesta 14 (22/12): al terminar los desafíos 1 y 2, la cámara sube y se ve la rama siguiente con Yvytu apoyada.
    Cada llegada dice dónde se apoya: h en el diseño acostado, v (parado) en partes del ancho y del alto de la vista. */
 const LLEGADAS={'P1-fin':{h:[846,292],v:[.47,.5]},'P2-fin':{h:[930,284],v:[.45,.46]}};
+/* ===== Item 275 · encuadre del celular parado (ancho/alto ≤ 2/3) =====
+   Un solo lugar para las medidas de cada pantalla: la línea de apoyo (L) a tres cuartos del cuadro, el alto de cada
+   personaje (hk Kapi, hy Yvytu, ht Tatarendy) y dónde va lo que se toca. Las pantallas vecinas comparten lugar y tamaño.
+   Computadora, celular acostado y tableta parada no pasan por acá. */
+/* se mide con VISTA y no con innerWidth: leer innerWidth obliga a dibujar en el momento y los personajes entraban cayendo desde arriba */
+const fono=()=>VISTA.ret && VISTA.W*3<=VISTA.H*2;
+const altoReal=()=>Math.round(VISTA.H*VISTA.s);
+const bajito=()=>altoReal()<=695;
+const CONSIGNA_DE=id=>({'P1-01':A1T.cons,'P2-01':A2T.cons,'P2-02':A2T.cons,'P3-02':A3T.cons,'P3-04':A3T.cons,'P4-01':A4T.cons2,'P4-02':A4T.cons1,'P4-04':A4T.cons2,
+  'P5-01':A5T.cons,'P5-02':PASOS5['P5-02'].cons,'P5-03':PASOS5['P5-03'].cons,'P5-04':C1_P5})[id];
+const Enc={};
+function altoConsigna(id){
+  const t=CONSIGNA_DE(id); if(!t) return 0;
+  const c=document.createElement('div'); c.className='consigna'+(t.length>52||id.startsWith('P5')?' chica':''); c.style.visibility='hidden';
+  c.innerHTML=`<button class="parlante"></button><span>${t.replace(/\d+(?: [+=] \d+)+/g,m=>`<span class="cuenta">${m}</span>`)}</span>`;
+  escena().appendChild(c); const h=c.offsetHeight; c.remove(); return h;
+}
+function encuadre(id=S.id){
+  const {W,EH:h,s,bot}=VISTA, clave=[W,h,s].join('|');
+  if(Enc.clave!==clave){ for(const k in Enc) delete Enc[k]; Enc.clave=clave; }
+  if(Enc[id]) return Enc[id];
+  const px=n=>Math.round(n/s), baja=bajito(), cb=bot+86+altoConsigna(id), e={h,baja,px,cb,L:Math.round(h*.77),hk:h*.27,hy:h*.27,ht:h*.21};
+  const {L}=e;
+  if(id==='portada') Object.assign(e,{hy:h*.25,pos:{kapi:[W*.22,L],yvytu:[W*.79,L-h*.05]}});
+  else if(id==='P1-01'){
+    const m=baja?12:20, lado=px(baja?47:50)*4+px(46.2), y=cb+px(baja?4:8)+m, fin=y+lado+m+4, panel=baja?px(20)+88:206;
+    const l=Math.min(L+(baja?h:0), h-panel-(baja?14:26)), lugar=l-fin-8, tapa=lugar<h*.11;
+    /* la escena, antes de que llegue el tablero, es el último cuadro de la apertura (js/apertura-2g-m02.js, JUEGOV) */
+    const alto=600*h/W, hk0=h*234/alto;
+    Object.assign(e,{tab:[W/2-lado/2,y],m,panel:l+(baja?6:18),tapa,hk0,hk:tapa?h*.155:Math.min(h*.27,lugar),
+      pos:{kapi:[W*.21,l],yvytu:[W*.587,l-h*.035],papel:[W-42,cb+px(50)],higo:[W-44,cb+px(130)]},alto0:[W*.587,h*(.5-56/alto)]});
+    e.hy=e.hk*.92;
+    /* 320 px de ancho: no entran debajo del tablero; asoman por detrás, uno de cada lado */
+    e.asoma={kapi:[e.hk*.32+px(3),l],yvytu:[W-e.hy*.47,l-h*.035]};
+  } else if(/^P2/.test(id)){
+    const fv=Math.max(1,16.4/s/34), r1=cb+px(baja?25:32), r2=r1+px(baja?45:47), cart=r2+px(baja?45:52), cf=cart+px(27);
+    const l=Math.round(h*(baja?.85:.77)), a=cf+px(baja?30:44), z=h-px(baja?24:46);
+    Object.assign(e,{fv,cols:[W*.255,W*.735],dx:W*.118,r1,r2,cart,L:l,hy:Math.min(h*.27,(l-cf)*1.02),
+      vuelo:baja?[[.13,a],[.38,a+px(6)],[.13,a+(z-a)*.5],[.38,a+(z-a)*.52],[.3,z],[.62,z-px(1)]]
+                :[[.15,a],[.4,a+px(30)],[.14,a+(z-a)*.42],[.38,a+(z-a)*.55],[.22,z-px(8)],[.56,z]],
+      pos:{yvytu:[W*.72,l],higo:[W-52,cf+px(baja?24:40)]}});
+  } else if(id==='P3-01') e.pos={yvytu:[W*.66,L],tata:[W*.28,L]};
+  else if(id==='P3-02'||id==='P3-04'){
+    /* tres filas (dibujo y lugar) y la bandeja; en pantallas bajas el dibujo pierde el aire de arriba y la bandeja mide lo que piden sus textos */
+    const orden=Estado.d.a3.orden||TARJ3.map(t=>t.id), larga=i=>TARJ3.find(t=>t.id===orden[i]).t.length;
+    const fila=j=>{ const n=Math.max(larga(j*2),larga(j*2+1)); return px(!baja?76:n>50?76:n>30?59:46); };
+    const ch=[fila(0),fila(1)], bandH=ch[0]+ch[1]+(baja?20:28), top=cb+px(baja?3:14), bandY=baja?h-bandH-6:h-bandH-px(98);
+    const paso=(bandY-(baja?6:14)-top)/3, vf=W*(baja?.43:.46)/340;
+    const vh=Math.min(216,Math.round((paso-px(5))/vf)), vx=8, vw=340*vf, ew=Math.round(W-vw-vx-12);
+    Object.assign(e,{top,paso,vf,vh,vx,ch,bandH,bandY,ew,eh:Math.round(vh*vf)-2,ex:Math.round(W-6-ew/2),ht:Math.min(h*.13,px(80))});
+    const fin=top+paso*3, l=id==='P3-02'?h-px(12):Math.round(Math.max(h*(baja?.9:.8),fin+h*.15));
+    if(id==='P3-04'){ e.hy=Math.min(h*.24,(l-fin)*1.05); e.ht=Math.min(h*.19,(l-fin)*.86); }
+    e.pos=id==='P3-02'?{tata:[W*.62,l]}:{yvytu:[W*(baja?.5:.6),l],tata:[W*(baja?.2:.25),l],higo:[W-60,l-h*.1]};
+  } else if(/^P4/.test(id)){
+    const b2=altoReal()<=600, meta=cb+px(b2?2:baja?5:8)+px(b2?17:20), apoyo=meta+px(b2?47:baja?53:60), cad=apoyo+px(b2?47:baja?51:58), aj=h-px(baja?52:58), l=Math.round(baja?h-px(b2?119:126):Math.min(h*.77,h-px(168))), libre=l-cad-px(16), gran=baja&&id==='P4-01';
+    Object.assign(e,{meta,apoyo,cad,aj,L:l,res:baja?h-px(105):l+px(46),hy:gran?h*.27:Math.max(h*.14,Math.min(h*.27,libre*1.04)),ht:gran?h*.21:Math.max(h*.12,Math.min(h*.21,libre*.9)),
+      pos:{yvytu:[W*.66,l],tata:[W*.28,l],higo:[W-50,cb+px(baja?20:34)]}});
+  } else if(/^P5-0[1-4]/.test(id)){
+    const meta=cb+px(baja?4:8)+px(20), cad=meta+px(20)+px(baja?30:38), pz=h-px(baja?34:74), l=Math.round(baja?h-px(85):h*.77), zona=l-cad-px(28), paso=Math.min(h*.07,zona*.2);
+    Object.assign(e,{meta,cad,pz,L:l,hy:Math.min(h*.22,zona-paso*2),ht:Math.min(h*.18,zona*.7)});
+    e.pos={yvytu:i=>[W*[.32,.42,.46,.24][i],l-paso*(i>2?2.4:i)],tata:[W*.79,l],papel:[W*.21,l-paso*3-h*.02],higo:[W-54,meta+px(10)]};
+  } else if(id==='P5-05'){
+    const l=Math.round(h*(baja?.82:.77)), kap=baja?.2:.27;
+    Object.assign(e,{L:l,hk:h*kap,hy:h*(baja?.18:.24),ht:h*(baja?.15:.165),pos:{kapi:[W*.5,l],tata:[W*.815,l],yvytu:[W*.18,l-h*(baja?.05:.1)]}});
+  } else e.pos={};
+  return Enc[id]=e;
+}
+/* los altos de los personajes viajan al CSS (sólo los usa la regla del celular parado) */
+function medidas(id){
+  if(!fono()||!S?.id) return;
+  const e=encuadre(id||(S.llega==='P1-fin'?'P2-01':S.llega==='P2-fin'?'P3-01':S.id)), g=escena().style, u=(k,v)=>g.setProperty(k,Math.round(v)+'px');
+  const antes=S.previa && !S.llega;
+  const lib=S.libre&&!S.llega, hk=antes?e.hk0:lib?VISTA.EH*.25:e.hk;
+  u('--hk',hk); u('--hy',antes||lib?hk*.92:e.hy); u('--ht',e.ht);
+}
+/* si la letra llega tarde y la consigna cambia de alto, se vuelve a medir */
+document.fonts?.addEventListener?.('loadingdone',()=>{ if(!fono()||!S?.id||!Enc[S.id]) return;
+  const antes=Enc[S.id].cb; delete Enc[S.id]; if(encuadre().cb!==antes){ medidas(); reacomodarVista(); } });
 function apoyoLlegada(id){
+  if(fono()) return encuadre(id==='P1-fin'?'P2-01':'P3-01').pos.yvytu.map(Math.round);
   const {h,v}=LLEGADAS[id];
   return VISTA.ret?[Math.round(VISTA.W*v[0]),Math.round(VISTA.EH*v[1])]:h;
 }
@@ -12,7 +91,11 @@ function ubicacion(el,x,y){
   const tipo=el.dataset.tipo || (el.matches('.higoE')?'higo':'papel');
   if(S.llega && tipo==='yvytu') return apoyoLlegada(S.llega);
   if(tipo==='yvytu' && y<0) return [W*.81,y];
-  if(x>1320) return [W+200,y];
+  if(x>1320) return [W+200,fono()?h*.38:y];
+  if(fono()){
+    const p=encuadre().pos, q=tipo==='yvytu'&&S.previa?encuadre().alto0:S.asoma&&encuadre().asoma[tipo]||p[tipo];
+    return (typeof q==='function'?q(x===230?0:x===268?1:x===347?2:3):q)?.map(Math.round);
+  }
   const pareja={yvytu:[W*.35,b-230],tata:[W*.7,b-230]};
   if(id==='portada') return {kapi:[W*.21,b],yvytu:[W*.81,b-85]}[tipo];
   if(id==='P1-01') return {kapi:[W*.21,b],yvytu:[W*.76,b-55],papel:[W-46,440],higo:[W-48,593]}[tipo];   // vuelta 3: el papelito y el higo, sobre el tronco y con aire contra el marco del tablero
@@ -33,12 +116,12 @@ function ubicacion(el,x,y){
   return {tata:[W*.78,b-58],papel:[W*.21,b-346],higo:[W-66,405]}[tipo];
 }
 
-function encuadrar(){ escena().querySelectorAll(':scope>.paisaje').forEach(encuadrarPaisaje); }
+function encuadrar(){ medidas(); S.pieAlGirar?.(); escena().querySelectorAll(':scope>.paisaje').forEach(encuadrarPaisaje); }
 function encuadrarPaisaje(marco){
   const e=escena(), cielo=marco.querySelector('.estero'), arbol=marco.querySelector('.ibapoy');
   if(!arbol) return;
   const llega=marco.dataset.llega, {ret:v,W,EH:H}=VISTA,id=llega||S.id, tema=document.documentElement.dataset.paisaje;
-  const clave=[W,H,tema,id].join('-');
+  const F=fono()&&!llega?encuadre(id):null, clave=[W,H,tema,id,!!F].join('-');
   if(arbol.dataset.vista===clave) return;
   arbol.dataset.vista=clave;
   const suelo=id==='portada'||id==='P1-01'||id==='P5-05';
@@ -169,10 +252,10 @@ function encuadrarPaisaje(marco){
       for(let j=0;j<5;j++)hoja(m*r(10,ancho*.5),-r(6,alto*.42),r(-1,1),r(.9,1.4),r()<.5?lima:verde);
     });
   }
-  const izq=id.startsWith('P5')||id==='P3-01', ramas=[];
+  const izq=id.startsWith('P5')||(id==='P3-01'&&!fono()), ramas=[];
   const centro=!v && id.startsWith('P2');
   const tronco=centro?644:izq?28:W-28;
-  const pie=suelo?H-(v?126:32):H+95;
+  const pie=F&&suelo?(F.pos.kapi[1]-H*.03):suelo?H-(v?126:32):H+95;
   // Vetas cortas de corteza, como las del tronco del kit.
   function vetas(n,x0,x1,y0,y1,vertical){
     for(let j=0;j<n;j++){
@@ -271,8 +354,12 @@ function encuadrarPaisaje(marco){
     if(centro) rama(400,416,tronco,{g:.8});
     else if(v) rama(W*.6,y-H*.24,tronco,{g:.7});
   }else if(id.startsWith('P2')){
+    /* item 275: parado, las dos ramas van lado a lado; la del 10 nace del ibapoy vecino, a la izquierda */
+    if(F) fuste(-14,H+95,.62,false);
     for(const q of Object.values(RAMAS2)){
       const [x,y]=v?vertA2(q.x,q.cy,e):[q.x,q.cy];
+      if(F){ const o=q.x<640?-12:tronco, g=.72;
+        rama(x+(q.x<640?-34:20),y+18,o,{g}); rama(x+(q.x<640?-40:40),F.r1+40*F.fv,o,{g:.5,mas:76}); continue; }
       rama(x,y+28,tronco,{higos:!v});
       // Percha fina para los alguaciles que se posan arriba. Los de abajo se apoyan en el cartel.
       const fila=q.spots.slice(0,2).map(([a,b])=>v?vertA2(a,b,e):[a,b]);
@@ -285,12 +372,14 @@ function encuadrarPaisaje(marco){
     const destino={'P1-01':[1056,238],'P2-01':[523,212],'P3-01':[565,317]};
     const [x,y]=punto('yvytu',...(destino[id]||[LX(yv),LY(yv)]));
     apoyoY=[x,y];
-    if(v && (id==='P3-04'||id.startsWith('P4'))) rama(id==='P3-04'?W*.35:W*.39,y);
+    if(F&&(id==='P3-04'||id.startsWith('P4'))) rama(F.pos.tata[0],y);
+    else if(F&&id==='P1-01'){ rama(F.alto0[0],F.alto0[1],tronco,{g:.8}); rama(x,y,tronco,{g:.8}); }
+    else if(v && (id==='P3-04'||id.startsWith('P4'))) rama(id==='P3-04'?W*.35:W*.39,y);
     else if(id==='P1-01'&&!v) rama(x-84,y,tronco,{higos:false});
-    else rama(x,y,tronco,{higos:nivel>0&&Math.abs(x-tronco)>260});
+    else rama(x,y,tronco,{higos:nivel>0&&Math.abs(x-tronco)>260,g:F&&F.baja&&id==='P5-05'?.5:1});
   }
   if(id==='P3-01'){
-    rama(v?W*.7:846,v?VISTA.BASE-230:317,tronco,{higos:true});
+    rama(F?F.pos.tata[0]:v?W*.7:846,F?F.L:v?VISTA.BASE-230:317,tronco,{higos:true});
   }else if(tata&&!suelo&&id!=='P4-01'&&!(v&&(id==='P3-04'||id.startsWith('P4')))){
     const [x,y]=punto('tata',LX(tata),LY(tata));
     rama(x,y,id.startsWith('P5')?W+2:tronco,{g:id.startsWith('P5')?.86:1});

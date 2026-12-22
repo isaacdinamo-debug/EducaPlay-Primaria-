@@ -299,7 +299,11 @@ const cabe = (pref, t) => cabe2(pref,t) || envolver(pref+t, SUB_MAX3).length<=3;
    se pagina midiendo: como mucho 3 líneas con el celular parado y en computadora, 2 con el celular acostado, y nunca
    más alto que la franja. Se mide con ADELANTAR a la vista (H003, H006: el botón tiene su lugar reservado), así la
    página entra con el botón y sin él. Sólo cambia en cuántas páginas se muestra un tramo: la voz es la misma. */
-const subHTML = (quien, pref, t) => pref ? `<b style="color:${quien==='kapi'?'#86532C':'#2F5D50'}">${esc(pref.trim())}</b> ${esc(t)}` : esc(t);
+/* Item 275: una cuenta («17 + 6») no se parte en dos renglones ni en dos páginas: va en una caja con su puntuación, que baja
+   entera al renglón siguiente y sólo se parte por dentro si es más ancha que la franja. El texto no cambia. */
+const CUENTA = '[¿¡(«]*\\d+(?: [+−–=×÷-] (?:\\d+|\\?))+[^\\s<]*';
+const conCuentas = t => esc(t).replace(new RegExp(CUENTA,'g'), '<span style="display:inline-block">$&</span>');
+const subHTML = (quien, pref, t) => pref ? `<b style="color:${quien==='kapi'?'#86532C':'#2F5D50'}">${esc(pref.trim())}</b> ${conCuentas(t)}` : conCuentas(t);
 const SubMide = { memo:new Map(),
   tope(){ return innerHeight>innerWidth*1.05 ? 3 : (innerHeight<500 ? 2 : 3); },
   /* líneas que ocupa el texto en la franja, y si entra en su alto; null si la franja no se puede medir */
@@ -333,7 +337,7 @@ function partirFrase(quien, t){
   for(const re of [/[.!?…](?= )/g, /[,;:](?= )/g]){ if(mejor>=0) break;
     const cortes=[]; t.replace(re,(m,i)=>{ cortes.push(i+1); return m; });
     for(const c of cortes){ if(SubMide.cabe(quien, t.slice(0,c).trim())) mejor=c; } }
-  if(mejor<0){ const pal=t.split(' '); let a=''; for(const p of pal){ const b=a?a+' '+p:p; if(SubMide.cabe(quien,b)) a=b; else break; } mejor=a.length||t.indexOf(' ')+1||t.length; }
+  if(mejor<0){ const pal=t.match(new RegExp(CUENTA+'|\\S+','g'))||[]; let a=''; for(const p of pal){ const b=a?a+' '+p:p; if(SubMide.cabe(quien,b)) a=b; else break; } mejor=a.length||t.indexOf(' ')+1||t.length; }
   return [t.slice(0,mejor).trim(), ...partirFrase(quien, t.slice(mejor).trim())].filter(Boolean);
 }
 const paginado = (quien, x) => SubMide.cabe(quien,x) ? x : {t:x, paginas:partirFrase(quien,x)};

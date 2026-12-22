@@ -1,6 +1,6 @@
 {
 "version": 2,
-"huella": "6c2ed4d9e27e",
+"huella": "28e4cb0ef279",
 "rutas": [
 "arte/habitar/camalote.webp",
 "arte/ibera/arandu.webp",
@@ -53,12 +53,12 @@
 "habitar.css?v=c97df346",
 "index.html",
 "js/adelantar.js?v=b70858ad",
-"js/apertura-1g-m03.js?v=1c887dcc",
+"js/apertura-1g-m03.js?v=a23847e4",
 "js/apertura.js?v=75b27a82",
 "js/app.js?v=6a01a957",
 "js/arte.js?v=c8d9830a",
 "js/datos.js?v=aec55f73",
-"js/escenario-camalotal.js?v=251abde8",
+"js/escenario-camalotal.js?v=79ed2867",
 "js/guia_docentes_1g01.js?v=8d5694ac",
 "js/mddi.js?v=53a1ffe4",
 "js/modulo-1g-m01.js?v=1b4950f0",
@@ -270,7 +270,7 @@
 "modulos/recursos-1g-m03/voces-24k/fdb7511a3cb7dc07.mp3",
 "modulos/recursos-1g-m03/voces-24k/ffc88624d8b51eb5.mp3",
 "modulos/recursos-2g-m02/img/10176b94cc2461c5.webp",
-"modulos/retrato-m3.css?v=30a0a5ad",
+"modulos/retrato-m3.css?v=ad22121c",
 "tokens.css",
 "tokens.css?v=597fb60d"
 ]
