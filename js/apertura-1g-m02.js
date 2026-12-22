@@ -16,6 +16,10 @@ const AP_1G_M02 = (()=>{
   const DEST=[1650,846];
   const morral=(extra={})=>({morral:Object.assign({x:RAMA[0], y:RAMA[1], z:900}, extra)});
   const quieto={pose:'kapi.sin', x:KX2, y:KY};
+  const correa=(d,q)=>`<g class="${q}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="${MORRAL_C.linea}" stroke-width="12"/><path d="${d}" stroke="${MORRAL_C.cuerpo}" stroke-width="6.5"/></g>`;
+  const MORRAL=()=>`<svg class="ap-fig ap-morral" viewBox="-64 0 128 262" width="128" height="262" overflow="visible" style="left:-64px;top:-4px">
+    ${correa('M-37 184 C-30 130 -14 60 -9 14 Q-6 1 1 1 Q8 1 11 14 C16 60 32 130 39 184','colgada')}${correa('M6 188 Q24 164 46 184 Q70 208 100 200 Q126 192 150 212 Q166 224 184 214','cola')}
+    <g transform="translate(-51 151) scale(.8)">${morralCuerpo()}</g></svg>`;
   return {
     id:'1g-m02', u:2.3, mundo:{w:2000,h:1000}, ref:{h:[1000,560,2000], v:[1000,560,900]},
     velos:['nublado','lila'],
@@ -32,11 +36,13 @@ const AP_1G_M02 = (()=>{
       {id:'vuelo', p:1}
     ],
     actores:{ kapi:{quien:'kapi'}, kapiA:{quien:'kapi', capa:'vuelo'}, tata:{quien:'tata'}, tataA:{quien:'tata', capa:'vuelo'},
-      morral:{capa:'arbol', html:`<img class="ap-fig ap-morral" src="../arte/kit/objetos/morral.webp" alt="" style="left:-44px;top:-6px;width:88px">`},
+      /* propuesta 5 (item 274): el morral marrón y redondo, con la correa larga, que después se encuentra en P1-03. El cuerpo es
+         el del juego (morralCuerpo). Colgado, la correa pasa por la rama como una bandolera; en el aire flamea junta: es la cola larga. */
+      morral:{capa:'arbol', get html(){ return MORRAL(); }},
       destello:{html:`<div class="ap-fig ap-destello"></div>`} },
     poses:{
-      'kapi.corre':{src:K+'kapi-corre.webp', w:368, h:448, e:EK},
-      'kapi.mira':{src:K+'kapi-mira.webp', w:296, h:464, e:EK, habla:{src:K+'kapi-habla-tira.webp', w:338, h:456, n:3}},
+      'kapi.corre':{src:R+'kapi-morral-corre.webp', w:368, h:448, e:EK},
+      'kapi.mira':{src:R+'kapi-morral-mira.webp', w:296, h:464, e:EK, habla:{src:R+'kapi-morral-habla-tira.webp', w:338, h:456, n:3}},
       'kapi.sin':{src:K+'kapi-sin-morral.webp', w:296, h:464, e:EK, habla:{src:K+'kapi-sin-morral-habla-tira.webp', w:338, h:456, n:3}},
       'kapi.sinhabla':{src:K+'kapi-sin-morral-habla-tira.webp', w:338, h:456, n:3, e:EK, habla:{}},
       'kapi.sinuy':{src:K+'kapi-sin-morral-sorpresa.webp', w:256, h:457, e:EK},
@@ -68,7 +74,7 @@ const AP_1G_M02 = (()=>{
       8:{luz:'viento', clima:{viento:'3'}, cam:[1000,570,640], camV:[1005,580,380],
          act:morral({clase:'corre'})},
       9:{luz:'viento', clima:{viento:'3'}, cam:[1010,530,1900], camV:[900,540,660], a:{cam:[900,520,1900], camV:[640,520,660], ms:3000, curva:'ease-in-out'},
-         act:Object.assign(morral({a:{x:-500, y:150, gira:-620, ms:2700, curva:'ease-in'}}), {kapi:Object.assign({}, quieto, {gira:-5})}),
+         act:Object.assign(morral({clase:'vuela', y:RAMA[1]+190, a:{x:-500, y:150, gira:-400, ms:2700, curva:'ease-in'}}), {kapi:Object.assign({}, quieto, {gira:-5})}),
          luego:[[2300, ap=>ap.poner('kapi',{esp:true, gira:0})]]},
       10:{luz:'viento', clima:{viento:'2'}, cam:[KX2-15,690,360], camV:[KX2-5,690,270],
          act:{kapi:{pose:'kapi.sinuy', x:KX2, y:KY}}},
@@ -132,7 +138,9 @@ const AP_1G_M02 = (()=>{
 .ap[data-viento="2"] .ap-hojas{opacity:1}.ap[data-viento="2"] .ap-hoja:nth-child(n+10){display:none}
 .ap[data-viento="3"] .ap-hojas{opacity:1}
 /* el morral cuelga de la rama por la bandolera */
-.ap-morral{transform-origin:50% 2%}
+.ap-morral{transform-origin:50% 2%}.ap-morral .cola,.ap-a.vuela .ap-morral .colgada{display:none}.ap-a.vuela .ap-morral .cola{display:inline}
+/* al volar gira sobre sí mismo y no sobre la rama */
+.ap-a.vuela .ap-morral{translate:0 -190px;transform-origin:50% 74%}
 .ap-a.cuelga .ap-morral{animation:ap-cuelga .7s ease-out both}
 @keyframes ap-cuelga{from{transform:translate(-70px,60px) rotate(18deg);opacity:0}60%{transform:rotate(-7deg);opacity:1}to{transform:none}}
 .ap[data-viento="1"] .ap-morral{animation:ap-hamaca 1.7s ease-in-out infinite alternate;--m:7deg}
@@ -163,6 +171,8 @@ const AP_1G_M02 = (()=>{
 .ap-aire-f{left:-6000px;top:-6000px;width:14000px;height:14000px;background:linear-gradient(180deg,#cfeaf5 0 42%,#a9c766 42% 100%)}
 .ap[data-aire="1"] :is([data-c="hojas"],[data-c="act"]){visibility:hidden}
 html[data-apertura="1g-m02"] :is(#stage,#escena){overflow:visible}
+/* item 274: con el celular acostado, la escena sigue a los costados pero termina donde empieza la franja, que así llega a los bordes (como en P1-03) */
+html[data-apertura="1g-m02"]:not(.retrato):not(.alta) #escena{clip-path:inset(-3000px -3000px 0 -3000px)}
 `
   };
 })();

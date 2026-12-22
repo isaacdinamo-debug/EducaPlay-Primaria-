@@ -19,7 +19,36 @@ const AP_2G_M02 = (()=>{
   const fijos={papel:{x:PX, y:PY, z:5}, higo:{x:HX, y:HY, z:700}};
   const con=o=>Object.assign({}, fijos, o);
   const hojas=Array.from({length:9},(_,i)=>`<i style="left:${(i*211)%1500}px;animation-delay:${-(i*1.7)}s;animation-duration:${9+i%4*2}s"></i>`).join('');
+  /* Propuesta 13 (22/12): el borde de la laguna del tablero asoma detrás de Kapi, al pie del pajonal, con sus camalotes. El
+     agua y las plantas son las mismas del tablero: se pintan con js/escenario-camalotal.js y se recortan acá. */
+  const LX0=-420, LY0=716, LW=1200, LH=170, LQ=1.5;
+  const LEJOS='M-420 742C-300 733 -190 746 -60 738S180 748 330 739S520 741 610 752C668 757 690 768 662 780';
+  const CERCA='C632 794 588 788 540 806C470 832 380 838 270 848C130 858 20 842 -110 851S-330 846 -420 852';
+  function laguna(raiz){
+    const capa=raiz.querySelector('[data-c="laguna"]'), tablero=document.createElement('div');
+    if(!capa || typeof pintarCamalotal!=='function') return;
+    pintarCamalotal(tablero, false, true, 'C', 497, {nitidez:LQ});
+    const base=tablero.querySelector('canvas:not([class])'), agua=document.createElement('canvas'), c=agua.getContext('2d'), p=new Path2D(LEJOS+CERCA+'Z');
+    agua.width=LW*LQ; agua.height=LH*LQ; agua.style.cssText=`left:${LX0}px;top:${LY0}px;width:${LW}px;height:${LH}px`;
+    c.scale(LQ,LQ); c.translate(-LX0,-LY0); c.lineJoin='round';
+    c.save(); c.clip(p); c.drawImage(base, 240*LQ, 372*LQ, 886*LQ, 112*LQ, LX0, 734, LW, 120); c.restore();
+    /* la orilla, como la del tablero: filo de tinta finito y, del lado de acá, matas de pasto sueltas que tapan el borde */
+    c.lineCap='round'; c.strokeStyle='#27402f'; c.lineWidth=2.6; c.stroke(p);
+    const g=document.createElementNS('http://www.w3.org/2000/svg','path'); g.setAttribute('d','M662 780'+CERCA);
+    let az=71; const r=(a,b)=>{ az=Math.imul(48271,az)>>>0; return a+(b-a)*az/4294967296; }, verdes=['#a9bf4c','#bfc85e','#8fae45','#cdd46a'];
+    const hoja=(x,y,h,k,ancho,f)=>{ c.beginPath(); c.moveTo(x-ancho,y); c.quadraticCurveTo(x-ancho*.3+k*.3,y-h*.6,x+k,y-h); c.quadraticCurveTo(x+ancho+k*.3,y-h*.5,x+ancho,y); c.fillStyle=f; c.lineWidth=1.8; c.stroke(); c.fill(); };
+    for(let l=0,L=g.getTotalLength();l<L;l+=r(16,62)){ const q=g.getPointAtLength(l), n=Math.round(r(3,6)), h=r(9,19);
+      for(let i=0;i<n;i++){ const t=i-(n-1)/2; hoja(q.x+t*5, q.y+5, h*(1-Math.abs(t)*.17)*r(.85,1.1), t*3.4, 2.8, verdes[~~r(0,4)]); } }
+    capa.append(agua);
+    const flota=[...tablero.querySelectorAll('.aire-flota')], onda=[...tablero.querySelectorAll('.aire-onda')];
+    /* [cuál, x, línea de agua, escala] */
+    [[0,-10,800,.86],[1,430,806,.84],[0,592,775,.56]].forEach(([k,x,y,s],i)=>[[onda[k],232,26,6],[flota[k],226,125,112]].forEach(([o,w,h,alto],j)=>{
+      if(!o) return; const d=document.createElement('canvas'); d.width=o.width; d.height=o.height; d.getContext('2d').drawImage(o,0,0);
+      d.className=j?'ap-flota':'ap-onda'; d.style.cssText=`left:${x-w*s/2}px;top:${y-alto*s}px;width:${w*s}px;height:${h*s}px;animation-delay:${-i*1.7}s`; capa.append(d);
+    }));
+  }
   return {
+    laguna,
     id:'2g-m02', u:2.3, mundo:{w:2000,h:1000}, ref:{h:[1000,560,2000], v:[1000,560,900]},
     velos:['filtrada'],
     capas:[
@@ -27,6 +56,7 @@ const AP_2G_M02 = (()=>{
       {id:'lejos', p:.35, html:`<div class="ap-bajo-i"></div>`, img:[{src:R+'ap-lejos.webp', x:-420, y:196, w:1500}, {src:R+'ap-lejos.webp', x:1078, y:196, w:1500, css:'transform:scaleX(-1)'}, {src:R+'ap-lejos.webp', x:-1918, y:196, w:1500, css:'transform:scaleX(-1)'}]},
       {id:'suelo', p:1, html:`<div class="ap-suelo-i"></div><div class="ap-mancha" style="left:330px;top:905px;width:330px"></div><div class="ap-mancha m2" style="left:20px;top:985px;width:250px"></div><div class="ap-mancha m3" style="left:1230px;top:930px;width:380px"></div><div class="ap-mancha m2" style="left:420px;top:1090px;width:420px"></div><div class="ap-mancha" style="left:60px;top:1200px;width:300px"></div>`,
         img:[paj(0), paj(-1998,1), paj(1998,1)]},
+      {id:'laguna', p:1},
       {id:'arbol', p:1, html:`<div class="ap-solcopa"></div><div class="ap-rayos"></div>`,
         img:[{src:R+'ap-rama.webp', x:YX-.152*789*.66+318*.66, y:YY-.75*333*.66+118*.66, w:471*.66}, {src:R+'ap-ibapoy.webp', x:AX, y:AY, w:AW}]},
       {id:'act', p:1},
@@ -98,6 +128,10 @@ const AP_2G_M02 = (()=>{
 /* la luz de la tarde sobre todo el cuadro: violeta arriba y dorado abajo, como en el tablero */
 .ap-velo.filtrada{background:linear-gradient(180deg,#b98ac9,#f5a184 45%,#fbc36a)}
 .ap[data-ap="2g-m02"][data-luz="tarde"] .ap-velo.filtrada{opacity:.22;mix-blend-mode:multiply}
+.ap-flota{animation:ap-flota 5.6s ease-in-out infinite alternate}
+.ap-onda{animation:ap-onda 5.6s ease-in-out infinite alternate}
+@keyframes ap-flota{from{translate:-3px 0;rotate:-.6deg}to{translate:3px 2px;rotate:.6deg}}
+@keyframes ap-onda{from{opacity:.5}to{opacity:1}}
 /* hojitas que caen de la copa */
 .ap-hojitas{left:250px;top:-700px;width:1500px;height:1700px}
 .ap-hojitas i{position:absolute;top:0;width:16px;height:9px;border-radius:0 100% 0 100%;background:#6fa83e;border:2px solid #2e562d;opacity:0;animation:ap-hojita 10s linear infinite}

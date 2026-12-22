@@ -14,12 +14,10 @@
 //     con Tab (teclado y pulsador). En 1G-M03 (sin ?p=) se mira la AYUDA que toca el guion y el teclado al jugar.
 //   NODE_PATH=<carpeta con puppeteer-core> node herramientas/probar_gestos.js [1g-m02] [1g-m03] [2g-m01] [2g-m02] [2g-m03] [pistas] [tablero]
 // Sin argumentos corre todo (el 1G-M01 se juega con el dedo en herramientas/auditoria-m1/fase-b/probar_fase_b.js).
-const puppeteer = require('puppeteer-core');
-const { spawn } = require('child_process');
+const { servidor, navegador } = require('./navegador_prueba.js');   // 22/12 (item 274): tapa cerrada, navegador cerrado desde afuera, puerto ocupado
 const fs = require('fs'), path = require('path');
 const RAIZ = path.dirname(__dirname);
 const PUERTO = +(process.env.PUERTO || 8813), BASE = `http://127.0.0.1:${PUERTO}/`;
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const OUT = path.join(__dirname, 'modulos-nivel-1', 'partidas', 'resultados'); fs.mkdirSync(OUT, { recursive: true });
 const JUEGOS = { '1g-m01': '1G-M01-tesoros-en-el-ibera', '1g-m02': '1G-M02-una-pista-una-aventura', '1g-m03': '1G-M03-en-el-camalotal', '2g-m01': '2G-M01-cuidado-con-el-tronco-que-respira', '2g-m02': '2G-M02-mision-en-las-alturas', '2g-m03': '2G-M03-adivina-adivinador' };
 const args = process.argv.slice(2);
@@ -282,45 +280,45 @@ async function pantallaPistas(ctx, j, id) {
     return { problemas, vista: `${id}: ${sola ? 'pista sola ✓' : 'sin pista sola en 8 s'} · AYUDA → ${dicho ? `${dicho[1]}: «${dicho[2].slice(0, 70)}»${sub ? ' (se lee en ' + (sub === 'franja' ? 'la franja' : 'un globo') + ')' : ''}` : '—'}` };
   } finally { await page.close().catch(() => {}); }
 }
-async function pistas(browser) {
+async function pistas(nav) {
   const res = {};
   for (const j of ['1g-m01', '1g-m02', '2g-m01', '2g-m02', '2g-m03'].filter(j => !process.env.PISTAS || process.env.PISTAS.split(',').includes(j))) {
-    const ctx = await browser.createBrowserContext();
-    const p0 = await ctx.newPage(); await p0.goto(BASE + `modulos/${JUEGOS[j]}.html?prueba`, { waitUntil: 'load' });
-    const ids = (await p0.evaluate(() => Object.keys(PANTALLAS))).filter(id => !/^(portada|fin|cierre|final)/i.test(id)); await p0.close();
+    // un contexto por juego, como antes; si el navegador se cerró desde afuera, uno nuevo en el navegador nuevo
+    let ctx = null, deQuien = null; const enCtx = async b => { if (deQuien !== b) { ctx = await b.createBrowserContext(); deQuien = b; } return ctx; };
+    const ids = await nav.tramo(`pistas de ${j}`, async b => { const p0 = await (await enCtx(b)).newPage(); await p0.goto(BASE + `modulos/${JUEGOS[j]}.html?prueba`, { waitUntil: 'load' });
+      const l = (await p0.evaluate(() => Object.keys(PANTALLAS))).filter(id => !/^(portada|fin|cierre|final)/i.test(id)); await p0.close(); return l; });
     const fila = res[j] = { pantallas: 0, problemas: [], vistas: [] };
     for (const id of ids) {
-      let r; for (let intento = 0; intento < 2; intento++) {
+      const r = await nav.tramo(`${j} ${id}`, async b => { const c = await enCtx(b); let r; for (let intento = 0; intento < 2; intento++) {
         // tope de 90 s por pantalla: si algo se traba (una página que no responde), se anota y se sigue
-        try { r = await Promise.race([pantallaPistas(ctx, j, id), dormir(90000).then(() => { throw new Error('la pantalla no respondió en 90 s'); })]); break; }
+        try { r = await Promise.race([pantallaPistas(c, j, id), dormir(90000).then(() => { throw new Error('la pantalla no respondió en 90 s'); })]); break; }
         catch (e) { r = { problemas: [`${id}: ${e.message.split('\n')[0]}`], vista: `${id}: —` }; }
-      }
+      } return r; }).catch(e => ({ problemas: [`${id}: ${e.message.split('\n')[0]}`], vista: `${id}: —` }));
       if (process.env.DETALLE) console.log('   ', j, id, r ? (r.problemas.length ? r.problemas.join(' | ') : 'ok') : 'no jugable');
       if (!r) continue;
       fila.pantallas++; fila.problemas.push(...r.problemas); fila.vistas.push(r.vista);
     }
-    await ctx.close();
+    if (deQuien && deQuien.connected) await ctx.close().catch(() => {});
   }
   return res;
 }
 
 (async () => {
-  const srv = spawn(process.execPath, [path.join(__dirname, 'auditoria-m1', 'fase-c', 'servidor.js'), String(PUERTO)], { env: { ...process.env, RAIZ }, stdio: 'ignore' });
-  await dormir(700);
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
+  const srv = await servidor(RAIZ, PUERTO);
+  const nav = navegador({ args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
   const resumen = { partidas: [], tablero: null, pistas: null }; let fallas = 0;
   for (const j of PARTIDAS) for (const [W, H] of TAM) {
-    const r = await partida(browser, j, W, H).catch(e => ({ ok: false, nombre: `${j} ${W}×${H}`, problemas: ['recorrido: ' + e.message.split('\n')[0]] }));
+    const r = await nav.tramo(`${j} ${W}×${H}`, b => partida(b, j, W, H)).catch(e => ({ ok: false, nombre: `${j} ${W}×${H}`, problemas: ['recorrido: ' + e.message.split('\n')[0]] }));
     resumen.partidas.push(r); if (!r.ok) fallas++;
     console.log(`${r.ok ? 'ok   ' : 'FALLA'} ${r.nombre}: pasos ${r.pasos}; ${r.toques} toques con el dedo, ${r.giros} giros, ${r.ayudas} AYUDA; ${r.segundos} s` + (r.problemas.length ? '\n      ' + r.problemas.join('\n      ') : ''));
   }
   if (todo || args.includes('tablero')) {
-    const r = resumen.tablero = await tablero(browser).catch(e => ({ ok: false, hechos: [], problemas: [e.message.split('\n')[0]] }));
+    const r = resumen.tablero = await nav.tramo('tablero', tablero).catch(e => ({ ok: false, hechos: [], problemas: [e.message.split('\n')[0]] }));
     if (!r.ok) fallas++;
     console.log(`${r.ok ? 'ok   ' : 'FALLA'} arrastre en el tablero de 2G-M02: ${r.hechos.join(' · ')}` + (r.problemas.length ? '\n      ' + r.problemas.join('\n      ') : ''));
   }
   if (todo || args.includes('pistas')) {
-    const r = resumen.pistas = await pistas(browser);
+    const r = resumen.pistas = await pistas(nav);
     for (const [j, f] of Object.entries(r)) {
       if (f.problemas.length) fallas++;
       console.log(`${f.problemas.length ? 'FALLA' : 'ok   '} pistas y teclado de ${j}: ${f.pantallas} pantallas jugables` + (f.problemas.length ? '\n      ' + f.problemas.join('\n      ') : ''));
@@ -328,7 +326,7 @@ async function pistas(browser) {
     }
   }
   fs.writeFileSync(path.join(OUT, 'gestos.json'), JSON.stringify(resumen, null, 1));
-  await Promise.race([browser.close(), dormir(10000)]); try { browser.process()?.kill('SIGKILL'); } catch (e) { } srv.kill();
+  await nav.cerrar(); srv.kill();
   console.log(fallas ? `${fallas} pruebas de gestos con problemas` : 'Gestos, giros, tablero, pistas y teclado: todo en orden.');
   process.exit(fallas ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

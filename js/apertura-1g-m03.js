@@ -12,7 +12,7 @@ const AP_1G_M03 = (()=>{
   const nube=(x,y,w,o=1)=>`<div class="ap-nube" style="left:${x}px;top:${y}px;width:${w}px;height:${w*.3}px;opacity:${o}"></div>`;
   const KX=700, KY=884;            // Kapi en la orilla
   const IX=1180, IY=868;           // Itá en la orilla, mirando a Kapi, con la laguna a sus espaldas
-  const NX=1235, NY=742;           // Itá a flote, pegado a la orilla
+  const NX=1235, NY=716;           // Itá a flote, cerca de la orilla (vuelta 5: 26 más adentro, la espuma ya no se pinta sobre el pasto)
   const BX=1345, BY=497;           // el embalsado lejano de la botella
   /* con el celular parado los tres van más juntos, para que entren a lo ancho */
   const KXV=760, IXV=1130, NXV=1130, BXV=1215;
@@ -39,7 +39,9 @@ const AP_1G_M03 = (()=>{
       {id:'isla', p:1},
       {id:'orilla', p:1, html:`<div class="ap-suelo"></div>`, img:[orilla(0), orilla(-1998,1), orilla(1998,1),
         /* matas del pastizal más abajo de la orilla: sólo se ven con el celular parado, donde entra mucho más suelo */
-        mata('ap-paja.webp',610,1130,170), mata('ap-junco.webp',1290,1090,150), mata('ap-paja.webp',1080,1330,190,1), mata('ap-junco.webp',700,1420,170,1), mata('ap-paja.webp',1380,1520,170)]},
+        mata('ap-paja.webp',610,1130,170), mata('ap-junco.webp',1290,1090,150), mata('ap-paja.webp',1080,1330,190,1), mata('ap-junco.webp',700,1420,170,1), mata('ap-paja.webp',1380,1520,170),
+        /* vuelta 5: matas al pie del plano abierto (apaisado): la orilla pintada termina ahí y dejaba una franja lisa que cortaba los juncos */
+        mata('ap-paja.webp',-60,940,210), mata('ap-paja.webp',110,965,190,1), mata('ap-paja.webp',285,1000,140), mata('ap-paja.webp',1590,1000,140,1), mata('ap-paja.webp',1715,962,190), mata('ap-paja.webp',1880,935,210,1)]},
       {id:'act', p:1}, {id:'frente', p:1.18}
     ],
     actores:{ kapi:{quien:'kapi'}, kapiF:{quien:'kapi', capa:'frente'}, ita:{quien:'ita'}, tata:{quien:'tata'},
@@ -83,7 +85,7 @@ const AP_1G_M03 = (()=>{
       6:{luz:'clara', get cam(){ return bajo()?[1080,650,1400]:[1080,690,1340]; }, camV:[1090,750,800],
          act:{kapi:kapiV6('kapi.mira'), ita:ita('ita.vuelta', {x:IX+40, a:{x:IX+150, y:IY-66, ms:1500, curva:'ease-in'}}, {x:IXV+30, a:{x:IXV+90, y:IY-66, ms:1500, curva:'ease-in'}})},
          luego:[[1500, ap=>ap.poner('ita',{pose:'ita.vuelta', x:(ap.vertical()?IXV+170:IX+300), y:IY-150, gira:16, esc:.9, clase:'hunde'}, 700)],
-                [2200, ap=>{ ap.poner('chapuzon',{x:(ap.vertical()?IXV+160:IX+290), y:742, clase:'salta'}); ap.poner('ita',{op:0}, 200); }]]},
+                [2200, ap=>{ ap.poner('chapuzon',{x:(ap.vertical()?IXV+160:IX+290), y:NY, clase:'salta'}); ap.poner('ita',{op:0}, 200); }]]},
       /* 7 · asoma pegado a la orilla, salpicando (1,3 s), y Kapi salta a su lomo (0,75 s) */
       7:{luz:'clara', get cam(){ return bajo()?[1080,650,1400]:[1080,690,1340]; }, camV:[1090,750,800],
          act:{kapi:kapiV6('kapi.mira'), ita:{pose:'ita.nada', x:NX, y:NY+34, esp:true, clase:'asoma', a:{y:NY, ms:500, curva:'ease-out'}, v:{x:NXV}},

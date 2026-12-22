@@ -10,12 +10,10 @@
 //   NODE_PATH=<carpeta con puppeteer-core> node herramientas/probar_voces.js [normal] [4g] [3g] [sinred] [sitio]
 // Sin argumentos corre todo. Levanta solo el servidor de prueba (herramientas/auditoria-m1/fase-c/servidor.js).
 // Las esperas del juego van ×3 (?vel=3) y las voces suenan a velocidad ×2.5: lo que se mide es el orden, no el tiempo.
-const puppeteer = require('puppeteer-core');
-const { spawn } = require('child_process');
+const { servidor, navegador } = require('./navegador_prueba.js');   // 22/12 (item 274): tapa cerrada, navegador cerrado desde afuera, puerto ocupado
 const fs = require('fs'), path = require('path');
 const RAIZ = path.dirname(__dirname);
 const PUERTO = +(process.env.PUERTO || 8797), BASE = process.env.PROBAR_BASE || `http://127.0.0.1:${PUERTO}/`;   // PROBAR_BASE=https://…/ prueba la versión publicada
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const OUT = path.join(__dirname, 'voces', 'prueba-voces'); fs.mkdirSync(OUT, { recursive: true });
 const pedidos = process.argv.slice(2).filter(a => /^(normal|4g|3g|sinred|sitio)$/.test(a));
 const CORRER = pedidos.length ? pedidos : ['normal', '4g', '3g', 'sinred', 'sitio'];
@@ -139,12 +137,12 @@ async function jugar(page, f, nota) {
 }
 
 (async () => {
-  const srv = process.env.PROBAR_BASE ? { kill() {} } : spawn(process.execPath, [path.join(__dirname, 'auditoria-m1', 'fase-c', 'servidor.js'), String(PUERTO)], { env: { ...process.env, RAIZ }, stdio: 'ignore' });
-  await dormir(600);
+  const srv = process.env.PROBAR_BASE ? { kill() {} } : await servidor(RAIZ, PUERTO);
   // sin --autoplay-policy: el primer audio necesita un toque de verdad, como en un celular
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--mute-audio', '--disable-audio-output'] });
+  const nav = navegador({ args: ['--mute-audio', '--disable-audio-output'] });
   const resumen = {}; let fallas = 0;
   const correr = async (nombre, fn) => {
+   const ok = await nav.tramo(nombre, async browser => {
     const ctx = await browser.createBrowserContext(); const page = await ctx.newPage();
     const errs = [], pasos = [], t0 = Date.now(); const nota = s => pasos.push(`[${((Date.now() - t0) / 1000).toFixed(1)} s] ${s}`);
     page.on('pageerror', e => errs.push(e.message));
@@ -157,10 +155,11 @@ async function jugar(page, f, nota) {
     if (sint.length) a.problemas.push(`con la voz del dispositivo (sin grabación o sin llegar): ${[...new Set(sint)].join(' · ')}`);
     a.problemas.push(...errs);
     const ok = !a.problemas.length && (r?.hechas ? r.hechas.length === 5 : true);
-    if (!ok) fallas++;
     resumen[nombre] = { ok, segundos: (Date.now() - t0) / 1000, voces: a.voces.length, terminaron: a.voces.filter(v => v.terminó).length, hechas: r?.hechas, problemas: a.problemas, pasos, detalle: a.voces };
     console.log(`${ok ? 'ok   ' : 'FALLA'} ${nombre}: ${a.voces.length} voces, ${a.voces.filter(v => v.terminó).length} terminaron; actividades ${r?.hechas?.join(',') ?? '-'}; ${resumen[nombre].segundos.toFixed(0)} s` + (a.problemas.length ? '\n      ' + a.problemas.join('\n      ') : ''));
-    await ctx.close();
+    await ctx.close(); return ok;
+   }).catch(e => { console.log(`FALLA ${nombre}: ${e.message.split('\n')[0]}`); resumen[nombre] = { ok: false, problemas: [e.message] }; return false; });
+   if (!ok) fallas++;
   };
   const juego = async (page, nota, { W, H, movil, red, cpu, sinSW }) => {
     await page.setViewport({ width: W, height: H, deviceScaleFactor: 1, isMobile: movil, hasTouch: movil });
@@ -208,7 +207,7 @@ async function jugar(page, f, nota) {
     return {};
   });
   fs.writeFileSync(path.join(OUT, 'resultado.json'), JSON.stringify(resumen, null, 1));
-  await browser.close(); srv.kill();
+  await nav.cerrar(); srv.kill();
   console.log(fallas ? `${fallas} recorridos con problemas` : 'Todas las voces terminaron antes de la siguiente; ninguna se cortó.');
   process.exit(fallas ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

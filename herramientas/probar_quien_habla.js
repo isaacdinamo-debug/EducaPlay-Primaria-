@@ -12,12 +12,10 @@
 //   NODE_PATH=<carpeta con puppeteer-core> node herramientas/probar_quien_habla.js [1g-m01] … [2g-m03] [--cuadros <carpeta>]
 // Con --cuadros guarda, por juego, tres capturas del que habla mientras suena (para la lámina del antes y después).
 // Sin argumentos corre los seis. Levanta solo el servidor de prueba (herramientas/auditoria-m1/fase-c/servidor.js).
-const puppeteer = require('puppeteer-core');
-const { spawn } = require('child_process');
+const { servidor, navegador } = require('./navegador_prueba.js');   // 22/12 (item 274): tapa cerrada, navegador cerrado desde afuera, puerto ocupado
 const fs = require('fs'), path = require('path');
 const RAIZ = path.dirname(__dirname);
 const PUERTO = +(process.env.PUERTO || 8799), BASE = `http://127.0.0.1:${PUERTO}/`;
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 const RATE = 3;
 // pantallas de cada juego (las del arranque de cada actividad, donde más se conversa) y cuánto se escucha cada una
@@ -113,12 +111,12 @@ function instrumentar(RATE) {
 }
 
 (async () => {
-  const srv = spawn(process.execPath, [path.join(__dirname, 'auditoria-m1', 'fase-c', 'servidor.js'), String(PUERTO)], { env: { ...process.env, RAIZ }, stdio: 'ignore' });
-  await dormir(700);
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
+  const srv = await servidor(RAIZ, PUERTO);
+  const nav = navegador({ args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
   let fallas = 0;
   if (CUADROS) fs.mkdirSync(CUADROS, { recursive: true });
   await Promise.all(CORRER.map(async j => {
+   const { resumen, errs } = await nav.tramo(j, async browser => {
     const J = JUEGOS[j], resumen = { muestras: 0, bien: 0, quienes: {}, errores: {} }, errs = [];
     const ctx = await browser.createBrowserContext(); const page = await ctx.newPage();
     await page.setViewport({ width: 1366, height: 768 });
@@ -141,13 +139,15 @@ function instrumentar(RATE) {
         if (x.q !== '(nadie)') resumen.quienes[x.q] = (resumen.quienes[x.q] || 0) + 1; }
     }
     await ctx.close();
+    return { resumen, errs };
+   }).catch(e => ({ resumen: { muestras: 0, bien: 0, quienes: {}, errores: {} }, errs: ['recorrido: ' + e.message.split('\n')[0]] }));
     const malos = Object.entries(resumen.errores).concat([...new Set(errs)].map(e => ['error de la página: ' + e, 1]));
     const ok = !malos.length && resumen.muestras > 0;
     if (!ok) fallas++;
     console.log(`${ok ? 'ok   ' : 'FALLA'} ${j}: ${resumen.bien}/${resumen.muestras} muestras bien; sonaron ${Object.entries(resumen.quienes).map(([k, n]) => `${k} ${n}`).join(', ') || 'nadie'}` +
       (malos.length ? '\n      ' + malos.map(([e, n]) => `${e} (×${n})`).join('\n      ') : ''));
   }));
-  await browser.close(); srv.kill();
+  await nav.cerrar(); srv.kill();
   console.log(fallas ? `\n${fallas} juego(s) con problemas` : `\n${CORRER.length === 6 ? 'los seis juegos' : CORRER.join(', ')}: el que suena es el que habla`);
   process.exit(fallas ? 1 : 0);
 })();

@@ -1112,6 +1112,20 @@
    "regrabar_voces": false,
    "verificado": "los tokens y el árbol del JS iguales antes y después (acorn); estilos y HTML iguales sin contar comentarios",
    "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a25",
+   "pantalla": "portada, P1-01, P1-03 y todas las pantallas donde Kapi lleva puesto el morral",
+   "categoria": "a",
+   "titulo": "El mismo morral en toda la historia, el tatú en el pasto y la franja de la apertura de borde a borde",
+   "docente": "El morral es «redondo, con una cola larga, de color marrón» y el tatú está «debajo de unas matas». En nuestra versión anterior, en la apertura se volaba una carterita verde y rectangular, Kapi llevaba puesta otra (verde o marrón oscura, también rectangular) y el tatú con sus matas estaba sobre el canal.",
+   "nuestro": "Propuestas 4 y 5 aprobadas por Isaac (item 274), sin tocar textos, voces, mecánica ni orden: (4) en P1-03 el tatú, sus matas y la mata de atrás pasan del canal a la orilla de pasto de la izquierda; (5) en la apertura Kapi lleva, cuelga y pierde el morral marrón y redondo que después se encuentra en P1-03 (el mismo dibujo, morralCuerpo), con la correa larga flameando como cola cuando se vuela, y en el resto del juego el morral que lleva puesto es ése. Son recortes propios de este juego: las poses del kit y las de 1.º M1 no cambian. Además, con el celular acostado, la franja de diálogos de la apertura llega a los bordes.",
+   "donde": "main local (propuestas de diseño aprobadas, 22/12/2026)",
+   "motivo": "Propuestas 4 y 5 de loop-diseno-2026-12-20/index.html, aprobadas por Isaac (item 274): el chico buscaba un objeto distinto del que vio volar. Acerca el dibujo a lo que describen los docentes. Es estética (tipo a).",
+   "como_volver": "Revertir el commit de las propuestas 4 y 5: ELEM_A1.C y la mata de vistaAerea, IMG.kapi_reposo y SPRITES_KAPI en modulos/1G-M02-una-pista-una-aventura.html; el morral, las poses de Kapi y el recorte de #escena en js/apertura-1g-m02.js; y los recortes con morral de modulos/recursos-1g-m02/img (se arman con herramientas/propuestas-1g-m02/morral_kapi.py). No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

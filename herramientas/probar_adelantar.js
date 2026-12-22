@@ -12,12 +12,10 @@
 // 1.º M2 (item 253): vuelve al ADELANTAR de los docentes (#pieAdelantar): está en todas las pantallas P, corta la frase
 // que suena y sigue con la que viene. Se prueba aparte (docentes1gm02). En 2.º M3, «El agua sube por el bañado.» no se saltea.
 // Levanta solo el servidor de prueba (herramientas/auditoria-m1/fase-c/servidor.js). Sale con 1 si algo falla.
-const puppeteer = require('puppeteer-core');
-const { spawn } = require('child_process');
+const { servidor, navegador } = require('./navegador_prueba.js');   // 22/12 (item 274): tapa cerrada, navegador cerrado desde afuera, puerto ocupado
 const fs = require('fs'), path = require('path');
 const RAIZ = path.dirname(__dirname);
 const PUERTO = +(process.env.PUERTO || 8797), BASE = `http://127.0.0.1:${PUERTO}/`;
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 // la pantalla de cada juego donde arranca un relato largo
 const JUEGOS = {
@@ -120,12 +118,12 @@ const eventos = (page, desde) => page.evaluate(d => window.__ad.ev.slice(d), des
 const rojo = c => (c.match(/rgba?\([^)]+\)/g) || []).some(x => { const [r, g, b, a] = x.match(/[\d.]+/g).map(Number); return (a === undefined || a > .3) && r > 150 && g < 90 && b < 90; });
 
 (async () => {
-  const srv = spawn(process.execPath, [path.join(__dirname, 'auditoria-m1', 'fase-c', 'servidor.js'), String(PUERTO)], { env: { ...process.env, RAIZ }, stdio: 'ignore' });
-  await dormir(700);
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
+  const srv = await servidor(RAIZ, PUERTO);
+  const nav = navegador({ args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
   if (CUADROS) fs.mkdirSync(CUADROS, { recursive: true });
   let fallas = 0; const resumen = [];
   for (const j of CORRER) for (const V of VISTAS) {
+   const { mal, dato } = await nav.tramo(`${j} ${V.n}`, async browser => {
     const J = JUEGOS[j], mal = [], errs = []; const dato = {};
     const ctx = await browser.createBrowserContext(); const page = await ctx.newPage();
     await page.setViewport(V); page.on('pageerror', e => errs.push(e.message));
@@ -186,12 +184,14 @@ const rojo = c => (c.match(/rgba?\([^)]+\)/g) || []).some(x => { const [r, g, b,
     } catch (x) { if (x !== 0) mal.push('la prueba se rompió: ' + (x && x.message || x)); }
     [...new Set(errs)].forEach(m => mal.push('error de la página: ' + m));
     await ctx.close();
+    return { mal, dato };
+   }).catch(e => ({ mal: ['recorrido: ' + e.message.split('\n')[0]], dato: {} }));
     const ok = !mal.length; if (!ok) fallas++;
     resumen.push({ juego: j, vista: V.n, ok, ...dato, fallas: mal });
     console.log(`${ok ? 'ok   ' : 'FALLA'} ${j} ${V.n.padEnd(4)}: botón de ${dato.px || '?'} px; después de adelantar llegó a ${dato.llego || 'nada'}` +
       (dato.aConsigna != null ? ` (la consigna empezó a los ${dato.aConsigna} s)` : dato.aInteraccion != null ? ` a los ${dato.aInteraccion} s` : '') + (mal.length ? '\n      ' + mal.join('\n      ') : ''));
   }
-  await browser.close(); srv.kill();
+  await nav.cerrar(); srv.kill();
   if (CUADROS) fs.writeFileSync(path.join(CUADROS, 'adelantar.json'), JSON.stringify(resumen, null, 1));
   console.log(fallas ? `\n${fallas} caso(s) con problemas` : `\n${CORRER.length === 6 ? 'los seis juegos' : CORRER.join(', ')}: ADELANTAR saltea el relato y no corta ninguna consigna (1.º M2: el de los docentes, pasa a la frase siguiente)`);
   process.exit(fallas ? 1 : 0);

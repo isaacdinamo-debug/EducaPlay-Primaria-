@@ -17,12 +17,10 @@
 // listan aparte. Por eso cada recorrido de 1G-M03 tarda varios minutos.
 // Sin argumentos corre todo. Levanta solo el servidor de prueba (herramientas/auditoria-m1/fase-c/servidor.js).
 // Las voces suenan a velocidad ×2.5: lo que se mide es la carga y el orden, no el tiempo.
-const puppeteer = require('puppeteer-core');
-const { spawn } = require('child_process');
+const { servidor, navegador } = require('./navegador_prueba.js');   // 22/12 (item 274): tapa cerrada, navegador cerrado desde afuera, puerto ocupado
 const fs = require('fs'), path = require('path');
 const RAIZ = path.dirname(__dirname);
 const PUERTO = +(process.env.PUERTO || 8798), BASE = `http://127.0.0.1:${PUERTO}/`;
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const OUT = path.join(__dirname, 'voces', 'prueba-voces-juegos'); fs.mkdirSync(OUT, { recursive: true });
 const JUEGOS = { '1g-m02': '1G-M02-una-pista-una-aventura', '1g-m03': '1G-M03-en-el-camalotal', '2g-m01': '2G-M01-cuidado-con-el-tronco-que-respira', '2g-m02': '2G-M02-mision-en-las-alturas', '2g-m03': '2G-M03-adivina-adivinador' };
 const args = process.argv.slice(2);
@@ -130,12 +128,12 @@ async function recorridoM3(page, j, red, guion, M3, pasos, errs, catalogo, nombr
 }
 
 (async () => {
-  const srv = spawn(process.execPath, [path.join(__dirname, 'auditoria-m1', 'fase-c', 'servidor.js'), String(PUERTO)], { env: { ...process.env, RAIZ }, stdio: 'ignore' });
-  await dormir(700);
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--mute-audio', '--disable-audio-output'] });
+  const srv = await servidor(RAIZ, PUERTO);
+  const nav = navegador({ args: ['--mute-audio', '--disable-audio-output'] });
   const resumen = {}; let fallas = 0;
   for (const j of CORRER_J) for (const red of CORRER_R) {
     const nombre = `${j} · ${red === 'normal' ? 'red normal · 1366×768' : red === '3g' ? '3G · CPU ×4 · 844×390' : 'sin red (después de la precarga) · 1024×768'}`;
+   const bien = await nav.tramo(nombre, async browser => {
     const ctx = await browser.createBrowserContext(); const page = await ctx.newPage();
     const errs = [], t0 = Date.now(); page.on('pageerror', e => errs.push(e.message));
     // 15/12 (item 144): también los errores de la consola (pedidos que fallan, avisos de error del juego)
@@ -196,7 +194,7 @@ async function recorridoM3(page, j, red, guion, M3, pasos, errs, catalogo, nombr
       } else await page.waitForFunction(() => !Voz.hablando, { timeout: 60000, polling: 200 }).catch(() => {});
       await dormir(800);
     } catch (e) { errs.push('recorrido: ' + e.message.split('\n')[0]); }
-    if (M3) { if (!(await recorridoM3(page, j, red, guion, M3, pasos, errs, catalogo, nombre, t0, resumen))) fallas++; await ctx.close(); continue; }
+    if (M3) { const ok = await recorridoM3(page, j, red, guion, M3, pasos, errs, catalogo, nombre, t0, resumen); await ctx.close(); return ok; }
     let d = { voces: [], sintetizadas: [], respaldos: [], pedidas: [], detenidas: [] };
     try { d = await page.evaluate(() => ({ conCola: typeof enCola === 'function', voces: window.__voces, sintetizadas: window.__sintetizadas, respaldos: window.__respaldos, pedidas: window.__pedidas, detenidas: window.__detenidas })); } catch (e) { errs.push('lectura: ' + e.message); }
     d.final = true; d.conSub = () => true;
@@ -204,15 +202,17 @@ async function recorridoM3(page, j, red, guion, M3, pasos, errs, catalogo, nombr
     const mal = pasos.filter(p => p[1] !== 'ok');
     if (mal.length) a.problemas.push('guion: ' + mal.map(p => p.join(': ')).join(' | '));
     a.problemas.push(...[...new Set(errs)]);
-    const ok = !a.problemas.length; if (!ok) fallas++;
+    const ok = !a.problemas.length;
     resumen[nombre] = { ok, segundos: Math.round((Date.now() - t0) / 1000), pasos: `${pasos.filter(p => p[1] === 'ok').length}/${guion.pasos.length}`, ...a };
     console.log(`${ok ? 'ok   ' : 'FALLA'} ${nombre}: pasos ${resumen[nombre].pasos}; ${a.sonadas} grabaciones sonaron, ${a.enteras} enteras, ${a.cortadas} cortadas (${a.detenidas} permitidas: 1G-M02 corta al decir otra frase); ` +
       `espera para sonar mediana ${a.esperaMs.mediana} ms, p90 ${a.esperaMs.p90}, máx ${a.esperaMs.max}; ${a.cargaConFranja} cargas de más de 0,3 s con el subtítulo en la franja; ` +
       `voz del dispositivo: ${a.sintetizadas.length} textos; ${resumen[nombre].segundos} s` + (a.problemas.length ? '\n      ' + a.problemas.join('\n      ') : ''));
-    await ctx.close();
+    await ctx.close(); return ok;
+   }).catch(e => { console.log(`FALLA ${nombre}: ${e.message.split('\n')[0]}`); resumen[nombre] = { ok: false, problemas: [e.message] }; return false; });
+   if (!bien) fallas++;
   }
   fs.writeFileSync(path.join(OUT, `resultado-${CORRER_J.join('-')}.json`), JSON.stringify(resumen, null, 1));
-  await browser.close(); srv.kill();
+  await nav.cerrar(); srv.kill();
   console.log(fallas ? `${fallas} recorridos con problemas` : 'Ninguna grabación cayó a la voz del dispositivo ni quedó a medias.');
   process.exit(fallas ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

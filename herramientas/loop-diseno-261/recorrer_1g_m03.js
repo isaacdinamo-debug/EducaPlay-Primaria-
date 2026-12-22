@@ -48,7 +48,7 @@ const medidas = {};
     try { await page.evaluate(fn); } catch (e) { reg.push('# FALLA ' + e.message.split('\n')[0]); break; } }
   await dormir(6000); fin = true; await fotos;
   try { const d = await page.evaluate(() => ({ bocas: window.__bocas, voces: window.__voces }));
-    const R = +(process.env.RATE || 2.5), filas = d.voces.filter(v => v.fin).map(v => { const b = d.bocas.filter(b => Math.abs(b.t0 - v.ini) < 400)[0];
+    const R = +(process.env.RATE || 2.5), filas = d.voces.filter(v => v.fin).map(v => { const b = d.bocas.filter(b => Math.abs(b.t0 - v.ini) < 400).sort((x, y) => Math.abs(x.t0 - v.ini) - Math.abs(y.t0 - v.ini))[0];
       return { clave: v.clave, voz_ms: Math.round(v.dur * 1000), sono_ms: Math.round((v.fin - v.ini) * R), boca: b ? b.quien : undefined, boca_ms: b ? Math.round((b.t1 - b.t0) * R) : null, empieza_ms: b ? Math.round(b.t0 - v.ini) : null, termina_ms: b ? Math.round(b.t1 - v.fin) : null }; });
     fs.writeFileSync(path.join(SALIDA, 'bocas.json'), JSON.stringify(filas, null, 1)); } catch (e) { errs.push('bocas: ' + e.message); }
   if (MEDIR) fs.writeFileSync(path.join(SALIDA, 'medidas.json'), JSON.stringify(medidas, null, 1));

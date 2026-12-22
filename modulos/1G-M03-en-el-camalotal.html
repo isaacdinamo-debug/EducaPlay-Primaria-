@@ -299,7 +299,7 @@ html #bolsa h3,html .cartelFin,html .libretaFin h2{font-family:var(--fuente-titu
 <link rel="stylesheet" href="../modulos/caminata.css?v=6af6191c">
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script type="tarde" src="../js/apertura.js?v=75b27a82"></script>   <!-- item 256: la apertura como cortometraje -->
-<script type="tarde" src="../js/apertura-1g-m03.js?v=ddeec376"></script>
+<script type="tarde" src="../js/apertura-1g-m03.js?v=1c887dcc"></script>
 <script src="../js/tarde.js?v=97a7d380"></script>   <!-- vuelta 2 (común): la apertura se pide después de la portada -->
 <script src="../js/motor-juego-caminata.js?v=af2d645e"></script>
 <style>
@@ -818,6 +818,49 @@ html.acostado #stage:has(#mapa) .velo-pausa .hojaP{padding-inline:150px}
  .vertical #stage #escena:has(.cuadro) #tata{transition:none}
  .vertical #stage #escena:has(.mapaPedazo) #tata{left:600px!important;top:-60px!important}
 }
+/* Propuestas aprobadas, item 274 · 22/12 */
+/* P7 */
+.consigna b,#stage :is(.sig,.burbuja) .marca.no{color:#106760}
+/* P8 */
+html.acostado #stage #escena:has(.cuadro.activo) .cuadro.apagado{visibility:hidden}
+html.acostado #stage #escena .cuadro.activo{--cas:calc(48px / var(--e));left:640px!important;top:149px!important;width:calc(var(--cas)*5 + 90px);z-index:44}
+html.acostado #stage .cuadro.activo .esc{height:calc(242px - var(--cas))}
+html.acostado #stage .cuadro.activo .gru{padding-top:calc(var(--fs)*1.3 + 6px);align-content:center;gap:2px 6px}
+html.acostado #stage .cuadro.activo .gru small{white-space:nowrap}
+html.acostado #stage #escena .cuadro.activo .gru img{width:54px;max-height:42px}
+html.acostado #stage #escena .cuadro.activo .gru img[src*="patito"]{width:44px}
+html.acostado #stage .cuadro.activo .bur{width:36px;height:36px}
+html.acostado #stage .cuadro.activo .msj{height:calc(var(--cas) + 14px);gap:8px}
+html.acostado #stage .cuadro.activo .msj .casilla{width:var(--cas);height:var(--cas);font-size:54px}
+html.acostado #stage .cuadro.activo .msj .casilla::after{content:none}
+/* P9 */
+.pataAsoma{left:150px;top:572px;width:168px;z-index:43;animation:asomaPata .7s ease-out both}
+html.acostado .pataAsoma{width:138px;left:calc(75px - min(var(--lado,0px),139px)*.9);top:calc(588px - clamp(0px,(var(--lado,0px) - 120px)*6,80px))}
+@media(max-aspect-ratio:2/3){.vertical #stage .pataAsoma{width:330px;left:270px;top:calc(100% + var(--abajo)*.56)}}
+@media(max-aspect-ratio:1/2){.vertical #stage .pataAsoma{top:calc((585px + 1370px + var(--alto) - var(--pie)) / 2 - var(--arriba))}}
+@keyframes asomaPata{from{left:-320px}}
+#stage .pataAsoma.seVa{left:-320px!important;transition:left .8s ease-in;animation:none}
+/* P10 */
+#stage .libretaFin li img{width:56px}
+/* Loop de diseño, vuelta 5 (1G-M03) */
+/* V5-08 */
+html:not(.vertical) #stage #escena:has(.mapaPedazo) #ita{top:552px!important}
+html:not(.vertical) #stage .mapaPedazo{top:214px!important}
+html:not(.vertical) #stage #escena .libretaFin{left:776px}
+/* V5-09 */
+html.acostado #stage #escena:has(.carta)>.accion.b{left:calc(1212px + min(var(--lado,0px),112px))!important}
+/* V5-10 */
+@media(max-aspect-ratio:2/3){
+ .vertical #stage #escena:has(.cuadro) .signos{margin:26px 0 0 100px}
+ .vertical #stage #escena:has(.tallos):has(.desafio) #tata{top:430px!important}
+ /* V5-12 · final: Tatarendy quedaba tapada por la libreta; vuela debajo. El mapa cubre la flor de la orilla, que parecía salir de la cabeza de Kapi */
+ .vertical #stage #escena:has(.mapaPedazo) #tata{left:985px!important;top:610px!important}
+ .vertical #stage #escena .mapaPedazo{top:228px!important}
+ .vertical #stage #escena:has(.mapaPedazo) #ita{top:592px!important}
+}
+/* V5-11 */
+#stage .carta .res span{vertical-align:baseline}
+html.acostado #stage .carta .piensa{width:68px;height:68px;font-size:42px;top:calc(50% + var(--min)*.62 + 5px)}
 </style>
 <script src="../js/escenario-camalotal.js?v=251abde8"></script>
 </head>
@@ -1388,9 +1431,9 @@ async function despedida(t, amigos, linea){
 /* ---------- 2. LAS RANITAS (las que se ven y las escondidas) ---------- */
 async function etapaRanitas(t){
   const wx=cam+1800;
-  /* 19/12 (item 253): Itá dice «las ranitas nos esperan en su hoja» y la libreta, «Sobre la hoja»: las ranitas están sobre una hoja grande
-     de camalote (antes, un embalsado sin hoja a la vista). Se ajusta el dibujo, no el texto de los docentes; sigue sin haber irupé. */
-  el('<svg data-pieza="hoja_camalote" aria-hidden="true" viewBox="0 0 365 214"><path d="M48 92C30 60 52 34 84 40c26 5 36 30 24 52-12 20-44 22-60 0Z" fill="#7FA63E" stroke="#2F4A22" stroke-width="5" stroke-linejoin="round"/><path d="M58 84c10-12 24-22 40-28" fill="none" stroke="#C9DB7A" stroke-width="4" stroke-linecap="round"/><path d="M262 70c2-30 34-44 58-28 20 14 18 42-2 54-22 12-56 2-56-26Z" fill="#7FA63E" stroke="#2F4A22" stroke-width="5" stroke-linejoin="round"/><path d="M276 76c12-10 26-16 42-18" fill="none" stroke="#C9DB7A" stroke-width="4" stroke-linecap="round"/><path d="M20 122C14 70 92 34 186 34c88 0 150 34 160 80 2 8 0 12-6 16-30 44-98 70-164 70C98 200 26 172 20 122Z" fill="#55863A" stroke="#2F4A22" stroke-width="6" stroke-linejoin="round"/><path d="M24 120C120 112 240 112 342 120" fill="none" stroke="#A9C86A" stroke-width="4" stroke-linecap="round"/><path d="M52 114C120 78 240 72 318 104M52 126C120 164 240 168 318 134M86 108C140 56 230 52 290 82M86 132C140 186 230 188 290 156" fill="none" stroke="#3F6E2C" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>','sig w roseta',wx,482,mundo);
+  /* 19/12 (item 253): Itá dice «las ranitas nos esperan en su hoja» y la libreta, «Sobre la hoja»: se ajusta el dibujo, no el texto.
+     22/12 (item 274, P11): un embalsado de camalote (hojas redondas y la flor lila del kit), cada ranita sobre su hoja; nunca irupé. */
+  el('<svg data-pieza="embalsado_camalote" aria-hidden="true" viewBox="0 0 365 214"><defs><radialGradient id="hE" cx=".42" cy=".3" r=".8"><stop stop-color="#A5D23C"/><stop offset=".62" stop-color="#7DB82B"/><stop offset="1" stop-color="#5B9422"/></radialGradient><radialGradient id="hF" cx=".4" cy=".3" r=".85"><stop stop-color="#7FB62F"/><stop offset="1" stop-color="#4F8420"/></radialGradient></defs><g stroke="#40280F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g id="cF"><image href="recursos-1g-m03/img/7f0190ca4027fc4d.webp" x="-34" y="-20" width="112" height="95"/></g><use href="#cF" transform="translate(362 9) scale(-.9 .9)"/><path d="M60 62Q180 36 306 62Q356 110 330 158Q310 196 182 196Q56 196 34 158Q8 110 60 62Z" fill="#37601A" stroke="none"/><g transform="translate(128 54) rotate(-6)"><ellipse rx="42" ry="19" fill="url(#hF)"/><path d="M-34 4Q0 -6 34 -2M-19 12Q0 6 25 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-25 -9Q-8 -16 13 -14" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(236 54) rotate(6)"><ellipse rx="42" ry="19" fill="url(#hF)"/><path d="M-34 4Q0 -6 34 -2M-19 12Q0 6 25 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-25 -9Q-8 -16 13 -14" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(182 50)"><ellipse rx="40" ry="18" fill="url(#hF)"/><path d="M-32 4Q0 -5 33 -2M-18 11Q0 5 24 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-24 -9Q-8 -15 12 -13" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(20 112) rotate(-14)"><ellipse rx="38" ry="21" fill="url(#hF)"/><path d="M-30 5Q0 -6 31 -3M-17 13Q0 6 23 9" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-23 -10Q-8 -18 11 -16" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(345 114) rotate(14)"><ellipse rx="38" ry="21" fill="url(#hF)"/><path d="M-30 5Q0 -6 31 -3M-17 13Q0 6 23 9" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-23 -10Q-8 -18 11 -16" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(70 126) rotate(-6)"><ellipse rx="42" ry="20" fill="url(#hF)"/><path d="M-34 4Q0 -6 34 -2M-19 12Q0 6 25 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-25 -10Q-8 -17 13 -15" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(296 126) rotate(6)"><ellipse rx="42" ry="20" fill="url(#hF)"/><path d="M-34 4Q0 -6 34 -2M-19 12Q0 6 25 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-25 -10Q-8 -17 13 -15" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(38 150) rotate(10)"><ellipse rx="38" ry="20" fill="url(#hF)"/><path d="M-30 4Q0 -6 31 -2M-17 12Q0 6 23 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-23 -10Q-8 -17 11 -15" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(328 152) rotate(-10)"><ellipse rx="38" ry="20" fill="url(#hF)"/><path d="M-30 4Q0 -6 31 -2M-17 12Q0 6 23 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-23 -10Q-8 -17 11 -15" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(134 122) rotate(6)"><ellipse rx="40" ry="19" fill="url(#hF)"/><path d="M-32 4Q0 -6 33 -2M-18 12Q0 6 24 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-24 -9Q-8 -16 12 -14" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(230 122) rotate(-6)"><ellipse rx="40" ry="19" fill="url(#hF)"/><path d="M-32 4Q0 -6 33 -2M-18 12Q0 6 24 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-24 -9Q-8 -16 12 -14" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(182 134)"><ellipse rx="42" ry="19" fill="url(#hF)"/><path d="M-34 4Q0 -6 34 -2M-19 12Q0 6 25 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-25 -9Q-8 -16 13 -14" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(110 152) rotate(-5)"><ellipse rx="38" ry="18" fill="url(#hF)"/><path d="M-30 4Q0 -5 31 -2M-17 11Q0 5 23 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-23 -9Q-8 -15 11 -13" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(256 152) rotate(5)"><ellipse rx="38" ry="18" fill="url(#hF)"/><path d="M-30 4Q0 -5 31 -2M-17 11Q0 5 23 8" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-23 -9Q-8 -15 11 -13" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(136 202)"><ellipse rx="32" ry="13" fill="url(#hF)"/><path d="M-26 3Q0 -4 26 -2M-14 8Q0 4 19 5" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-19 -6Q-6 -11 10 -10" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(229 202)"><ellipse rx="32" ry="13" fill="url(#hF)"/><path d="M-26 3Q0 -4 26 -2M-14 8Q0 4 19 5" stroke="#477a1c" stroke-width="2.5" fill="none"/><path d="M-19 -6Q-6 -11 10 -10" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(90 84) rotate(-3)"><ellipse rx="51" ry="26" fill="url(#hE)"/><path d="M-41 6Q0 -8 42 -3M-23 16Q0 8 31 11" stroke="#5E9A22" stroke-width="2.5" fill="none"/><path d="M-31 -12Q-10 -22 15 -19" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(182 82)"><ellipse rx="49" ry="25" fill="url(#hE)"/><path d="M-39 6Q0 -8 40 -3M-22 16Q0 8 29 10" stroke="#5E9A22" stroke-width="2.5" fill="none"/><path d="M-29 -12Q-10 -21 15 -18" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(275 84) rotate(3)"><ellipse rx="51" ry="26" fill="url(#hE)"/><path d="M-41 6Q0 -8 42 -3M-23 16Q0 8 31 11" stroke="#5E9A22" stroke-width="2.5" fill="none"/><path d="M-31 -12Q-10 -22 15 -19" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(88 184) rotate(3)"><ellipse rx="53" ry="28" fill="url(#hE)"/><path d="M-42 6Q0 -8 43 -3M-24 17Q0 8 32 12" stroke="#5E9A22" stroke-width="2.5" fill="none"/><path d="M-32 -13Q-11 -24 16 -21" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(182 188)"><ellipse rx="51" ry="27" fill="url(#hE)"/><path d="M-41 6Q0 -8 42 -3M-23 17Q0 8 31 11" stroke="#5E9A22" stroke-width="2.5" fill="none"/><path d="M-31 -13Q-10 -23 15 -20" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g><g transform="translate(277 184) rotate(-3)"><ellipse rx="53" ry="28" fill="url(#hE)"/><path d="M-42 6Q0 -8 43 -3M-24 17Q0 8 32 12" stroke="#5E9A22" stroke-width="2.5" fill="none"/><path d="M-32 -13Q-11 -24 16 -21" stroke="#C6E565" stroke-width="3.5" fill="none" opacity=".85"/></g></g></svg>','sig w roseta',wx,482,mundo);
   const hoja=mundo.querySelector('.roseta');   /* vuelta 2 (V2-04) */
   const ranas=[], burbujas=[];
   [[-92,-43],[0,-43],[92,-43],[-92,60],[0,60],[92,60]].forEach(([dx,dy])=>{ const r=el(im('rana_sentada'),'sig w',wx+dx,470+dy,mundo); r.style.width='63px'; r.style.zIndex=dy>0?14:13; ranas.push(r); });
@@ -1432,7 +1475,8 @@ async function zambullida(ranas, burbujas, wx){
       const b=el('<i style="left:16px;top:30px;width:26px;height:26px"></i><i style="left:44px;top:16px;width:16px;height:16px;animation-delay:.4s"></i>','burbuja',x1,y1-10,mundo);
       b.style.transition='left 2.4s ease-in, opacity .6s 1.8s'; setTimeout(()=>{ mover(b, x1+520, y1-30); b.style.opacity=0; },60); setTimeout(()=>b.remove(),2600); res(); }, 860);
   }, i*220));
-  burbujas.forEach(b=>{ b.style.transition='left 2.6s ease-in, opacity .6s 2s'; mover(b, parseFloat(b.style.left)+600, parseFloat(b.style.top)-20); b.style.opacity=0; });
+  burbujas.forEach(b=>{ if(parseFloat(b.style.left)<wx) b.style.zIndex=9;   /* V5-05: la de la izquierda pasa por debajo de las hojas */
+    b.style.transition='left 2.6s ease-in, opacity .6s 2s'; mover(b, parseFloat(b.style.left)+600, parseFloat(b.style.top)-20); b.style.opacity=0; });
   await Promise.all(ranas.map(salto)); await esperarSinPausa(500);
 }
 
@@ -1608,8 +1652,10 @@ async function estrategias(t){
     break;
   }
   consigna(null); AYUDA=null; SFX.bien();
+  /* item 274 (P9): mamá pata asoma nadando al costado de las tarjetas mientras dura su frase */
+  const asoma=el(`<div class="nado">${im('mama_nada')}</div>`,'sig voltea pataAsoma'); await esperarSinPausa(700);
   if(!await charla(t,[['pata','¡Ahora entiendo! Puedo contar todos de a uno, o guardarme el siete y seguir contando. ¡Gracias!'],
-    ['tata','Guardarse el número más grande y seguir contando es más rápido.']])) return false;
+    ['tata','Guardarse el número más grande y seguir contando es más rápido.',()=>{ asoma.classList.add('seVa'); setTimeout(()=>asoma.remove(),900); }]])) return false;
   Object.values(cartas).forEach(c=>c.remove()); velo.remove();
   return true;
 }
@@ -1754,8 +1800,10 @@ async function etapaMariposas(t){
   anotarEscrita('7 + 4 = 11', 'pato_izq');
   if(!await charla(t,[['tata','¡Muy bien! ¡Ya casi llegamos! ¡A la misión final!']])) return false;
   q2.remove(); q3.remove(); velo.remove();
-  mar.forEach((m,i)=>{ m.innerHTML=im('mari_vuela'); m.style.transition='left 2.5s ease-in, top 2.5s ease-in'; mover(m, parseFloat(m.style.left)+900, 80+i*10); });
-  await nadarHasta(cam+1100, 260); mar.forEach(m=>m.remove());
+  mar.forEach((m,i)=>{ m.innerHTML=im('mari_vuela'); m.style.transition='left 2.5s ease-in, top 2.5s ease-in'; mover(m, parseFloat(m.style.left)+900, parseFloat(m.style.top)-285+(i%3)*10); });   /* V5-07: cada fila a su altura, sin encimarse ni pasar por detrás de los botones */
+  /* V5-06: los embalsados se van flotando adelante, como la hoja de las ranitas; antes Itá los atravesaba */
+  [c1,c2].forEach(c=>{ c.style.transition='left 3.2s cubic-bezier(.3,.12,.6,1)'; mover(c, parseFloat(c.style.left)+2000, 527); });
+  await nadarHasta(cam+1100, 260); [...mar,c1,c2].forEach(m=>m.remove());
   return vivo(t);
 }
 
@@ -1807,7 +1855,7 @@ PANT.final=async t=>{
   el('¡Llegaste a la botella!','cartelFin');
   const m=el(`<svg viewBox="0 0 120 90"><path d="M6 10 L110 4 L114 80 L10 86Z" fill="#F3E2B8" stroke="#9C7A57" stroke-width="4"/><path d="M20 60 q20-30 40-10 t40-20" fill="none" stroke="#A3262A" stroke-width="4" stroke-dasharray="7 6"/><path d="M92 24l8 8m0-8l-8 8" stroke="#A3262A" stroke-width="4"/></svg>`,'mapaPedazo',330,250);
   await decir('kapi','¡Es un pedazo de mi mapa! ¡Gracias por acompañarnos!'); if(!vivo(t)) return;
-  el(`<h2>Las sumas que escribiste</h2><ul>${(E.escritas||[]).filter(e=>Array.isArray(e)).map(([c,k])=>`<li>${im(k||'flor')} ${c}</li>`).join('')}</ul>`,'libretaFin');
+  el(`<h2>Las sumas que escribiste</h2><ul>${(E.escritas||[]).filter(e=>Array.isArray(e)).map(([c,k])=>`<li><img data-pieza="${k||'flor'}" src="${A[k||'flor']}" alt=""> ${c}</li>`).join('')}</ul>`,'libretaFin');
   await decir('narrador','Mirá todas las sumas que escribiste en la libreta de Kapi.'); if(!vivo(t)) return;
   boton('VIAJAR OTRA VEZ', 1210, 560, ()=>{ E={etapa:0,cuentas:[],escritas:[]}; guardar(); ir('viaje'); }, {icono:'i-otra-vez'});
   // item 237: VOLVER AL MAPA dentro del sitio

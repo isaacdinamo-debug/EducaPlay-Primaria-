@@ -893,6 +893,32 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a20",
+   "pantalla": "consignas, ranitas, estrategias, libreta y final",
+   "categoria": "a",
+   "docente": "No aplica: son ajustes de estética sobre nuestra versión. En la entrega las ranitas están sobre una hoja de irupé y mamá pata habla detrás de las tarjetas.",
+   "nuestro": "Las palabras resaltadas de las consignas y los signos «?» van en verde petróleo (antes, rojo). Con el celular acostado, el cuadro de la libreta que se escribe queda solo y grande, con casilleros de 48 px (antes, unos 31), como con el celular parado. Mamá pata llega nadando al costado de las tarjetas para decir «¡Ahora entiendo!…», mueve el pico sólo mientras suena su voz y se va; no tapa las tarjetas. En la lista del final hay un solo pez y una sola ranita por renglón. Las ranitas están sobre un embalsado de camalote (hojas redondas y la flor lila del kit en las puntas), cada una sobre su hoja; las frases «en su hoja» y «Sobre la hoja» no cambian. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (propuestas aprobadas del loop de diseño, item 274, 22/12/2026)",
+   "motivo": "Propuestas 7, 8, 9, 10 y 11 de loop-diseno-2026-12-20/index.html, aprobadas por Isaac. Reglas del kit: acento sin rojo, 46 px de toque, el que suena es el que habla y se ve, camalote y nunca irupé.",
+   "como_volver": "En modulos/1G-M03-en-el-camalotal.html, quitar el bloque «Propuestas aprobadas, item 274», el elemento pataAsoma de estrategias(), volver la lista del final a im(k||'flor') y el dibujo de la hoja de etapaRanitas() al commit 977853d. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a21",
+   "pantalla": "orilla (apertura), ranitas, estrategias, libreta, mariposas, niebla y final",
+   "categoria": "a",
+   "docente": "No aplica: son ajustes de estética sobre nuestra versión (dibujos, lugares y despedidas). La estética es de Isaac y sale del kit.",
+   "nuestro": "El camalote del juego y su miniatura de la barra ya no traen el resto blanco a cuadritos entre dos hojas, y la flor que reciben las ranitas está entera. En la apertura Itá flota en el agua sin blanquear el pasto y el pie del plano abierto lleva matas en lugar de una franja lisa. La ranita escondida de la izquierda se va por debajo de las hojas. Al dejar las mariposas, los embalsados se alejan flotando (antes Itá los atravesaba) y las mariposas vuelan en dos filas que no se enciman ni pasan por detrás de los botones. Con el celular acostado LISTO no tapa la tarjeta de Itá y el 7 no pisa «Se fueron»; con el celular parado los signos + e = no tocan a Tatarendy, y en el final Tatarendy se ve entera (la tapaba la libreta). El mapa del final no toca a Kapi. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 5, 1g-m03, 22/12/2026)",
+   "motivo": "Hallazgos V5-01 a V5-13 de loop-diseno-2026-12-20/vuelta-5/1g-m03/hallazgos.json (item 274, revisión extra). Estética del kit: recortes limpios, nada tapado por los botones, animales apoyados y un solo foco.",
+   "como_volver": "En modulos/1G-M03-en-el-camalotal.html, quitar el bloque «Loop de diseño, vuelta 5 (1G-M03)» y las líneas marcadas V5-05, V5-06 y V5-07; en js/apertura-1g-m03.js, volver NY a 742 y quitar las matas de la vuelta 5; las tres imágenes (camalote, su miniatura y la flor) están en el commit 43104df. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

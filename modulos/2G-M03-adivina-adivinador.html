@@ -363,13 +363,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 #btnSonido.off .tacha{display:inline}
 #btnSonido.off .ondas{display:none}
 #stage.pausado #escena *,#stage.pausado #escena{animation-play-state:paused!important}
-.menu-pausa{position:absolute;left:0;top:80px;width:1280px;height:640px;z-index:65;background:rgba(43,42,38,.5);display:grid;place-items:center}
-.menu-pausa .caja{width:620px;background:var(--papel);border:4px solid var(--arena);border-radius:26px;padding:28px 30px 34px;display:flex;flex-direction:column;align-items:center;gap:26px}
-.menu-pausa h2{font-size:44px;font-weight:700;color:#2B2B2B}
-.menu-pausa .fila{display:flex;gap:30px}
-.menu-pausa .accion{position:relative;transform:none;left:auto;top:auto;min-width:230px}
-.menu-pausa .accion:active{transform:translateY(3px)}
-.menu-pausa .accion svg{width:30px;height:30px}
 @keyframes sprite{from{background-position:0 0}to{background-position:100% 0}}
 @keyframes revoloteo{0%{translate:0 26px}35%{translate:0 -16px}65%{translate:0 -10px}100%{translate:0 26px}}
 .pj[data-tipo=kapi]>.in{position:relative}
@@ -555,7 +548,7 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .luci.farol{width:112px;height:112px}
 .luci.farol .pal{font-size:18px;padding:0 6px}
 .collar3{width:250px;height:295px;background-image:var(--sp-collar);background-repeat:no-repeat;background-size:800% 100%;animation:sprite 1.5s steps(8,jump-none) infinite alternate;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
-.luci.farol .pal{top:auto;bottom:100%;margin-bottom:6px;z-index:2}
+.luci.farol .pal{z-index:2;top:calc(50% + 24px);left:calc(50% + 30px)}
 @keyframes pasoTortuga{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -3px;rotate:-1.2deg}}
 .pj[data-tipo=yvy].camina>.in{animation:none!important}
 .marca{font-size:24px;padding:4px 16px 4px 4px;border-width:4px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
@@ -592,7 +585,7 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 <script src="../js/motor-juego-caminata.js?v=af2d645e"></script>
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script src="../js/motor-juego.js?v=438701a4"></script>
-<script src="../js/motor-juego-vertical.js?v=3aac66a1"></script>
+<script src="../js/motor-juego-vertical.js?v=89420137"></script>
 <script src="../js/motor-juego-2g.js?v=93a1a404"></script>   <!-- 14/12: motor común, como 2G-M01 y 2G-M02 (lo igual salió del juego; ver LEEME) -->
 <script src="../js/escenario-camalotal.js?v=251abde8"></script>
 <script type="tarde" src="../js/apertura.js?v=75b27a82"></script>   <!-- item 256: las aperturas como cortometraje -->
@@ -657,6 +650,8 @@ function pintarEstero(){
     pintarCamalotal(lienzo,V.v,orilla,paisaje,costa, V.v?null:{palmeras:PALMERAS_ACOSTADO}); }
   if(marco.parentNode!==e || e.firstChild!==marco){ e.querySelectorAll(':scope>.estero').forEach(x=>x!==marco && x.remove()); e.prepend(marco); }
 }
+{ const mp=marcoPintar; marcoPintar=(st,es,cv)=>{ const c=getComputedStyle(es), b=document.body.style; b.setProperty('--lf',c.getPropertyValue('--lf')||'none'); b.setProperty('--lg',c.getPropertyValue('--lg')||'linear-gradient(#0000,#0000)');
+  mp(st, cv.closest('.estero')?cv.parentElement:es, cv); }; }   /* 22/12: el filtro de la luz no apaga el marco */
 const VISTA3={v:false, K:1, cx:640, alto:640, pie:80, arriba:0};
 const CAM={ portada:[640,2.05], fin:[640,2.05], 'P1-01':[512,1.72], 'P1-02':[512,1.72], 'P1-03':[880,1.55], 'P1-04':[760,1.72],
   'P2-01':[815,1.8,.59,320], 'P2-02':[815,1.8,.59,320], 'P2-03':[815,1.8,.59,320], 'P2-04':[640,1.6], 'P3-01':[640,1.6], 'P3-02':[640,1.6], 'P3-06':[860,1.5], 'P3-07':[640,1.8],
@@ -817,20 +812,21 @@ function enredaderaSVG(lado){
   let copa=''; mias.forEach(([x,l,a,t,i])=>{ const c=x-x0; copa+=`<g fill="${t?'#377a5c':['#3f8f4c','#58a548','#4c9a48'][i%3]}" ${t?'':`stroke="${TV}" stroke-width="2.4" stroke-linejoin="round"`}>${[-64,-8,52].map((r,k)=>`<use href="#hojaM" transform="translate(${n1(c+(k-1)*9)} ${n1(36+azar(i,40+k)*6)}) rotate(${n1(r+azar(i,44+k)*22)}) scale(${n1(1.15+azar(i,48+k)*.4)})"/>`).join('')}</g>`; });
   return `<svg viewBox="0 0 640 470" width="640" height="470" overflow="visible" aria-hidden="true">${capa(true)}${capa(false)}${copa}</svg>`;
 }
-function ramaEnredadera(){
-  return `<svg viewBox="0 0 1280 470" width="1280" height="470" overflow="visible" aria-hidden="true"><g stroke="${TR}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <path fill="${MAD}" d="M-40 -260Q-8 -120 -6 20Q-4 250 -46 470H-150V-260Z"/>
-    <path fill="${MAD}" d="M-12 6Q300 26 640 18Q960 10 1236 28Q1262 30 1262 38Q1260 46 1236 46Q960 34 640 44Q300 54 -10 50Z"/>
-    <path fill="none" stroke="${MADC}" stroke-width="5" opacity=".75" d="M20 18Q320 34 640 27Q940 20 1200 34"/>
-    <path fill="none" stroke="#7a4426" stroke-width="3" d="M-30 -40Q-22 120 -34 300M150 40q30 6 60 2M520 40q40 -4 70 -2M930 30q40 2 80 6"/>
-    <path fill="${MAD}" d="M1150 26Q1200 6 1232 -18L1242 -8Q1210 22 1176 36Z"/>
-    <g class="tr-v"><path fill="${MAD}" d="M-40 -700Q-10 -300 -6 20Q-4 250 -26 430Q-14 492 34 512Q-40 528 -150 520V-700Z"/><path fill="none" stroke="#7a4426" stroke-width="3" d="M-34 -420Q-26 -120 -30 130M-58 60Q-50 260 -62 420M-22 440Q-30 476 -6 500"/><path fill="none" stroke="${MADC}" stroke-width="5" opacity=".6" d="M-18 -300Q-12 -80 -14 150"/>
-      <path fill="#73a536" stroke="#234532" stroke-width="2.4" d="M-4 520q2 -16 8 -4q3 -14 7 2q6 -8 6 2ZM24 524q2 -12 6 -2q3 -10 6 2Z"/></g>
-  </g><g stroke="${TV}" stroke-width="2.6" stroke-linejoin="round"><path d="M1262 38q22 -14 40 0q-18 14 -40 0Z" fill="#58a548"/><path d="M1236 -14q4 -24 26 -28q2 22 -26 28Z" fill="#8abf42"/><path d="M1226 -16q-22 -8 -24 -30q22 4 24 30Z" fill="#58a548"/></g></svg>`;
+/* propuestas 18 y 20 · 22/12: media rama en cada mitad; el tronco (celular parado) es el árbol del kit */
+function ramaEnredadera(lado){
+  return `<svg viewBox="0 0 640 470" width="640" height="470" overflow="visible" aria-hidden="true"><g stroke="${TR}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${lado?
+    `<path fill="${MAD}" d="M-10 32Q4 18 44 17Q320 10 596 28Q622 30 622 38Q620 46 596 46Q320 34 44 43Q4 44 -10 32Z"/><path fill="none" stroke="${MADC}" stroke-width="5" opacity=".75" d="M30 28Q300 20 560 34"/>
+    <path fill="none" stroke="#7a4426" stroke-width="3" d="M290 30q40 2 80 6"/><path fill="${MAD}" d="M510 26Q560 6 592 -18L602 -8Q570 22 536 36Z"/></g>
+    <g stroke="${TV}" stroke-width="2.6" stroke-linejoin="round"><path d="M622 38q22 -14 40 0q-18 14 -40 0Z" fill="#58a548"/><path d="M596 -14q4 -24 26 -28q2 22 -26 28Z" fill="#8abf42"/><path d="M586 -16q-22 -8 -24 -30q22 4 24 30Z" fill="#58a548"/>`:
+    `<path fill="${MAD}" d="M-12 6Q300 26 600 18Q640 18 652 31Q640 42 600 45Q300 54 -12 50Z"/><path fill="none" stroke="${MADC}" stroke-width="5" opacity=".75" d="M20 18Q320 34 610 28"/><path fill="none" stroke="#7a4426" stroke-width="3" d="M150 40q30 6 60 2M520 40q40 -4 70 -2"/>`}</g></svg>`;
+}
+function troncoKit(){
+  const t=(y,h,v)=>`<svg x="-100" y="${y}" width="210" height="${h}" viewBox="0 353 200 ${v}" preserveAspectRatio="none"><image href="../arte/kit/apoyos/arbol-v.webp" width="654" height="660"/></svg>`;
+  return `<svg class="tr-v" width="200" height="470" overflow="visible" aria-hidden="true"><g transform="translate(0 -593) scale(1 -1)">${t(-800,1007,207)}</g>${t(206,322,307)}</svg>`;
 }
 function enredaderaMuro(){
   const el=document.createElement('div'); el.className='set muro3';
-  el.innerHTML=`<div class="rama3">${ramaEnredadera()}</div><div class="mitad3 a">${enredaderaSVG(0)}</div><div class="mitad3 b">${enredaderaSVG(1)}</div>`;
+  el.innerHTML=`<div class="mitad3 a">${ramaEnredadera(0)}</div><div class="mitad3 b">${ramaEnredadera(1)}</div><div class="rama3">${troncoKit()}</div><div class="mitad3 a">${enredaderaSVG(0)}</div><div class="mitad3 b">${enredaderaSVG(1)}</div>`;
   escena().appendChild(el);
   el.abrir=()=>el.classList.add('abierto');
   return el;
@@ -840,11 +836,11 @@ function frutaSVG(){ return `<svg viewBox="-60 -74 120 134" aria-hidden="true"><
 /* 21/12 */
 function timbo(h, carta){
   const u=h/100;
-  return `<svg class="timbo" viewBox="${carta?'-26 -96 276 276':'0 -52 232 232'}" width="${232*u}" height="${232*u}" overflow="visible" role="img" aria-label="La mona carayá">
+  return `<svg class="timbo" viewBox="${carta?'-19 -22 146 146':'0 -52 232 232'}" width="${232*u}" height="${232*u}" overflow="visible" role="img" aria-label="La mona carayá">
     <ellipse cx="152" cy="176" rx="50" ry="5" fill="#1f3d2a55"/>
     <image href="recursos-2g-m03/img/timbo-mona.webp" x="-36" y="-18" width="294.3" height="196"/>
     <ellipse cx="60" cy="92.5" rx="24" ry="2.6" fill="#3a2414" opacity=".4"/>
-    <svg class="mona3" x="5" y="12" width="98" height="100" overflow="hidden"><image href="${KIT.yvytu}" width="237" height="100" clip-path="polygon(14px 0,98px 0,98px 100px,31px 100px,31px 62px,14px 62px)"/></svg>
+    <g class="monaG"><svg class="mona3" x="5" y="12" width="98" height="100" overflow="hidden"><image href="${KIT.yvytu}" width="237" height="100" clip-path="polygon(14px 0,98px 0,98px 100px,31px 100px,31px 62px,14px 62px)"/></svg></g>
   </svg>`;
 }
 const camalote3=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="8" rx="52" ry="9" fill="#0c2233" opacity=".28"/>
@@ -853,11 +849,11 @@ const camalote3=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ell
 function arroyoSVG(){
   const tramos=[0,1,2].map(i=>`<rect class="tramo" data-i="${i}" x="${300+i*226}" y="330" width="232" height="62" rx="20" fill="transparent"/>`).join('');
   const orilla=(esp)=>`<g${esp?' transform="translate(1280 0) scale(-1 1)"':''}>
-    <path d="M-10 352Q150 338 318 352Q340 400 306 440Q322 486 292 524Q300 548 280 570Q262 640 240 720Q214 820 150 920Q90 1010 -10 1060Z" fill="#3f7a44" stroke="${TV}" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M-10 470Q120 452 300 470Q318 500 292 524Q300 548 280 570Q262 640 240 720Q214 820 150 920Q90 1010 -10 1060Z" fill="#2c5c3c" opacity=".7"/>
+    <path d="M-400 352H-10Q150 338 318 352Q340 400 306 440Q322 486 292 524Q300 548 280 570Q262 640 240 720Q214 820 150 920Q90 1010 -10 1060H-400Z" fill="#3f7a44" stroke="${TV}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-400 470H-10Q120 452 300 470Q318 500 292 524Q300 548 280 570Q262 640 240 720Q214 820 150 920Q90 1010 -10 1060H-400Z" fill="#2c5c3c" opacity=".7"/>
     <path d="M40 420q10 -22 20 0M110 432q10 -24 22 0M190 424q10 -22 20 0M250 440q8 -20 18 0M70 500q10 -22 20 0M160 510q10 -24 22 0M236 500q8 -20 18 0" fill="none" stroke="#7ab648" stroke-width="4" stroke-linecap="round" opacity=".8"/>
     <path d="M296 452q18 6 30 -4M286 532q18 8 34 -2" fill="none" stroke="#eaf7f6" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-    <path d="M-10 336Q150 322 322 338Q336 352 318 366Q300 358 286 372Q262 360 244 376Q220 362 198 378Q170 364 148 380Q120 366 96 380Q70 368 44 380Q20 368 -10 378Z" fill="#5e9c3e" stroke="${TV}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-400 336H-10Q150 322 322 338Q336 352 318 366Q300 358 286 372Q262 360 244 376Q220 362 198 378Q170 364 148 380Q120 366 96 380Q70 368 44 380Q20 368 -10 378H-400Z" fill="#5e9c3e" stroke="${TV}" stroke-width="4" stroke-linejoin="round"/>
     <path d="M10 346Q150 334 300 346" fill="none" stroke="#a4d552" stroke-width="5" stroke-linecap="round" opacity=".8"/>
   </g>`;
   /* vuelta 3 */
@@ -1301,7 +1297,7 @@ PANTALLAS['P1-02'] = async (turno, o={})=>{
   let errores=0, listo=false;
   const xs=[497,702,907,1112];
   const cartas=orden.map((ci,j)=>{ const cd=CARTAS1[ci];
-    const el = cd.k==='yvytu' ? crear(`<span class="suelo3"></span>${timbo(74,true)}`, xs[j], 322, 'carta3') : claro(cd.k, ({moroti:84, aguara:126, yacare:46})[cd.k], xs[j], 322);
+    const el = cd.k==='yvytu' ? crear(`<span class="suelo3"></span><span class="lupa3">${timbo(74,true)}</span>`, xs[j], 322, 'carta3') : claro(cd.k, ({moroti:84, aguara:126, yacare:46})[cd.k], xs[j], 322);
     if(cd.k==='yacare') el.classList.add('agua3');
     el.setAttribute('role','button'); el.setAttribute('aria-label','Tarjeta de un animal'); el.dataset.k=cd.k; el.style.setProperty('--c',j%2); el.style.setProperty('--r',j>>1); return el; });
   S.ayuda=async()=>{ await decir('narrador',T1.sinResp); };
@@ -1636,7 +1632,7 @@ const T4 = {
   transicion:'Al otro lado, el sendero sube hasta un ombú muy grande. En el hueco de la base hay alguien esperándolos. Se llama Mbyja.'
 };
 const LUCIS=[{w:'Flaquito',par:0},{w:'Dura',par:1},{w:'Saltando',par:2},{w:'Apetito',par:0},{w:'Colgando',par:2},{w:'Figura',par:1}];
-const POS_LUCI=[[390,220],[650,220],[910,220],[520,285],[780,285],[1040,285]];   // debajo de la consigna, sin tocarla (loop de diseño, vuelta 1, H081: la fila de arriba bajó 40 px; la consigna de tres renglones la tapaba)
+const POS_LUCI=[[390,220],[650,220],[910,220],[520,250],[780,250],[1040,250]];   // debajo de la consigna, sin tocarla (loop de diseño, vuelta 1, H081: la fila de arriba bajó 40 px; la consigna de tres renglones la tapaba)
 const VECINAS_LUCI=[[0,1],[1,2],[3,4],[4,5],[0,3],[1,3],[1,4],[2,4],[2,5]];
 function posLuciAzar(){
   for(let n=0;n<500;n++){
@@ -1687,7 +1683,7 @@ PANTALLAS['P4-02'] = async (turno, o={})=>{
   let elegida=null, n=hechos.length, ocupado=false, fallosL=0;
   const POS_MIX=posLuciAzar(); const lucis=LUCIS.map((d,i)=>{ const [x,y]=POS_MIX[i]; const l=crear(luciSVG()+`<span class="pal">${d.w.toLowerCase()}</span>`, luciX(x), y+40, 'luci'); l.classList.add('flota'); l.style.setProperty('--d',(-i*.5)+'s'); l.dataset.i=i; l.setAttribute('role','button'); l.setAttribute('aria-label','Luciérnaga'); return l; });
   const posar=(par, k)=>{ const ls=lucis.filter(l=>LUCIS[l.dataset.i].par===par); const x0=300+k*226;
-    ls.forEach((l,j)=>{ l.classList.remove('flota','prende'); l.classList.add('farol'); l.dataset.j=j; l.style.left=(x0+56+j*118)+'px'; l.style.top='452px'; }); tramos[k].classList.add('luz');
+    ls.forEach((l,j)=>{ l.classList.remove('flota','prende'); l.classList.add('farol'); l.dataset.j=j; l.style.left=(x0+26+j*118)+'px'; l.style.top='338px'; }); tramos[k].classList.add('luz');
   };
   hechos.forEach((par,k)=>posar(par,k));
   lucis.forEach(l=>l.addEventListener('click', async ()=>{
@@ -1715,7 +1711,7 @@ PANTALLAS['P4-03'] = async (turno, o={})=>{
   const {kapi,yvy,t,tramos}=escenaDesnivel();
   tramos.forEach(x=>x.classList.add('luz'));
   const pares=[[0,3],[1,5],[2,4]];
-  const lucis=pares.map((pp,k)=>pp.map((i,j)=>{ const l=crear(luciSVG()+`<span class="pal">${LUCIS[i].w.toLowerCase()}</span>`, 356+k*226+j*118, 452, 'luci'); l.classList.add('farol'); l.dataset.j=j; return l; }));
+  const lucis=pares.map((pp,k)=>pp.map((i,j)=>{ const l=crear(luciSVG()+`<span class="pal">${LUCIS[i].w.toLowerCase()}</span>`, 326+k*226+j*118, 338, 'luci'); l.classList.add('farol'); l.dataset.j=j; return l; }));
   S.ayudaTxt=T4.rima; S.repetir=async()=>{ await decir('narrador',T4.rima); await nombrarPares(); await decir('narrador',T4.rimaCierre); await decir('narrador',T4.sirve); };
   await reingreso(o);
   // cruzan el tronco: Kapi primero, Yvy a su ritmo; Tatarendy los espera en la otra orilla
@@ -2098,14 +2094,20 @@ html #escena :is(h2,.titulo-act,.clave3-tit,.rotulo,.cartel-fin,.cuenta3 b,.idea
 @keyframes brisa{to{translate:22% 0}}
 @keyframes destello3{to{opacity:.24}}
 @keyframes tallo{from{rotate:-2deg}to{rotate:2deg}}
-#escena[data-luz=sombra] .estero{filter:brightness(.66) saturate(.72) hue-rotate(14deg)}
-#escena[data-luz=sombra] .estero::after{opacity:1;background:linear-gradient(#17384a66,#1d3f3a40 60%,#12302e80)}
-#escena[data-luz=tarde] .estero{filter:sepia(.16) saturate(1.2) hue-rotate(-6deg)}
-#escena[data-luz=tarde] .estero::after{opacity:1;background:linear-gradient(#ffc98a59,#ffb07a26 55%,transparent)}
-#escena[data-luz=ocaso] .estero{filter:brightness(.6) saturate(.85) hue-rotate(-24deg)}
-#escena[data-luz=ocaso] .estero::after{opacity:1;background:linear-gradient(#3b2a6c99,#b6567a66 38%,#f39a4c44 52%,#1c2f4a8c 78%)}
-#escena[data-luz=noche] .estero{filter:brightness(.34) saturate(.7) hue-rotate(28deg)}
-#escena[data-luz=noche] .estero::after{opacity:1;background:linear-gradient(#0e1d4a99,#16305a66 60%,#0c2233a6)}
+/* 22/12 · con el celular acostado los costados siguen el paisaje con la luz de la escena, y se oscurecen en la pausa */
+#escena[data-luz]:not([data-luz=dia]) .estero{filter:var(--lf)}
+#escena[data-luz]:not([data-luz=dia]) .estero::after{opacity:1;background:var(--lg)}
+html.marco-paisaje body{isolation:isolate}#stage{--marco-velo:#0000}
+html.marco-paisaje :is(#stage,#escena){background:none}
+html.marco-paisaje body::before,html.marco-paisaje body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+html.marco-paisaje body::before{background:var(--lg) 0 0/100% 87.5% no-repeat,var(--marco-ei) var(--marco-ed) var(--marco-izq) 0 0/50.5% 100% no-repeat,var(--marco-der) 100% 0/50.5% 100% no-repeat;filter:var(--lf);clip-path:inset(0 0 12.5%)}
+html.acostado #stage:has(.muro3,.arroyo3,.mata),html.acostado #stage:has(.muro3,.arroyo3,.mata) #escena{overflow:visible;clip-path:inset(0 -400px)}
+html.acostado #stage:has(.muro3,.arroyo3,.mata) :is(.velo-pausa,.velo3){inset:0 -400px}
+html.marco-paisaje:has(#stage.pausado):not(:has(.muro3,.arroyo3,.mata)) body::after{background:#2b2a2673}
+#escena[data-luz=sombra]{--lf:brightness(.66) saturate(.72) hue-rotate(14deg);--lg:linear-gradient(#17384a66,#1d3f3a40 60%,#12302e80)}
+#escena[data-luz=tarde]{--lf:sepia(.16) saturate(1.2) hue-rotate(-6deg);--lg:linear-gradient(#ffc98a59,#ffb07a26 55%,transparent)}
+#escena[data-luz=ocaso]{--lf:brightness(.6) saturate(.85) hue-rotate(-24deg);--lg:linear-gradient(#3b2a6c99,#b6567a66 38%,#f39a4c44 52%,#1c2f4a8c 78%)}
+#escena[data-luz=noche]{--lf:brightness(.34) saturate(.7) hue-rotate(28deg);--lg:linear-gradient(#0e1d4a99,#16305a66 60%,#0c2233a6)}
 #escena[data-luz=ocaso] :is(.aire-ave,.aire-nube),#escena[data-luz=noche] :is(.aire-ave,.aire-nube){display:none}
 .cielo3{position:absolute;inset:0;pointer-events:none;z-index:0}
 .cielo3 svg{display:block}
@@ -2204,15 +2206,15 @@ html #escena .carta3:nth-of-type(odd){animation-delay:-2.1s}
 @keyframes claro3{to{translate:0 -5px}}
 .carta3 .suelo3{position:absolute;left:0;right:0;bottom:0;height:27%;background:#8fc959;border-top:3px solid #3f8f4c;border-radius:0 0 86px 86px/0 0 78px 78px}
 .carta3.agua3 .suelo3{background:linear-gradient(#7fd3dc,#4fb3c4);border-top-color:#eaf7f6;height:31%}
-.carta3>img,.carta3>svg.timbo{position:relative;max-width:none!important;max-height:none!important;filter:drop-shadow(0 4px 0 #1f3d2a33)}
-.carta3>svg.timbo{margin-bottom:-4px;filter:none;clip-path:circle(87px at 50% calc(100% - 67px))}
+.carta3>img{position:relative;max-width:none!important;max-height:none!important;filter:drop-shadow(0 4px 0 #1f3d2a33)}
+.lupa3{position:absolute;inset:0;overflow:hidden;border-radius:inherit}.lupa3 svg.timbo{display:block;width:100%;height:100%;overflow:hidden}   /* propuesta 21 · 22/12 */
 .carta3.agua3>img{margin-bottom:10px}
 .carta3 .borde3{position:absolute;left:-12px;right:-12px;bottom:-10px;width:calc(100% + 24px);overflow:visible;pointer-events:none}
 html #escena .carta3.toca{transform:translate(-50%,-50%) scale(1.06)}
 html #escena .carta3.bien,html #escena .carta3.lee3{box-shadow:0 0 0 7px var(--miel3),0 0 26px 8px #ffd95ecc}
 /* auditoría 234 */
 @media(prefers-reduced-motion:no-preference){
- html #escena .carta3[data-habla]>:not(.suelo3,.borde3,b){animation:charla .66s ease-in-out infinite;transform-origin:50% 100%}
+ html #escena .carta3[data-habla]>:not(.suelo3,.borde3,b,.lupa3),html #escena .carta3[data-habla] .monaG{animation:charla .66s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
 }
 @keyframes charla{0%,100%{transform:none}25%{transform:rotate(-4deg) scale(1.04,.96)}50%{transform:translateY(-3px)}75%{transform:rotate(4deg) scale(1.04,.96)}}
 /* item 237 */
@@ -2420,8 +2422,8 @@ html.vertical #stage .luci.farol .pal{font-size:max(17px,var(--mk))}
  html.vertical #escena .idea.decide3 .ic3.nom{margin-top:38px}
  html.vertical #escena .idea.decide3 b{font-size:max(30px,calc(var(--m)/1.22));white-space:normal;line-height:1.05;text-wrap:balance;text-align:center;max-width:94%;padding:4px 10px 6px}
  html.vertical #escena .idea.decide3 .ic3.nom{font-size:max(34px,calc(var(--m)/1.22));width:auto;padding:0 18px;height:1.9em}
- html.vertical #stage .luci.farol .pal{top:calc(100% - 4px);bottom:auto;margin:0;left:calc(50% + 59px);padding:0 .45em .08em;line-height:1.25;border-radius:.5em}
- html.vertical #stage .luci.farol[data-j="1"] .pal{top:calc(100% - 4px + 1.62em);left:calc(50% - 59px)}
+ html.vertical #stage .luci.farol .pal{top:calc(50% + 32px);left:calc(50% + 59px);padding:0 .45em .08em;line-height:1.25;border-radius:.5em}
+ html.vertical #stage .luci.farol[data-j="1"] .pal{top:calc(50% + 32px + 1.62em);left:calc(50% - 59px)}
 }
 html:not(.vertical) #stage{--mh:calc(16.2*var(--u,1px))}
 html:not(.vertical) #stage .b .etq{font-size:max(16px,var(--mh))}
@@ -2496,7 +2498,7 @@ html.acostado #stage #escena>.cartel{left:652px!important;max-width:790px!import
 html.alta footer #ayuda.p-ayuda{top:calc(-430px - var(--extra,0px))!important}
 /* vuelta 1 · H078 · H090 */
 /* H078 */
-html.acostado #stage .luci.farol[data-j="1"] .pal{bottom:auto;top:calc(100% - 22px);margin:0}
+html.acostado #stage .luci.farol[data-j="1"] .pal{top:calc(50% + 31px);left:calc(50% - 10px)}
 /* H079 */
 html:not(.vertical):not(.alta) #stage #escena>.titulo-act{max-width:770px;width:max-content;text-wrap:balance;text-align:center}
 /* H080 · 20/12 */
@@ -2549,7 +2551,7 @@ html:not(.vertical) #stage #escena[data-pantalla=P4-04]>.escuchar.b{left:calc(30
 }
 /* vuelta 2 · 21/12 */
 .rama3 .tr-v{display:none}
-html.vertical .rama3 .tr-v{display:inline;transform:translateX(calc(var(--cx) - 640px/var(--K) + 150px - 52px))}
+html.vertical .rama3 .tr-v{display:block;transform:translateX(calc(var(--cx) - 640px/var(--K) + 150px - 52px))}
 html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) :is(.pj[data-tipo=tata],.percha3){--dx:-228px}
 html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) :is(.pj[data-tipo=tata],.percha3){--dx:-230px}
 html.acostado #escena[data-pantalla=P5-02] :is(.pj[data-tipo=tata],.percha3){margin-left:56px}
@@ -2558,6 +2560,15 @@ html.acostado #stage #escena .cielo3 .luna3{transform:translate(-44px,104px);tra
 html.acostado #escena:is([data-pantalla=P5-02],:has(>.cartel)) .cielo3 .luna3{opacity:0}
 html.vertical #escena[data-pantalla=P5-02] .cielo3 .luna3{display:none}
 html.vertical #escena:is([data-pantalla=P5-03],[data-pantalla=P5-04]) .cielo3 .luna3{opacity:0}
+/* propuesta 19 · 22/12 */
+html:not(.vertical) .luci:not(.farol) .pal{top:calc(50% + 30px)}
+html.vertical .luci.farol{translate:30px 28px}
+html.acostado .luci.farol{translate:0 -5px}
+html.acostado .luci.farol[data-j="1"]{translate:40px 36px}
+@media(max-aspect-ratio:2/3){
+ /* propuesta 21 · 22/12 */
+ html.vertical #stage #escena .carta3:not(.quien3){scale:1.25;left:calc(var(--cx) + 105px + (var(--c) - .5)*244px)!important;top:calc(146px + var(--r)*254px)!important}
+}
 </style>
 </body>
 </html>

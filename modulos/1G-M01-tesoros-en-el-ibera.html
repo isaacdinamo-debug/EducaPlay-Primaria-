@@ -467,9 +467,7 @@ html.retrato .slot-centro{top:calc(46% - var(--ibera-accion)/2)}
 html.retrato .slot-centro2{top:calc(46% - var(--boton)/2)}
 html.retrato .slot-abajo{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 70px)}
 html.retrato .slot-abajo2{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--boton) + 70px + (var(--ibera-accion) - var(--boton))/2)}
-/* pedido de Isaac (2/12): en vertical nada se pisa. LISTO / CONTINUAR / VOLVER suben como AYUDA y VOZ y llevan el
-   nombre debajo, alineado a su borde derecho (antes el nombre al costado caía sobre VOZ); al final, REINICIAR y
-   VOLVER AL MAPA se separan (antes se tocaban los nombres); el cartel «¡Módulo completado!» baja de la botonera. */
+/* 2/12 */
 html.retrato .slot-der{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
 html.retrato .slot-der .etq{top:calc(100% + 7px);left:auto;right:-6px;translate:0 0}
 
@@ -565,17 +563,13 @@ html.retrato .fin p{text-align:center;margin:0 16px}
 .pj.izq .kbox>.kcamina{transform:scaleX(-1)}
 /* 2-12: el quieto y el habla son de frente; no se espejan al mirar a Tatarendy, así el morral no cambia de lado al pararse */
 .pj.izq .kbox>.kquieta,.pj.izq .kbox>.khabla{transform:scaleX(-1)}
-/* 19/12 (item 243, prueba de animación): la boca se mueve sólo mientras suena la voz de ese personaje. Tira de 3 cuadros
-   sacada del dibujo del kit con Nano Banana 3 (boca cerrada, a medio abrir y abierta; el cuerpo es el mismo píxel a píxel).
-   Con movimiento reducido no hay ciclo: mientras habla queda el cuadro a medio abrir y al terminar vuelve el quieto. */
+/* 19/12 · item 243 */
 .ksp.khabla{background-size:300% 100%;background-position:50% 0}
 @keyframes boca3{0%{background-position:50% 0}18%{background-position:100% 0}36%{background-position:50% 0}52%{background-position:0 0}66%{background-position:100% 0}84%{background-position:50% 0}}
 @media (prefers-reduced-motion:no-preference){.pj.habla .kbox>.ksp.khabla{animation:boca3 .6s step-end infinite}}
 .pj[data-tipo=kapi].camina>.in{animation:none}
 .kstill{transition:opacity .15s}
-/* 2/12 · ajustes de lugar para Playpen (más ancha que Andika): nombres de botón más justos y SONIDO un poco más lejos de
-   PAUSAR; VOZ parado un poco a la izquierda (el nombre de CONTINUAR debajo de su botón no la alcanza); la consigna parada
-   empieza debajo de la botonera; acostado y bajo, la consigna un poco más chica */
+/* 2/12 */
 html[data-tipo][data-tipo] .b .etq,html[data-tipo][data-tipo].retrato .b .etq{font-size:15px;letter-spacing:.01em;padding:2px 8px}
 html[data-tipo][data-tipo] .b.grande .etq{font-size:16px}
 .c-sonido{left:calc(max(12px,env(safe-area-inset-left)) + var(--boton) + 38px)}
@@ -665,7 +659,7 @@ html[data-tipo] footer{background:#FFFDF6}
 <script src="../js/motor-juego-caminata.js?v=af2d645e"></script>
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script type="tarde" src="../js/apertura.js?v=75b27a82"></script>   <!-- item 256: las aperturas como cortometraje -->
-<script type="tarde" src="../js/apertura-1g-m01.js?v=b940c719"></script>
+<script type="tarde" src="../js/apertura-1g-m01.js?v=04c31f0c"></script>
 <script src="../js/tarde.js?v=97a7d380"></script>   <!-- vuelta 2 (común): la apertura se pide después de la portada -->
 <script src="../js/motor-juego.js?v=438701a4"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
 <script>/* loop de diseño, vuelta 1 (peso): las cinco poses de Kapi son copias propias del juego a 480 px de alto (se ven a 111 px en celular y 281 px en una pantalla de 1920); las de arte/kapi, de 710 a 778 px, siguen para el sitio */
@@ -737,20 +731,23 @@ function ponerNido(x, yPies, w, z=7, prop=NIDO_PROP, v=null){
 }
 /* etapa 3 · A4-4-a: el bolsito es el que Kapi lleva colgado. Sale de su costado, se agranda y se abre,
    recibe lo que guarda, se cierra y vuelve a su lugar (ya no hay un segundo bolso al lado). */
-const BOLSITO = {abierto:'recursos-1g-m01/img/bolsito-abierto.webp', cerrado:'recursos-1g-m01/img/bolsito-cerrado.webp'};
+/* item 274, propuesta 3: la carterita verde que lleva puesta (mismo dibujo, colores y broche), cerrada y abierta; se espeja con Kapi. */
+const BOLSITO = {abierto:'recursos-1g-m01/img/bolsito-abierto.svg', cerrado:'recursos-1g-m01/img/bolsito-cerrado.svg'};
 function bolsitoKapi(kapi, w=100){
   const b=crear('', null, null, 'bolsito'); b.style.width=w+'px';
-  const dibujo=(ab)=>{ b.innerHTML=`<img src="${ab?BOLSITO.abierto:BOLSITO.cerrado}" alt="" draggable="false">`; };
+  /* vuelta 5: se abre siempre del lado de Tatarendy, que es donde está lo que guarda, mire Kapi para donde mire en ese momento */
+  const lado=()=>{ const t=Gesto.de('tata'); return t ? (lx(t)>lx(kapi)?1:-1) : (kapi.classList.contains('izq')?1:-1); };
+  const dibujo=(ab)=>{ b.innerHTML=`<img src="${ab?BOLSITO.abierto:BOLSITO.cerrado}" alt="" draggable="false"${lado()>0?' style="transform:scaleX(-1)"':''}>`; };
   const h=w*320/215, api={el:b, x:0, y:0};
   // Fase B: el lugar se calcula en los dos acomodos (apaisado y vertical) a partir de donde está Kapi
   const lugar=()=>{ const kx=lx(kapi), ky=ly(kapi)||545, [vx,vy]=vDe(kapi), dir=kapi.classList.contains('izq')?1:-1;
     const L=(x,y,dx,dy)=>[x+dx*dir, y+dy];
-    return {c:L(kx,ky,42,-37-h*.22), cv:L(vx,vy,42,-37-h*.22), o:L(kx,ky,42+w*.62,-58-h*.22), ov:L(vx,vy,42+w*.62,-58-h*.22)}; };   // en su cadera · afuera, a su lado
+    return {c:L(kx,ky,42,-37-h*.22), cv:L(vx,vy,42,-37-h*.22), o:[kx+(54+w*.62)*lado(), ky-41-h*.22], ov:[vx+(54+w*.62)*lado(), vy-41-h*.22]}; };   // en su cadera · afuera, a su lado
   dibujo(false);
-  api.abrir=()=>{ const L=lugar(); b.style.transition='none'; mover(b,...L.c,L.cv); void b.offsetWidth; b.style.transition='';
+  api.abrir=()=>{ dibujo(false); const L=lugar(); b.style.transition='none'; mover(b,...L.c,L.cv); void b.offsetWidth; b.style.transition='';
     api.x=L.o[0]; api.y=L.o[1]-h*.08; api.v=[L.ov[0], L.ov[1]-h*.08]; b.style.opacity='1'; mover(b,...L.o,L.ov); b.style.transform='translate(-50%,-50%) scale(1)';
-    setTimeout(()=>dibujo(true), 260/VEL); SFX.hojas(); };
-  api.cerrar=()=>{ dibujo(false); SFX.guardar(); setTimeout(()=>{ const L=lugar(); mover(b,...L.c,L.cv); b.style.transform='translate(-50%,-50%) scale(.3)'; b.style.opacity='0'; }, 700/VEL); };
+    setTimeout(()=>{ dibujo(true); b.classList.add('apoyado'); }, 260/VEL); SFX.hojas(); };   /* vuelta 5: abierto queda apoyado en el pasto, con su sombra, y no le tapa la mano a Kapi */
+  api.cerrar=()=>{ dibujo(false); SFX.guardar(); setTimeout(()=>{ const L=lugar(); mover(b,...L.c,L.cv); b.classList.remove('apoyado'); b.style.transform='translate(-50%,-50%) scale(.3)'; b.style.opacity='0'; }, 700/VEL); };
 
   api.irse=api.cerrar;
   return api;
@@ -827,12 +824,7 @@ const CLAVE = 'educaplay_1G-M01_modulo' + (QS.get('marco')==='descubrir' && wind
 /* ---------- escalado del escenario 1280×720 ---------- */
 /* T-2 · en un celular en vertical ya no se gira el escenario: se pide girar el celular
    (Kapi con un teléfono que gira) y el juego queda en pausa hasta que vuelve a estar apaisado. */
-/* ---------- Fase B · G-7: dos acomodos de la misma escena (apaisado y vertical) ----------
-   El estado (pantalla, frutos, selección, voz) es uno solo; girar cambia sólo dónde va cada pieza.
-   Apaisado: escenario de diseño 1280×560. Vertical: 640×1200 (se ensancha hasta 960 en tablets).
-   Cada pieza guarda su lugar apaisado (_lx, _ly) y, si lo tiene, su lugar vertical (_v, en el diseño
-   de 640 de ancho). Si no lo tiene, lo calcula el cuadro (S.vert) o la regla general (vertBase).
-   Ya no se pausa ni se pide girar el celular. */
+/* G-7 */
 const VW=640, VH=1200;
 const VISTA={ret:false, W:1280, H:560, RX:0};
 function vertBase(x,y,el){
@@ -942,10 +934,7 @@ const QUIEN = {
   tata:{nombre:'Tatarendy', clave:'guacamayo'}
 };
 const normalizarVoz = VozComun.normalizar;   // C-03: piezas comunes con el sitio (../js/voz-comun.js)
-/* REPRODUCTOR ÚNICO y CARGA ENTERA (pedido de Isaac, 02/12: «las voces siempre tienen que estar activas» y «quedaban
-   medio inconclusas»): Repro, VozCache, cargarVoz y sonarGrabada están en el motor común (../js/motor-juego.js), así
-   valen igual en los cuatro juegos (10/12). Al entrar a una pantalla se bajan las voces de esa pantalla y las de la
-   siguiente (precargarVoces). */
+/* 02/12 · 10/12 */
 const Voz = {
   on: !PRUEBA, hablando:false, pend:null, ultima:null, audio:null, carpeta:true, asignadas:{}, gen:0, run:0, reiniciar:null, guardia:null, reanudar:null, cola:Promise.resolve(), n:0, oculta:false,
   esNatural: v => /natural|online|neural|premium|enhanced|mejorad/i.test(v.name),
@@ -1347,24 +1336,17 @@ function kapiIMG(e){
   const capa=(cl)=>{ const w=Math.round(H*KSP[cl][0]/KSP[cl][1]); return `<div class="ksp ${cl}" style="width:${w}px;height:${H}px;margin-left:${-w/2}px"></div>`; };
   const busca = pose==='busca', pi = busca ? 'uy' : pose;   // mientras llega la tira de R16, la pose quieta «¡uy!»
   const [tw,th]=IMG_TAM['kapi_'+pi]||[300,420], iw=Math.round(h*tw/th);
-  const cartas = e.brazos==='tarjetas' ? `<svg viewBox="0 0 80 60" width="${h*.34}" style="position:absolute;right:-6%;top:44%" overflow="visible"><g transform="rotate(-10 40 30)"><rect x="6" y="6" width="34" height="46" rx="5" fill="#FFFDF6" stroke="#513322" stroke-width="3"/><rect x="34" y="2" width="34" height="46" rx="5" fill="#FFFDF6" stroke="#513322" stroke-width="3"/><text x="51" y="35" font-size="26" font-weight="700" text-anchor="middle" fill="#2F5D50" font-family="Andika Edu">6</text></g></svg>` : '';
+  const cartas = e.brazos==='tarjetas' ? `<svg viewBox="0 0 80 60" width="${h*.39}" class="kcartas" style="position:absolute;left:77%;top:51%" overflow="visible"><g transform="rotate(-10 40 30)"><rect x="6" y="6" width="34" height="46" rx="5" fill="#FFFDF6" stroke="#513322" stroke-width="3"/><rect x="34" y="2" width="34" height="46" rx="5" fill="#FFFDF6" stroke="#513322" stroke-width="3"/><text x="51" y="37" font-size="33" font-weight="700" text-anchor="middle" fill="#2F5D50" font-family="Andika Edu">6</text></g></svg>` : '';
   const quieto = sprite ? capa('kquieta')+capa('khabla')
     : (`<img class="kstill ${e.expr==='triste'?'triste':''}" src="${IMG['kapi_'+pi]}" alt="Kapi" draggable="false" style="height:${h}px;width:${iw}px;max-width:none;margin-left:${-iw/2}px">`);
   const tira = busca ? `<div class="ksp kbusca" style="width:${Math.round(h*KSP.kbusca[0]/KSP.kbusca[1])}px;height:${h}px;margin-left:${-Math.round(h*KSP.kbusca[0]/KSP.kbusca[1])/2}px"></div>` : '';
-  return `<div class="kbox${sprite?' conSprite':''}${busca?' busca':''}" style="width:${W}px;height:${H}px">${quieto}${tira}${capa('kcamina')}${cartas}</div>`;
+  return `<div class="kbox${sprite?' conSprite':''}${busca?' busca':''}" style="width:${W}px;height:${H}px">${cartas}${quieto}${tira}${capa('kcamina')}</div>`;   /* vuelta 5: las tarjetas van detrás de la mano, y el 6 no se espeja cuando Kapi se da vuelta (css .kcartas) */
 }
-/* Tatarendy C (pedido de Isaac, 12-26: un solo Tatarendy en todo el sitio, del mismo universo que Kapi y las crías).
-   Tiras cuadro a cuadro sacadas de la misma lámina, alineadas cuadro por cuadro (herramientas/tatarendy):
-   parada (respira y parpadea), habla (pico), saluda (ala), vuelo (4 cuadros de aleteo). Siempre apoyada salvo en vuelo.
-   Escala C7: el pichón queda en ≈ 0,44 del alto de Tatarendy. */
+/* 12-26 · C7 */
 /* 20/12 (item 258): ahora con el dibujo del kit. Las tiras y estas medidas salen de herramientas/bocas-258/tatarendy_1g_m01.py
    (medidas.json). La celda posada mide 536 × 390 y el ave, 362 de alto: queda del mismo alto que antes (239 de 240). */
 const TATA_C = {parada:[536,390], mapa:[536,390], kParada:1.08*170/240*239/362};
-/* 12-02 · aleteo nuevo (pedido de Isaac, variantes B de herramientas/tatarendy/ALETEO.html; archivos de
-   herramientas/tatarendy/aleteo/integrar.py). Medidas en px de celda: c = celda, b0 = centro del ave en el primer
-   cuadro del bucle, p0 = centro del ave en el primer cuadro de la llegada, patas/pies/alto = la parada del último
-   cuadro, que es la parada de siempre. La escala sale de que esa parada mida lo mismo que .tposada.
-   Llegar: 1,333 s de vuelo en bucle (dos aleteos, termina en el cuadro 0) + 1,4 s posándose = 2,73 s. */
+/* 12-02 */
 const TATA2 = { vuelo:{c:[578,495],b0:[260.8,284.6]}, vmapa:{c:[578,495],b0:[260.8,284.6]},
   posa:{c:[554,557],p0:[290.6,196.5],patas:335,pies:557,alto:390}, pmapa:{c:[554,557],p0:[290.6,196.5],patas:335,pies:557,alto:390},
   vueloMs:1333, posaMs:1400 };
@@ -1419,7 +1401,7 @@ function personaje(tipo, x, y, o={}){
     if(tipo!=='kapi') Sprites.pedir(e.pose==='vuelo' ? (e.mapa?'vmapa':'vuelo') : 'tparada');
     else if(['reposo','anima'].includes(poseKapi(e))) Sprites.pedir('kquieta');   // con una pose dibujada (saluda, señala…) no hace falta la tira
     if(tipo!=='kapi'){ const k='t'+e.pose+e.papel+e.mapa+e.w; if(d.dataset.k!==k){ d.firstChild.innerHTML=tataIMG(e); d.dataset.k=k; if(e.pose==='vuelo') tataMontar(d); } return d; }
-    if(e.brazos==='senala'||e.brazos==='mata'){ d.dataset.lejos='1'; d.classList.toggle('izq', lx(d)>640); }
+    if(e.brazos==='senala'||e.brazos==='mata'||e.brazos==='uno'){ d.dataset.lejos='1'; d.classList.toggle('izq', lx(d)>640); }
     else if(d.dataset.lejos==='1') delete d.dataset.lejos;
     const clave=[poseKapi(e),e.expr==='triste',e.brazos==='tarjetas',e.w].join('|');
     const cont=d.firstChild, vieja=cont.firstElementChild;
@@ -1544,10 +1526,7 @@ const Gesto = {
 IC.reiniciar=`<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.4 5h2.3A6 6 0 1 0 12 6v3L7.5 5 12 1z"/></svg>`;
 IC.salir=`<svg viewBox="0 0 24 24"><path d="M4 2h10v4h-2V4H6v16h6v-2h2v4H4z"/><path d="M15 7l5 5-5 5v-3.5H9v-3h6z"/></svg>`;
 IC.reproducir=`<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>`;
-/* Fase A · G-2: los botones de acción son «semillas» redondas, sólo con su ícono, en la capa fija de
-   controles (no en la escena: la cámara no los mueve ni los corta). Siempre en el mismo lugar:
-   LISTO, seguir y volver abajo a la derecha. Cuando todavía no sirven, «duermen» (nunca gris).
-   x e y quedan en la firma por compatibilidad, pero ya no se usan. */
+/* G-2 */
 const iconoKit = src => `<img class="senal-kit" alt="" src="${src}">`;
 const ICB = {
   cerrar:iconoKit(IMG.btn_cerrar), flecha:iconoKit(IMG.btn_seguir), volver:iconoKit(IMG.btn_volver),
@@ -1771,10 +1750,7 @@ PANTALLAS.portada = async (turno)=>{
    ========================================================= */
 document.documentElement.classList.add('ceibo-nido');   /* item 256: el árbol del nido es el ceibo de la apertura (ver el CSS de .soporte) */
 const ART={"arbol": "recursos-1g-m01/img/arbol-ceibo.webp"};   // cambios 2/12 (5): ceibo con flores rojas (variante C de herramientas/cambios-2-12/INFORME.html)   // tanda 2 · R10: los escondites viejos (helecho, pajonal, arbusto) se reemplazaron por esc-*
-/* Fase A · G-4: un solo cuento corto (≈13 s) en lugar de P1-01 + P1-02 (56 s y dos CONTINUAR). Kapi perdió
-   el mapa, llega Tatarendy y le pide ayuda; pasa solo al juego. Un toque en la escena adelanta la frase.
-   Sólo usa frases ya grabadas y aprobadas. Kapi nunca se ve triste (decisión 6 de Isaac): al perder el mapa
-   se agarra la cabeza con la pose «¡uy!» (tanda 1 · R06: sorpresa sin tristeza). */
+/* G-4 · tanda 1 · R06 */
 /* Cambios de los docentes (2/12/2026): narrativa, orden y textos de la referencia (P1-01 cuento con el narrador
    y la presentación de los controles; P1-02 Tatarendy pide ayuda). El arte y el movimiento siguen siendo los nuestros. */
 function presentarCabecera(){
@@ -1788,10 +1764,7 @@ function presentarCabecera(){
     ['narrador','Con AYUDA, te damos una pista.', marca('#ayuda'), marca(null)]
   ];
 }
-/* 20/12 (item 256): la apertura como cortometraje. La historia, el orden, los textos, las voces y los dos CONTINUAR son
-   los mismos (P1-01 y P1-02, como en los docentes); cambia la puesta en escena: once planos sobre un mismo estero pintado
-   por capas (js/apertura.js y js/apertura-1g-m01.js), del amanecer con bruma a la mañana clara en el ceibo del nido.
-   En cuadro, sólo Kapi, Tatarendy y los pichones. Se anima sólo el que habla (Apertura.voz, desde Gesto). */
+/* 20/12 · item 256 */
 function aperturaM1(){
   document.documentElement.style.setProperty('--fondo-cielo', '#b5dcef'); document.documentElement.style.setProperty('--fondo-arena', '#b7cf6c');
   escena().innerHTML='';
@@ -1810,7 +1783,7 @@ PANTALLAS['P1-01'] = async (turno)=>{
     async ()=>{ ap.plano(5); await esperar(1200); },   // se posa en el tronco (la espera de 0,9 s de los docentes y un respiro)
     ['tata','¡Hola, Kapi! Yo te ayudo a volver, pero antes, ¿me ayudás con frutos para mis pichones?', ()=>{ ap.plano(6); }],
     ['kapi','¡Claro que sí! ¡Vamos!', ()=>{ ap.plano(7); }, ()=>{ ap.plano(8); SFX.aleteo(); }],
-    ()=>esperar(1600)
+    ()=>esperar(2700)   /* vuelta 5: CONTINUAR aparece cuando Kapi y Tatarendy ya salieron (acostado, Kapi pasaba por detrás) */
   ]);
   if(!ok || !vivo(turno)) return;
   if(ap.n!==8) ap.plano(8);
@@ -1853,7 +1826,7 @@ const ZONAS_A1 = [   // tanda 2: a2 y h2 corridos 30 px a la izquierda (los esco
   {id:'a2', t:'arbusto', x:862, y:412, v:[319,710], f:2, lugar:'en el arbusto'},
   {id:'h2', t:'hojas',   x:1020, y:432, v:[509,749], f:2, lugar:'entre las hojas grandes'}
 ];
-const TATA_A1 = {h:[560,308], v:[166,463]};
+const TATA_A1 = {h:[584,308], v:[166,463]};
 const LISTO_A1 = [1158, 512];  // abajo a la derecha, como CONTINUAR en todo el juego: deja libre el subtítulo y la canasta (T-5)
 /* tanda 2 · R10: los 4 escondites de una misma lámina, del mismo alto y con la misma sombrita al pie (C2, C7) */
 const escondite = (n, w) => ({w, h:104, svg:`<picture style="display:block;width:100%;height:100%"><img src="recursos-1g-m01/img/esc-${n}.webp" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:50% 100%"></picture>`});
@@ -1865,10 +1838,25 @@ function cubiertaSVG(t){
     case 'paja': return escondite('paja', 111);
   }
 }
+/* item 274, propuesta 1: la canasta en dos capas, como el nido. Atrás, la canasta entera; adelante, la misma imagen sin la boca
+   (borde de adelante y manija), que tapa el pie de los frutos. m = [ancho, alto, paso entre frutos, alto del fruto, ajuste] apaisado; mv, vertical. */
+const BOCA_CESTA = [[42,152],[46,157],[56,161],[66,163],[76,165],[86,166],[96,167],[116,168],[136,168.5],[156,167],[166,166],[176,165],[186,163],[196,161],[206,158],[216,156],[219,150],[212,100],[46,100]].map(([x,y])=>`${(x/2.57).toFixed(1)}% ${(y/2.87).toFixed(1)}%`);
+function ponerCanasta(c, cv, m, mv){
+  return [0,1].map(i=>{ const e=crear(`<img src="${IMG.cesta}" alt="${i?'':'Canasta'}" class="cesta-kit" draggable="false"${i?` style="clip-path:polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,${BOCA_CESTA.join()},${BOCA_CESTA[0]},0% 0%)"`:''}>`, c.x, c.y+66, i?'obj cesta-frente':'obj', escena(), [cv.x, cv.y+66]);
+    e.style.cssText+=`;--cw:${m[0]}px;--ch:${m[1]}px;--cwv:${mv[0]}px;--chv:${mv[1]}px`; if(i) e.setAttribute('aria-hidden','true'); return e; });
+}
+/* filas de 5: la de abajo apoya dentro de la boca (el borde le tapa el pie) y las otras van encima. La tercera se llena desde el centro. */
+function lugarEnCesta(i, c, [,h,paso,alto,sube=0]){ const f=Math.floor(i/5), k=f>1?[0,-1,1,-2,2][i%5]:i%5-2;
+  return [c.x+k*paso, Math.round(c.y+66-h*.404-sube-alto*.44-f*alto*.87-k*k*h*.006)]; }
+/* el fruto pasa por delante del borde y cae adentro; al salir, sube por detrás del borde (con «reducir movimiento», sin viaje) */
+function alaCesta(el, entra=true){ el.classList.toggle('dentro', entra); if(SIN_MOVIMIENTO || !el.animate) return;
+  el.animate(entra ? [{zIndex:13,translate:'0 0'},{zIndex:13,translate:'0 -46px',offset:.6},{zIndex:9,translate:'0 -46px',offset:.601},{zIndex:9,translate:'0 0'}]
+                   : [{zIndex:9,translate:'0 0'},{zIndex:9,translate:'0 -46px',offset:.3},{zIndex:13,translate:'0 -46px',offset:.301},{zIndex:13,translate:'0 0'}], {duration:800,easing:'linear'}); }
 const CESTA = {x:444, y:487}, CESTA_V = {x:342, y:982};   // la canasta al pie del arco (apaisado) o debajo de los escondites (vertical)
 // A1-5 · canasta con lugares: filas de 5, cada fruto en su lugar y sin encimarse (el «contador visual» del MDDI, sin número)
 /* loop de diseño, vuelta 2: la fila de 5 entra en la boca de la canasta (antes sobresalía por los costados) */
-const ranura = i => ({x: CESTA.x-64 + (i%5)*32, y: CESTA.y-26 - Math.floor(i/5)*46, v:[CESTA_V.x-76 + (i%5)*38, CESTA_V.y-26 - Math.floor(i/5)*46]});
+const M_CESTA = [205,184,28,39], M_CESTA_V = [236,240,32,42];
+const ranura = i => { const [x,y]=lugarEnCesta(i,{x:CESTA.x,y:CESTA.y-15},M_CESTA); return {x, y, v:lugarEnCesta(i,CESTA_V,M_CESTA_V)}; };
 /* loop de diseño, vuelta 2: en la canasta los frutos forman una pila; cualquier toque sobre la pila saca un fruto (las zonas se
    comparten entre vecinos) y para el teclado y el lector de pantalla queda un solo botón, el fruto de arriba, encima de todos */
 function pilaCesta(els, rotulo){ els.forEach((el,i)=>{ const arriba = i===els.length-1;
@@ -1883,7 +1871,7 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
   const kapi = personaje('kapi',222,545,{v:[134,1040]});
   const tata = personaje('tata',...TATA_A1.h,{expr:'neutral', w:115, v:TATA_A1.v});
   nidoPichones('hambre');
-  crear(`<img src="${IMG.cesta}" alt="Canasta" class="cesta-kit" draggable="false" style="width:194px;display:block">`, CESTA.x, CESTA.y+66, 'obj', escena(), [CESTA_V.x, CESTA_V.y+66]);
+  ponerCanasta(CESTA, CESTA_V, M_CESTA, M_CESTA_V);
   const cesta = []; let bloqueo=false;
   // zonas
   const zonas = {};
@@ -1898,14 +1886,15 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
   const listo = boton('LISTO', null, null, ()=>evaluar(), {icono:'ok', deshabilitado:true});   // duerme hasta que hay un fruto
 
   function guardar(){ Estado.d.a1 = cesta.map(f=>f.zid); Estado.guardar(); }
-  function reacomodar(){ cesta.forEach((f,i)=>{ const r=ranura(i); f.el.style.opacity=''; f.el.style.zIndex=''; mover(f.el,r.x,r.y,r.v); }); pilaCesta(cesta.map(f=>f.el), 'Fruto en la canasta. Tocá para sacarlo.'); }
+  function reacomodar(){ cesta.forEach((f,i)=>{ const r=ranura(i); f.el.classList.add('dentro'); f.el.style.opacity=''; f.el.style.zIndex=''; mover(f.el,r.x,r.y,r.v); }); pilaCesta(cesta.map(f=>f.el), 'Fruto en la canasta. Tocá para sacarlo.'); }
   function alCesto(zid, x, y, v, animar=true){
     const el=document.createElement('div'); el.className='fruto enCanasta'+(animar?' aparece':''); el.innerHTML=pindoSVG(34);
     el.setAttribute('role','button'); el.setAttribute('aria-label','Fruto en la canasta. Tocá para sacarlo.');
     colocar(el, x, y, v); escena().appendChild(el); if(animar) el.style.pointerEvents='none';   /* loop de diseño, vuelta 2: mientras vuela a la canasta no tapa la mata */
+    el.addEventListener('animationend', e=>{ if(e.animationName==='aparece') el.classList.remove('aparece'); });   /* vuelta 5: si no, al dejar de latir volvía a aparecer desde cero */
     const f={zid, el}; cesta.push(f); zonas[zid].quedan--; listo.disabled=false;
     el.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); quitar(f); });
-    if(animar){ setTimeout(()=>{ reacomodar(); setTimeout(()=>{ el.style.pointerEvents=''; }, 850); }, 420/VEL); } else reacomodar();
+    if(animar){ setTimeout(()=>{ alaCesta(el); reacomodar(); setTimeout(()=>{ el.style.pointerEvents=''; }, 850); }, 420/VEL); } else { el.classList.add('dentro'); reacomodar(); }
     guardar();
   }
   function tocarZona(z, d){
@@ -1928,7 +1917,7 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
     const i=cesta.indexOf(f); if(i<0) return; corrige();
     cesta.splice(i,1); SFX.vuelve(); listo.disabled = cesta.length===0;
     const z=ZONAS_A1.find(z=>z.id===f.zid);
-    mover(f.el, z.x, z.y-10, [z.v[0], z.v[1]-10]); f.el.style.opacity='0';
+    alaCesta(f.el,false); mover(f.el, z.x, z.y-10, [z.v[0], z.v[1]-10]); f.el.style.opacity='0';
     setTimeout(()=>{ f.el.remove(); zonas[f.zid].quedan++; marcarRevisada(zonas[f.zid]); }, 650/VEL);
     reacomodar(); guardar();
   }
@@ -1952,14 +1941,14 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
     const n=Math.min(cesta.length, PICHONES_A1);
     for(let i=0;i<n;i++){
       if(!vivo(turno)) return;
-      const f=cesta[i], p=S.pichones[i], [vx,vy]=vDe(p);
-      f.el.style.zIndex='12'; mover(f.el, lx(p), ly(p)-58, [vx, vy-58]);
+      const f=cesta[cesta.length-1-i], p=S.pichones[i], [vx,vy]=vDe(p);   /* vuelta 5: salen de arriba hacia abajo; los que sobran quedan apoyados en el fondo de la canasta (flotaban en la segunda fila) */
+      f.el.style.zIndex='12'; alaCesta(f.el,false); mover(f.el, lx(p), ly(p)-58, [vx, vy-58]);
       tono(620+i*70, .12, 'triangle', .16, 0, 900+i*70);
       await esperar(330);
       f.el.style.opacity='0'; ponerPichon(p,'come'); p.classList.remove('revolotea'); void p.offsetWidth; p.classList.add('revolotea');
     }
     S.pichones.slice(n).forEach(p=>{ ponerPichon(p,'pide'); p.classList.add('pide'); });   // tanda 1 · R05: abre el pico y las alas
-    cesta.slice(PICHONES_A1).forEach(f=>f.el.classList.add('sobra'));
+    cesta.slice(0, Math.max(0, cesta.length-PICHONES_A1)).forEach(f=>f.el.classList.add('sobra'));
     await esperar(350);
   }
   async function evaluar(){
@@ -1982,6 +1971,7 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
       seguir();
     } else {
       kapi.poner({expr:'feliz',brazos:'uno'}); alentar(kapi, false);   // señala la canasta, animado
+      setTimeout(()=>{ if(kapi.isConnected && kapi.est.brazos==='uno'){ kapi.poner({brazos:'abajo',expr:'neutral'}); Gesto.orientar(kapi); } }, 1700/VEL);   /* vuelta 5: señalaba para el lado contrario (la pose se espejaba al mirar a Tatarendy) */
       await decir('kapi','¡Uy, sobran frutos! Cada pichón come uno solo. Tocá un fruto de la canasta para sacarlo.');
       seguir();
     }
@@ -2017,7 +2007,8 @@ function fondo(modo='dia'){
    ========================================================= */
 function entrar(kx, tx, ty=545, o={}){
   const kapi = personaje('kapi',o.desde||-150,o.ky||545,{expr:o.expr||'neutral'});
-  const tata = personaje('tata',1430,VISTA.ret?90:290,{pose:'vuelo',w:o.w||115}); tata.classList.add('vuela');
+  const tata = personaje('tata',1430,VISTA.ret?90:360,{pose:'vuelo',w:o.w||115});   /* vuelta 5: apaisada entra por debajo de VOZ y AYUDA (con 290 pasaba por detrás de sus nombres) */
+  tata.classList.add('vuela');
   requestAnimationFrame(()=>{ kapi.ir(kx,undefined,o.kv);
     const llega=()=>{ if(tata.isConnected){ tataLlega(tata,tx,ty,o.tv); SFX.aleteo(); } };
     o.desde>1280 && !PRUEBA ? setTimeout(llega, 1150/VEL) : llega(); });   /* vuelta 4: si Kapi entra por la derecha, Tatarendy espera a que pase (se le posaba en la cabeza) */   // Fase B: o.kv / o.tv, lugares en vertical
@@ -2096,9 +2087,7 @@ function escenaNidos(modo='dia'){
 }
 function vertArbol(x,y,el){ if(el && el.classList && el.classList.contains('pj')) return null; if(x<=960 && x>=100) return [x-188, y+206]; return null; }   // el árbol está en x 620 (ver ARBOL): en vertical queda centrado igual que antes
 
-/* tanda 1 · R08: el árbol de los nidos en la misma línea que Kapi (900×650, a 0,76). Tiene 4 claros de copa,
-   simétricos y bien separados; cada nido va en uno (abajo a la izquierda, abajo a la derecha, arriba a la
-   derecha, arriba a la izquierda) y las crías rojas quedan sobre el claro, no sobre las hojas (C4). */
+/* tanda 1 · R08 · C4 */
 const ARBOL = {x:508, base:550, w:684, h:509};   // cambios 2/12: el ceibo mide 900×670   // 2/12 (Isaac: «Kapi está encima del nido»): corrido 140 a la derecha (y Tatarendy a x 1000, fuera de la copa); el nido de 3 crías de abajo a la izquierda (226 de ancho) quedaba sobre la cabeza de Kapi (x 160). probar_fase_b.js falla si se vuelven a tocar
 const TATA_ARBOL = 1084;   // Tatarendy en el suelo, a la derecha del árbol (no bajo la copa)
 const TATA_ARBOL_Y = 498;  // 19/12 (item 237): parada en el pasto de la orilla, con su sombra (antes 431, sobre un embalsado plano en el agua)
@@ -2138,7 +2127,7 @@ function activarConteo(lista, est){
   });
 }
 function llegaTata(x=1010,y=300,v){
-  const t=personaje('tata',1430,VISTA.ret?120:290,{pose:'vuelo',w:115}); t.classList.add('vuela');
+  const t=personaje('tata',1430,VISTA.ret?120:360,{pose:'vuelo',w:115}); t.classList.add('vuela');
   tataLlega(t,x,y,v); SFX.aleteo(); return t;
 }
 
@@ -2170,9 +2159,10 @@ PANTALLAS['P2-01'] = async (turno, o={})=>{
   Inact.fijar([[25000, ()=>decir('kapi','Mirá bien los pichones. Podés tocarlos si querés.')]]);
 };
 
-const CESTA2 = {x:389, y:468};
+const CESTA2 = {x:399, y:468};
 const CESTA2_V = {x:322, y:967};   // Fase B: en vertical, al pie de la palmera
-const ranura2 = i => ({x: CESTA2.x-80 + (i%5)*40, y: CESTA2.y-26 - Math.floor(i/5)*48, v:[CESTA2_V.x-80 + (i%5)*40, CESTA2_V.y-26 - Math.floor(i/5)*48]});   /* loop de diseño, vuelta 2: la fila entra en la boca de la canasta */   // A1-5: también acá, sin encimarse
+const M_CESTA2 = [230,238,31,42,6], M_CESTA2_V = [216,238,29,39,6];
+const ranura2 = i => { const [x,y]=lugarEnCesta(i,CESTA2,M_CESTA2); return {x, y, v:lugarEnCesta(i,CESTA2_V,M_CESTA2_V)}; };   // A1-5: también acá, sin encimarse
 /* A2-1 · los 12 frutos cuelgan en arco de la copa de la palmera (MDDI: «palmera con frutos visibles y bien espaciados») */
 const PALMA_A2 = {x:984, base:482, alto:357};
 
@@ -2187,7 +2177,7 @@ PANTALLAS['P2-02'] = async (turno, o={})=>{
   const palma=crear(`<svg viewBox="0 0 1280 560" width="1280" height="560" overflow="visible" style="display:block">${palmera(PALMA_A2.x,PALMA_A2.base,PALMA_A2.alto,{racimo:true})}</svg>`, 0, 0, 'capa', escena(), PV([0,0]));
   palma.style.cssText+=';right:auto;bottom:auto;width:1280px;height:560px;pointer-events:none';
   const [kapi, tata] = entrar(205, 1082, 489, {kv:[134,1040], tv:[520,1010]});
-  crear(`<img src="${IMG.cesta}" alt="Canasta" class="cesta-kit" draggable="false" style="width:210px;display:block">`, CESTA2.x, CESTA2.y+66, 'obj', escena(), [CESTA2_V.x, CESTA2_V.y+66]);
+  ponerCanasta(CESTA2, CESTA2_V, M_CESTA2, M_CESTA2_V);
   const cesta=[]; let bloqueo=true;
   const frutas = CAMPO_A2.map(([x,y],i)=>{
     const el=document.createElement('div'); el.className='fruto g'; el.innerHTML=pindoSVG(42);
@@ -2199,8 +2189,8 @@ PANTALLAS['P2-02'] = async (turno, o={})=>{
     frutas.forEach(f=>{ if(!f.en){ f.el.setAttribute('role','button'); f.el.setAttribute('tabindex','0'); f.el.setAttribute('aria-label','Fruto: tocá para elegirlo'); f.el.removeAttribute('aria-hidden'); f.el.classList.remove('arriba'); } }); pilaCesta(cesta.map(f=>f.el), 'Fruto: tocá para elegirlo'); }
   function alternar(f){
     if(bloqueo || Pausa.on) return; Inact.tocar(); audio();
-    if(!f.en){ f.en=true; cesta.push(f); SFX.fruto(); }
-    else { f.en=false; cesta.splice(cesta.indexOf(f),1); mover(f.el,f.x,f.y,f.v); SFX.vuelve(); }
+    if(!f.en){ f.en=true; cesta.push(f); alaCesta(f.el); SFX.fruto(); }
+    else { f.en=false; cesta.splice(cesta.indexOf(f),1); alaCesta(f.el,false); mover(f.el,f.x,f.y,f.v); SFX.vuelve(); }
     f.el.style.pointerEvents='none'; clearTimeout(f.vuela); f.vuela=setTimeout(()=>{ f.el.style.pointerEvents=''; }, 850);   /* loop de diseño, vuelta 2: mientras vuela (la transición dura 0,8 s, también con ?prueba) no tapa a los otros frutos */
     reacomodar();
   }
@@ -2208,7 +2198,7 @@ PANTALLAS['P2-02'] = async (turno, o={})=>{
     if(bloqueo) return; const n=cesta.length;
     if(n===0) return;
     bloqueo=true; listo.disabled=true; Inact.limpiar();
-    if(n===cantA2()){ SFX.logro(); cesta.forEach(f=>f.el.classList.add('aparece')); await esperar(900); if(!vivo(turno)) return; ir('P2-04'); return; }
+    if(n===cantA2()){ SFX.logro(); cesta.forEach(f=>f.el.classList.add('contento'));   /* vuelta 5: saltan en su lugar (con «aparece» se achicaban y la canasta se veía vacía) */ await esperar(900); if(!vivo(turno)) return; ir('P2-04'); return; }
     A2.intentos++; alentar(kapi);
     await decir('kapi', n<cantA2() ? 'Mmm… faltan frutos. ¡Volvamos a contar los pichones!' : 'Mmm… son demasiados. ¡Volvamos a contar los pichones!');
     if(!vivo(turno)) return; ir('P2-03');
@@ -2255,7 +2245,7 @@ PANTALLAS['P2-03'] = async (turno)=>{
 PANTALLAS['P2-04'] = async (turno)=>{
   escena().innerHTML = escenaNidos();
   const kapi = personaje('kapi',901,545,{expr:'neutral',v:[186,1030]});
-  const tata = personaje('tata',1430,VISTA.ret?120:290,{pose:'vuelo',w:115}); tata.classList.add('vuela');
+  const tata = personaje('tata',1430,VISTA.ret?120:360,{pose:'vuelo',w:115}); tata.classList.add('vuela');
   const pichones = nidosYPichones('hambre', TAM_PICHON_A2, 4, DIST_A2[cantA2()]);
   S.ayudaTxt = 'Escuchá a Kapi y a Tatarendy. Después, tocá CONTINUAR.';
   S.repetir = ()=>decir('kapi','¡Mirá! ¡Hay más pichones esperando!');
@@ -2590,7 +2580,7 @@ PANTALLAS['P5-02'] = async (turno)=>{
   // etapa 3 · A5-4: Tatarendy llega volando con el pedacito de mapa en el pico (A5-4-a, espejada para volar hacia Kapi),
   // se posa con el mapa (A5-4-b) y recién al decir «Encontré este pedacito de mapa» lo suelta y se lo da a Kapi.
   // 12-02: el mismo personaje vuela con el mapa (mira hacia donde vuela, ya sin espejar) y se posa sin soltarlo
-  const tata = personaje('tata',1430,230,{pose:'vuelo',w:115,expr:'feliz',mapa:true}); tata.style.zIndex=12;
+  const tata = personaje('tata',1430,VISTA.ret?230:360,{pose:'vuelo',w:115,expr:'feliz',mapa:true}); tata.style.zIndex=12;
   requestAnimationFrame(()=>tataLlega(tata, 816, 545, [506, 1035], ()=>SFX.aleteo(2))); SFX.aleteo();
   const frag = crear(mapaFragSVG(135), 754, 478, 'mapa-frag', escena(), [443, 971]); frag.style.opacity='0'; frag.style.transform='translate(-50%,-50%) scale(.3) rotate(-12deg)';
   const bols = bolsitoKapi(kapi);
@@ -2737,9 +2727,20 @@ html.retrato #escena .vecinos.derecha{bottom:13%;right:13%}
 @media(max-height:675px){html.retrato #escena .vecinos.derecha{bottom:18%}}
 /* Durante la llegada y la partida, el vuelo pasa por delante del mazo. */
 html[data-escena="P3-02"] .pj[data-tipo=tata]{z-index:14}
-#escena .cesta-kit{max-height:215px;object-fit:contain}
+/* vuelta 5: el número de la tarjeta que lleva Kapi se lee siempre al derecho */
+.pj.izq .kcartas text{transform-box:fill-box;transform-origin:50% 50%;transform:scaleX(-1)}
+/* item 274, propuesta 1: canasta en dos capas; el tamaño sale de ponerCanasta() */
+#escena .cesta-kit{display:block;width:var(--cw);height:var(--ch);object-fit:fill}
+html.retrato #escena .cesta-kit{width:var(--cwv);height:var(--chv)}
+#escena .obj.cesta-frente{z-index:11;pointer-events:none}
+#escena .obj.cesta-frente::before{display:none}
+.fruto{transition:left .8s cubic-bezier(.3,1.3,.5,1),top .8s cubic-bezier(.3,-.6,.5,1),scale .6s ease-out}
+@media (prefers-reduced-motion:no-preference){.fruto.contento{animation:contento .42s ease-in-out 2}}
+@keyframes contento{50%{translate:0 -9px}}
+.fruto.dentro{--ef:.88;scale:var(--ef)} .fruto.g.dentro{--ef:.76}
+html.retrato .fruto.dentro{--ef:.96;scale:var(--ef)} html.retrato .fruto.g.dentro{--ef:.7;scale:var(--ef)}
+.bolsito::before{content:"";position:absolute;inset:auto 0 -7px;height:15px;background:var(--sombra-suelo);z-index:-1;opacity:0;transition:opacity .3s}.bolsito.apoyado::before{opacity:1}
 #escena .obj:has(>.cesta-kit)::before{content:"";position:absolute;inset:auto 9% -7px;height:16px;background:var(--sombra-suelo);z-index:-1}
-html:not(.retrato)[data-escena="P1-03"] #escena .cesta-kit{max-height:184px}
 html:not(.retrato)[data-escena="P1-03"] #escena .obj:has(>.cesta-kit){translate:0 -15px}
 html[data-escena="P5-01"] #escena .obj:has(>img[src$="/nido.webp"]){filter:drop-shadow(0 5px 2px #24341240)}
 html body #escena :is(.consigna,.titulo-act,.fin h2,.panel-t){color:var(--tinta);text-decoration:none;letter-spacing:0;text-align:center}
@@ -2789,6 +2790,8 @@ html.retrato #stage #escena .serie{top:calc(max(125px,var(--bajo)) + 137px);widt
 /* Apoyos comunes de la escena */
 #escena .soporte{pointer-events:none;position:absolute;z-index:2;left:0;top:195px;width:654px;height:360px}
 html.retrato #escena .soporte{top:350px;height:660px;width:100%}
+/* vuelta 5: con el celular acostado la escena termina antes que la pantalla; los personajes entran y salen por el borde de la pantalla, no por una línea en medio del paisaje */
+html:not(.retrato) .panoramica :is(#stage,#escena){overflow-x:visible;overflow-y:clip}
 html:is([data-escena="P1-02"],[data-escena="P1-03"]) .panoramica :is(#stage,#escena){overflow:visible}
 #wrap.panoramica #escena .soporte{left:calc(50% - 50vw / var(--s));width:calc(50vw / var(--s) + 14px);background-size:100% 100%}
 html.retrato #wrap.panoramica #escena .soporte{width:calc(50vw / var(--s) + 320px)}
@@ -2887,10 +2890,7 @@ html[data-tipo][data-tipo] #stage #escena .fin p{font-size:max(26px,calc(16.5px 
 @keyframes fondo-aguape{from{transform:translate(-1.6%,.9%) rotate(-1deg)}to{transform:translate(2%,-1.3%) rotate(1deg)}}
 /* 20/12 (pendientes chicos): un botón dormido se achica a 0,84; su nombre no baja de 16 px (antes LISTO quedaba en 15) */
 html[data-tipo][data-tipo] .b.dormido .etq{font-size:19.2px}
-/* ===== Loop de diseño, vuelta 1 (21/12), grupo 1.º M1 =====
-   H024 · la misma barra que los otros cinco juegos: PAUSAR y SONIDO arriba a la izquierda, VOZ y AYUDA arriba a la derecha
-   (AYUDA estaba abajo a la izquierda, sobre la escena o la franja, y VOZ abajo con el celular parado). Las huellas van
-   al centro y, con el celular parado, debajo de la fila (acomodarPieYHuellas). */
+/* Loop de diseño, vuelta 1 · 21/12 · H024 */
 html body #controles .c-kapi{left:auto;bottom:auto;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top))}
 html body #controles .c-oir{left:auto;bottom:auto;top:max(12px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + var(--boton) + 38px)}
 html body #controles .c-kapi .pregunta{right:-6px}
@@ -2936,11 +2936,9 @@ html[data-tipo][data-tipo] #escena .parl-int::after{content:"";position:absolute
 /* ===== Loop de diseño, vuelta 2 (21/12), 1.º M1 =====
    Cartel del final con las puntas redondas del kit (tenía esquinas rectas y la frase de abajo, redondas). */
 html[data-tipo][data-tipo] #escena .fin h2{border-radius:30px;padding:2px 26px}
-/* canasta de P2-02 entera (210 de ancho): la fila de frutos entra en la boca */
-html[data-escena="P2-02"] #escena .cesta-kit{max-height:245px}
 /* frutos en la canasta: el de arriba de la pila (el botón) tiene 46 px de zona, por encima de los demás; los otros conservan la suya, así cualquier toque sobre la pila saca un fruto. Los frutos del campo siguen con la de la vuelta 1 */
 #escena .fruto.arriba{z-index:10}
-#escena .fruto.enCanasta.arriba::after,#escena .fruto.g.arriba::after{inset:auto;left:50%;top:50%;width:max(100% + 8px,47px / var(--s,1));height:max(100% + 12px,47px / var(--s,1));translate:-50% -50%}
+html[data-escena] #escena .fruto.dentro.fruto::after{inset:auto;left:50%;top:50%;width:max(100% + 8px,47px / var(--s,1) / var(--ef));height:max(100% + 12px,47px / var(--s,1) / var(--ef));translate:-50% -50%}
 /* crías de los nidos: cada una tiene 96 de lugar, así la zona llega a 46 px también en el celular */
 #escena .pichon.toca::after{width:min(96px,max(100%,47px / var(--s,1)))}
 /* P5-01 con el celular parado: números de 46 px y nido más ancho, con las crías a 88 de paso */
@@ -2977,10 +2975,7 @@ html.retrato #stage #escena .fin p{max-width:520px}
 </style>
 <script src="../js/escenario-camalotal.js?v=251abde8"></script>
 <script>
-/* 207 · Sol del palmar (dirección C, decisión de Isaac): el escenario es el lienzo de js/escenario-camalotal.js.
-   data-paisaje en <html> sigue eligiendo neutro, A, B o C; el valor de fábrica es C.
-   Pulido 2: el lienzo se pinta con la proporción exacta de la ventana (no se estira ni se recorta), en celular, tablet y pantalla ancha.
-   La costa cae donde el juego apoya a los personajes; en vertical el dibujo va más grande para que el palmar ocupe el cielo. */
+/* 207 */
 function pintarPalmar(){
   const marco=document.getElementById('paisaje-kit'), raiz=document.documentElement;
   if(!marco || typeof pintarCamalotal!=='function') return;

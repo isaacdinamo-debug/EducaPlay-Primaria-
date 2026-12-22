@@ -11,7 +11,7 @@ const AP_1G_M01 = (()=>{
   /* siete pichones en dos filas, como en el juego: los de atrás, más arriba */
   const CRIAS=[[-96,-42],[-32,-46],[32,-46],[96,-42],[-68,42],[0,46],[68,42]];   /* loop de diseño, vuelta 3: la fila de adelante está adentro del nido, como en el juego (antes estaban las siete paradas en el borde de atrás, con el nido vacío) */
   const act={ kapi:{quien:'kapi'}, kapiF:{quien:'kapi', capa:'frente'}, tata:{quien:'tata'},
-    tronco:{html:`<img class="ap-fig" src="../arte/kit/apoyos/tronco.webp" alt="" style="left:-170px;top:-166px;width:340px">`},
+    tronco:{html:`<div class="ap-fig ap-sombra-tronco"></div><img class="ap-fig" src="${R}ap-tronco.webp" alt="" style="left:-170px;top:-166px;width:340px">`},
     ceibo:{capa:'arbol', html:`<img class="ap-fig" src="${R}ap-ceibo.webp" alt="" style="left:-200px;top:-880px;width:1170px">`},
     nido:{capa:'arbol', html:`<img class="ap-fig" src="${R}nido.webp" alt="" style="left:-170px;top:-118px;width:340px">`},
     mata1:{html:`<img class="ap-fig" src="${R}ap-paja.webp" alt="" style="left:-90px;top:-150px;width:180px">`},
@@ -57,14 +57,14 @@ const AP_1G_M01 = (()=>{
       3:{luz:'alba', clima:{bruma:'3'}, cam:[KX+10,733,680], camV:[KX,700,330],
          act:{tronco:{x:TRX,y:TRY}, kapi:{pose:'kapi.uy', x:KX, y:KY}},
          luego:[[1250, ap=>ap.poner('kapi',{pose:'kapi.habla', esp:false})], [2300, ap=>ap.poner('kapi',{esp:true})], [3200, ap=>ap.poner('kapi',{esp:false})]]},
-      4:{luz:'alba', clima:{bruma:'3'}, cam:[1000,370,1350], camV:[980,400,560],
+      4:{luz:'alba', clima:{bruma:'3'}, cam:[1000,425,1500], camV:[980,400,560],
          act:{kapiF:{pose:'kapi.espaldas', x:620, y:790, esc:1.9, v:{x:900, y:985, esc:1.45}},
               tata:{pose:'tata.vuelo', x:1350, y:170, esc:.24, v:{x:1230, y:40, esc:.22, a:{x:1060, y:230, esc:.6, ms:2500, curva:'ease-out'}}, a:{x:1220, y:215, esc:.62, ms:2500, curva:'ease-out'}}}},
       5:{luz:'alba', clima:{bruma:'3'}, cam:[1140,715,1040], camV:[1150,660,640],
          act:{tronco:{x:TRX,y:TRY}, kapi:{pose:'kapi.mira', x:KX, y:KY, esp:true}, tata:{pose:'tata.alas', x:TTX, y:TTY-26, a:{y:TTY, ms:420, curva:'ease-in'}}},
          luego:[[650, ap=>ap.poner('tata',{pose:'tata.posada'})]]},
       6:{luz:'alba', clima:{bruma:'2'}, cam:[1290,700,640], camV:[1310,690,360], a:{cam:[1300,694,560], camV:[1318,686,330], ms:5600, curva:'linear'},
-         act:{tronco:{x:TRX,y:TRY}, tata:{pose:'tata.saluda', x:TTX, y:TTY}, kapiF:{pose:'kapi.espaldas', x:1075, y:950, esc:1.15, v:{x:1200, y:985, esc:1.25}}},
+         act:{tronco:{x:TRX,y:TRY}, tata:{pose:'tata.saluda', x:TTX, y:TTY}, kapiF:{pose:'kapi.espaldas', x:1100, y:950, esc:1.15, a:{x:1152, ms:5600, curva:'linear'}, v:{x:1200, y:985, esc:1.25, a:null}}},
          luego:[[900, ap=>ap.poner('tata',{pose:'tata.posada'})]]},
       7:{luz:'tibia', clima:{bruma:'1'}, cam:[KX+40,733,680], camV:[KX+10,700,330],
          act:{tronco:{x:TRX,y:TRY}, kapi:{pose:'kapi.habla', x:KX, y:KY, esp:true}}},
@@ -75,7 +75,7 @@ const AP_1G_M01 = (()=>{
       9:{luz:'manana', clima:{bruma:'0', acto:'2'}, cam:[830,500,1750], camV:[800,520,940],
          act:Object.assign(arbol({clase:'asoma'}), {
            kapi:{pose:'kapi.corre', x:-160, y:870, clase:'trote', a:{x:640, ms:2200, curva:'ease-out'}, v:{x:380, a:{x:700, ms:2200, curva:'ease-out'}}},
-           tata:{pose:'tata.vuelo', x:1900, y:120, a:{x:1150, y:RAMA-70, ms:2100, curva:'ease-out'}}, mata1:{x:1120,y:905}, mata2:{x:1420,y:880}, mata3:{x:840,y:930}}),
+           tata:{pose:'tata.vuelo', x:1900, y:500, a:{x:1150, y:RAMA-70, ms:2100, curva:'ease-out'}}, mata1:{x:1120,y:905}, mata2:{x:1420,y:880}, mata3:{x:840,y:930}}),
          luego:[[2150, ap=>ap.poner('tata',{pose:'tata.alas', x:1150, y:RAMA}, 200)], [2200, ap=>ap.poner('kapi',{pose:'kapi.mira', clase:''})], [2600, ap=>ap.poner('tata',{pose:'tata.posada'})]]},
       10:{luz:'manana', clima:{bruma:'0', acto:'2'}, cam:[980,330,860], camV:[1000,340,600], a:{cam:[990,335,800], camV:[1004,342,580], ms:4200, curva:'linear'},
          act:Object.assign(arbol(), {tata:{pose:'tata.posada', x:1150, y:RAMA}})},
@@ -121,6 +121,8 @@ html.retrato .ap-capa[data-c="orilla"]>img{-webkit-mask:linear-gradient(#000 74%
 /* acto 2: el mismo estero visto desde el ceibo (la otra orilla se ve espejada) */
 .ap[data-acto="2"] [data-c="lejos"]>img{translate:-520px 0}
 .ap[data-acto="2"] [data-c="flot"]{translate:-260px 0}
+/* vuelta 5: el tronco es una copia propia con el recorte limpio, y apoya con su sombra */
+.ap-sombra-tronco{left:-178px;top:-14px;width:356px;height:42px;background:radial-gradient(closest-side,#25330f9c,#25330f52 55%,#25330f00)}
 .ap-a.trote .ap-fig{animation:ap-trote .34s ease-in-out infinite alternate}
 @keyframes ap-trote{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-9px) rotate(1.5deg)}}
 .ap-cria{transform-origin:50% 100%}

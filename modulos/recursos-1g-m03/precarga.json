@@ -1,6 +1,6 @@
 {
 "version": 2,
-"huella": "7f79482c9609",
+"huella": "6c2ed4d9e27e",
 "rutas": [
 "arte/habitar/camalote.webp",
 "arte/ibera/arandu.webp",
@@ -53,7 +53,7 @@
 "habitar.css?v=c97df346",
 "index.html",
 "js/adelantar.js?v=b70858ad",
-"js/apertura-1g-m03.js?v=ddeec376",
+"js/apertura-1g-m03.js?v=1c887dcc",
 "js/apertura.js?v=75b27a82",
 "js/app.js?v=6a01a957",
 "js/arte.js?v=c8d9830a",

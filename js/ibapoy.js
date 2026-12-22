@@ -1,8 +1,16 @@
 // Ibapoy de Misión en las alturas. Las ramas se dibujan en las coordenadas
 // del motor. Al girar se recalculan tanto los apoyos como las posiciones.
+/* Propuesta 14 (22/12): al terminar los desafíos 1 y 2, la cámara sube y se ve la rama siguiente con Yvytu apoyada.
+   Cada llegada dice dónde se apoya: h en el diseño acostado, v (parado) en partes del ancho y del alto de la vista. */
+const LLEGADAS={'P1-fin':{h:[846,292],v:[.47,.5]},'P2-fin':{h:[930,284],v:[.45,.46]}};
+function apoyoLlegada(id){
+  const {h,v}=LLEGADAS[id];
+  return VISTA.ret?[Math.round(VISTA.W*v[0]),Math.round(VISTA.EH*v[1])]:h;
+}
 function ubicacion(el,x,y){
   const {W,BASE:b,EH:h}=VISTA, id=S.id;
   const tipo=el.dataset.tipo || (el.matches('.higoE')?'higo':'papel');
+  if(S.llega && tipo==='yvytu') return apoyoLlegada(S.llega);
   if(tipo==='yvytu' && y<0) return [W*.81,y];
   if(x>1320) return [W+200,y];
   const pareja={yvytu:[W*.35,b-230],tata:[W*.7,b-230]};
@@ -25,16 +33,17 @@ function ubicacion(el,x,y){
   return {tata:[W*.78,b-58],papel:[W*.21,b-346],higo:[W-66,405]}[tipo];
 }
 
-function encuadrar(){
-  const e=escena(), cielo=e.querySelector('.estero'), arbol=e.querySelector('.ibapoy');
+function encuadrar(){ escena().querySelectorAll(':scope>.paisaje').forEach(encuadrarPaisaje); }
+function encuadrarPaisaje(marco){
+  const e=escena(), cielo=marco.querySelector('.estero'), arbol=marco.querySelector('.ibapoy');
   if(!arbol) return;
-  const {ret:v,W,EH:H}=VISTA,id=S.id, tema=document.documentElement.dataset.paisaje;
+  const llega=marco.dataset.llega, {ret:v,W,EH:H}=VISTA,id=llega||S.id, tema=document.documentElement.dataset.paisaje;
   const clave=[W,H,tema,id].join('-');
   if(arbol.dataset.vista===clave) return;
   arbol.dataset.vista=clave;
   const suelo=id==='portada'||id==='P1-01'||id==='P5-05';
   // Altura de la vista: 0 al pie del árbol, 1 a media copa y 2 arriba. El horizonte baja al subir.
-  const nivel=suelo?0:/^P[23]/.test(id)?1:2;
+  const nivel=suelo?0:llega||/^P[23]/.test(id)?1:2;
   e.dataset.altura=nivel;
   // El lienzo vertical toma el ancho de la vista (un celular da 390; una tablet parada, más) y no se estira.
   // Una palmera a cada lado, más bajas: los bordes ya los llenan el ibapoy y los botones.
@@ -252,10 +261,16 @@ function encuadrar(){
   if(nivel)vecinas();
   // El tallo vecino da nacimiento a la rama de Tatarendy en el último tramo.
   if(id.startsWith('P5')&&!suelo)fuste(W+8,H+95,.62,false);
-  const yv=actor('yvytu'), tata=actor('tata');
-  const papel=e.querySelector('.papelMsg');
+  const yv=actor('yvytu'), tata=llega?null:actor('tata');
+  const papel=llega?null:e.querySelector('.papelMsg');
   let apoyoY=null;
-  if(id.startsWith('P2')){
+  if(llega){
+    // La rama de llegada, y otra más corta y más baja: el ibapoy sigue.
+    const [x,y]=apoyoLlegada(id);
+    rama(x,y,tronco,{higos:true});
+    if(centro) rama(400,416,tronco,{g:.8});
+    else if(v) rama(W*.6,y-H*.24,tronco,{g:.7});
+  }else if(id.startsWith('P2')){
     for(const q of Object.values(RAMAS2)){
       const [x,y]=v?vertA2(q.x,q.cy,e):[q.x,q.cy];
       rama(x,y+28,tronco,{higos:!v});
@@ -266,7 +281,7 @@ function encuadrar(){
     }
   }
   // Ramas de llegada. Se pintan antes de la entrada o el salto.
-  if(yv&&id!=='P3-01'&&!(id==='P3-04'&&!v)){
+  if(yv&&!llega&&id!=='P3-01'&&!(id==='P3-04'&&!v)){
     const destino={'P1-01':[1056,238],'P2-01':[523,212],'P3-01':[565,317]};
     const [x,y]=punto('yvytu',...(destino[id]||[LX(yv),LY(yv)]));
     apoyoY=[x,y];
@@ -287,7 +302,7 @@ function encuadrar(){
     else rama(x,y+12,tronco,{g:.62,mas:46,sinBrote:Math.abs(x-tronco)<150});
   }
   // El higo de la energía cuelga de la rama más cercana o de la copa.
-  const higo=e.querySelector(':scope>.higoE');
+  const higo=llega?null:e.querySelector(':scope>.higoE');
   if(higo){
     const [x,y]=v?ubicacion(higo,LX(higo),LY(higo))||mapV(higo,LX(higo),LY(higo)):[LX(higo),LY(higo)];
     const cima=y-higo.firstElementChild.offsetHeight*.55;

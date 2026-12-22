@@ -1201,6 +1201,62 @@
    "regrabar_voces": false,
    "verificado": "mirando las capturas de antes y después a 1366 × 768 y 1024 × 768",
    "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a30",
+   "pantalla": "P2-04 a P3-06",
+   "categoria": "a",
+   "titulo": "la rama de la enredadera se va con ella y el tronco es el del kit (propuestas 18 y 20)",
+   "docente": "Los docentes tienen su propia puesta en escena. En lo nuestro, al correrse la enredadera quedaba la rama sola cruzando el cielo detrás de los botones, y con el celular parado el tronco del borde izquierdo era un color liso.",
+   "nuestro": "La rama son dos mitades que se tocan en el medio, tapadas por las hojas, y cada una se corre con su mitad de la enredadera. Con el celular parado el tronco del borde es el árbol pintado del kit (arte/kit/apoyos/arbol-v.webp), con su corteza, sus raíces y sus hojas al pie; el tronco queda en su lugar cuando la enredadera se corre. No cambian textos, voces, botones, mecánica ni orden.",
+   "donde": "main local (propuestas aprobadas, item 274, 22/12/2026)",
+   "motivo": "Propuestas 18 y 20 del loop de diseño, aprobadas por Isaac el 22/12/2026 (item 274).",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, volver ramaEnredadera() a una sola rama dentro de «.rama3» y quitar troncoKit() (commit 977853d).",
+   "regrabar_voces": false,
+   "verificado": "mirando las capturas de antes y después a 1366 × 768, 390 × 844 y 844 × 390 (y a 1024 × 768, 768 × 1024 y 360 × 640)",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a31",
+   "pantalla": "P4-01 a P4-03",
+   "categoria": "a",
+   "titulo": "las luciérnagas que riman se posan sobre el tronco (propuesta 19)",
+   "docente": "El par que rima se posa sobre el tronco e ilumina un tramo. En el juego de los docentes la luciérnaga cuelga debajo del tronco y la palabra queda apoyada sobre el tramo.",
+   "nuestro": "Cada luciérnaga del par queda posada sobre el tronco, con su palabra pegada a ella: abajo a su derecha en computadora; con el celular acostado, alternadas en dos alturas; con el celular parado, las dos palabras del par en dos renglones justo debajo del tronco, porque a 16 px no entran al lado. Para que las que siguen volando no tapen a las posadas, la fila de abajo vuela 35 px más arriba, y en computadora y con el celular acostado la palabra de la que se toca aparece pegada a su cuerpo. No cambian textos, voces, mecánica ni orden.",
+   "donde": "main local (propuestas aprobadas, item 274, 22/12/2026)",
+   "motivo": "Propuesta 19 del loop de diseño, aprobada por Isaac el 22/12/2026 (item 274): sigue la descripción de los docentes («el par se posa sobre el tronco»).",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, volver los lugares de posar() y de P4-03 a y 452 (30 px más a la derecha), POS_LUCI a 285 en la fila de abajo y quitar el bloque de estilos «propuesta 19».",
+   "regrabar_voces": false,
+   "verificado": "mirando las capturas de antes y después a 1366 × 768, 390 × 844 y 844 × 390 (y a 1024 × 768, 768 × 1024 y 360 × 640); las palabras miden 16,2 px reales o más",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a32",
+   "pantalla": "P1-02",
+   "categoria": "a",
+   "titulo": "la mona carayá de cerca y las tarjetas más grandes (propuesta 21)",
+   "docente": "Los docentes tienen su propia puesta en escena. En lo nuestro la tarjeta de la mona mostraba el árbol entero y ella quedaba muy chica; con el celular parado las cuatro tarjetas eran chicas.",
+   "nuestro": "La tarjeta de la mona se acerca: se la ve sentada en la rama del timbó, del tamaño de los otros animales. Con el celular parado las cuatro tarjetas miden un cuarto más. No cambian textos, voces, mecánica ni orden.",
+   "donde": "main local (propuestas aprobadas, item 274, 22/12/2026)",
+   "motivo": "Propuesta 21 del loop de diseño, aprobada por Isaac el 22/12/2026 (item 274): hay que reconocer al animal para contestar.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, volver el viewBox de timbo() con carta a «-26 -96 276 276», quitar «.lupa3» y la regla «propuesta 21» del celular parado.",
+   "regrabar_voces": false,
+   "verificado": "mirando las capturas de antes y después a 1366 × 768, 390 × 844 y 844 × 390 (y a 1024 × 768, 768 × 1024 y 360 × 640)",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a33",
+   "pantalla": "P2-01 a P5-04 y la pausa en todas (celular acostado)",
+   "categoria": "a",
+   "titulo": "los costados siguen el paisaje con la luz de la escena y se oscurecen en la pausa",
+   "docente": "Los docentes no tienen costados: su escenario llena la pantalla. En lo nuestro, con el celular acostado, las escenas de sombra, tarde, ocaso y noche dejaban los costados de un verde liso, y en la pausa los costados no se oscurecían con el resto.",
+   "nuestro": "Los costados siguen el paisaje con la misma luz de la escena, la enredadera y las orillas del arroyo llegan hasta el borde de la pantalla, y en la pausa se oscurecen igual que el centro. No cambian textos, voces, botones, mecánica ni orden.",
+   "donde": "main local (propuestas aprobadas, item 274, 22/12/2026)",
+   "motivo": "Detalle abierto del loop de diseño (item 274, 22/12/2026). Se resolvió desde el archivo del juego: el motor común apaga el marco cuando el lienzo tiene un filtro de luz.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, quitar el bloque «22/12 · con el celular acostado los costados siguen el paisaje» (dejando los filtros de luz en «.estero»), la envoltura de marcoPintar y el tramo «H-10» de las orillas.",
+   "regrabar_voces": false,
+   "verificado": "mirando 20 pantallas del juego a 844 × 390 y la pausa en P3-02, P4-02 y P5-01",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [
