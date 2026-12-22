@@ -792,6 +792,48 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a21",
+   "pantalla": "P2-01, P3-01, P3-02, P4-01, P4-02, P4-04, P5-01, P5-04 y P5-05",
+   "categoria": "a",
+   "titulo": "Detalles que quedaron abiertos en la revisión del encuadre",
+   "docente": "Los docentes no fijan estos detalles de la vista.",
+   "nuestro": "No cambian textos, consignas, voces, mecánica ni orden. P3-02 en computadora, tableta y celular acostado: el lugar vacío late sin correrse al elegir una tarjeta. P4 en computadora y tableta: el botón de ajuste no se corre al tocarlo. P5-04 con el celular acostado: la ficha puesta se saca tocando 46 px o más, sin cambiar a la vista. A 320 px de ancho: los rótulos de arriba no pisan el título de cada desafío y CONTINUAR no se monta sobre ADELANTAR. A 568x320: en P5-05 el cartel final y el mensaje se ven enteros, y en P4-04 las cuentas resueltas quedan debajo de los botones de arriba.",
+   "donde": "main local (item 275, 22/12/2026)",
+   "motivo": "Isaac pidió resolver los detalles menores que quedaron abiertos. Es estética (tipo a).",
+   "como_volver": "Revertir los commits «2.º M2 (item 275, detalles)».",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a22",
+   "pantalla": "P3-02, P3-04, P4-01, P4-02 y P4-04",
+   "categoria": "a",
+   "titulo": "Tableta parada: higos que se leen y botones que no tapan a los personajes",
+   "docente": "Los docentes no fijan estos detalles de la vista.",
+   "nuestro": "No cambian textos, consignas, voces, mecánica ni orden. Con la tableta parada, P3-02, P3-04 y P4 usan el mismo encuadre que el celular parado: los dibujos de los caminos son más grandes y los números de los higos miden 20 px o más, y en P4 los botones de ajuste van abajo, sin tapar a Yvytu ni a Tatarendy, que se ven más grandes. A 600x960 sólo cambia P4: las cuentas quedan un poco más separadas.",
+   "donde": "main local (item 275, 22/12/2026)",
+   "motivo": "Isaac pidió resolver los detalles menores que quedaron abiertos. Es estética (tipo a).",
+   "como_volver": "Revertir los commits «2.º M2 (item 275, detalles)» que nombran la tableta parada.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a23",
+   "pantalla": "todas, con la pantalla parada desde 400 px de ancho",
+   "titulo": "PAUSAR y SONIDO no se pisan en pantallas paradas de 400 px o más",
+   "categoria": "a",
+   "docente": "Lo de los docentes no fija dónde van los botones ni cuánto miden las piezas en cada tamaño de pantalla.",
+   "nuestro": "Desde 400 px de ancho y con la pantalla parada, SONIDO se corre unos 14 px a la derecha y su rótulo ya no pisa el de PAUSAR. En los celulares más angostos, acostado y en computadora no cambia nada.",
+   "donde": "main local (item 275, 22/12/2026)",
+   "motivo": "Isaac pidió resolver ese roce, que quedó abierto en la revisión del celular parado (item 275). Es estética (tipo a).",
+   "como_volver": "Quitar la regla de .c-sonido del estilo de js/motor-juego-2g.js.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

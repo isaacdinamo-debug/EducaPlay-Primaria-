@@ -1,6 +1,6 @@
 {
 "version": 2,
-"huella": "9aa0deeca5c1",
+"huella": "1dc2255c5239",
 "rutas": [
 "arte/ibera/arandu.webp",
 "arte/ibera/caraya.webp",
@@ -61,7 +61,7 @@
 "js/modulo-2g-m02.js?v=cbfe3df0",
 "js/modulo-2g-m03.js?v=15b64af1",
 "js/modulos-abiertos.js?v=150dedc3",
-"js/motor-juego-2g.js?v=777fe17f",
+"js/motor-juego-2g.js?v=c77be70c",
 "js/motor-juego-caminata.js?v=af2d645e",
 "js/motor-juego-vertical.js?v=89420137",
 "js/motor-juego.js?v=438701a4",

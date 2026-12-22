@@ -5,9 +5,12 @@
 //   - hay errores en la consola o en la página, o algún archivo no carga (pedidos fallidos),
 //   - una grabación da error, o alguna frase cae a la voz del dispositivo (speechSynthesis),
 //   - no sonó entera ninguna voz, o el primer momento no se pudo jugar,
+//   - una grabación empezó y no llegó al final (22/12, item 275): la prueba espera a que el juego quede callado 1,5 s antes de
+//     volver al índice; antes volvía en el hueco entre dos frases, cortaba la segunda y no lo contaba como falla,
 //   - al volver no está el índice o el juego sigue abierto.
 // Después abre cada juego en un celular parado (390×844) y vuelve, para ver que arranca sin errores.
-//   NODE_PATH=<carpeta con puppeteer-core> node herramientas/probar_doble_clic.js <carpeta de la versión de doble clic> [1g-m01 ...]
+//   NODE_PATH=<carpeta con puppeteer-core> node herramientas/probar_doble_clic.js <carpeta de la versión de doble clic> [1g-m01 ...] [--juntos]
+// Con --juntos los juegos van a la vez, en un solo navegador (algo más de un minuto en lugar de cinco).
 const puppeteer = require('puppeteer-core');
 const path = require('path'), url = require('url');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -15,7 +18,8 @@ const DIR = path.resolve(process.argv[2] || '');
 const INDICE = url.pathToFileURL(path.join(DIR, 'index.html')).href;
 const M3 = require('./probar_partida_1g_m03.js');
 const RATE = 2.5;
-const PEDIDOS = process.argv.slice(3);
+const PEDIDOS = process.argv.slice(3).filter(a => a !== '--juntos'), JUNTOS = process.argv.includes('--juntos');
+const CALMA = 1500;   // ms sin ninguna voz para dar por terminado lo que se estaba diciendo (entre dos frases seguidas pasan 0,4 s o menos)
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 
 // el primer momento de cada juego: las primeras pantallas de su guion, hasta la primera actividad jugada
@@ -40,12 +44,20 @@ const PRIMERO = {
 
 // en cada marco: anota cada grabación que suena (elemento de audio) y cada frase que cae a la voz del dispositivo
 function oir(RATE) {
-  window.__audio = []; window.__sintetizadas = [];
-  const P = HTMLMediaElement.prototype, play = P.play;
+  // cada vez que suena una grabación es una vuelta aparte: { src, dur, ct, fin }. Queda cortada si el elemento cambia de
+  // grabación, o si la prueba termina, sin que haya llegado al final (una pausa que después sigue no la corta).
+  window.__audio = []; window.__errAudio = []; window.__sintetizadas = []; window.__ultima = performance.now();
+  const P = HTMLMediaElement.prototype, play = P.play, corto = el => (el.currentSrc || el.src || '').split('/').slice(-3).join('/');
   P.play = function () {
+    if (window.__cerrada) return new Promise(() => {});   // la prueba ya contó y está volviendo al índice: nada nuevo empieza a sonar
     if (!(this instanceof HTMLVideoElement) && !this.__oido) {
-      this.__oido = true;
-      ['playing', 'ended', 'error'].forEach(ev => this.addEventListener(ev, () => window.__audio.push({ ev, src: (this.currentSrc || this.src || '').split('/').slice(-3).join('/') })));
+      this.__oido = true; let v = null;
+      const toque = () => { window.__ultima = performance.now(); };
+      this.addEventListener('playing', () => { toque(); if (v && v.src === corto(this)) return; v = { src: corto(this), dur: this.duration, ct: 0, fin: false }; window.__audio.push(v); });
+      this.addEventListener('timeupdate', () => { if (v && this.currentTime > v.ct) v.ct = this.currentTime; if (v) toque(); });
+      this.addEventListener('ended', () => { toque(); if (v) v.fin = true; v = null; });
+      this.addEventListener('emptied', () => { v = null; });
+      this.addEventListener('error', () => window.__errAudio.push(corto(this)));
       this.addEventListener('play', () => { this.playbackRate = RATE; });
     }
     return play.apply(this, arguments);
@@ -104,9 +116,10 @@ function ayudas() {
   const nombres = await page.$$eval('.tarjeta', ts => ts.map(t => t.dataset.id + ' «' + t.querySelector('h2').textContent + '»'));
   console.log('Índice (file://): ' + nombres.length + ' tarjetas: ' + nombres.join(', '));
   if (nombres.length !== 6) fallas++;
-  for (const j of Object.keys(PRIMERO).filter(j => !PEDIDOS.length || PEDIDOS.includes(j))) {
+  const LISTA = Object.keys(PRIMERO).filter(j => !PEDIDOS.length || PEDIDOS.includes(j));
+  const probar = async (j, { page, errs }) => {
     const t0 = Date.now(), antes = errs.length, pasos = [];
-    let f, a = { sonaron: 0, enteras: 0, error: [], sintetizadas: [] }, vuelve = false;
+    let f, a = { sonaron: 0, enteras: 0, cortadas: [], error: [], sintetizadas: [] }, vuelve = false;
     try {
       f = await juego(page, j);
       await dormir(1500);
@@ -118,21 +131,25 @@ function ayudas() {
         try { await f.evaluate(fn); pasos.push([n, 'ok']); }
         catch (e) { pasos.push([n, 'FALLA: ' + e.message.split('\n')[0]]); break; }
       }
-      await f.waitForFunction(j === '1g-m03' ? () => !SONANDO : () => !Voz.hablando, { timeout: 60000, polling: 200 }).catch(() => {});
-      await dormir(600);
+      // callado de verdad: nadie habla ni hay voces en cola desde hace CALMA; en ese mismo instante se cierra el paso a otra voz
+      await f.waitForFunction((m3, CALMA) => { if (m3 ? SONANDO : Voz.hablando || Voz.n > 0) window.__ultima = performance.now();
+        return performance.now() - window.__ultima > CALMA && (window.__cerrada = true); }, { timeout: 90000, polling: 100 }, j === '1g-m03', CALMA)
+        .catch(e => pasos.push(['que el juego quede callado', 'FALLA: ' + e.message.split('\n')[0]]));
       a = await f.evaluate(() => {
-        const ev = window.__audio || [], son = new Set(ev.filter(e => e.ev === 'playing').map(e => e.src)), fin = new Set(ev.filter(e => e.ev === 'ended').map(e => e.src));
-        return { sonaron: son.size, enteras: [...son].filter(s => fin.has(s)).length, error: ev.filter(e => e.ev === 'error').map(e => e.src), sintetizadas: window.__sintetizadas || [] };
+        const v = window.__audio;
+        return { sonaron: v.length, enteras: v.filter(x => x.fin).length, cortadas: v.filter(x => !x.fin).map(x => `${x.src}, en ${x.ct.toFixed(1)} s de ${(x.dur || 0).toFixed(1)} s`), error: window.__errAudio, sintetizadas: window.__sintetizadas };
       });
     } catch (e) { pasos.push(['abrir', 'FALLA: ' + e.message.split('\n')[0]]); }
     try { vuelve = await volver(page); } catch (e) { errs.push('volver: ' + e.message); }
     const nuevos = errs.slice(antes), mal = pasos.filter(p => p[1] !== 'ok');
-    const ok = !mal.length && !nuevos.length && a.enteras > 0 && !a.error.length && !a.sintetizadas.length && vuelve;
+    const ok = !mal.length && !nuevos.length && a.enteras > 0 && !a.cortadas.length && !a.error.length && !a.sintetizadas.length && vuelve;
     if (!ok) fallas++;
     console.log(`${ok ? 'ok   ' : 'FALLA'} ${j} · 1366×768: primer momento ${pasos.filter(p => p[1] === 'ok').length}/${pasos.length} (${pasos.map(p => p[0]).join(' · ')}); ` +
       `${a.sonaron} grabaciones sonaron, ${a.enteras} enteras, ${a.error.length} con error; voz del dispositivo: ${a.sintetizadas.length}; errores y pedidos fallidos: ${nuevos.length}; volvió al índice: ${vuelve ? 'sí' : 'NO'}; ${Math.round((Date.now() - t0) / 1000)} s`);
-    for (const m of [...mal.map(p => p[0] + ': ' + p[1]), ...nuevos, ...a.error.map(s => 'grabación con error: ' + s), ...a.sintetizadas.map(s => 'voz del dispositivo: ' + s)].slice(0, 12)) console.log('      ' + m);
-  }
+    for (const m of [...mal.map(p => p[0] + ': ' + p[1]), ...nuevos, ...a.cortadas.map(s => 'grabación cortada: ' + s), ...a.error.map(s => 'grabación con error: ' + s), ...a.sintetizadas.map(s => 'voz del dispositivo: ' + s)].slice(0, 12)) console.log('      ' + m);
+  };
+  if (JUNTOS) await Promise.all(LISTA.map(async j => { const a = await abrir(1366, 768); await probar(j, a); await a.ctx.close(); }));
+  else for (const j of LISTA) await probar(j, { page, errs });
   await ctx.close();
 
   // 390×844: cada juego arranca sin errores y se vuelve

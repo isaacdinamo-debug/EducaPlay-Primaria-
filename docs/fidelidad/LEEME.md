@@ -6,12 +6,12 @@ Línea de base para saber, sin repetir la comparación entera, cuánto se parece
 
 | Módulo | Juego | Archivo de los docentes | Estructura fiel | Narrativa fiel | Vueltos | Pendientes | Aceptadas |
 |---|---|---|---|---|---|---|---|
-| [1G-M01](1G-M01.md) | Tesoros en el Iberá | 2026-12-14 18:40 | 100 % (17 de 17) | 100 % (17 de 17) | 1 | 0 | 17 |
+| [1G-M01](1G-M01.md) | Tesoros en el Iberá | 2026-12-14 18:40 | 100 % (17 de 17) | 100 % (17 de 17) | 1 | 0 | 19 |
 | [1G-M02](1G-M02.md) | Una pista, una aventura | 2026-12-14 17:58 | 100 % (19 de 19) | 100 % (19 de 19) | 5 | 0 | 23 |
-| [1G-M03](1G-M03.md) | En el camalotal | 2026-12-11 21:38 (dentro de la entrega del 14/12) | 100 % (10 de 10) | 80 % (8 de 10) | 2 | 0 | 22 |
-| [2G-M01](2G-M01.md) | ¡Cuidado con el tronco que respira! | 2026-12-14 18:11 | 100 % (16 de 16) | 88 % (14 de 16) | 2 | 2 | 15 |
-| [2G-M02](2G-M02.md) | Misión en las alturas | 2026-12-14 18:18 | 93 % (14 de 15) | 100 % (15 de 15) | 4 | 1 | 19 |
-| [2G-M03](2G-M03.md) | Adiviná, adivinador | 2026-12-14 18:35 | 100 % (25 de 25) | 96 % (24 de 25) | 2 | 0 | 27 |
+| [1G-M03](1G-M03.md) | En el camalotal | 2026-12-11 21:38 (dentro de la entrega del 14/12) | 100 % (10 de 10) | 80 % (8 de 10) | 2 | 0 | 23 |
+| [2G-M01](2G-M01.md) | ¡Cuidado con el tronco que respira! | 2026-12-14 18:11 | 100 % (16 de 16) | 88 % (14 de 16) | 2 | 2 | 17 |
+| [2G-M02](2G-M02.md) | Misión en las alturas | 2026-12-14 18:18 | 93 % (14 de 15) | 100 % (15 de 15) | 4 | 1 | 22 |
+| [2G-M03](2G-M03.md) | Adiviná, adivinador | 2026-12-14 18:35 | 100 % (25 de 25) | 96 % (24 de 25) | 2 | 0 | 35 |
 
 - Versión de los docentes: entrega del 14/12/2026, en `02_DOCENTES_Y_MINISTERIO/prototipos_de_los_docentes/2026-12-14_version_vigente/` (la ruta completa de cada archivo está en su registro).
 - Nuestra versión registrada: commit `f08701b` de main local. La comparación completa se ejecutó sobre `66a9441`; después, el 19/12/2026, Isaac decidió volver a lo de los docentes (item 253) y cada cambio se revisó contra este registro, ejecutando la pantalla.
@@ -110,6 +110,8 @@ El 22/12/2026 (loop de diseño, vuelta 5, 1.º M1) se pulió 1.º M1: en P1-03 l
 
 El 22/12/2026 (item 275) se aplicó en 1.º M1 la propuesta que aprobó Isaac: mientras la bolsa grande está abierta (P4-04 y P5-02), Kapi no lleva puesta la carterita, que vuelve a su lugar al cerrarse. Es estética (diferencia 1G-M01-a17, tipo a): no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
 
+El 22/12/2026 (item 275) se resolvieron en 1.º M1 los detalles que quedaban en un celular de 320 px: ningún botón ni tarjeta tapa a Kapi o a Tatarendy, la medalla del final no tapa el cartel, y en P1-03, al girarlo, SONIDO no tapa a los pichones. Es estética y peso (diferencias 1G-M01-a18 y a19, tipo a; el código propio baja de 464.691 a unos 452.000 bytes): no cambia textos, voces, mecánica ni orden, y los otros tamaños quedan igual.
+
 ## Método
 
 ### Si cambia algo nuestro
@@ -174,4 +176,10 @@ El 22/12/2026 (item 275) 2.º M2 lleva a todas sus escenas el encuadre del celul
 
 El 22/12/2026 (item 275) una revisión independiente del encuadre del celular parado corrigió detalles de 2.º M3: el versito de la fruta, los subtítulos y las consignas se leen a 16 px, lo que se toca mide 46 px o más, los carteles no tapan a los personajes, el giro del celular acomoda todo enseguida, y AYUDA en P3-01, P3-06 y P5-01 usa la grabación de quien habla (2G-M03-a36). Es estética, tipo a: no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
 
+El 22/12/2026 (item 275, detalle) Kapi e Yvy se ven más grandes en el arroyo de 2.º M3 con el celular parado: Kapi pasa de 21,8 a 25 por ciento del cuadro, y el tronco, las luciérnagas y las cartas se acomodan para que nada se tape (2G-M03-a37). Es estética, tipo a: no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
 El 22/12/2026 (item 275) una revisión independiente del encuadre del celular parado corrigió detalles de 1.º M3: en la niebla la botella no tapa el 15, la libreta de las mariposas late en su lugar con AYUDA, Tatarendy se ve entera en los desafíos, y en los celulares bajos los textos se leen enteros a 16 px y lo que se toca responde en 46 px (1G-M03-a24). Es estética, tipo a: no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.
+
+El 22/12/2026 (item 275) se resolvieron las pisadas entre botones y rótulos que quedaban en 2.º M1 a 320 × 568 y con la tableta parada (2G-M01-a17), y el roce de PAUSAR con SONIDO en 2.º M2 en pantallas paradas desde 400 px (2G-M02-a23).
+
+El 22/12/2026 (item 275, detalles) en 1.º M3 la libreta de las mariposas queda quieta al tocar AYUDA y, con el celular parado, los números de las ranitas y los patitos ya no rozan a otros animales ni quedan detrás de Itá (1G-M03-a25). Es estética, tipo a: no cambia textos, voces, mecánica ni orden, y los porcentajes quedan igual.

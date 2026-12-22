@@ -37,46 +37,30 @@ html,body{width:100%;height:100%;overflow:hidden;background:linear-gradient(var(
 #wrap{position:fixed;inset:0;display:grid;place-items:center}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:560px;transform-origin:0 0;background:var(--ibera-papel);overflow:hidden;
   }
-
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 button:focus-visible{outline:4px solid #1d6fd6;outline-offset:3px}
-
 /* ===== Cabecera (estilo plataforma) ===== */
 header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;align-items:center;gap:12px;padding:0 16px;
   background:var(--ibera-papel);border-bottom:3px solid var(--arena);z-index:30}
 .madera{white-space:nowrap;--ibera-c:#617944;--ibera-canto:#4a5e33;--tinta-b:#F5EEDC;position:relative;height:56px;padding:0 14px;border-radius:15px 19px 15px 20px;font-weight:700;font-size:24px;letter-spacing:.3px;display:flex;align-items:center;gap:8px;color:var(--tinta-b);border:3px solid #513322;background:linear-gradient(180deg,color-mix(in srgb,var(--ibera-c),white 22%),var(--ibera-c));box-shadow:inset 0 3px 0 #ffffff45,inset 0 0 0 2px var(--ibera-canto),inset 0 -3px 0 #24361c26,0 5px 0 #986139,0 8px 0 #513322,0 14px 8px -3px #49332330;transition:transform .18s}
 .madera:active{transform:translateY(3px)}
 .madera img{height:30px;width:auto;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
-.madera.tan{--ibera-c:#dfbb85;--ibera-canto:#b88851;--tinta-b:#513322}
-.madera.tan.off{opacity:.65}
 .madera svg{width:24px;height:24px}
 .tenue{height:46px;padding:0 11px;border-radius:12px;font-weight:700;font-size:15px;white-space:nowrap;background:#FFFBF2;border:2px solid var(--arena)}
 .tenue:active{transform:translateY(2px)}
-#titulo{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
-#titulo .ava{width:52px;height:52px;border-radius:50%;background-color:#fff;border:3px solid var(--arena);overflow:hidden;display:grid;place-items:center}
 #girar{display:none;position:fixed;inset:0;z-index:200;background:#2F5D50;color:#F5EEDC;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;font-family:"Andika Edu",system-ui,sans-serif}
-
-#girar .gk{position:relative;width:220px;height:200px}
-#girar .gk img{position:absolute;left:0;bottom:0;width:150px}
-#girar .tel{position:absolute;right:6px;top:10px;width:64px;animation:girarTel 2.4s ease-in-out infinite;transform-origin:50% 50%}
-@keyframes girarTel{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 #girar p{font-size:34px;font-weight:700;margin:0} #girar p.chico{font-size:22px;font-weight:400}
-@media (prefers-reduced-motion: reduce){#girar .tel{animation:none;transform:rotate(-90deg)}}
 /* T-7 · zonas de toque: en un celular apaisado el escenario se ve al 54 %, así que lo tocable se
    agranda con un área invisible alrededor (≈ 82 px de diseño = 44 px en el celular) sin cambiar el dibujo. */
-.madera::after,.accion::after,.parlante::after,.num::after,.pichon.toca::after,.fruto::after{content:"";position:absolute}
-.madera::after{inset:-12px -4px} .accion::after{inset:-8px -4px} .parlante{position:relative;width:64px;height:64px} .parlante::after{inset:-10px}
+.madera::after,.parlante::after,.num::after,.pichon.toca::after,.fruto::after{content:"";position:absolute}
+.madera::after{inset:-12px -4px}  .parlante{position:relative;width:64px;height:64px} .parlante::after{inset:-10px}
 .num{position:relative} .num::after{inset:-5px} .pichon.toca::after{inset:-12px -10px} .fruto::after{inset:-6px -4px}
-/* Auditoría 234 (medios): en vertical los frutos medían 18 px. Se ven un poco más grandes y su zona sensible
-   mide al menos 46 px de pantalla (--s es la escala del escenario); entre frutos queda separación. */
+/* Auditoría 234 (medios): en vertical los frutos medían 18 px */
 html.retrato .fruto:not(.enCanasta){scale:1.3}
 html.retrato .fruto::after{inset:auto;left:50%;top:50%;width:max(calc(100% + 8px),calc(46px / var(--s,1) / 1.3));height:max(calc(100% + 12px),calc(46px / var(--s,1) / 1.3));translate:-50% -50%;border-radius:40%}
 .zona.revisada>.cub{opacity:.6;filter:saturate(.55);translate:0 6px}
 .zona .huellita{position:absolute;right:4px;top:0;width:32px;height:32px;border-radius:50%;background:#2F5D50;border:3px solid #F5EEDC;display:grid;place-items:center;pointer-events:none}
 .zona .huellita svg{width:17px;height:17px;fill:#F5EEDC}
-html.en-marco #titulo h1{display:none}
-.madera.solo-icono{padding:0 10px}.madera.solo-icono img{height:36px}
-#titulo h1{font-size:25px;font-weight:700;white-space:nowrap;letter-spacing:-.2px}
 #huellas{display:flex;gap:8px;margin-right:10px}
 #huellas i{width:40px;height:40px;border-radius:50%;border:3px solid var(--arena);background:#FFFBF2;display:grid;place-items:center}
 #huellas i svg{width:20px;height:20px;fill:#C9B693}
@@ -84,13 +68,9 @@ html.en-marco #titulo h1{display:none}
 #huellas i.hecha svg{fill:var(--ibera-papel)}
 #huellas i.actual{border-color:var(--laguna);box-shadow:0 0 0 3px #cfe0dc}
 #huellas i.actual svg{fill:var(--laguna)}
-
 /* ===== Escena ===== */
 #escena{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:var(--fondo-arena,#ABB586)}
 html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
-
-
-
 .capa{position:absolute;inset:0}
 .obj{position:absolute;transform:translate(-50%,-100%)}
 .obj.c{transform:translate(-50%,-50%)}
@@ -109,15 +89,10 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
 .pj.flota>.in{animation:flota 1.6s ease-in-out infinite}
 .pj.vuela{transition:left 2.6s cubic-bezier(.4,.1,.4,1),top 2.6s cubic-bezier(.4,.1,.4,1)}
 .ala{transform-box:fill-box}
-.alaI{transform-origin:100% 80%;animation:aleteoI .32s ease-in-out infinite alternate}
-.alaD{transform-origin:0% 80%;animation:aleteoD .32s ease-in-out infinite alternate}
-@keyframes aleteoI{from{transform:rotate(16deg)}to{transform:rotate(-28deg)}}
-@keyframes aleteoD{from{transform:rotate(-16deg)}to{transform:rotate(28deg)}}
 @keyframes camina{0%,100%{transform:translateY(0) rotate(-2deg) scale(1.01,.99)}25%{transform:translateY(-7px) rotate(0) scale(.99,1.01)}50%{transform:translateY(-1px) rotate(2deg) scale(1.01,.99)}75%{transform:translateY(-6px) rotate(0) scale(.99,1.01)}}
 @keyframes salta{0%,100%{transform:translateY(0)}45%{transform:translateY(-34px) scale(1.03,.97)}}
 @keyframes duda{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}}
 @keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-
 /* zonas tocables */
 .zona{position:absolute;transform:translate(-50%,-50%);border-radius:40%;cursor:pointer;z-index:4}
 .zona>.cub{position:absolute;inset:0;transform-origin:50% 90%;pointer-events:none}
@@ -127,14 +102,11 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
 @keyframes respira{0%,100%{transform:rotate(0)}50%{transform:rotate(1.6deg) translateY(-1px)}}
 @keyframes abre{0%{transform:rotate(0)}40%{transform:rotate(-14deg) scale(1.06)}100%{transform:rotate(0)}}
 @keyframes pista{0%,100%{transform:rotate(0);filter:none}25%{transform:rotate(-14deg) scale(1.08);filter:drop-shadow(0 0 10px #F6D27A)}75%{transform:rotate(14deg) scale(1.08);filter:drop-shadow(0 0 10px #F6D27A)}}
-
 .fruto{position:absolute;width:34px;height:38px;transform:translate(-50%,-50%);z-index:9;transition:left .8s cubic-bezier(.3,1.3,.5,1),top .8s cubic-bezier(.3,-.6,.5,1);cursor:pointer}
 .fruto.aparece{animation:aparece .45s ease-out}
 .fruto.sobra{animation:late .9s ease-in-out infinite}
 @keyframes late{50%{scale:1.2;filter:drop-shadow(0 0 6px #F6D27A) drop-shadow(0 0 3px #E2A92B)}}   /* Fase B: sin rojo */
-.canasta-quita .fruto.enCanasta{animation:respira 1s ease-in-out infinite}
 @keyframes aparece{0%{transform:translate(-50%,-50%) scale(.2)}70%{transform:translate(-50%,-50%) scale(1.3)}100%{transform:translate(-50%,-50%) scale(1)}}
-
 /* globo de pensamiento */
 .globo{position:absolute;z-index:7;transform-origin:10% 100%;animation:globo .6s cubic-bezier(.3,1.5,.5,1)}
 @keyframes globo{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
@@ -146,23 +118,8 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
 .pichon.llora>.in{animation:duda 1.4s ease-in-out infinite}
 .pichon.luz>.in>svg{filter:drop-shadow(0 0 7px #F6D27A) drop-shadow(0 0 3px #F6D27A)}
 @keyframes revolotea{0%,100%{transform:none}35%{transform:scale(1.1,.9)}65%{transform:scale(.94,1.12) rotate(-4deg)}}   /* aletea sin despegarse del nido */
-
 /* ===== botones de acción (moodboard: ceibo maduro + anillo claro + ícono) ===== */
-.accion{--ibera-c:#A3262A;--ibera-canto:#7a1c1f;position:absolute;transform:translate(-50%,-50%);min-width:220px;height:68px;padding:0 26px;z-index:20;
-  border:3px solid #513322;border-radius:16px 21px 17px 22px;background:linear-gradient(180deg,color-mix(in srgb,var(--ibera-c),white 18%),var(--ibera-c));color:#F5EEDC;
-  font-weight:700;font-size:26px;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:10px;
-  box-shadow:0 0 0 4px #F5EEDC,inset 0 3px 0 #ffffff40,inset 0 0 0 2px var(--ibera-canto),inset 0 -3px 0 #24361c26,0 7px 0 2px #986139,0 10px 0 3px #513322,0 16px 10px -2px #49332340;transition:filter .2s,opacity .2s}
-.accion svg{width:28px;height:28px;fill:var(--ibera-papel)}
-.accion img{height:40px;width:auto;margin:-4px 0}
-.accion:active{transform:translate(-50%,calc(-50% + 3px))}
-.accion:disabled{--ibera-c:#B9AE9A;--ibera-canto:#9C907A;cursor:default;color:#F5EEDC;filter:saturate(.6)}
-.accion:disabled svg{fill:#F5EEDC}
-.accion.sec{--ibera-c:#617944;--ibera-canto:#4a5e33}
-.accion.grande{min-width:300px;height:84px;font-size:32px;border-radius:26px}
-.accion.entra{animation:entra .5s cubic-bezier(.3,1.5,.5,1)}
-.accion.activo{outline:5px solid #F6D27A;outline-offset:8px}
 @keyframes entra{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
-
 /* consigna arriba */
 .consigna{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:12px;
   background:#FFFBF2;border:3px solid var(--arena);border-radius:22px;padding:8px 22px 8px 12px;font-weight:400;font-size:30px;line-height:1.3;width:max-content;max-width:1100px;text-align:center;color:#2B2B2B;
@@ -173,7 +130,6 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
 .parlante.suena{box-shadow:0 0 0 4px #F6D27A}
 .parlante.llama{animation:llama 1s ease-in-out 5}
 @keyframes llama{0%,100%{box-shadow:0 0 0 0 #F6D27A}50%{box-shadow:0 0 0 9px #F6D27A}}
-
 /* tarjetas (actividad 3) */
 .tarjeta{position:absolute;width:160px;height:200px;border-radius:18px;background:#FFFDF6;border:4px solid var(--arena);z-index:10;
   box-shadow:0 6px 0 rgba(107,78,55,.3);transition:transform .18s,box-shadow .18s,border-color .18s;cursor:pointer}
@@ -203,7 +159,6 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
 @media (hover:hover){.tarjeta:not(.sel):not(.suelta):hover{filter:drop-shadow(0 0 3px #B5884A) drop-shadow(0 5px 0 rgba(107,78,55,.28))}}
 @keyframes brilla{0%,100%{box-shadow:0 0 0 4px #F6D27A,0 0 18px 6px rgba(246,210,122,.7)}50%{box-shadow:0 0 0 6px #F6D27A,0 0 30px 12px rgba(246,210,122,.95)}}
 @keyframes titila{0%,100%{opacity:1}50%{opacity:.35}}
-
 /* serie numérica (actividad 5) */
 .serie{position:absolute;left:50%;top:84px;transform:translateX(-50%);display:flex;gap:10px;z-index:12;animation:entra2 .5s ease-out}
 @keyframes entra2{from{opacity:0;transform:translate(-50%,-14px)}}
@@ -212,29 +167,23 @@ html.retrato #escena>.fondo-h,html:not(.retrato) #escena>.fondo-v{display:none}
 .num.sel{background:var(--laguna);color:var(--ibera-papel);border-color:#1c3a32;transform:translateY(-4px)}
 .num.cuenta{background:#F6D27A;border-color:#C99A1A;color:var(--ibera-tinta);transform:scale(1.12)}
 .num.sel.cuenta{background:#F6D27A;color:var(--ibera-tinta)}
-
 /* panel de sistematización */
 .panel{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:980px;height:400px;border-radius:28px;background:#FFFDF6;z-index:10;
   border:4px solid var(--arena);box-shadow:0 8px 0 rgba(107,78,55,.25);padding:26px 40px;display:flex;flex-direction:column;align-items:center;animation:entra2 .5s ease-out}
 .panel h2{font-size:44px;font-weight:700;color:#2B2B2B;line-height:1.15;text-align:center}
 .panel p{font-size:25px;font-weight:600;line-height:1.3;text-align:center;margin-top:14px;max-width:880px}
 .panel .imgs{display:flex;gap:30px;align-items:center;justify-content:center;flex:1}
-
-
 .rep{border-radius:20px;border:4px solid transparent;transition:all .4s;padding:6px}
 .rep.luz{border-color:#F6D27A;background:#FFF3CF;transform:scale(1.08)}
 .hoja{position:absolute;z-index:14;transform:translate(-50%,-50%);transition:left 1.2s ease-in-out,top 1.2s ease-in-out,transform 1.2s ease-in-out}
-
 /* ===== Pie: narrador ===== */
 /* T-5 · el subtítulo es un globo sobre la escena (abajo al centro) y sólo aparece mientras alguien habla */
-/* 08/12 (docentes): el subtítulo va en una franja propia, abajo de todo y afuera de la escena (como en los otros módulos):
-   no tapa a los personajes ni a los objetos. La escena y los botones de abajo quedan arriba de la franja. */
+/* 08/12 (docentes): el subtítulo va en una franja propia, abajo de todo y afuera de la escena (como en los otros módulos): no tapa a los personajes ni a los objetos */
 footer{position:fixed;left:0;right:0;bottom:0;height:var(--franja,84px);z-index:45;pointer-events:none;
   background:#FFFBF2;border-top:3px solid var(--arena);box-shadow:0 -3px 0 rgba(107,78,55,.12);
   display:flex;align-items:center;justify-content:center;padding:0 max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
 /* Fase A · G-3: en el modo chico los subtítulos arrancan apagados; quien habla rebota un poco y le sale una ondita */
-/* item 242 (tanda 2): ADELANTAR en la franja, a la derecha. Acá la franja está fuera del escenario y se mide en px de pantalla:
-   54 px acostado y 50 px parado (sin el nombre); el subtítulo le deja su lugar mientras está a la vista */
+/* item 242 (tanda 2): ADELANTAR en la franja, a la derecha */
 html footer .b.c-adel.izq{pointer-events:auto;--boton:54px;width:54px;height:54px;right:max(18px,env(safe-area-inset-right));top:calc(50% - env(safe-area-inset-bottom)/2)}
 html.retrato footer .b.c-adel.izq{--boton:50px;width:50px;height:50px;right:14px}
 html.retrato body footer:has(.c-adel:not([hidden])){padding-right:76px}
@@ -246,14 +195,12 @@ html.sin-subs .pj.habla::before{content:"";position:absolute;left:50%;top:-38px;
 html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 @keyframes rebotaHabla{0%,100%{translate:0 0}50%{translate:0 -6px}}
 @media (prefers-reduced-motion:reduce){html.sin-subs .pj.habla::before,html.sin-subs .pj.habla>.in{animation:none}}
-#pieVoz{flex:none}
 #quien{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--laguna);min-width:0}
 #quien .mini{width:46px;height:46px;border-radius:50%;background-color:#fff;border:3px solid var(--arena);overflow:hidden;display:grid;place-items:center}
 #quien:empty{display:none}
 #sub{font-weight:400;font-size:24px;line-height:1.3;color:#2B2B2B;text-align:center;text-wrap:balance;margin:0}
 #sub b{font-weight:700}
 #ayuda{flex:none}
-
 /* superposiciones */
 #velo{position:absolute;inset:0;background:var(--ibera-papel);opacity:0;pointer-events:none;z-index:60;transition:opacity .5s}
 #velo.on{opacity:1}
@@ -268,7 +215,6 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 #toast{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:80;background:var(--laguna);color:var(--ibera-papel);font-weight:700;font-size:21px;
   padding:10px 24px;border-radius:16px;opacity:0;transition:opacity .4s;pointer-events:none}
 #toast.on{opacity:1}
-
 /* portada */
 .portada-t{position:absolute;left:50%;top:44px;transform:translateX(-50%);text-align:center;z-index:12}
 .portada-t .chip{display:inline-block;background:#FFFBF2;color:#2B2B2B;border:3px solid var(--arena);font-weight:400;font-size:24px;border-radius:999px;padding:4px 18px}
@@ -277,18 +223,13 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 .mapa-frag{position:absolute;z-index:16;transform:translate(-50%,-50%);transition:all 1.2s ease-in-out}
 .bolsito{position:absolute;z-index:18;left:50%;top:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;transition:all .7s cubic-bezier(.3,1.4,.5,1)}
 .bolsito.abierto{transform:translate(-50%,-50%) scale(1);opacity:1}
-.cartel-fin{position:absolute;left:50%;top:22px;transform:translateX(-50%);z-index:15;background:#FFFBF2;border:4px solid #C99A1A;border-radius:24px;padding:8px 34px;
-  font-size:44px;font-weight:700;color:#2B2B2B;animation:entra2 .6s ease-out}
 .fin{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(245,238,220,.92)}
 .fin h2{font-size:56px;font-weight:700;color:#2B2B2B;background:#FFFBF2;padding:0 24px;border-radius:18px}
 .fin p{font-size:26px;font-weight:400;background:#FFFBF2;padding:2px 18px;border-radius:12px}
 .madera svg:not([fill]),.tenue svg:not([fill]){fill:currentColor}
-
 .cara{background-repeat:no-repeat;background-color:#fff}
 .cara.kapi{background-image:var(--img-kapi);background-size:175% auto;background-position:50% 4%}
 .cara.tata{background-image:var(--img-tata);background-size:cover;background-position:50% 50%}
-#titulo .ava.cara{width:56px;height:56px}
-
 /* ===== Vida de los personajes: respiran, hablan, miran al que habla, reaccionan ===== */
 .pj>.in>div{transform-origin:50% 100%;rotate:var(--lean,0deg);transition:rotate .5s ease-out}
 .pj[data-tipo=kapi]>.in>div{animation:respirar 3.4s ease-in-out infinite}
@@ -297,8 +238,7 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 .pj[data-tipo=kapi].habla>.in>div:not(.conSprite){animation:hablar 1.15s ease-in-out infinite}
 @keyframes hablar{0%,100%{translate:0 0;scale:1 1}18%{translate:0 -4px;scale:1.01 .99}32%{translate:0 -1px;scale:1 1}50%{translate:0 -6px;scale:1.015 .985}66%{translate:0 -2px;scale:1 1}82%{translate:0 -5px;scale:1.01 .99}}
 .pj[data-tipo=kapi].habla.pregunta>.in>div:not(.conSprite){animation:preguntar 1.4s ease-in-out infinite alternate}
-/* 18/12 (item 234): con el dibujo del kit (conSprite) Kapi quedaba quieto en su pose «habla» mientras sonaba su voz.
-   Ahora se balancea desde los pies (el «charla» de 2G-M02), sin despegarse del piso, sólo mientras habla. */
+/* 18/12 (item 234): con el dibujo del kit (conSprite) Kapi quedaba quieto en su pose «habla» mientras sonaba su voz */
 .pj[data-tipo=kapi].habla>.in>div.conSprite{animation:hablaApoyo .66s ease-in-out infinite}
 @keyframes hablaApoyo{0%,100%{rotate:var(--lean,0deg);scale:1 1}25%{rotate:calc(var(--lean,0deg) - 2deg);scale:1.025 .975}50%{scale:.99 1.012}75%{rotate:calc(var(--lean,0deg) + 2deg);scale:1.025 .975}}
 @keyframes preguntar{from{rotate:5deg;translate:0 0}to{rotate:8deg;translate:0 -4px}}
@@ -315,38 +255,23 @@ html.sin-subs .pj.habla>.in{animation:rebotaHabla .9s ease-in-out infinite}
 /* cámara: se acerca suave a quien habla; el fondo vive */
 #escena{transition:scale 1.4s ease-in-out,translate 1.4s ease-in-out}
 /* Tatarendy en vuelo: alas y cuerpo por separado (misma ilustración oficial) */
-.tvuelo{position:relative}
-.tvuelo img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.tvuelo .tv-ai{clip-path:polygon(0 0,45% 0,45% 52%,32% 60%,0 64%);transform-origin:43% 47%;animation:batI .46s ease-in-out infinite}
-.tvuelo .tv-ad{clip-path:polygon(63% 0,100% 0,100% 76%,63% 76%);transform-origin:66% 42%;animation:batD .46s ease-in-out infinite}
-.tvuelo .tv-c{clip-path:polygon(40% 6%,72% 6%,72% 78%,56% 82%,44% 100%,8% 100%,8% 74%,36% 58%,44% 48%);animation:cuerpoV .46s ease-in-out infinite}
-@keyframes batI{0%,100%{transform:translateY(0) rotate(6deg)}50%{transform:translateY(-6px) rotate(-36deg) scaleY(.9)}}
-@keyframes batD{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(36deg) scaleY(.9)}}
-@keyframes cuerpoV{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion: reduce){.pj>.in>div,.tvuelo img{animation:none!important}}
-
+@media (prefers-reduced-motion: reduce){.pj>.in>div{animation:none!important}}
 /* ===== Normas de estilo para el texto en pantalla ===== */
 /* título de la actividad: 44 px, negrita, centrado arriba; se va cuando empieza la consigna */
 .titulo-act{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:16;background:#FFFBF2;border:3px solid var(--arena);border-radius:22px;
   padding:6px 30px;font-size:44px;font-weight:700;line-height:1.2;color:#2B2B2B;text-align:center;white-space:nowrap;box-shadow:0 4px 0 rgba(107,78,55,.25);animation:entra2 .5s ease-out}
 /* mientras suena la consigna, los elementos de la actividad se ven atenuados y no responden */
-/* Fase A · G-4 (H8): la consigna ya no congela la escena (nada de gris, desenfoque ni bloqueo).
-   Si el chico toca mientras suena, la voz se corta: está jugando, que es lo que se busca. */
+/* Fase A · G-4 (H8): la consigna ya no congela la escena (nada de gris, desenfoque ni bloqueo) */
 /* botón que el narrador está presentando */
 .resalta{outline:5px solid #F6D27A!important;outline-offset:5px;animation:llama 1s ease-in-out 3}
 /* SONIDO: parlante / parlante tachado */
 #btnSonido .tacha{display:none}
 #btnSonido.off .tacha{display:inline}
-#btnSonido.off .ondas{display:none}
 /* PAUSAR: dos barras; en pausa cambia a triángulo */
-#btnPausa .ic-play{display:none}
-#btnPausa.on .ic-play{display:inline}
-#btnPausa.on .ic-pausa{display:none}
 #stage.pausado #escena *,#stage.pausado #escena{animation-play-state:paused!important}
 /* ===== Fase A · G-2 / G-5: botonera «semilla» (MAQUETA_BOTONERA.html), fuera del escenario ===== */
 :root{--boton:64px;--ibera-accion:92px;--rebote:cubic-bezier(.34,1.56,.64,1);--contorno:#513322;--crema:#FFFBF2}
-/* 9/12: parado, la botonera queda arriba de la franja de subtítulos; acostado (poca altura), los botones de las esquinas
-   se apoyan sobre la franja y el texto del subtítulo usa el centro libre (acomodarSub) */
+/* 9/12: parado, la botonera queda arriba de la franja de subtítulos */
 #controles{position:fixed;inset:0;z-index:50;pointer-events:none;font-family:"Andika Edu",system-ui,sans-serif}
 html.retrato #controles{bottom:var(--franja,0px)}
 #controles>*,#acciones>*{pointer-events:auto}
@@ -362,8 +287,7 @@ html.retrato #controles{bottom:var(--franja,0px)}
 .slot-abajo{left:calc(50% - var(--ibera-accion)/2);bottom:max(16px,env(safe-area-inset-bottom))}
 .slot-abajo2{left:calc(50% + var(--ibera-accion)/2 + 24px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + (var(--ibera-accion) - var(--boton))/2)}
 #huellas{left:50%;top:max(8px,env(safe-area-inset-top));translate:-50% 0;display:flex;gap:6px;pointer-events:none}
-/* D-02: la pendiente con contorno castaño (≥3:1 sobre el cielo y el papel); la actual más grande y con anillo
-   claro, así se distingue de las hechas también sin movimiento */
+/* D-02: la pendiente con contorno castaño (≥3:1 sobre el cielo y el papel) */
 #huellas{align-items:center}
 #huellas svg{width:22px;height:22px;fill:#FFFBF2;stroke:#6B4E37;stroke-width:44;paint-order:stroke;overflow:visible}   /* el ícono mide 385 de ancho: 44 ≈ 2,5 px */
 #huellas svg.hecha{fill:var(--laguna);stroke:var(--laguna)}
@@ -377,8 +301,7 @@ html.retrato #controles{bottom:var(--franja,0px)}
 .b svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .b::after{content:"";position:absolute;inset:-10px;border-radius:50%}
 .b:focus-visible{outline:4px solid #1d6fd6;outline-offset:4px}
-/* tanda 2 · R14: la semilla dibujada (sprite de Higgsfield) es el botón; el círculo CSS queda sólo para Kapi.
-   El color de cada botón sigue acá (--ibera-c, --t, --ibera-canto) y el canto pasa a ser una sombra con la forma de la semilla. */
+/* tanda 2 · R14: la semilla dibujada (sprite de Higgsfield) es el botón */
 .b:not(.kapi){--semilla:var(--ibera-c);background:none;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 5px 0 var(--ibera-canto))}
 .b svg.sem{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:none;overflow:visible}
 .b:not(.kapi).apreta{box-shadow:none;filter:drop-shadow(0 1px 0 var(--ibera-canto))}
@@ -470,24 +393,18 @@ html.retrato .slot-abajo2{bottom:calc(max(20px,env(safe-area-inset-bottom)) + va
 /* 2/12 */
 html.retrato .slot-der{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
 html.retrato .slot-der .etq{top:calc(100% + 7px);left:auto;right:-6px;translate:0 0}
-
 html.retrato #acciones:has(.slot-abajo2) .slot-abajo{left:calc(27% - var(--boton)/2)}
 html.retrato #acciones:has(.slot-abajo2) .slot-abajo2{left:calc(71% - var(--boton)/2)}
 html.retrato .fin{padding-top:150px!important}
 html.retrato .fin p{text-align:center;margin:0 16px}
-
-
-
 /* ===== Tatarendy: animaciones cuadro a cuadro (videos de referencia 25-11) ===== */
 .tsp{background-repeat:no-repeat;background-size:calc(var(--n)*100%) 100%;animation:sprite calc(var(--n)/var(--fps)*1s) steps(var(--n),jump-none) infinite}
 @keyframes sprite{from{background-position:0 0}to{background-position:100% 0}}
-/* 12-02 · aleteo nuevo (Seedance, variantes B de herramientas/tatarendy/ALETEO.html): capas .tcapa con la tira AVIF
-   (Safari) o con el webm transparente adentro (.convideo, el resto). vuelo y vmapa en bucle; posa y pmapa, una vez. */
+/* 12-02 · aleteo nuevo (Seedance, variantes B de herramientas/tatarendy/ALETEO.html): capas .tcapa con la tira AVIF (Safari) o con el webm transparente adentro (.convideo, el resto) */
 .tcapa{position:absolute;background-repeat:no-repeat;background-size:calc(var(--n)*100%) 100%;animation:sprite calc(var(--n)/var(--fps)*1s) steps(var(--n),jump-none) infinite}
 .tcapa>video{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tcapa.convideo{background:none;animation:none}
-/* 20/12 (item 258): Tatarendy es la del kit (antes, el dibujo piloto con videos). Vuelo: los 3 cuadros de aleteo del kit, ida y
-   vuelta; con el mapa, los mismos con el papel en el pico. Llegada: 10 cuadros (baja con las alas arriba, apoya, las pliega). */
+/* 20/12 (item 258): Tatarendy es la del kit (antes, el dibujo piloto con videos) */
 .tcapa.vuelo{background-image:var(--sp-vuelo);--n:6;animation:tvueloK .3s steps(3,jump-none) infinite alternate}   /* 3 cuadros con el pico cerrado + los mismos 3 con el pico abierto */
 @keyframes tvueloK{from{background-position:0 0}to{background-position:40% 0}}
 @keyframes aleteoHabla{0%{background-position:0 0}16.6%{background-position:80% 0}33.3%{background-position:40% 0}50%{background-position:60% 0}66.6%{background-position:20% 0}83.3%{background-position:100% 0}}
@@ -509,7 +426,6 @@ html.retrato .fin p{text-align:center;margin:0 16px}
 .tvuelo2>.tsp{position:absolute;inset:0}
 .tposada{position:relative}
 .tposada>.tsp{position:absolute;inset:0;transition:opacity .12s}
-.tposada>.poste{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .tposada>.habla{opacity:0}
 .pj.habla .tposada>.habla{opacity:1}
 .pj.habla .tposada>.quieta{opacity:0}
@@ -524,15 +440,13 @@ html.retrato .fin p{text-align:center;margin:0 16px}
 .pj[data-tipo=kapi]>.in>div.entra-pose{animation:fundeEntra .24s ease-out, respirar 3.4s ease-in-out .24s infinite}
 @keyframes fundeSale{to{opacity:0}}
 @keyframes fundeEntra{from{opacity:0}}
-
 /* 19/12 (item 237): mientras habla otro personaje, Tatarendy queda quieta en el primer cuadro (sólo se mueve el que habla) */
 #escena:has(.pj.habla) .pj[data-tipo=tata]:not(.habla,.vuela,.aletea,.saluda) .tsp:is(.tparada,.quieta){animation:none!important;background-position:0 0!important}
 /* Tatarendy parada en el piso, con la cola entera: mira, parpadea y abre el pico */
 .tsp.tparada{background-image:var(--sp-tparada);--n:2;animation:tparadaK 4.2s step-end infinite}
 @keyframes tparadaK{0%{background-position:0 0}90%{background-position:100% 0}95%{background-position:0 0}}
 /* Tatarendy C (12-26): al hablar abre y cierra el pico; al saludar levanta el ala */
-/* 20/12 (item 258): el pico del kit en tres cuadros (cerrado, a medio abrir, abierto), sólo mientras suena su voz; con
-   movimiento reducido queda a medio abrir. Saluda: ala arriba (primer cuadro de la tira de alas). */
+/* 20/12 (item 258): el pico del kit en tres cuadros (cerrado, a medio abrir, abierto), sólo mientras suena su voz */
 .tsp.thabla{background-image:var(--sp-thabla);--n:3;background-position:50% 0;animation:none;opacity:0}
 @media (prefers-reduced-motion:no-preference){.sp-thabla .pj.habla .tposada>.thabla{animation:boca3 .5s step-end infinite}}
 /* si empieza a hablar mientras todavía se está posando (el pico de esos cuadros no se abre), se la ve hablar con un rebote corto */
@@ -577,13 +491,7 @@ html[data-tipo][data-tipo] .b.grande .etq{font-size:16px}
 html.retrato .c-oir{left:calc(41% - var(--boton)/2)}
 html[data-tipo][data-tipo].retrato .consigna{top:max(150px, calc(var(--bajo) + 10px))}
 html[data-tipo][data-tipo].barra-encima:not(.retrato) .consigna{font-size:30px;max-width:calc(1280px - 2*var(--barra))}
-
-/* ===== 2/12 · Tipografía elegida por Isaac: dirección D, «Cuaderno de Tatarendy» (herramientas/tipografia/PROPUESTAS.html).
-   Playpen Sans (letra de mano escolar, SIL OFL) para consigna, títulos y nombres de botones; Andika Edu sigue en los números.
-   La consigna es una hoja de cuaderno con margen rojo y cinta; la palabra clave va encerrada en un círculo rojo, como lo haría
-   la maestra; el parlante va pegado a la consigna. Las fuentes son las del sitio (../fuentes/), así se bajan una sola vez.
-   3/12: abierto con doble clic (file://), Chrome no deja usar letras de una carpeta de arriba; por eso hay copia de respaldo
-   en recursos-1g-m01/fuentes/ (sólo se baja si falla la del sitio). ===== */
+/* 2/12 · Tipografía elegida por Isaac: dirección D, «Cuaderno de Tatarendy» (herramientas/tipografia/PROPUESTAS.html) */
 html[data-tipo][data-tipo] .consigna{font-size:34px;line-height:1.25;gap:14px;padding:10px 26px 10px 12px;max-width:1060px}
 html[data-tipo][data-tipo].retrato .consigna{font-size:var(--cons-ret,46px);max-width:640px;top:max(150px, calc(var(--bajo) + 10px));padding:12px 24px 12px 12px;text-wrap:balance}
 html[data-tipo][data-tipo] .consigna>span{text-wrap:balance}
@@ -612,7 +520,7 @@ html[data-tipo]:not(.retrato) .consigna{transform:translateX(-50%) rotate(-1deg)
 html[data-tipo] .consigna::before{content:"";position:absolute;left:-18px;top:-10px;width:90px;height:26px;rotate:-24deg;background:#E9D9AEcc;border-left:2px dashed #fff8;border-right:2px dashed #fff8}
 html[data-tipo] .consigna .clave{font-weight:700}
 html[data-tipo] .parl-int{background:#F6D27A;color:#2B2A26;border:3px solid #6B4E37}
-html[data-tipo] .titulo-act,html[data-tipo] .fin h2,html[data-tipo] .cartel-fin{font-family:"Andika",sans-serif;font-weight:700;color:#A3262A;background:#FFFDF6;border:0;border-radius:4px;
+html[data-tipo] .titulo-act,html[data-tipo] .fin h2{font-family:"Andika",sans-serif;font-weight:700;color:#A3262A;background:#FFFDF6;border:0;border-radius:4px;
   box-shadow:0 6px 12px -4px #6b4e3766;text-decoration:underline wavy #F4B860;text-decoration-thickness:4px;text-underline-offset:12px}
 html[data-tipo] .b .etq{font-family:"Andika",sans-serif;font-weight:700;letter-spacing:.03em;color:#2B2A26;background:#FFFDF6;border:2px solid #6B4E37;border-radius:4px;rotate:-2deg}
 html[data-tipo] .num{font-family:"Andika Edu",sans-serif;font-weight:700;font-size:50px;background:#FFFDF6;border:0;border-radius:4px;box-shadow:0 1px 0 #d9c4a0,0 6px 10px -4px #6b4e3766}
@@ -620,17 +528,13 @@ html[data-tipo] .num:nth-child(odd){rotate:-2deg} html[data-tipo] .num:nth-child
 html[data-tipo] .num.sel{background:#2F5D50;color:#F5EEDC}
 html[data-tipo] .num.cuenta{background:#F6D27A;color:#2B2A26}
 html[data-tipo] footer{background:#FFFDF6}
-
-/* D-06 (auditoría 12/2026): todo lo que se toca en la escena se alcanza con Tab (o un pulsador) y se activa con Enter
-   o Espacio; el foco se ve con el color del sitio */
+/* D-06 (auditoría 12/2026): todo lo que se toca en la escena se alcanza con Tab (o un pulsador) y se activa con Enter o Espacio */
 #escena [tabindex="0"]:focus{outline:none}
 #escena [tabindex="0"]:focus-visible{outline:5px solid #246e78;outline-offset:5px;border-radius:14px;box-shadow:0 0 0 9px #fffaf0cc}
-/* D-05 (auditoría 12/2026): «reducir movimiento» también en el juego. Misma regla que el sitio (los fines de
-   animación y transición siguen llegando, así nada queda esperando); las tiras de los personajes quedan en su
-   primer cuadro y el webm no se usa: los personajes cambian de pose pero no se mueven. */
+/* D-05 (auditoría 12/2026): «reducir movimiento» también en el juego */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
-  .ksp,.pj>.in>div,.tvuelo img,.tcapa,#huellas svg,.b{animation:none!important}
+  .ksp,.pj>.in>div,.tcapa,#huellas svg,.b{animation:none!important}
 }
 </style>
 </head>
@@ -663,7 +567,7 @@ html[data-tipo] footer{background:#FFFDF6}
 <script type="tarde" src="../js/apertura-1g-m01.js?v=04c31f0c"></script>
 <script src="../js/tarde.js?v=97a7d380"></script>   <!-- vuelta 2 (común): la apertura se pide después de la portada -->
 <script src="../js/motor-juego.js?v=438701a4"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
-<script>/* loop de diseño, vuelta 1 (peso): las cinco poses de Kapi son copias propias del juego a 480 px de alto (se ven a 111 px en celular y 281 px en una pantalla de 1920); las de arte/kapi, de 710 a 778 px, siguen para el sitio */
+<script>/* loop de diseño, vuelta 1 (peso): las cinco poses de Kapi son copias propias del juego a 480 px de alto (se ven a 111 px en celular y 281 px en una pantalla de 1920) */
 const IMG = {
   "kapi_reposo": "recursos-1g-m01/img/pie-reposo.webp",
   "kapi_anima": "recursos-1g-m01/img/kapi-anima.webp",
@@ -685,14 +589,9 @@ const IMG = {
   "btn_cerrar": "../arte/kit/iconos/cerrar.webp",
   "btn_cuaderno": "../arte/kit/iconos/libreta.webp"
 };
-const conAvif = (avif, img) => avif ? `<picture style="display:block"><source type="image/avif" srcset="${avif}">${img}</picture>` : img;
 const IMG_TAM = {"kapi_reposo": [560, 638], "kapi_anima": [323, 480], "kapi_piensa": [281, 480], "kapi_saluda": [357, 480], "kapi_senala": [379, 480], "kapi_celebra": [378, 480], "kapi_uy": [340, 391], "kapi_dale": [340, 391], "kapi_mata": [379, 480]};
 
-/* ============================================================
-   ARTE — Ilustraciones en SVG con la paleta del Iberá (moodboard 19-11)
-   Contorno de color (un tono más oscuro que el relleno), nada de negro
-   uniforme; el negro (tinta) solo en ojos.
-   ============================================================ */
+/* ARTE — Ilustraciones en SVG con la paleta del Iberá (moodboard 19-11) Contorno de color (un tono más oscuro que el relleno), nada de negro uniforme */
 
 /* ---------- Kapi, el carpincho ---------- */
 /* ---------- Tatarendy, la guacamaya roja ---------- */
@@ -722,16 +621,13 @@ function palmera(x, base, alto=360, o={}){
   return `<image href="${src}" x="${(x-w*PALMA_TRONCO).toFixed(1)}" y="${base-alto}" width="${w.toFixed(1)}" height="${alto}" preserveAspectRatio="none"/>`;
 }
 const NIDO_URL='recursos-1g-m01/img/nido.webp', NIDO_PROP=423/900;
-/* etapa 3 · un solo nido en todo el módulo (globo, árbol y misión). Se pone en dos capas: el nido entero atrás
-   de los pichones y su borde de adelante encima de las patitas, para que se vean ADENTRO (C4, C7).
-   yPies: dónde apoyan los pichones; quedan al 60 % del alto del nido. */
+/* etapa 3 · un solo nido en todo el módulo (globo, árbol y misión) */
 function ponerNido(x, yPies, w, z=7, prop=NIDO_PROP, v=null){
   const h=w*prop, top=yPies-h*.58;   // el borde de adelante tapa sólo las patitas
   return [0,1].map(i=>{ const e=crear(`<img src="${NIDO_URL}" alt="" draggable="false" style="display:block;width:${w}px;height:${h.toFixed(0)}px${i?';clip-path:inset(52% 0 0 0)':''}">`, x, top, 'obj', escena(), v && [v[0], v[1]-h*.58]);
     e.style.width=w+'px'; e.style.transform='translateX(-50%)'; e.style.zIndex=z+i*2; e.style.pointerEvents='none'; return e; });
 }
-/* etapa 3 · A4-4-a: el bolsito es el que Kapi lleva colgado. Sale de su costado, se agranda y se abre,
-   recibe lo que guarda, se cierra y vuelve a su lugar (ya no hay un segundo bolso al lado). */
+/* etapa 3 · A4-4-a: el bolsito es el que Kapi lleva colgado */
 /* item 274, propuesta 3: la carterita verde que lleva puesta (mismo dibujo, colores y broche), cerrada y abierta; se espeja con Kapi. */
 const BOLSITO = {abierto:'recursos-1g-m01/img/bolsito-abierto.svg', cerrado:'recursos-1g-m01/img/bolsito-cerrado.svg'};
 function bolsitoKapi(kapi, w=100){
@@ -790,12 +686,8 @@ const IC = {
 /* Animaciones cuadro a cuadro de Tatarendy y Kapi (WebP con transparencia) */
 const SPRITES_TATA = {"vuelo": "recursos-1g-m01/img/tata-k-vuela.webp", "vmapa": "recursos-1g-m01/img/tata-k-vmapa.webp", "posa": "recursos-1g-m01/img/tata-k-posa.webp", "pmapa": "recursos-1g-m01/img/tata-k-posa-mapa.webp", "tparada": "recursos-1g-m01/img/tata-k-parada.webp", "thabla": "recursos-1g-m01/img/tata-k-habla.webp", "tsaluda": "recursos-1g-m01/img/tata-k-saluda.webp", "kquieta": "recursos-1g-m01/img/pie-reposo.webp", "khabla": "../arte/kit/personajes/kapi-habla-tira.webp", "kcamina": "recursos-1g-m01/img/kapi-camina.webp", "kbusca": "recursos-1g-m01/img/kapi-busca.webp"};   // T-3: archivos en recursos-1g-m01/img
 /* Ilustraciones del pindó (25-11) */
-/* Fase C: cada tira de cuadros se pide la primera vez que un personaje la usa (quieto, habla, camina,
-   vuela) y, cuando ya se puede jugar, se precargan las demás. Mientras una tira no llegó, el personaje
-   sigue con la que ya tiene (nunca queda invisible): la regla CSS de esa capa espera la clase sp-<tira>. */
-/* Fase C: sin internet. El juego se registra en el service worker del sitio (../sw.js) y, cuando la actividad
-   ya se puede jugar, le pide bajar en segundo plano el resto del módulo (imágenes, voces y fuentes de las 5
-   actividades). Así, si se corta la conexión, se puede seguir y volver a abrir. Con file:// no hace nada. */
+/* Fase C: cada tira de cuadros se pide la primera vez que un personaje la usa (quieto, habla, camina, vuela) y, cuando ya se puede jugar, se precargan las demás */
+/* Fase C: sin internet. El juego se registra en el service worker del sitio (../sw.js) y, cuando la actividad ya se puede jugar, le pide bajar en segundo plano el resto del módulo (imágenes, voces y fuentes de las 5 actividades) */
 if(SW_OK) navigator.serviceWorker.register('../sw.js').catch(()=>{});
 const JUEGO = {codigo:'1G-M01', precarga:'modulos/recursos-1g-m01/precarga.json'};   // C-02: lo propio del juego que usa el motor común
 setTimeout(precargarModulo, 30000);   // por si nunca se llega a jugar (p. ej. se queda en la portada)
@@ -820,8 +712,7 @@ const ASSET_URL = ASSET_B64;   // T-3: rutas a archivos (antes, base64 convertid
    ============================================================ */
            // modo de prueba: sin voz y tiempos cortos
 const VEL = PRUEBA ? 12 : Math.max(1, +QS.get('vel')||1);   // factor de velocidad de esperas (?vel=N: sólo para probar_voces.js, con voz)
-/* F-01: el avance del chico se guarda sólo cuando juega dentro de Descubrir (?marco=descubrir).
-   El visor de la guía docente y el juego abierto suelto usan otra clave: probar no pisa lo del chico. */
+/* F-01: el avance del chico se guarda sólo cuando juega dentro de Descubrir (?marco=descubrir) */
 const CLAVE = 'educaplay_1G-M01_modulo' + (QS.get('marco')==='descubrir' && window.parent!==window ? '' : '_visor');
 
 /* ---------- escalado del escenario 1280×720 ---------- */
@@ -838,7 +729,15 @@ function vertBase(x,y,el){
   if(pj) return [Math.round(130 + x*.4), y>=380 ? 1010 : Math.round(300 + y*1.2)];   // los personajes, abajo
   return [Math.round(320 + (x-640)*.47), Math.round(230 + y*1.3)];
 }
-function posV(el){ if(el._v) return el._v; if(typeof S!=='undefined' && S.vert){ const r=S.vert(el._lx, el._ly, el); if(r) return r; } return vertBase(el._lx, el._ly, el); }
+/* item 275 (detalles): en el celular parado más chico (320×568) el botón de acción y las tarjetas llegaban a los personajes */
+const IZQ60 = {kapi:[-60,0], tata:[-60,0]}, IZQ90 = {kapi:[-90,0], tata:[-90,0], 'mapa-frag':[-90,0]};
+const MINI = {
+  'P2-01':IZQ60, 'P2-03':IZQ60, 'P2-04':IZQ60, 'P4-01':IZQ60, 'P4-02':IZQ60, 'P4-03':IZQ60, 'P5-01':IZQ60, 'P4-04':IZQ90, 'P5-02':IZQ90,
+  'P3-02':{kapi:[-70,75], tata:[-70,75]},   // y bajan, para no quedar detrás de las tarjetas
+  fin:{medalla:[0,58]},   // debajo del cartel, sin taparle el último renglón
+};
+const miniDe = el => VISTA.mini && typeof S!=='undefined' && S && MINI[S.id] && MINI[S.id][el.dataset.tipo || el.classList[el.classList.length-1]];
+function posV(el){ if(el._v){ const d=miniDe(el); return d ? [el._v[0]+d[0], el._v[1]+d[1]] : el._v; } if(typeof S!=='undefined' && S.vert){ const r=S.vert(el._lx, el._ly, el); if(r) return r; } return vertBase(el._lx, el._ly, el); }
 function aplicarPos(el){ let x=el._lx, y=el._ly; if(VISTA.ret){ [x,y]=posV(el); x+=VISTA.RX; }
   /* 2/12: celular acostado y bajo: Tatarendy posado en el suelo a la derecha queda fuera del nombre de LISTO / CONTINUAR */
   else if(VISTA.bajo && x>=0 && x<VISTA.kmin && el.dataset && el.dataset.tipo==='kapi') x=VISTA.kmin;
@@ -855,10 +754,8 @@ function reacomodarVista(){ const e=escena(); e.classList.add('sin-trans');   //
   requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.remove('sin-trans'))); }
 function ajustar(){
   const w=innerWidth, h=innerHeight, ret = h > w*1.05, antes=VISTA.ret+'|'+VISTA.W;
-  VISTA.ret=ret;
-  /* 2/12 (celulares chicos, 375×667 y 360×640): en vertical la botonera (de tamaño fijo en px) tiene su franja arriba y
-     abajo; el escenario nunca se mete debajo de ella (antes PAUSAR y SONIDO tapaban la consigna y AYUDA a Kapi). En los
-     celulares altos ya sobraba ese lugar y nada cambia. */
+  VISTA.ret=ret; VISTA.mini=ret && w<350 && h<600;
+  /* 2/12 (celulares chicos, 375×667 y 360×640): en vertical la botonera (de tamaño fijo en px) tiene su franja arriba y abajo */
   const FR = Math.round(ret ? Math.min(120, Math.max(h<700 ? 60 : 76, h*.1)) : Math.min(96, Math.max(58, h*.12)));   // 08/12 (docentes): franja del subtítulo
   document.documentElement.style.setProperty('--franja', FR+'px');
   document.documentElement.style.setProperty('--cons-ret', ret && h<700 ? '40px' : '46px');   // 9/12: celulares chicos parados
@@ -973,10 +870,8 @@ const Voz = {
 };
 if('speechSynthesis' in window){ Voz.elegir(); speechSynthesis.onvoiceschanged=()=>Voz.elegir(); }
 const tiempoLectura = t => Math.max(900, t.length*42 + 350);
-/* texto que se le pasa a la síntesis: «Mmm…» se dice como un murmullo (no «eme eme eme») y los
-   puntos suspensivos no frenan la frase. Las grabaciones usan siempre el texto original. */
-/* La síntesis dice cada frase por separado: las preguntas suben el tono y las exclamaciones
-   suenan con más energía. «Mmm…» se dice «Ummm» estirando la m, como dudando. */
+/* texto que se le pasa a la síntesis: «Mmm…» se dice como un murmullo (no «eme eme eme») y los puntos suspensivos no frenan la frase */
+/* La síntesis dice cada frase por separado: las preguntas suben el tono y las exclamaciones suenan con más energía */
 function prosodia(texto){
   let t=normalizarVoz(texto); const out=[];
   const umm={t:'Ummmm,', dp:-.06, rv:.62};
@@ -996,10 +891,7 @@ function rutaGrabada(quien, texto){
   return null;
 }
 
-/* SUBTÍTULOS (Normas de estilo): franja inferior, máximo 2 líneas de 40 caracteres contando
-   espacios y signos. Si la frase es más larga, se divide por oraciones (y, si hace falta, por
-   comas) y cada parte suena con su propio tramo de audio. El narrador va sin nombre; los
-   personajes llevan su nombre en negrita y dos puntos. El subtítulo se va cuando termina el audio. */
+/* SUBTÍTULOS (Normas de estilo): franja inferior, máximo 2 líneas de 40 caracteres contando espacios y signos */
 const SUB_MAX = 40;
 const prefijo = quien => (quien && quien!=='narrador') ? QUIEN[quien].nombre+': ' : '';
 function envolver(t, max=SUB_MAX){
@@ -1028,8 +920,7 @@ function trozos(quien, texto){
 }
 const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 /* T-5 · si el globo del subtítulo cae sobre un botón visible, sube hasta quedar arriba del botón */
-/* 9/12: el subtítulo tiene su franja (docentes, 08/12). Acostado, AYUDA y el botón de acción se apoyan sobre los
-   costados de la franja: el texto se centra en el espacio libre entre ellos (con sus nombres). */
+/* 9/12: el subtítulo tiene su franja (docentes, 08/12) */
 function acomodarSub(){
   const f=$('footer'); if(!f) return;
   const fr=f.getBoundingClientRect(); let izq=0, der=0;
@@ -1061,8 +952,7 @@ function subtitulo(quien, texto){
   /* loop de diseño, vuelta 3: los dos renglones salen parejos (antes quedaba una palabra sola abajo: «casa?», «mapa.») */
   if(lineas.length===2) for(let m=Math.ceil((pref+texto).length/2); m<SUB_MAX; m++){ const L=envolver(pref+texto, m); if(L.length===2){ lineas=L; break; } }
   setTimeout(acomodarSub,0);
-  /* loop de diseño, vuelta 1 (H008): parado, sin saltos fijos (cada renglón de 40 letras se partía otra vez y quedaban 4 líneas
-     fuera de la franja): el texto se envuelve al ancho real, hasta 3 líneas; si igual no entra, baja a 17 o 16 px, nunca menos */
+  /* loop de diseño, vuelta 1 (H008): parado, sin saltos fijos (cada renglón de 40 letras se partía otra vez y quedaban 4 líneas fuera de la franja): el texto se envuelve al ancho real, hasta 3 líneas */
   s.innerHTML=lineas.map((l,i)=> i===0 && pref ? `<b style="color:${quien==='kapi'?'#86532C':'#2F5D50'}">${esc(pref.trim())}</b> ${esc(l.slice(pref.length))}` : esc(l)).join(VISTA.ret ? ' ' : '<br>');
   entrarSub();
 }
@@ -1080,12 +970,7 @@ function entrarSub(){
 /* item 275: si ADELANTAR aparece con el subtítulo ya puesto, el texto se angosta y suma un renglón: se vuelve a acomodar */
 addEventListener('load', ()=>{ const s=$('#sub'), f=$('footer'); if(s && f && window.ResizeObserver) new ResizeObserver(()=>{
   if(VISTA.ret && s.textContent && s.offsetHeight>f.clientHeight-2 && !f.classList.contains('justo')) entrarSub(); }).observe(s); });
-/** Dice un texto con la voz del personaje, con su subtítulo. Devuelve promesa.
-    o.subtitulo=false: el texto ya está escrito en pantalla (consigna, título): no va en la franja.
-    COLA: si ya hay alguien hablando, espera a que termine (las voces no se pisan ni se cortan entre sí).
-    Sólo Voz.detener() corta: al cambiar de pantalla o cuando el chico pide otra cosa con un botón.
-    Si la frase completa está grabada suena de un tirón y el subtítulo pasa de un renglón al otro mientras
-    suena (antes se tocaban los pedacitos del subtítulo, grabados aparte y cortados a mitad de oración). */
+/* Dice un texto con la voz del personaje, con su subtítulo */
 async function decir(quien, texto, o={}){
   texto=limpiarTexto(texto);
   if(!o.sinGuardar) Voz.ultima={quien,texto,o:{subtitulo:o.subtitulo, mostrar:o.mostrar}};
@@ -1307,12 +1192,7 @@ function poseKapi(e){
 }
 /* Kapi conserva el morral verde en todas sus poses. */
 const KSP = { kquieta:[560,638], khabla:[338,456], kcamina:[194,250], kbusca:[186,250] };
-/* 2-12 · Kapi camina (video de Seedance elegido por Isaac, «dibujo animado»). El video camina en el lugar:
-   el avance por la pantalla lo hace el código, paso a paso. Se adelanta más cuando el cuerpo sube y se
-   impulsa y casi nada cuando apoya el pie (ALT = cuánto sube el cuerpo en cada cuadro), y la cantidad de
-   pasos se elige para que el largo de cada paso sea el de Kapi a ese ritmo: así no patina. Arranca y se
-   frena en el cuadro más parecido al quieto (PARAR), y el cambio al quieto no salta.
-   Donde el navegador muestra webm con transparencia (no Safari) usa el video; si no, la tira AVIF. */
+/* 2-12 · Kapi camina (video de Seedance elegido por Isaac, «dibujo animado») */
 /* D-06: teclado y pulsador: lo hace el motor común (Teclado en js/motor-juego.js); acá se suman los números de la serie. */
 Teclado.sel += ', #escena .num';
 const SIN_MOVIMIENTO = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);   // D-05
@@ -1343,9 +1223,7 @@ function caminarKapi(d, x0, x1, ms, alLlegar){
   const fin=()=>{ if(d._camina!==tok) return; d._camina=null; if(v){ v.pause(); } if(lay) lay.style.backgroundPosition=CK.parar*100/(CK.n-1)+'% 0'; if(d.isConnected) aplicarPos(d); alLlegar(); };
   requestAnimationFrame(paso);
 }
-/* item 275 (aprobado por Isaac el 22/12/2026): mientras la bolsa grande está abierta, Kapi no lleva puesta la carterita. Es el mismo dibujo:
-   un recorte sin carterita (herramientas/loop-diseno-261/kapi_sin_carterita.py) reemplaza sólo ese rectángulo, y el rectángulo original,
-   encima, se desvanece al abrir y vuelve al cerrar. Hay recorte para las dos poses que usa con la bolsa abierta. */
+/* item 275 (aprobado por Isaac el 22/12/2026): mientras la bolsa grande está abierta, Kapi no lleva puesta la carterita */
 const KSIN = { anima:{src:'recursos-1g-m01/img/kapi-anima-sin.webp', t:[323,480], r:[30,194,282,420]},
                celebra:{src:'recursos-1g-m01/img/kapi-celebra-sin.webp', t:[378,480], r:[16,183,290,402]} };
 function ksinCapas(pose, src, h, iw, puesta){
@@ -1387,15 +1265,13 @@ function kapiIMG(e){
   return `<div class="kbox${sprite?' conSprite':''}${busca?' busca':''}" style="width:${W}px;height:${H}px">${cartas}${quieto}${tira}${capa('kcamina')}</div>`;   /* vuelta 5: las tarjetas van detrás de la mano, y el 6 no se espeja cuando Kapi se da vuelta (css .kcartas) */
 }
 /* 12-26 · C7 */
-/* 20/12 (item 258): ahora con el dibujo del kit. Las tiras y estas medidas salen de herramientas/bocas-258/tatarendy_1g_m01.py
-   (medidas.json). La celda posada mide 536 × 390 y el ave, 362 de alto: queda del mismo alto que antes (239 de 240). */
+/* 20/12 (item 258): ahora con el dibujo del kit. Las tiras y estas medidas salen de herramientas/bocas-258/tatarendy_1g_m01.py (medidas.json) */
 const TATA_C = {parada:[536,390], mapa:[536,390], kParada:1.08*170/240*239/362};
 /* 12-02 */
 const TATA2 = { vuelo:{c:[578,495],b0:[260.8,284.6]}, vmapa:{c:[578,495],b0:[260.8,284.6]},
   posa:{c:[554,557],p0:[290.6,196.5],patas:335,pies:557,alto:390}, pmapa:{c:[554,557],p0:[290.6,196.5],patas:335,pies:557,alto:390},
   vueloMs:1333, posaMs:1400 };
-/* webm con transparencia donde se puede (no Safari, como la caminata de Kapi). Se baja una sola vez como blob
-   y cada capa le pone su propio <video>. Los bucles se suman aunque lleguen tarde; la llegada, sólo si ya está. */
+/* webm con transparencia donde se puede (no Safari, como la caminata de Kapi) */
 const TVID = { usar:KVID.usar && /^https?:$/.test(location.protocol), src:{}, falla:{},   // F-07: con doble clic (file://) va directo la tira AVIF
   url:{},   /* 20/12 (item 258): Tatarendy del kit va siempre con sus tiras (no hay video) */
   pedir(k){ fetch(this.url[k]).then(r=>{ if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b=>{
@@ -1433,8 +1309,7 @@ function crear(html, x, y, clase='obj', padre=escena(), v=null){
   const d=document.createElement('div'); d.className=clase; d.innerHTML=html; if(clase==='pichon') d.style.setProperty('--d',(-Math.random()*2.6).toFixed(2)+'s');
   if(x!=null) colocar(d, x, y, v); padre.appendChild(d); return d;
 }
-/* Fase B: en el apaisado Kapi no se para a menos de 205 px del borde izquierdo, para que su botón
-   (la ayuda, abajo a la izquierda) no le tape el cuerpo en el celular. Sí puede entrar y salir caminando. */
+/* Fase B: en el apaisado Kapi no se para a menos de 205 px del borde izquierdo, para que su botón (la ayuda, abajo a la izquierda) no le tape el cuerpo en el celular */
 const xKapi = x => (x>=0 && x<205) ? 205 : x;
 /** Personaje posicionado por los pies */
 function personaje(tipo, x, y, o={}){
@@ -1473,12 +1348,7 @@ function personaje(tipo, x, y, o={}){
   return d;
 }
 
-/* ---------- GESTOS: actúan como en una película ----------
-   - Los que dialogan se miran: giran el cuerpo y la cara hacia el otro.
-   - El que habla gesticula y va cambiando de pose según lo que dice; el que escucha asiente.
-   - Tatarendy salta y bate las alas cuando se emociona.
-   - En las pausas siguen vivos: miran alrededor, se balancean, piensan, dan saltitos.
-   - La cámara se acerca suave a quien habla.                                          */
+/* GESTOS: actúan como en una película - Los que dialogan se miran: giran el cuerpo y la cara hacia el otro */
 const Camara = { t:null,
   enfocar(x){ clearTimeout(this.t); if($('.consigna')) return;   /* vuelta 4: con la consigna puesta no se acerca (el cartel subía y tapaba las huellas) */
     const e=escena(); e.style.scale='1.03'; e.style.translate=`${Math.max(-26,Math.min(26,(640-x)*.05)).toFixed(1)}px -4px`;   /* loop de diseño, vuelta 3: con 1,04 y 6 px los pies y la sombra pasaban el borde de abajo de la escena y se cortaban */ },
@@ -1609,8 +1479,7 @@ function boton(texto, x, y, fn, o={}){
 /* aplastar y rebotar (todos los botones «semilla») */
 addEventListener('pointerdown', e=>{ const b=e.target.closest && e.target.closest('.b'); if(!b || b.classList.contains('dormido')) return; b.classList.remove('suelta'); b.classList.add('apreta'); });
 addEventListener('pointerup', soltarB); addEventListener('pointercancel', soltarB);
-/* CONSIGNA: arriba, en el lugar del título; dice palabra por palabra lo mismo que el audio.
-   Aparece cuando empieza su audio y queda fija; no se repite en la franja de subtítulos. */
+/* CONSIGNA: arriba, en el lugar del título; dice palabra por palabra lo mismo que el audio */
 function consigna(texto, conParlante=false, estilo='', quien='narrador'){   // Fase A · G-2: un solo parlante (el de la barra)
   $('.titulo-act')?.remove();
   const c=document.createElement('div'); c.className='consigna'+(conParlante?'':' sinBoton'); if(estilo) c.style.cssText=estilo;
@@ -1661,9 +1530,7 @@ async function presentar(clave, texto, el){
   await decir('narrador', texto, {consigna:true});
   el?.classList.remove('resalta','entra');   /* vuelta 4: si no, volvía a aparecer desde cero al terminar la frase */
 }
-/* PAUSA (Fase A · G-5): detiene voz, música, animaciones y secuencias. En el centro, un ▶ grande para
-   seguir (tocar afuera de la hoja también sigue). Abajo, chicos: empezar de nuevo (pide un segundo toque:
-   aparece un aro amarillo), música, subtítulos y, dentro del sitio, el mapa. Ya no hay SALIR rojo. */
+/* PAUSA (Fase A · G-5): detiene voz, música, animaciones y secuencias */
 function pausar(){
   if(Pausa.on){ reanudar(); return; }
   Pausa.on=true; $('#stage').classList.add('pausado'); $('#btnPausa').classList.add('on'); $('#btnPausa').setAttribute('aria-pressed','true');
@@ -1713,7 +1580,6 @@ function huellas(actual){
    ============================================================ */
 const PICHONES_A1 = 7;      // P1-02: globo con 7 pichones
 const PICHONES_A2 = 8;      // P2-01: árbol con pichones (rango 6 a 10)
-const NUMEROS = ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
                  // estado de la pantalla actual (ayuda, repetir, etc.)
 
 /* ---------- navegación ---------- */
@@ -1734,8 +1600,7 @@ async function ir(id, o={}){
   setTimeout(()=>$('#velo').classList.remove('on'), 60);
   await pr;
 }
-/* Voces de una pantalla: los textos que nombra su código (y las constantes en MAYÚSCULAS que usa), que tengan
-   grabación, entera o por tramos. Se precargan las de la pantalla que empieza y las de la que sigue. */
+/* Voces de una pantalla: los textos que nombra su código (y las constantes en MAYÚSCULAS que usa), que tengan grabación, entera o por tramos */
 function vocesDe(id){
   const f=PANTALLAS[id]; if(!f) return [];
   const src=f.toString(), lits=new Set(), urls=new Set();
@@ -1764,7 +1629,6 @@ function terminar(n){ if(!Estado.d.hechas.includes(n)) Estado.d.hechas.push(n); 
 /* ---------- escenarios reutilizables ---------- */
 /* Fase A · G-1: la palmera de P1-02 y P1-03 era decorado (no tiene frutos para tocar): se va. */
 function escenaPalmera(modo='dia'){ return fondo(modo); }
-const NIDOS_A2 = [[350,180],[575,150],[395,280],[600,262]];
 function ponerPichon(p, estado){ p.estado=estado; p.firstChild.innerHTML=pichonSVG(estado, parseInt(p.firstChild.firstChild.getAttribute('width'))); }
 
 /* =========================================================
@@ -1795,8 +1659,7 @@ PANTALLAS.portada = async (turno)=>{
 document.documentElement.classList.add('ceibo-nido');   /* item 256: el árbol del nido es el ceibo de la apertura (ver el CSS de .soporte) */
 const ART={"arbol": "recursos-1g-m01/img/arbol-ceibo.webp"};   // cambios 2/12 (5): ceibo con flores rojas (variante C de herramientas/cambios-2-12/INFORME.html)   // tanda 2 · R10: los escondites viejos (helecho, pajonal, arbusto) se reemplazaron por esc-*
 /* G-4 · tanda 1 · R06 */
-/* Cambios de los docentes (2/12/2026): narrativa, orden y textos de la referencia (P1-01 cuento con el narrador
-   y la presentación de los controles; P1-02 Tatarendy pide ayuda). El arte y el movimiento siguen siendo los nuestros. */
+/* Cambios de los docentes (2/12/2026): narrativa, orden y textos de la referencia (P1-01 cuento con el narrador y la presentación de los controles; P1-02 Tatarendy pide ayuda) */
 function presentarCabecera(){
   if((Estado.d.presentados||[]).includes('cabecera')) return [];
   const marca=(sel)=>()=>{ document.querySelectorAll('#controles .resalta').forEach(x=>x.classList.remove('resalta')); if(sel) $(sel)?.classList.add('resalta'); };
@@ -1871,7 +1734,6 @@ const ZONAS_A1 = [   // tanda 2: a2 y h2 corridos 30 px a la izquierda (los esco
   {id:'h2', t:'hojas',   x:1020, y:432, v:[509,749], f:2, lugar:'entre las hojas grandes'}
 ];
 const TATA_A1 = {h:[584,308], v:[166,463]};
-const LISTO_A1 = [1158, 512];  // abajo a la derecha, como CONTINUAR en todo el juego: deja libre el subtítulo y la canasta (T-5)
 /* tanda 2 · R10: los 4 escondites de una misma lámina, del mismo alto y con la misma sombrita al pie (C2, C7) */
 const escondite = (n, w) => ({w, h:104, svg:`<picture style="display:block;width:100%;height:100%"><img src="recursos-1g-m01/img/esc-${n}.webp" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:50% 100%"></picture>`});
 function cubiertaSVG(t){
@@ -1882,8 +1744,7 @@ function cubiertaSVG(t){
     case 'paja': return escondite('paja', 111);
   }
 }
-/* item 274, propuesta 1: la canasta en dos capas, como el nido. Atrás, la canasta entera; adelante, la misma imagen sin la boca
-   (borde de adelante y manija), que tapa el pie de los frutos. m = [ancho, alto, paso entre frutos, alto del fruto, ajuste] apaisado; mv, vertical. */
+/* item 274, propuesta 1: la canasta en dos capas, como el nido */
 const BOCA_CESTA = [[42,152],[46,157],[56,161],[66,163],[76,165],[86,166],[96,167],[116,168],[136,168.5],[156,167],[166,166],[176,165],[186,163],[196,161],[206,158],[216,156],[219,150],[212,100],[46,100]].map(([x,y])=>`${(x/2.57).toFixed(1)}% ${(y/2.87).toFixed(1)}%`);
 function ponerCanasta(c, cv, m, mv){
   return [0,1].map(i=>{ const e=crear(`<img src="${IMG.cesta}" alt="${i?'':'Canasta'}" class="cesta-kit" draggable="false"${i?` style="clip-path:polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,${BOCA_CESTA.join()},${BOCA_CESTA[0]},0% 0%)"`:''}>`, c.x, c.y+66, i?'obj cesta-frente':'obj', escena(), [cv.x, cv.y+66]);
@@ -1901,8 +1762,7 @@ const CESTA = {x:444, y:487}, CESTA_V = {x:342, y:982};   // la canasta al pie d
 /* loop de diseño, vuelta 2: la fila de 5 entra en la boca de la canasta (antes sobresalía por los costados) */
 const M_CESTA = [205,184,28,39], M_CESTA_V = [236,240,32,42];
 const ranura = i => { const [x,y]=lugarEnCesta(i,{x:CESTA.x,y:CESTA.y-15},M_CESTA); return {x, y, v:lugarEnCesta(i,CESTA_V,M_CESTA_V)}; };
-/* loop de diseño, vuelta 2: en la canasta los frutos forman una pila; cualquier toque sobre la pila saca un fruto (las zonas se
-   comparten entre vecinos) y para el teclado y el lector de pantalla queda un solo botón, el fruto de arriba, encima de todos */
+/* loop de diseño, vuelta 2: en la canasta los frutos forman una pila */
 function pilaCesta(els, rotulo){ els.forEach((el,i)=>{ const arriba = i===els.length-1;
   if(arriba){ el.setAttribute('role','button'); el.setAttribute('tabindex','0'); el.setAttribute('aria-label',rotulo); el.removeAttribute('aria-hidden'); el.classList.add('arriba'); }
   else { el.removeAttribute('role'); el.setAttribute('tabindex','-1'); el.setAttribute('aria-hidden','true'); el.classList.remove('arriba'); } }); }
@@ -1978,9 +1838,7 @@ PANTALLAS['P1-03'] = async (turno, o={})=>{
   }
   let devolucionVisible=false;
   function corrige(){ if(!devolucionVisible) return; devolucionVisible=false; restablecerPichones(); cesta.forEach(f=>f.el.classList.remove('sobra')); }
-  /* Fase B · G-6: devolución uno a uno. Cada fruto salta de la canasta a un pichón, de a uno, con un «plip»
-     que sube (un conteo que se oye). Al pichón que queda sin fruto se le abre el pico y late; los frutos
-     que sobran laten en la canasta. Sin rojo ni cruz. */
+  /* Fase B · G-6: devolución uno a uno. Cada fruto salta de la canasta a un pichón, de a uno, con un «plip» que sube (un conteo que se oye) */
   async function unoAUno(){
     const n=Math.min(cesta.length, PICHONES_A1);
     for(let i=0;i<n;i++){
@@ -2044,11 +1902,7 @@ function fondo(modo='dia'){
   document.documentElement.style.setProperty('--fondo-cielo', c[0]); document.documentElement.style.setProperty('--fondo-arena', c[1]);
   return `<div class="plano fondo-h ${k}" aria-hidden="true"></div><div class="plano fondo-v ${k}" aria-hidden="true"></div>`;
 }
-/* =========================================================
-   AYUDANTES DE ESCENA (entradas, salidas y gestos)
-   Cada escena: Kapi entra caminando por la izquierda y Tatarendy llega volando por la derecha.
-   Al terminar, salen: Kapi camina y Tatarendy toma vuelo hacia la derecha.
-   ========================================================= */
+/* AYUDANTES DE ESCENA (entradas, salidas y gestos) Cada escena: Kapi entra caminando por la izquierda y Tatarendy llega volando por la derecha */
 function entrar(kx, tx, ty=545, o={}){
   const kapi = personaje('kapi',o.desde||-150,o.ky||545,{expr:o.expr||'neutral'});
   const tata = personaje('tata',1430,VISTA.ret?90:360,{pose:'vuelo',w:o.w||115});   /* vuelta 5: apaisada entra por debajo de VOZ y AYUDA (con 290 pasaba por detrás de sus nombres) */
@@ -2070,8 +1924,7 @@ function saleKapi(k, ms=2000){
 }
 /* vuelta 4: el diálogo empieza cuando Tatarendy terminó de posarse (mientras se posa no abre el pico); como mucho, 2,5 s */
 async function yaPosada(t){ for(let i=0;i<25 && t.isConnected && (t.classList.contains('vuela')||t.classList.contains('posando'));i++) await esperar(100); }
-/** 12-02 · Tatarendy llega volando a (x, y) y se posa: vuela en bucle 1,333 s y, ya encima del lugar, juega la
-    llegada (1,4 s) que termina en la parada exacta, con las patas en el suelo. La llegada se pide recién ahora. */
+/* 12-02 · Tatarendy llega volando a (x, y) y se posa: vuela en bucle 1,333 s y, ya encima del lugar, juega la llegada (1,4 s) que termina en la parada exacta, con las patas en el suelo */
 function tataLlega(t, x, y, v, alFin){
   const k=t.est.mapa?'pmapa':'posa'; Sprites.pedir(k);
   t.poner({pose:'vuelo'}); t.classList.add('vuela','aterriza'); requestAnimationFrame(()=>t.ir(x,y,v));
@@ -2091,9 +1944,7 @@ function tataSale(t){
   t.ir(1480, VISTA.ret ? 70 : 300);   /* vuelta 4: apaisado sale por debajo de VOZ y AYUDA */
 }
 function irseJuntos(k, t){ if(k) saleKapi(k); if(t) tataSale(t); }
-/* Decisión 6 de Isaac: Kapi nunca se ve triste ni niega con la cabeza. Cuando algo no salió, se lo ve animado
-   y alentador para invitar a intentar de nuevo: la pose «¡dale, otra vez!» (tanda 1 · R07), un asentir y un
-   saltito; a los 2,6 s vuelve a su animación de siempre. */
+/* Decisión 6 de Isaac: Kapi nunca se ve triste ni niega con la cabeza */
 function alentar(k, pose=true){ if(!k) return; if(pose){ k.poner({expr:'feliz',brazos:'dale'}); setTimeout(()=>{ if(k.isConnected && k.est.brazos==='dale') k.poner({brazos:'abajo'}); }, 2600/VEL); } k.anim(null); Gesto.pulso(k,'asiente',900); setTimeout(()=>{ if(k.isConnected) Gesto.pulso(k,'brinco',450); },900); }
 
 /** gesto breve de Kapi con los dibujos oficiales (≈1 s); enseguida vuelve a la animación */
@@ -2107,22 +1958,15 @@ function apuntar(k, dir=1, ms=1500){
   setTimeout(()=>{ if(k.isConnected && k.est.brazos==='senala'){ k.poner({brazos:'abajo'}); } }, ms);
 }
 
-/* =========================================================
-   ACTIVIDADES 2 a 5 — contar y recordar, mensajes, lo aprendido y la gran misión
-   Regla de pantalla: la consigna es breve, va arriba en una sola línea y todo lo que se toca
-   queda por debajo de esa banda. Botones de la tabla: CONTINUAR, LISTO, VOLVER.
-   Los diálogos son cortos y cada acción del niño tiene su razón en la historia.
-   ========================================================= */
+/* ACTIVIDADES 2 a 5 — contar y recordar, mensajes, lo aprendido y la gran misión Regla de pantalla: la consigna es breve, va arriba en una sola línea y todo lo que se toca queda por debajo de esa banda */
 const CONTEO = ['','Uno.','Dos.','Tres.','Cuatro.','Cinco.','Seis.','Siete.','Ocho.','Nueve.','Diez.'];
 const A2 = { intentos:0 };
 const BTN_DER = [1105,505];
 
 function darFrutoA(p){ ponerPichon(p,'come'); }   // etapa 3: la cría con el fruto en el pico (C9)
-function quitarFrutoA(p){ ponerPichon(p,'hambre'); }
 
 /* ---------- árbol con nidos (actividades 2 y 3) ---------- */
-/* Fase B: el árbol de los nidos es una pieza más (no parte del fondo), así se acomoda en vertical
-   junto con sus nidos. En vertical, todo el árbol baja 160 y se corre 160 a la izquierda (S.vert): queda centrado. */
+/* Fase B: el árbol de los nidos es una pieza más (no parte del fondo), así se acomoda en vertical junto con sus nidos */
 function escenaNidos(modo='dia'){
   setTimeout(()=>{ const t=crear(`<img src="${ART.arbol}" alt="" draggable="false" style="display:block;width:${ARBOL.w}px;height:${ARBOL.h}px;max-width:none">`, ARBOL.x, ARBOL.base, 'obj arbol');
     t.style.zIndex=1; t.style.pointerEvents='none'; escena().insertBefore(t, escena().children[2]||null); },0);
@@ -2437,9 +2281,7 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
    ACTIVIDAD 4 — La vuelta a casa (lo que aprendimos)
    ========================================================= */
 const PANEL_A4 = 'top:49px;height:320px;padding:0 12px';   // tanda 2 · R13: el borde de la hoja ya da el margen   // Fase B: debajo de las huellas
-function seisFrutas(w=34){ return `<svg viewBox="0 0 160 110" width="${w*4.2}" height="${w*2.9}">${[[30,26],[80,22],[130,26],[30,80],[80,82],[130,80]].map(([x,y])=>`<image href="${ASSET_URL.fruto}" x="${x-17}" y="${y-22}" width="34" height="44.5"/>`).join('')}</svg>`; }
 function seisPuntos(){ return `<svg viewBox="0 0 110 110" width="120" height="120"><rect x="8" y="8" width="94" height="94" rx="16" fill="#fff" stroke="#9C7A57" stroke-width="4"/>${[[34,32],[76,32],[34,55],[76,55],[34,78],[76,78]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#2B2A26"/>`).join('')}</svg>`; }
-function seisNumero(){ return `<svg viewBox="0 0 110 110" width="120" height="120"><text x="55" y="92" font-size="96" font-weight="700" text-anchor="middle" fill="#2F5D50" font-family="Andika Edu">6</text></svg>`; }
 
 /* item 242 (tanda 2): ADELANTAR no saltea lo que enseña (el cierre «¿Qué aprendimos?» de la actividad 4) */
 Adelantar.marcar({fijas:['Aprendimos a contar para saber cuántos hay.','Y que una misma cantidad se puede mostrar de distintas formas.','Primero, contamos los pichones.','Son seis.',
@@ -2469,7 +2311,6 @@ function panelA4(html){ const p=crear(html,null,null,'panel'); p.style.cssText=P
 
 /* pedido de Isaac (tanda 1): cada fila de pichones del cartel está posada en su rama (R04), no apilada en el aire */
 function enPercha(n, col, w){ const f=[]; for(let i=0;i<n;i+=col) f.push(`<div class="percha">${Array.from({length:Math.min(col,n-i)},()=>pichonSVG('normal',w)).join('')}</div>`); return `<div class="perchas">${f.join('')}</div>`; }
-function pichones6(w=50){ return enPercha(6, 3, w); }
 /* A4-1 · el repaso usa los pichones que el chico contó en la actividad 2 */
 const cantA2 = () => Estado.d.n2 || PICHONES_A2;
 function pichonesN(n, w=58){ const col=n>6?Math.ceil(n/2):3; return enPercha(n, col, w); }
@@ -2554,7 +2395,7 @@ const slotNido = i => ({x: NIDO_A5.x + ((i%5)-2)*80, y: i<5 ? NIDO_A5.y : NIDO_A
 PANTALLAS['P5-01'] = async (turno)=>{
   escena().innerHTML = fondo('dia');   // etapa 3 (C3): sin la mata redonda
   ponerNido(NIDO_A5.x, NIDO_A5.y, NIDO_A5.w, 6, .44, [NIDO_A5_V.x, NIDO_A5_V.y]).forEach(e=>e.classList.add('nido-a5'));   /* loop de diseño, vuelta 2: nido de 420 y más hondo, las crías de las puntas adentro y la fila de atrás sobre el borde de atrás */   // etapa 3: el mismo nido de todo el módulo. 2/12: subido de 536 a 488, entero adentro del escenario (abajo lo cortaba el borde: «la franja»)
-  const [kapi, tata] = entrar(1045, 1190, 401, {kv:[145,1124], tv:[404,1124],w:90,ky:407,desde:1420});   /* loop de diseño, vuelta 2: Kapi 25 a la izquierda (con el nido) y Tatarendy 5, que entra entera en la escena y no pisa el brazo de Kapi; con el celular parado los dos bajan 36 (el nido es más hondo) y Tatarendy queda lejos de LISTO */   // Tatarendy C: 552 para que la cola entre en el parado (390×844). Pulido 2: en vertical, 430 (antes 496), fuera de LISTO en 360×640
+  const [kapi, tata] = entrar(1045, 1190, 401, {kv:[145,1124], tv:[404,1124],w:90,ky:407,desde:1420});   /* loop de diseño, vuelta 2: Kapi 25 a la izquierda (con el nido) y Tatarendy 5, que entra entera en la escena y no pisa el brazo de Kapi */   // Tatarendy C: 552 para que la cola entre en el parado (390×844). Pulido 2: en vertical, 430 (antes 496), fuera de LISTO en 360×640
   const pich = SCAT_A5.map(([x,y],i)=>{ const p=crear(`<div class="in">${pichonSVG('normal',68)}</div>`, x, y, 'pichon', escena(), SCAT_A5_V[i]); p.home=[x,y]; p.homeV=SCAT_A5_V[i]; p.idx=i; p.dentro=false; p.style.opacity='0'; return p; });
   const grupo=[]; let fase=0, bloqueo=true, sel=0, tiles=[], btn=null;
   function reacomodar(){
@@ -2659,7 +2500,7 @@ PANTALLAS.fin = async (turno)=>{
   const col=['#E8453C','#F6D27A','#5BA17A','#4E9BD0','#E88A3C'];
   for(let i=0;i<40;i++){ const c=document.createElement('i'); c.style.left=(Math.random()*100)+'%'; c.style.background=col[i%5]; c.style.animationDuration=(3.5+Math.random()*3)+'s'; c.style.animationDelay=(-Math.random()*6)+'s'; conf.appendChild(c); }
   escena().appendChild(conf);
-  const med=crear('<div class="insignia-kit" role="img" aria-label="Medalla de los pichones felices"><img alt="" src="recursos-1g-m01/img/cria-feliz.webp"></div>',640,279,'obj c',escena(),[320,579]);
+  const med=crear('<div class="insignia-kit" role="img" aria-label="Medalla de los pichones felices"><img alt="" src="recursos-1g-m01/img/cria-feliz.webp"></div>',640,279,'obj c medalla',escena(),[320,579]);
   med.style.zIndex='42'; med.style.animation='medalla 1.1s cubic-bezier(.3,1.4,.5,1) both';
   SFX.logro(); setTimeout(()=>SFX.campanitas(),500/VEL);
   await dialogo(turno,[()=>decir('narrador','¡Módulo completado! Ganaste la medalla de los pichones felices.',{subtitulo:false}),['kapi','¡Gracias por ayudarnos!', ()=>{ kapi_fin(); }]]);
@@ -2694,9 +2535,7 @@ function paraCasa(){
    ========================================================= */
 /* T-1 · dentro de Descubrir (?marco=descubrir) queda una sola barra: la del juego, que suma
    AVENTURAS y PARA CASA y le avisa al sitio que ya cargó para que esconda la suya. */
-/* Fase A · G-3: subtítulos. Dentro de Descubrir (modo chico) arrancan apagados: el chico no los lee y tapan
-   a los personajes. Abierto suelto (docente, familia, proyección) quedan prendidos. Se cambian desde la pausa
-   y la elección se recuerda en este dispositivo. ?subs=1 / ?subs=0 fuerza uno u otro. */
+/* Fase A · G-3: subtítulos. Dentro de Descubrir (modo chico) arrancan apagados: el chico no los lee y tapan a los personajes */
 const Subs = {
   clave:'educaplay_1G-M01_subs',
   on: (()=>{ const q=QS.get('subs'); if(q==='1'||q==='0') return q==='1';
@@ -2711,8 +2550,7 @@ const Subs = {
 Subs.aplicar();
 
 /* C-09: por http(s) el mensaje sólo lo puede leer el sitio del mismo origen; con doble clic (file://, origen «null») va a «*». */
-/* Fase A · G-2 (H10): el mapa pasa adentro de la pausa y «Para casa» a la pantalla final; la barra del
-   chico queda en tres botones. El sitio igual esconde su barra para que haya una sola. */
+/* Fase A · G-2 (H10): el mapa pasa adentro de la pausa y «Para casa» a la pantalla final */
 function barraDelSitio(){
   if(!EN_MARCO) return;
   document.documentElement.classList.add('en-marco');
@@ -2830,11 +2668,10 @@ html.retrato #stage #escena .serie{top:calc(max(125px,var(--bajo)) + 137px);widt
  #escena .panel .imgs{gap:10px!important}
  #escena .panel-t{font-size:32px}
 }
-
 /* Apoyos comunes de la escena */
 #escena .soporte{pointer-events:none;position:absolute;z-index:2;left:0;top:195px;width:654px;height:360px}
 html.retrato #escena .soporte{top:350px;height:660px;width:100%}
-/* vuelta 5: con el celular acostado la escena termina antes que la pantalla; los personajes entran y salen por el borde de la pantalla, no por una línea en medio del paisaje */
+/* vuelta 5: con el celular acostado la escena termina antes que la pantalla */
 html:not(.retrato) .panoramica :is(#stage,#escena){overflow-x:visible;overflow-y:clip}
 html:is([data-escena="P1-02"],[data-escena="P1-03"]) .panoramica :is(#stage,#escena){overflow:visible}
 #wrap.panoramica #escena .soporte{left:calc(50% - 50vw / var(--s));width:calc(50vw / var(--s) + 14px);background-size:100% 100%}
@@ -2844,8 +2681,6 @@ html.retrato #wrap.panoramica #escena .soporte{width:calc(50vw / var(--s) + 320p
    escondites no se mueven. */
 html.ceibo-nido #wrap #escena .soporte{left:-128px;top:52px;width:780px;height:587px;background:url(recursos-1g-m01/img/ap-ceibo.webp) 0 0/100% 100% no-repeat}
 html.ceibo-nido.retrato #wrap #escena .soporte{left:-18%;width:116%;height:auto;aspect-ratio:1000/752;top:458px;translate:0 -42.8%}
-
-
 html.retrato:is([data-escena^="P2-0"]:not([data-escena="P2-02"]),[data-escena="P3-01"]) #escena::before{
  content:"";position:absolute;width:490px;height:136px;background:var(--isla-agua);left:50%;transform:translateX(-50%);top:658px}
 html[data-escena="P2-02"] #escena::before{content:"";position:absolute;left:510px;top:203px;width:372px;height:307px;border-radius:42%;background:#e3ecad9c;box-shadow:0 0 20px 15px #e3ecad9c}
@@ -2875,12 +2710,10 @@ html:not(.retrato)[data-escena="portada"] #acciones .slot-centro{top:calc(66% - 
  html:not(.retrato) #stage #escena .fin p{font-size:24px}
  html:not(.retrato)[data-escena="P1-02"] #escena .vecinos.derecha{right:28%}
 }
-
 #btnPausa.on svg.sem{visibility:hidden}
 #btnPausa.on::after{content:"";position:absolute;inset:18%;background:url(../arte/kit/iconos/cerrar.webp) center/contain no-repeat}
 html:not(.retrato)[data-escena="P5-01"] #escena .serie{left:44%}
 #escena .zona::before{content:"";position:absolute;}
-
 /* 207 · Sombras en el suelo y reflejos en el agua. */
 :root{
  --sombra-suelo:radial-gradient(closest-side,#25330fa8,#25330f5c 52%,#25330f00);
@@ -2957,8 +2790,7 @@ html.retrato body #controles #huellas svg.actual{width:26px;height:26px}
 html.retrato #acciones .slot-abajo{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
 html.retrato #acciones:not(:has(.slot-abajo2)) .slot-abajo{left:calc(50% - var(--boton)/2)}
 html.retrato #acciones .slot-abajo2{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 26px)}
-/* H021 · final, pantalla ancha: REINICIAR va a la derecha, como CONTINUAR, con el nombre al costado (estaba en el medio de
-   la franja y pisaba el subtítulo); VOLVER AL MAPA (sólo dentro del sitio), a la izquierda. El subtítulo queda a lo ancho. */
+/* H021 · final, pantalla ancha: REINICIAR va a la derecha, como CONTINUAR, con el nombre al costado (estaba en el medio de la franja y pisaba el subtítulo) */
 html:not(.retrato) #acciones .slot-abajo{left:auto;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
 html:not(.retrato) #acciones .slot-abajo .etq{top:50%;left:auto;right:calc(100% + 6px);translate:0 -50%}
 html:not(.retrato) #acciones .slot-abajo2{left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom))}
@@ -2970,10 +2802,14 @@ html.retrato #sub{line-height:1.25}
 /* item 275 · a 320 px, los subtítulos más largos usan los márgenes de la franja (ADELANTAR no se mueve) */
 html.retrato body footer.justo{padding-left:8px!important;padding-right:8px!important}
 html.retrato body footer.justo:has(.c-adel:not([hidden])){padding-right:70px!important}
+/* item 275 (detalles) · P1-03 al girar un celular de 320 px: SONIDO va debajo de PAUSAR, sobre el árbol, y el nido con los siete pichones queda a la vista */
+@media(orientation:landscape) and (max-height:340px) and (max-width:600px){
+ html:not(.retrato)[data-escena="P1-03"] body #controles .c-sonido{left:max(12px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + var(--boton) + 40px)}
+ html:not(.retrato)[data-escena="P1-03"] body #controles #huellas{left:calc(50% + 7px)!important}
+}
 /* H022, H023 y H026 · zonas de toque de 46 px reales como mínimo (--s es la escala del escenario): frutos, pichones y parlante de la consigna */
 html:not(.retrato) #escena .fruto.g::after{inset:auto;left:50%;top:50%;width:max(100% + 8px,47px / var(--s,1));height:max(100% + 12px,47px / var(--s,1));translate:-50% -50%}
-/* en los nidos cada pichón ocupa justo su lugar (74 de ancho, uno al lado del otro): su zona es todo ese ancho, sin pisar la del vecino,
-   y 46 px de alto; sueltos (P5-01) hay lugar para 46 px de ancho */
+/* en los nidos cada pichón ocupa justo su lugar (74 de ancho, uno al lado del otro): su zona es todo ese ancho, sin pisar la del vecino, y 46 px de alto */
 #escena .pichon.toca::after{inset:auto;left:50%;top:50%;width:100%;height:max(100% + 24px,47px / var(--s,1));translate:-50% -50%}
 html[data-escena="P5-01"] #escena .pichon.toca::after{width:max(100%,47px / var(--s,1))}
 /* loop de diseño, vuelta 2: en el nido, la zona de cada cría no pasa a la de la fila de arriba */
@@ -2983,7 +2819,7 @@ html[data-tipo][data-tipo] #escena .parl-int::after{content:"";position:absolute
 /* ===== Loop de diseño, vuelta 2 (21/12), 1.º M1 =====
    Cartel del final con las puntas redondas del kit (tenía esquinas rectas y la frase de abajo, redondas). */
 html[data-tipo][data-tipo] #escena .fin h2{border-radius:30px;padding:2px 26px}
-/* frutos en la canasta: el de arriba de la pila (el botón) tiene 46 px de zona, por encima de los demás; los otros conservan la suya, así cualquier toque sobre la pila saca un fruto. Los frutos del campo siguen con la de la vuelta 1 */
+/* frutos en la canasta: el de arriba de la pila (el botón) tiene 46 px de zona, por encima de los demás (vuelta 1) */
 #escena .fruto.arriba{z-index:10}
 html[data-escena] #escena .fruto.dentro.fruto::after{inset:auto;left:50%;top:50%;width:max(100% + 8px,47px / var(--s,1) / var(--ef));height:max(100% + 12px,47px / var(--s,1) / var(--ef));translate:-50% -50%}
 /* crías de los nidos: cada una tiene 96 de lugar, así la zona llega a 46 px también en el celular */
@@ -2993,8 +2829,7 @@ html.retrato #stage #escena .num{width:88px;height:88px}
 html.retrato #stage #escena .serie{width:540px}
 html.retrato #escena .nido-a5{width:520px!important;transform:translate(-50%,-27px)!important}
 html.retrato #escena .nido-a5>img{width:520px!important;height:240px!important}
-/* ===== Loop de diseño, vuelta 3 (21/12), 1.º M1 =====
-   Velo entre pantallas: cubre toda la ventana (antes, sólo el escenario: quedaban franjas a los costados o arriba y abajo). Entre los planos de la mañana es celeste. */
+/* Loop de diseño, vuelta 3 (21/12), 1.º M1 Velo entre pantallas: cubre toda la ventana (antes, sólo el escenario: quedaban franjas a los costados o arriba y abajo) */
 html body #velo{z-index:2}
 html[data-apertura] body #velo{background:#d3e6ee}
 /* mientras se puede ADELANTAR, el LISTO dormido no le quita lugar al subtítulo (con el celular acostado se partía en cinco renglones y se salía de la franja) */
@@ -3011,6 +2846,11 @@ html.retrato #escena .titulo-act{width:max-content;max-width:600px;text-wrap:bal
 /* carteles de la portada y del final, con el celular parado: del ancho de su texto y sin palabras sueltas */
 html.retrato #stage #escena :is(.portada-t p,.fin p){text-wrap:balance;line-height:1.3;width:fit-content;margin-inline:auto}
 html.retrato #stage #escena .portada-t p{max-width:440px}
+/* item 275 (detalles) · portada a 320x568: el botón baja al pasto, debajo de los personajes: se lee el texto y se ven las dos caras */
+@media(orientation:portrait) and (max-width:349px) and (max-height:599px){
+ html.retrato[data-escena="portada"] #acciones .slot-centro{top:auto;bottom:40px}
+ html.retrato[data-escena="portada"] #acciones .slot-centro2{top:auto;bottom:calc(40px + (var(--ibera-accion) - var(--boton))/2)}
+}
 html.retrato #stage #escena .fin p{max-width:520px}
 #escena .confeti{z-index:39}
 @media(max-height:500px) and (orientation:landscape){

@@ -853,6 +853,20 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "2G-M01-a17",
+   "pantalla": "todas, a 320 × 568 y con la tableta parada",
+   "titulo": "Botones y rótulos que no se pisan",
+   "categoria": "a",
+   "docente": "Lo de los docentes no fija dónde van los botones ni cuánto miden las piezas en cada tamaño de pantalla.",
+   "nuestro": "Sin tocar textos, voces, mecánica ni orden. Desde 400 px de ancho, parado, SONIDO se corre y su rótulo no pisa el de PAUSAR; en P3 y P4-02 Kapi e Yrupe se achican un poco y nada les tapa la cara. A 320 de ancho: COMENZAR, CONTINUAR y REINICIAR de la portada bajan al pasto y no tapan el subtítulo ni a los personajes; ESCUCHAR DE NUEVO va al lado de Kapi y ESCUCHAR LA HISTORIA no tapa las tarjetas; en P2-02 las tarjetas de la bandeja van en dos filas (6 y 5) y cada una se toca en 46 px; los carteles de P4, el título de cada actividad y las viñetas de P5-03 empiezan debajo de la botonera; en P4-03 el collar y su cinta van entre Kapi e Yrupe; en P5-01 la consigna no tapa a los amigos; en P5-02 CONTAR mide 46 px y no tapa las frases; PROBAR OTRA no toca CONTINUAR.",
+   "donde": "main local (item 275, 22/12/2026)",
+   "motivo": "Isaac pidió resolver las pisadas que quedaron abiertas en la revisión del celular parado (item 275). Es estética (tipo a).",
+   "como_volver": "Revertir los commits «2.º M1 (item 275)» de esa rama: el bloque @media(max-width:340px) del final del estilo, los casos chico() de cada pantalla y la regla de .c-sonido de js/motor-juego-2g.js.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

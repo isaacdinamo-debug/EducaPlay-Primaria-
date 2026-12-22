@@ -535,7 +535,7 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script src="../js/motor-juego.js?v=438701a4"></script>
 <script src="../js/motor-juego-vertical.js?v=89420137"></script>
-<script src="../js/motor-juego-2g.js?v=777fe17f"></script>   <!-- 14/12: motor común, como 2G-M01 y 2G-M02 (lo igual salió del juego; ver LEEME) -->
+<script src="../js/motor-juego-2g.js?v=c77be70c"></script>   <!-- 14/12: motor común, como 2G-M01 y 2G-M02 (lo igual salió del juego; ver LEEME) -->
 <script src="../js/escenario-camalotal.js?v=79ed2867"></script>
 <script type="tarde" src="../js/apertura.js?v=75b27a82"></script>   <!-- item 256: las aperturas como cortometraje -->
 <script type="tarde" src="../js/apertura-2g-m03.js?v=3e1ae587"></script>
@@ -604,10 +604,10 @@ const CAM={ portada:[640,2.05], fin:[640,2.05], 'P1-01':[512,1.72], 'P1-02':[512
   'P2-01':[815,1.8,.59,320], 'P2-02':[815,1.8,.59,320], 'P2-03':[815,1.8,.59,320], 'P2-04':[640,1.6], 'P3-01':[640,1.6], 'P3-02':[640,1.6], 'P3-06':[860,1.5], 'P3-07':[640,1.8],
   'P4-01':[655,1.5], 'P4-02':[655,1.5], 'P4-03':[690,1.5], 'P4-04':[640,1.45], 'P4-05':[640,1.45],
   'P4-07':[690,1.7], 'P5-01':[690,1.7], 'P5-02':[660,1.7], 'P5-03':[690,1.7], 'P5-04':[690,1.7], 'P5-05':[690,1.7] };
-/* item 275 · celular parado: [centro, aumento, suelo, Kapi e Yvy, corrimiento de Kapi, de Yvy, de Tatarendy, su tamaño, alto del suelo en el cuadro] */
-const A1=[872,2.4,548,1.6,407,665,0,1], A2=[815,1.8,528,2,347,999,0,1,.7], A3=[640,1.6,550,2.3,-270,-323,207,1.35], A4=[640,1.72,348,2.2,263,253,-299,1.5,.75], A5=[550,1.9,550,2.4,4,0,-198,1.4];
+/* item 275 · celular parado: [centro, aumento, suelo, Kapi e Yvy, corrimiento Kapi, Yvy y Tatarendy, tamaño, alto suelo] */
+const A1=[872,2.4,548,1.6,407,665,0,1], A2=[815,1.8,528,2,347,999,0,1,.7], A3=[640,1.6,550,2.3,-270,-323,207,1.35], A4=[640,1.72,348,2.55,263,253,-299,1.5,.77], A5=[550,1.9,550,2.4,4,0,-198,1.4];
 const CEL={ portada:[640,1.9,540,1.85,143,-133], 'P1-03':A1, 'P1-04':[...A1.slice(0,4),0,0], 'P2-01':A2, 'P2-02':A2, 'P2-03':A2, 'P2-04':A3, 'P3-01':A3, 'P3-02':A3, 'P3-06':[640,1.5,550,2.45,196,166,150,1.35],
-  'P3-07':A4, 'P4-01':A4, 'P4-02':A4, 'P4-03':A4, 'P4-04':[640,1.72,348,2.2,-360,-437,-299,1.5,.75], 'P4-07':A5, 'P5-01':A5, 'P5-02':[660,1.5,560,1.68,6,0,-188,1.3,1], 'P5-03':A5, 'P5-04':A5, 'P5-05':A5 };
+  'P3-07':A4, 'P4-01':A4, 'P4-02':A4, 'P4-03':A4, 'P4-04':[640,1.72,348,2.55,-360,-437,-299,1.5,.77], 'P4-07':A5, 'P5-01':A5, 'P5-02':[660,1.5,560,1.68,6,0,-188,1.3,1], 'P5-03':A5, 'P5-04':A5, 'P5-05':A5 };
 CEL.fin=CEL.portada; CEL['P1-01']=CEL['P1-02']=A1; CEL['P4-05']=CEL['P4-04'];
 const cel=()=>VISTA3.v && VISTA3.alto>1920;
 function camara(){
@@ -624,7 +624,7 @@ function camara(){
     arriba=techo+Math.max(0, V.alto-V.pie-560*K-techo-base)*.35;
   } else if(V.v){
     const cu=V.alto-V.pie, z=CEL[id]||CEL.portada; cx=z[0];
-    K=z[1]*(id==='P5-02'?1:Math.min(1,cu/2438)); arriba=(z[8]===.75 && cu<2100 ? .73 : z[8]||.77)*cu-z[2]*K;
+    K=z[1]*(id==='P5-02'?1:Math.min(1,cu/2438)); arriba=(z[8]===.77 && cu<2100 ? id<'P4-04'?.73:.765 : z[8]||.77)*cu-z[2]*K;
     ['--pk','--xk','--xy','--xt','--pt'].forEach((n,i)=>st.style.setProperty(n,(z[i+3]||(i<4?0:1))+(i%4?'px':'')));
   }
   V.K=+K.toFixed(3); V.cx=cx;
@@ -1511,7 +1511,7 @@ PANTALLAS['P3-06'] = async (turno, o={})=>{
 const esVertical=()=>document.documentElement.classList.contains('vertical');
 const encuadre=()=>esVertical() && (cel() ? [VISTA3.cx,VISTA3.K] : CAM[S.id]);
 const luciX=x=>{ const c=encuadre(); return c ? Math.round(c[0]+(x-c[0])*.74) : x; };
-const luciCel=([x,y],baja=40)=>cel() ? [640+(x-715)*.86, y<240?-215:-40] : [luciX(x), y+baja];
+const luciCel=([x,y],baja=40)=>cel() ? [640+(x-715)*.86, y<240?-218-baja:-84] : [luciX(x), y+baja];
 function enCuadro(x, ancho){ const c=encuadre(); if(!c) return x; const [cx,k]=c, med=640/k, m=ancho/2+14;
   if(Math.abs(x-cx) > med+ancho/2) return x;   // del todo afuera: no se ve
   return Math.max(cx-med+m, Math.min(cx+med-m, x)); }
@@ -2446,12 +2446,13 @@ html.acostado .luci.farol[data-j="1"]{translate:40px 36px}
  html.vertical #stage #escena.a2s .fila3 .escuchar{position:absolute;top:calc(.53*var(--cu))!important;left:calc(50% + 30px)!important;translate:-50% 0;margin:0}
  html.vertical #stage #escena.a2s .fila3 .escuchar .etq{top:calc(100% + 12px);left:50%;translate:-50% 0;white-space:normal;width:min-content;min-width:7.2em;text-align:center}
  html.vertical #stage #escena:has(>.cartel)>.consigna{top:calc(.313*var(--cu) - var(--arriba))!important}
- html.vertical #stage #escena .palabra3{--dx:0px;left:calc(640px + (var(--i) - 1)*229px)!important;top:-72px!important}
- html.vertical #stage #escena .idea.quien3>b{font-size:max(20px,calc(var(--mk)/1.09));bottom:-.9em}
- html.vertical #stage #escena .idea.quien3{--dx:0px;left:calc(640px + (var(--i) - 1)*240px)!important;top:-84px!important}
+ html.vertical #stage #escena .palabra3{--dx:0px;left:calc(640px + (var(--i) - 1)*229px)!important;top:-122px!important}
+ html.vertical #stage #escena .idea.quien3>b{font-size:max(20px,calc(var(--mk)/1.09));bottom:-.5em}
+ html.vertical #stage #escena .idea.quien3{--dx:0px;left:calc(640px + (var(--i) - 1)*240px)!important;top:-129px!important}
  html.vertical #stage #escena:is([data-pantalla=P4-03],[data-pantalla=P4-04],[data-pantalla=P4-05])>.escuchar{top:calc(.9*var(--cu) - var(--arriba))!important}
  html.vertical #stage:has(.enPie) #escena[data-pantalla=P4-04]>.escuchar{left:27%!important}
  html.vertical #stage:has(#escena:is([data-pantalla=P4-03],[data-pantalla=P4-04],[data-pantalla=P4-05])) footer .enPie{--tam:160px;top:calc(-.1*var(--cu))!important}
+ html.vertical #stage:has(#escena[data-pantalla=P4-03]) footer .enPie{top:calc(-.09*var(--cu))!important}
  html.vertical #stage #escena .carta3:not(.quien3){scale:.9;left:calc(var(--cx) + 93px + (var(--c) - .5)*170px)!important;top:calc(126px + var(--r)*173px)!important}
  html.vertical #stage:has(.bandeja3) footer .enPie{top:-352px!important}
  html.vertical #stage #escena[data-pantalla=P5-03] .fila3{margin-top:158px}
@@ -2485,14 +2486,13 @@ html.acostado .luci.farol[data-j="1"]{translate:40px 36px}
  html.vertical #stage #escena[data-pantalla=P4-04]>.cartel{padding-block:8px}
  html.vertical #stage #escena[data-pantalla=P4-01]>.titulo-act{top:calc(.172*var(--cu) - var(--arriba))!important}
  html.vertical #stage #escena .portada-t .chip{white-space:nowrap;padding-inline:36px;margin-inline:-200px}
- html.vertical #stage #escena .idea.quien3{top:-96px!important}
+ html.vertical #stage #escena .idea.quien3{top:-146px!important}
  html.vertical #stage #escena .palabra3 b{font-size:calc(16.5px / var(--s,1) / var(--K,1))}
  html.vertical #stage #escena .clave3.resumen3{box-sizing:border-box;width:792px;max-width:none;top:calc(.338*var(--cu) - var(--arriba))!important}
  html.vertical #stage #escena .resumen3{padding-block:12px 6px}
  html.vertical #stage #escena .resumen3 .claves3-lista{gap:0;line-height:1;margin-top:0}
  html.vertical #stage #escena .resumen3 .cuenta3 i{width:74px;height:74px}
  html.vertical #stage #escena .resumen3 .cuenta3 svg{width:46px;height:46px}
- html.vertical #stage:has(#escena[data-pantalla=P4-03]) footer .enPie{top:calc(-.09*var(--cu))!important}
 }
 </style>
 </body>

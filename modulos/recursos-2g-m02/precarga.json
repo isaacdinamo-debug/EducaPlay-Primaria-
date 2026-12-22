@@ -1,6 +1,6 @@
 {
 "version": 2,
-"huella": "a1996bfde230",
+"huella": "67dd85b5df56",
 "rutas": [
 "arte/ibera/arandu.webp",
 "arte/ibera/caraya.webp",
@@ -43,7 +43,7 @@
 "js/datos.js?v=aec55f73",
 "js/escenario-camalotal.js?v=79ed2867",
 "js/guia_docentes_1g01.js?v=8d5694ac",
-"js/ibapoy.js?v=003f9018",
+"js/ibapoy.js?v=0da1198b",
 "js/mddi.js?v=53a1ffe4",
 "js/modulo-1g-m01.js?v=1b4950f0",
 "js/modulo-1g-m02.js?v=4e5fdb30",
@@ -52,7 +52,7 @@
 "js/modulo-2g-m02.js?v=cbfe3df0",
 "js/modulo-2g-m03.js?v=15b64af1",
 "js/modulos-abiertos.js?v=150dedc3",
-"js/motor-juego-2g.js?v=777fe17f",
+"js/motor-juego-2g.js?v=c77be70c",
 "js/motor-juego-vertical.js?v=89420137",
 "js/motor-juego.js?v=438701a4",
 "js/palmar-sitio.js?v=e7ad30da",

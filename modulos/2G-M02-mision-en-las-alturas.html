@@ -412,7 +412,7 @@ svg.fondo.encima.on{opacity:1}
 .tarjeta3.larga{font-size:18px;line-height:1.15}
 .tarjeta3.fija.larga{font-size:17px}
 .tarjeta3:not(.fija) .alt{display:grid}
-.encastre.espera{cursor:pointer;border-color:#F6D27A;background:rgba(246,210,122,.28);animation:lateV 1.1s ease-in-out infinite}
+.encastre.espera{cursor:pointer;border-color:#F6D27A;background:rgba(246,210,122,.28);animation:lateE 1.1s ease-in-out infinite}
 .pieza{cursor:pointer}
 .pieza.elegida{scale:1.1}
 .ranuraN.espera{cursor:pointer;border-color:#E0A93A;animation:titilaR 1s ease-in-out infinite}
@@ -439,6 +439,7 @@ svg.fondo.encima.on{opacity:1}
 .vin3{position:absolute;width:340px;height:232px;z-index:8;border-radius:22px;background:#FFFBF2;border:5px solid #9C7A57;box-shadow:0 6px 0 #6B4E37;overflow:hidden;cursor:pointer;transform-origin:50% 50%}
 .vin3.juega{border-color:#2F5D50;border-width:7px}
 .vin3.late{animation:lateV 1.1s ease-in-out 3}
+@keyframes lateE{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) scale(1.03)}}   /* el lugar late sin correrse */
 @keyframes lateV{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .vin3 .insig{position:absolute;left:10px;top:8px;width:42px;height:42px}
 .vin3 .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(47,93,80,.88);display:grid;place-items:center;z-index:6;transition:opacity .3s}
@@ -518,9 +519,9 @@ svg.fondo.encima.on{opacity:1}
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script src="../js/motor-juego.js?v=438701a4"></script>
 <script src="../js/motor-juego-vertical.js?v=89420137"></script>
-<script src="../js/motor-juego-2g.js?v=777fe17f"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
+<script src="../js/motor-juego-2g.js?v=c77be70c"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
 <script src="../js/escenario-camalotal.js?v=79ed2867"></script>
-<script src="../js/ibapoy.js?v=003f9018"></script>
+<script src="../js/ibapoy.js?v=0da1198b"></script>
 <script type="tarde" src="../js/apertura.js?v=75b27a82"></script>   <!-- item 256: las aperturas como cortometraje -->
 <script type="tarde" src="../js/apertura-2g-m02.js?v=52900a34"></script>
 <script src="../js/tarde.js?v=97a7d380"></script>   <!-- vuelta 2 (común): la apertura se pide después de la portada -->
@@ -1553,11 +1554,8 @@ const TARJ3 = [ {id:'t1', t:'A partir del 8, contó 5 más.', v:0}, {id:'t2', t:
 const VX3 = [255, 625, 995], VY3=96;
 /* parado: las tarjetas no se achican con las viñetas. Llevan letra de 16 px reales, ocupan el ancho libre al lado de cada
    viñeta y la bandeja toma todo el ancho, en dos filas. */
-const L3=()=>{ const V=VISTA, top=V.bot+225, ch=Math.round(76/V.s), cw=Math.round((V.W-46)/2), bandH=2*ch+28,
-  f=Math.min(1, (V.EH-165-bandH-12-top)/(3*244), (V.W*.5)/340), ew=Math.round(V.W-34-340*f), eh=Math.min(ch, Math.round(216*f));
-  return {f, top, ch, cw, bandH, ew, eh, ex:Math.round(V.W-12-ew/2), bandY:Math.round(top+3*244*f+12)}; };
 function vertA3(x, y, el){ if(el.classList.contains('accion')) return; const V=VISTA;
-  if(fono()){ const q=encuadre(), g=escena().style, u=(k,v)=>g.setProperty(k,Math.round(v)+'px'), f0=i=>Math.round(q.top+i*q.paso);
+  const q=encuadre(), g=escena().style, u=(k,v)=>g.setProperty(k,Math.round(v)+'px'), f0=i=>Math.round(q.top+i*q.paso);
     g.setProperty('--fv', q.vf.toFixed(3)); u('--vh', q.vh); u('--ew', q.ew); u('--eh', q.eh); u('--cw', (V.W-34)/2);
     if(el.classList.contains('vin3')) return [q.vx, f0(+el.dataset.i), true];
     if(el.classList.contains('encastre')) return [q.ex, f0(+el.dataset.i)];
@@ -1565,16 +1563,6 @@ function vertA3(x, y, el){ if(el.classList.contains('accion')) return; const V=V
       if(i>=0 && y>=300 && y<430) return [q.ex, Math.round(f0(i)+q.eh/2)];
       const j=Math.max(0, Math.min(3, Math.round((x-318)/262))), k=j>1?1:0; el.classList.toggle('fila2', !!k); el.style.setProperty('--ch', q.ch[k]+'px');
       return [Math.round(V.W/2+((j%2)?1:-1)*((V.W-34)/4+4)), Math.round(q.bandY+8+q.ch[k]/2+k*(q.ch[0]+8))]; }
-    return; }
-  const l=L3(), f=l.f, fila=i=>l.top+i*244*f; escena().style.setProperty('--fv', f.toFixed(3));
-  const e=escena().style, hueco=i=>Math.round(fila(i)+16+(216*f-l.eh)/2);
-  e.setProperty('--cw', l.cw+'px'); e.setProperty('--ch', l.ch+'px'); e.setProperty('--ew', l.ew+'px'); e.setProperty('--eh', l.eh+'px');
-  if(el.classList.contains('vin3')) return [12, Math.round(fila(+el.dataset.i)), true];
-  if(el.classList.contains('encastre')) return [l.ex, hueco(+el.dataset.i)];
-  if(el.classList.contains('tarjeta3')){ const i=VX3.findIndex(v=>Math.abs(v-x)<8);
-    if(i>=0 && y>=300 && y<430) return [l.ex, Math.round(hueco(i)+l.eh/2)];
-    const j=Math.max(0, Math.min(3, Math.round((x-318)/262))); el.classList.toggle('fila2', j>1); return [Math.round(V.W/2+((j%2)?1:-1)*(l.cw/2+5)), Math.round(l.bandY+12+l.ch/2+Math.floor(j/2)*(l.ch+8))]; }   /* vuelta 3: la fila de abajo va por encima, así su parlante no queda tapado por la tarjeta de arriba */
-  if(el.classList.contains('pj')) return [V.W-60, Math.round(fila(0)-30)];
 }
 const sinCorte = t => t.replace(/(\d) \+ (\d)/g,'$1\u00a0+\u00a0$2');   // «4 + 1» no se parte en dos renglones
 const casX = k => 16+k*52;
@@ -1657,7 +1645,7 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
   S.vert=vertA3;
   [0,1,2].forEach(i=>{ const e=crear('',VX3[i],334,'encastre'); e.dataset.i=i; });
   const b3=crear('',null,null,'bandeja3');
-  S.alGirar=()=>{ const l=L3(); ponV(b3, 8, l.bandY); if(fono()){ const q=encuadre(); ponV(b3, 4, q.bandY); b3.style.width=(VISTA.W-8)+'px'; b3.style.height=q.bandH+'px'; } else if(VISTA.ret){ b3.style.width=(VISTA.W-16)+'px'; b3.style.height=l.bandH+'px'; } else { b3.style.width=''; b3.style.height=''; } };
+  S.alGirar=()=>{ if(fono()){ const q=encuadre(); ponV(b3, 4, q.bandY); b3.style.width=(VISTA.W-8)+'px'; b3.style.height=q.bandH+'px'; } else { ponV(b3, 8, 0); b3.style.width=''; b3.style.height=''; } };
   S.alGirar();
   const t=personaje('tata', 1214, 98+110, {w:78}); t.classList.add('izq');
   const kv=ventanaKapi(84,474,70,{mira:false, oculta:!st.ayuda});
@@ -1750,7 +1738,7 @@ PANTALLAS['P4-01'] = async (turno, o={})=>{
   await esperar(fono()?950:400); if(vivo(turno)) ir('P4-02');
 };
 /* parado (actividad 4): la cuenta arriba, las dos sumas conocidas lado a lado, la cadena y los ajustes en filas */
-const L4=()=>{ if(fono()) return encuadre(); const V=VISTA, top=V.bot+215; return {top, meta:top+44, apoyo:top+196, cad:top+338, aj:top+452, res:V.BASE-92}; };
+const L4=()=>fono()?encuadre():{};
 function vertA4(x, y, el){ const V=VISTA, l=L4();
   if(el.classList.contains('apoyo')) return [Math.round(V.W/2+(x<640?-168:168)), l.apoyo];
   if(el.classList.contains('ajuste')) return [Math.round(V.W/2+Math.round((x-640)/200)*218), l.aj];
@@ -2390,7 +2378,7 @@ html.retrato #escena[data-paso^=P5] .pieza{margin-top:19px}
 /* Vertical: ninguna etiqueta por debajo de 16 px reales (las tarjetas de la actividad 3, ver L3). */
 html.retrato .b .etq{font-size:calc(16px / var(--s))}
 html.retrato .portada-t .chip,html.retrato .portada-t p,html.retrato #escena .fin p{font-size:calc(16px / var(--s))}
-html.retrato .resueltas{font-size:calc(16px / var(--s))}
+html.retrato .resueltas{font-size:calc(max(16px,2.6vw) / var(--s))}
 html.retrato .cartelFin{font-size:calc(22px / var(--s));width:max-content}
 html.retrato .cartelFin small{font-size:calc(16px / var(--s));line-height:1.2}
 html.retrato #escena .cartel small{font-size:calc(16px / var(--s))}
@@ -2518,80 +2506,95 @@ html.acostado #stage .velo-pausa .fila .b .etq{white-space:nowrap;max-width:none
 /* P2-01 y P2-02 con el celular parado: los carteles de las ramas se achican con la escena (--fv); su área de toque llega igual a 46 px reales */
 html.retrato #escena .cartel.cuelga[role=button]::after{inset:min(-3px, calc(50% - 24px / var(--s,1) / var(--fv,1))) -3px}
 /* ===== Item 275 (22/12): encuadre del celular parado. Las medidas salen de encuadre() en js/ibapoy.js ===== */
-@media(max-aspect-ratio:2/3){
-html.retrato #escena[data-paso]>.pj>.in{scale:1!important}
-html.retrato #escena>.pj .carpinchito{height:var(--hk)!important;transition:height .9s ease-in-out}
-html.retrato #escena>.pj .caraya{height:var(--hy)!important;transition:height .9s ease-in-out}
-html.retrato #escena>.pj .guaca:not(.vuela){height:calc(var(--ht)*420/348)!important}
-html.retrato #escena>.pj .guaca.vuela{width:calc(var(--ht)*1.5)!important}
-html.retrato #escena:is([data-paso=P3-01],[data-paso=P4-01])>.pj>.in>.guaca:not(.vuela){transform:scaleX(-1)}
-html.retrato #escena>.pj:is([data-tipo=kapi],[data-tipo=yvytu]){transition:left 2.2s ease-in-out,top 2.2s ease-in-out,opacity .4s}
-html.retrato #escena[data-paso=portada] .accion[data-boton]{top:calc(var(--EH)*.885 - 12px)!important}
+html.fono #escena[data-paso]>.pj>.in{scale:1!important}
+html.fono #escena>.pj .carpinchito{height:var(--hk)!important;transition:height .9s ease-in-out}
+html.fono #escena>.pj .caraya{height:var(--hy)!important;transition:height .9s ease-in-out}
+html.fono #escena>.pj .guaca:not(.vuela){height:calc(var(--ht)*420/348)!important}
+html.fono #escena>.pj .guaca.vuela{width:calc(var(--ht)*1.5)!important}
+html.fono #escena:is([data-paso=P3-01],[data-paso=P4-01])>.pj>.in>.guaca:not(.vuela){transform:scaleX(-1)}
+html.fono #escena>.pj:is([data-tipo=kapi],[data-tipo=yvytu]){transition:left 2.2s ease-in-out,top 2.2s ease-in-out,opacity .4s}
+html.fono #escena[data-paso=portada] .accion[data-boton]{top:calc(var(--EH)*.885 - 12px)!important}
 /* P2: los números, a 16 px o más, uno al lado del otro */
-html.retrato #escena .alg .rot,html.retrato #escena .alg.posado .rot{font-size:34px!important;word-spacing:-.1em;padding:0 8px!important}
-html.retrato #escena .alg.posado .rot{padding:0 4px!important;word-spacing:-.17em;letter-spacing:-.02em}
-html.retrato #escena .alg.posado{scale:var(--fv)}
-html.retrato #escena .cartel.cuelga{white-space:nowrap;padding:6px 16px 10px}
-html.retrato #escena .zonaRama{width:calc(var(--W)/2 - 8px)!important;scale:1}
+html.fono #escena .alg .rot,html.fono #escena .alg.posado .rot{font-size:34px!important;word-spacing:-.1em;padding:0 8px!important}
+html.fono #escena .alg.posado .rot{padding:0 4px!important;word-spacing:-.17em;letter-spacing:-.02em}
+html.fono #escena .alg.posado{scale:var(--fv)}
+html.fono #escena .cartel.cuelga{white-space:nowrap;padding:6px 16px 10px}
+html.fono #escena .zonaRama{width:calc(var(--W)/2 - 8px)!important;scale:1}
 /* P3: dibujo, lugar y bandeja */
-html.retrato #escena .vin3{height:var(--vh)!important;margin-top:0}
-html.retrato #escena .vin3 .cas{top:calc(var(--vh) - 52px);font-size:max(40px,calc(16.2px / var(--s) / var(--fv)))}
-html.retrato #escena .vin3 .ymini{top:calc(var(--vh) - 97px)!important}
-html.retrato #escena .vin3 .marca10{top:calc(var(--vh) - 98px)}
-html.retrato #escena .vin3 .hg{margin-top:calc((var(--vh) - 216px)*.5)}
-html.retrato #escena .vin3 .marca10{overflow:visible}
-html.retrato #escena .vin3 .hg text{font-size:calc(18.4px / var(--s) / var(--fv));translate:0 4px}
-html.retrato #escena .vin3[data-i="1"] .play{left:63%}
-html.retrato #escena .vin3 .hg{margin-left:24px}
-html.retrato #escena .vin3 :is(.h5,.h10){margin-left:0}
-html.retrato #escena .vin3 .marca10 text{font-size:calc(16.5px / var(--s) / var(--fv))}
-html.retrato #escena .encastre{margin:0}
-html.retrato #escena .tarjeta3{padding:2px 10px;line-height:1.08;font-size:calc(16.2px / var(--s))}
-html.retrato #escena .tarjeta3.fija{padding:0 6px}
+html.fono #escena .vin3{height:var(--vh)!important;margin-top:0}
+html.fono #escena .vin3 .cas{top:calc(var(--vh) - 52px);font-size:max(40px,calc(16.2px / var(--s) / var(--fv)))}
+html.fono #escena .vin3 .ymini{top:calc(var(--vh) - 97px)!important}
+html.fono #escena .vin3 .marca10{top:calc(var(--vh) - 98px)}
+html.fono #escena .vin3 .hg{margin-top:calc((var(--vh) - 216px)*.5)}
+html.fono #escena .vin3 .marca10{overflow:visible}
+html.fono #escena .vin3 .hg text{font-size:calc(max(18.4px,2.8vw) / var(--s) / var(--fv));translate:0 4px}
+html.fono #escena .vin3[data-i="1"] .play{left:63%}
+html.fono #escena .vin3 .hg{margin-left:24px}
+html.fono #escena .vin3 :is(.h5,.h10){margin-left:0}
+html.fono #escena .vin3 .marca10 text{font-size:calc(max(16.5px,2.4vw) / var(--s) / var(--fv))}
+html.fono #escena .encastre{margin:0}
+html.fono #escena .tarjeta3{padding:2px 10px;line-height:1.08;font-size:calc(max(16.2px,3.6vw - 7px) / var(--s))}
+html.fono #escena .tarjeta3.fija{padding:0 6px}
 /* P4 y P5 */
-html.retrato #escena .meta4{margin-top:0!important;white-space:nowrap;width:max-content;font-size:calc(28px / var(--s))!important;line-height:1.25}
-html.retrato #escena .cadena{margin-top:0!important;gap:6px;width:max-content}
-html.retrato #escena .cadena .cj{padding:3px 8px}
-html.retrato #escena .pieza{margin-top:0!important;width:calc(48px / var(--s));height:calc(48px / var(--s))}
-html.retrato #escena .cartel.apoyo{white-space:nowrap;padding:6px 18px 10px}
-html.retrato #escena .cartel.apoyo b{font-size:calc(21px / var(--s))}
-html.retrato #escena .resueltas{width:calc(var(--W) - 24px);padding:2px 6px;text-align:center;line-height:1.3;white-space:nowrap;word-spacing:-.08em;top:auto}
-html.retrato #escena .resueltas b+br{display:none}
-html.retrato #escena .resueltas i{padding-left:.5em}
-html.retrato #escena .ajuste.b{--accion:calc(62px / var(--s))}
-html.retrato #escena .saber{width:calc(var(--W) - 60px);padding:16px 24px;text-wrap:balance}
-html.retrato #escena .titulo-act{width:max-content;text-wrap:balance;padding-top:calc(6px / var(--s));padding-bottom:calc(4px / var(--s))}
-html.retrato #escena .ranuraN .chipN{padding:0 calc(6px / var(--s))}
+html.fono #escena .meta4{margin-top:0!important;white-space:nowrap;width:max-content;font-size:calc(28px / var(--s))!important;line-height:1.25}
+html.fono #escena .cadena{margin-top:0!important;gap:6px;width:max-content}
+html.fono #escena .cadena .cj{padding:3px 8px}
+html.fono #escena .pieza{margin-top:0!important;width:calc(48px / var(--s));height:calc(48px / var(--s))}
+html.fono #escena .cartel.apoyo{white-space:nowrap;padding:6px 18px 10px}
+html.fono #escena .cartel.apoyo b{font-size:calc(max(21px,7vw - 21px) / var(--s))}
+html.fono #escena .resueltas{width:calc(var(--W) - 24px);padding:2px 6px;text-align:center;line-height:1.3;white-space:nowrap;word-spacing:-.08em;top:auto}
+html.fono #escena .resueltas b+br{display:none}
+html.fono #escena .resueltas i{padding-left:.5em}
+html.fono #escena .ajuste.b{--accion:calc(62px / var(--s))}
+html.fono #escena .saber{width:calc(var(--W) - 60px);padding:16px 24px;text-wrap:balance}
+html.fono #escena .titulo-act{width:max-content;text-wrap:balance;padding-top:calc(6px / var(--s));padding-bottom:calc(4px / var(--s))}
+html.fono #escena .ranuraN .chipN{padding:0 calc(6px / var(--s))}
 /* revisión (22/12): el nombre del botón del pie va debajo y no encima del subtítulo */
-html.retrato footer .accion.b.enPie{right:calc(27px / var(--s));top:calc(50% - 13px / var(--s))!important}
-html.retrato #stage footer .accion.b.enPie .etq{top:calc(100% + 3px / var(--s));left:50%;right:auto;translate:-50% 0;padding-block:0}
-html.retrato footer:has(.enPie){padding-right:calc(106px / var(--s))}
-html.retrato footer:has(.enPie[data-boton=LISTO]){padding-right:calc(86px / var(--s))}
+html.fono footer .accion.b.enPie{right:calc(27px / var(--s));top:calc(50% - 13px / var(--s))!important}
+html.fono #stage footer .accion.b.enPie .etq{top:calc(100% + 3px / var(--s));left:50%;right:auto;translate:-50% 0;padding-block:0}
+html.fono footer:has(.enPie){padding-right:calc(106px / var(--s))}
+html.fono footer:has(.enPie[data-boton=LISTO]){padding-right:calc(86px / var(--s))}
 /* lo que se toca no se corre de lugar */
-html.retrato #escena .encastre.espera{animation-name:lateE}
-@keyframes lateE{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) scale(1.03)}}
-html.retrato #escena .chipN{position:relative;z-index:2;font-size:calc(17px / var(--s));line-height:1;padding-bottom:calc(2px / var(--s))}
-html.retrato #escena .chipN::after{content:"";position:absolute;inset:calc(-13px / var(--s)) calc(-3px / var(--s))}
-html.retrato #escena .chipN:only-child::after{inset-inline:calc(-14px / var(--s))}
-html.retrato #escena .consigna>span{text-wrap:balance}
-html.retrato #escena .vin3 .cas{letter-spacing:-2px}
-html.retrato #escena .vin3 .hg.h10 text{fill:#153f40;stroke:none}
-}
+html.fono #escena .chipN{position:relative;z-index:2;font-size:calc(17px / var(--s));line-height:1;padding-bottom:calc(2px / var(--s))}
+html.fono #escena .chipN::after{content:"";position:absolute;inset:calc(-13px / var(--s)) calc(-3px / var(--s))}
+html.fono #escena .chipN:only-child::after{inset-inline:calc(-14px / var(--s))}
+html.fono #escena .consigna>span{text-wrap:balance}
+html.fono #escena .vin3 .cas{letter-spacing:-2px}
+html.fono #escena .vin3 .hg.h10 text{fill:#153f40;stroke:none}
 /* P4: al tocar un ajuste, el botón se aprieta y se mece en su lugar (antes se corría medio botón) */
-@media(max-aspect-ratio:2/3),(max-height:500px) and (orientation:landscape){
-html:is(.retrato,.acostado) #escena .ajuste.b.apreta{transform:translate(-50%,-50%) translateY(4px) scale(1.06,.88)}
-html:is(.retrato,.acostado) #escena .ajuste.b.suelta:not(.nada){animation-name:rebotaA}
-html:is(.retrato,.acostado) #escena .ajuste.b.nada{animation:nadaV .4s ease-in-out}
-}
+#escena .ajuste.b.apreta{transform:translate(-50%,-50%) translateY(4px) scale(1.06,.88)}
+#escena .ajuste.b.suelta:not(.nada){animation-name:rebotaA}
+#escena .ajuste.b.nada{animation:nadaV .4s ease-in-out}
 @keyframes rebotaA{0%{transform:translate(-50%,-50%) translateY(4px) scale(1.06,.88)}55%{transform:translate(-50%,-50%) translateY(-4px) scale(.96,1.06)}100%{transform:translate(-50%,-50%)}}
 @keyframes nadaV{0%,100%{translate:0}25%{translate:-10px 0}75%{translate:10px 0}}
+/* P5-04 con el celular acostado: la ficha puesta se saca tocando 46 px o más */
+html.acostado #escena .chipN{position:relative;z-index:2;--z:calc(47px / var(--s))}   /* con dos o tres fichas, la zona crece hacia afuera y no se ve */
+html.acostado #escena .chipN::after{content:"";position:absolute;inset:calc(50% - var(--z)/2) calc(21px - var(--z)/2)}
+html.acostado #escena .chipN:first-child:nth-last-child(2)::after{inset-inline:calc(47px - var(--z)) -5px}
+html.acostado #escena .chipN:last-child:nth-child(2)::after{inset-inline:-5px calc(47px - var(--z))}
+html.acostado #escena .ranuraN:has(>:nth-child(3))>.chipN{--z:min(84px,calc(47px / var(--s)))}
+html.acostado #escena .chipN:nth-child(2):nth-last-child(2){z-index:3}
+html.acostado #escena .chipN:first-child:nth-last-child(3)::after{inset-inline:calc(73px - var(--z)*1.5) calc(var(--z)/2 - 31px)}
+html.acostado #escena .chipN:last-child:nth-child(3)::after{inset-inline:calc(var(--z)/2 - 31px) calc(73px - var(--z)*1.5)}
 /* celular acostado muy bajo: la consigna no pisa la cuenta (P4 y P5) */
 @media(max-height:345px) and (orientation:landscape){
 html.acostado #escena[data-paso^=P5] .meta4{margin-top:32px}
 html.acostado #escena[data-paso^=P4] .meta4{margin-top:22px;padding-block:0;line-height:1.05}
 html.acostado #escena[data-paso^=P5] .cadena{margin-top:22px}
 html.acostado #escena[data-paso^=P5] .pieza{margin-top:14px}
+html.acostado #escena[data-paso=P4-04] .resueltas{margin-top:52px}   /* debajo de PAUSAR y SONIDO */
+/* cierre: el cartel entero debajo de los higos, y el mensaje entero debajo del cartel */
+html.acostado #escena[data-paso=P5-05] .cartelFin{left:638px!important;margin-top:26px;width:690px;max-width:none;padding:6px 12px 4px;font-size:var(--min);line-height:1.05}
+html.acostado #escena[data-paso=P5-05] .cartelFin small{line-height:1.05;text-wrap:balance}
+html.acostado #escena .mensaje{left:682px!important}   /* libre de VOZ */
+html.acostado #escena .mensaje.alCierre{width:664px;left:656px!important;top:288px!important}
+html.acostado #escena .mensaje.alCierre .papelRoto{font-size:calc(var(--min)/.74);line-height:1.08;padding:16px 20px 20px;text-wrap:balance}
+html.acostado #escena .mensaje.alCierre small{margin-bottom:2px}
+html.acostado #escena[data-paso=P5-05] .pj[data-tipo=tata]{margin-left:130px}
+html.acostado #escena[data-paso=P5-05] .pj[data-tipo=kapi]{margin-left:-40px}
 }
+@media(max-width:340px) and (max-aspect-ratio:2/3){html.retrato #escena .titulo-act{margin-top:calc(8px / var(--s))}
+html.retrato footer:has(.enPie[data-boton=CONTINUAR]) .c-adel{visibility:hidden}}   /* 320 px: el título, debajo de los rótulos; CONTINUAR no se monta sobre ADELANTAR */
 @media(max-aspect-ratio:2/3) and (max-height:695px){
 html.retrato .consigna,html.retrato .consigna.chica{font-size:calc(16.2px / var(--s))!important;line-height:1.18;max-width:calc(var(--W) - 16px)!important;padding:4px 10px 4px 8px!important;gap:4px!important}
 html.retrato #escena{--paso:calc(47px / var(--s))}

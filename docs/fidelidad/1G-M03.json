@@ -958,6 +958,19 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "1G-M03-a25",
+   "pantalla": "las mariposas (AYUDA), las ranitas y los patitos",
+   "categoria": "a",
+   "docente": "No aplica: son ajustes de estética sobre nuestra versión (dibujos, lugares y despedidas). La estética es de Isaac y sale del kit.",
+   "nuestro": "Al tocar AYUDA en el desafío de las mariposas, la libreta queda quieta y se le enciende el borde. Con el celular parado, cada número de las ranitas va al lado de su ranita, sobre la misma hoja, y las tres filas de patitos se abren a lo ancho para que cada número caiga en el hueco de la fila de arriba. Los números y los animales miden lo mismo. Si el chico gira el celular en medio de las ranitas o de los patitos, los animales y los números se reacomodan a la nueva forma de la pantalla y lo ya contado se conserva.",
+   "donde": "main local (item 275, 22/12/2026)",
+   "motivo": "Item 275, detalles menores que Isaac pidió resolver. Antes la libreta saltaba de lugar, los números rozaban a la fila de arriba y, a 360 y 320 px, Itá tapaba el 1 y el 2 de las ranitas.",
+   "como_volver": "En modulos/1G-M03-en-el-camalotal.html: en «.armar.pulsaP», volver a la animación «pulsa»; en etapaRanitas(), dejar S=92 y cr=0 y quitar la clase «ancha»; en etapaPatitos(), dejar en lugarPato() sólo la primera línea; para que no se reacomoden al girar, quitar la llamada a reacomodar() al cambiar el tamaño. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

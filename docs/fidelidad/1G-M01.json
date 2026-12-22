@@ -825,6 +825,32 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a18",
+   "pantalla": "P1-03, P2-01, P2-03, P2-04, P3-02, P4-01 a P4-04, P5-01, P5-02, fin y portada en un celular de 320 px",
+   "categoria": "a",
+   "docente": "Los docentes no definen el lugar exacto de los personajes ni de los botones en cada tamaño de pantalla. Textos, voces y mecánica son los mismos.",
+   "nuestro": "Sólo en un celular de 320x568: en P2-01, P2-03, P2-04, P4-01 a P4-04, P5-01 y P5-02 Kapi y Tatarendy se paran unos 20 a 28 px más a la izquierda, para que CONTINUAR, VOLVER y LISTO no toquen a Tatarendy; en P3-02 se paran más abajo, sin quedar detrás de las tarjetas; en el final la medalla va debajo del cartel, sin taparle el último renglón; en la portada COMENZAR (o CONTINUAR y REINICIAR) baja al pasto, y se leen el texto y las dos caras. En P1-03, al girarlo (568x320), SONIDO va debajo de PAUSAR y se ven los siete pichones.",
+   "donde": "main local (item 275, 22/12/2026)",
+   "motivo": "Isaac pidió resolver los detalles menores que quedaban abiertos del celular parado (item 275).",
+   "como_volver": "En modulos/1G-M01-tesoros-en-el-ibera.html: quitar MINI, IZQ60, IZQ90, miniDe() y su uso en posV(), VISTA.mini y los bloques de estilos «item 275 (detalles)» de P1-03 y de la portada. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a19",
+   "pantalla": "todas las pantallas (código)",
+   "categoria": "a",
+   "docente": "No corresponde: es el código, no se ve en el juego. El código propio pasaba el presupuesto (464.691 bytes contra 460.800).",
+   "nuestro": "Se quitaron funciones y estilos que ya nadie usaba (la ventana «Para casa», paraCasa(), se conserva: figura en la entrega de los docentes, aunque tampoco ahí la abre ninguna pantalla) y los comentarios largos quedaron resumidos a su primera frase, con sus marcas (vuelta N, Hnnn, item, fecha). No cambian textos, voces, dibujos, mecánica ni orden.",
+   "donde": "main local (item 275, 22/12/2026)",
+   "motivo": "Presupuesto de peso del código propio (item 275).",
+   "como_volver": "El texto completo de los comentarios y lo que se quitó está en git (commit 8aaca83).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

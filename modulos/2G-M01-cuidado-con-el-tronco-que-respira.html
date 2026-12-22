@@ -391,9 +391,9 @@ svg.fondo.tormenta{filter:grayscale(.55) brightness(.7) contrast(1.05) saturate(
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script src="../js/motor-juego.js?v=438701a4"></script>
 <script src="../js/motor-juego-vertical.js?v=89420137"></script>
-<script src="../js/motor-juego-2g.js?v=777fe17f"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
+<script src="../js/motor-juego-2g.js?v=c77be70c"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
 <script src="../js/escenario-camalotal.js?v=79ed2867"></script>
-<!-- item 256: las aperturas como cortometraje. Loop de diseño, vuelta 2 (peso): van en un <template>, que no las pide; el juego las carga
+<!-- item 256: las aperturas como cortometraje. (peso): van en un <template>, que no las pide; el juego las carga
      cuando la portada ya está en pantalla (aperturaLista) -->
 <template id="guiones-apertura"><script src="../js/apertura.js?v=75b27a82"></script><script src="../js/apertura-2g-m01.js?v=170b3d43"></script></template>
 <script>
@@ -423,7 +423,7 @@ const TIRA = {
   tata:['../arte/kit/personajes/tatarendy-parada-tira.webp',416,362],
   yvy:['../arte/kit/personajes/yvy-habla-tira.webp',141,215]
 };
-/* Loop de diseño, vuelta 2 (peso hasta el primer botón): las aperturas (17 KB) se piden con la portada en pantalla. Hasta entonces
+/* (peso hasta el primer botón): las aperturas (17 KB) se piden con la portada en pantalla. Hasta entonces
    Apertura es este suplente; las pantallas de la apertura esperan aperturaLista(). */
 window.Apertura={suena(){}, voz(){}, tiene(){ return false; }};
 let APERTURA_PEDIDA=null;
@@ -498,7 +498,7 @@ function bichoIMG(tipo,e){
   if(TIRA[tipo]){ const [src,cw,ch]=TIRA[tipo]; return `<img class="vecino boca" height="${alto}" width="${Math.round(alto*cw/ch)}" src="${src}" alt="${etiqueta}" draggable="false">`; }
   return `<img class="vecino" height="${alto}" src="${KIT[tipo]}" alt="${etiqueta}" draggable="false">`;
 }
-/* Loop de diseño, vuelta 2 (peso hasta el primer botón): la portada sólo pide la pose de Kapi que muestra. Las otras cinco
+/* (peso hasta el primer botón): la portada sólo pide la pose de Kapi que muestra. Las otras cinco
    y la tira de bocas (119 KB) se piden cuando la portada ya está en pantalla (pedirPoses), mucho antes de que hagan falta. */
 let POSES_PEDIDAS=false;
 function pedirPoses(){ if(POSES_PEDIDAS) return; POSES_PEDIDAS=true; document.documentElement.classList.add('poses');
@@ -580,6 +580,7 @@ let FONDO_CIELO='#B59BC4', FONDO_CIELO_ALTO='#A08AC0', FONDO_SUELO='#6B5238';
    cielo para la consigna y lo que se toca. Cada pieza que la pantalla ubica con left/top (en el diseño apaisado)
    guarda ese lugar (_lx, _ly) y se dibuja donde dice mapV: la regla general, o S.vert(x, y, el) de la pantalla
    (devuelve [x, y] en el diseño parado, o nada para usar la regla general). Al girar, todo salta a su lugar. */
+const chico = () => VISTA.ret && VISTA.s<.47;   // item 275: el celular de 320 de ancho
 const RET_UI = '.carta,.casillero,.tarjeton,.opcion,.vineta';
 /** regla general del parado: suelo abajo (todo el ancho a escala KB); lo que se toca, arriba */
 function mapV(el, x, y){
@@ -604,7 +605,7 @@ addEventListener('resize', ajustar); addEventListener('orientationchange', ()=>s
 addEventListener('DOMContentLoaded', ()=>{ window.RET_MO=new MutationObserver(retMutaciones);
   RET_MO.observe(escena(), {childList:true, subtree:true, attributes:true, attributeFilter:['style']}); });
 
-/* ---------- inactividad ---------- */
+/* ---------- inactividad --- */
 const Inact = {
   t:[], fijar(lista){ this.limpiar(); this.lista=lista; this.arrancar(); },
   arrancar(){ this.t.forEach(clearTimeout); this.t=[]; if(!this.lista) return; const turno=TURNO;
@@ -750,7 +751,7 @@ function vozWA(ctx, src){
   return w;
 }
 
-/* ---------- utilidades de escena ---------- */
+/* ---------- utilidades de escena --- */
 /** Personaje posicionado por los pies */
 function personaje(tipo, x, y, o={}){
   if(tipo==='kapi' && x>=0 && x<205 && !o.libre) x=205;   // 9/12 (como 2G-M02): Kapi, al costado del botón AYUDA
@@ -864,12 +865,12 @@ const TRAMOS={"Narrador": ["Se cruzó de golpe con un ave que también buscaba f
 // Sólo las frases que la voz sintética de respaldo pronuncia distinto de como se escriben; las demás se dicen con su mismo texto.
 const LOCUCION={"Narrador|Escuchá lo que se dicen Kapi e Yrupe. Después, tocá ESCUCHAR.": "Escuchá lo que se dicen Kapi e Irupé. Después, tocá ESCUCHAR.", "Narrador|Escuchá a Yrupe y a Kapi. Después, tocá CONTINUAR.": "Escuchá a Irupé y a Kapi. Después, tocá CONTINUAR.", "Narrador|Ayudemos a Yrupe a entender lo que pasó": "Ayudemos a Irupé a entender lo que pasó", "Kapi|A ver, pensemos juntos: ¿estaba esperando en la orilla de la laguna antes o después de encontrarme con Mbyja?": "A ver, pensemos juntos: ¿estaba esperando en la orilla de la laguna antes o después de encontrarme con Mbiyá?", "Kapi|A ver, pensemos juntos: ¿estaba esperando en la orilla de la laguna antes o después de cruzarme con Yvytu?": "A ver, pensemos juntos: ¿estaba esperando en la orilla de la laguna antes o después de cruzarme con Ivitú?", "Kapi|A ver, pensemos juntos: ¿estaba esperando en la orilla de la laguna antes o después de llegar a la casa de Yrupe?": "A ver, pensemos juntos: ¿estaba esperando en la orilla de la laguna antes o después de llegar a la casa de Irupé?", "Kapi|A ver, pensemos juntos: ¿vi que a Ñasaindy se le caía el mensaje antes o después de esperar en la orilla?": "A ver, pensemos juntos: ¿vi que a Ñasaindí se le caía el mensaje antes o después de esperar en la orilla?", "Kapi|A ver, pensemos juntos: ¿vi que a Ñasaindy se le caía el mensaje antes o después de que se largara a llover?": "A ver, pensemos juntos: ¿vi que a Ñasaindí se le caía el mensaje antes o después de que se largara a llover?", "Kapi|A ver, pensemos juntos: ¿vi que a Ñasaindy se le caía el mensaje antes o después de encontrarme con Mbyja?": "A ver, pensemos juntos: ¿vi que a Ñasaindí se le caía el mensaje antes o después de encontrarme con Mbiyá?", "Kapi|A ver, pensemos juntos: ¿vi que a Ñasaindy se le caía el mensaje antes o después de caerme en el pozo?": "A ver, pensemos juntos: ¿vi que a Ñasaindí se le caía el mensaje antes o después de caerme en el pozo?", "Kapi|A ver, pensemos juntos: ¿vi que a Ñasaindy se le caía el mensaje antes o después de correr embarrado?": "A ver, pensemos juntos: ¿vi que a Ñasaindí se le caía el mensaje antes o después de correr embarrado?", "Kapi|A ver, pensemos juntos: ¿vi que a Ñasaindy se le caía el mensaje antes o después de cruzarme con Yvytu?": "A ver, pensemos juntos: ¿vi que a Ñasaindí se le caía el mensaje antes o después de cruzarme con Ivitú?", "Kapi|A ver, pensemos juntos: ¿vi que a Ñasaindy se le caía el mensaje antes o después de llegar a la casa de Yrupe?": "A ver, pensemos juntos: ¿vi que a Ñasaindí se le caía el mensaje antes o después de llegar a la casa de Irupé?", "Kapi|A ver, pensemos juntos: ¿vi que a Ñasaindy se le caía el mensaje antes o después de encontrar el pedazo del mensaje?": "A ver, pensemos juntos: ¿vi que a Ñasaindí se le caía el mensaje antes o después de encontrar el pedazo del mensaje?", "Kapi|A ver, pensemos juntos: ¿me sorprendió la lluvia antes o después de encontrarme con Mbyja?": "A ver, pensemos juntos: ¿me sorprendió la lluvia antes o después de encontrarme con Mbiyá?", "Kapi|A ver, pensemos juntos: ¿me sorprendió la lluvia antes o después de cruzarme con Yvytu?": "A ver, pensemos juntos: ¿me sorprendió la lluvia antes o después de cruzarme con Ivitú?", "Kapi|A ver, pensemos juntos: ¿me sorprendió la lluvia antes o después de llegar a la casa de Yrupe?": "A ver, pensemos juntos: ¿me sorprendió la lluvia antes o después de llegar a la casa de Irupé?", "Kapi|A ver, pensemos juntos: ¿me encontré con Mbyja antes o después de esperar en la orilla?": "A ver, pensemos juntos: ¿me encontré con Mbiyá antes o después de esperar en la orilla?", "Kapi|A ver, pensemos juntos: ¿me encontré con Mbyja antes o después de que se cayera el mensaje?": "A ver, pensemos juntos: ¿me encontré con Mbiyá antes o después de que se cayera el mensaje?", "Kapi|A ver, pensemos juntos: ¿me encontré con Mbyja antes o después de que se largara a llover?": "A ver, pensemos juntos: ¿me encontré con Mbiyá antes o después de que se largara a llover?", "Kapi|A ver, pensemos juntos: ¿me encontré con Mbyja antes o después de caerme en el pozo?": "A ver, pensemos juntos: ¿me encontré con Mbiyá antes o después de caerme en el pozo?", "Kapi|A ver, pensemos juntos: ¿me encontré con Mbyja antes o después de correr embarrado?": "A ver, pensemos juntos: ¿me encontré con Mbiyá antes o después de correr embarrado?", "Kapi|A ver, pensemos juntos: ¿me encontré con Mbyja antes o después de cruzarme con Yvytu?": "A ver, pensemos juntos: ¿me encontré con Mbiyá antes o después de cruzarme con Ivitú?", "Kapi|A ver, pensemos juntos: ¿me encontré con Mbyja antes o después de llegar a la casa de Yrupe?": "A ver, pensemos juntos: ¿me encontré con Mbiyá antes o después de llegar a la casa de Irupé?", "Kapi|A ver, pensemos juntos: ¿me encontré con Mbyja antes o después de encontrar el pedazo del mensaje?": "A ver, pensemos juntos: ¿me encontré con Mbiyá antes o después de encontrar el pedazo del mensaje?", "Kapi|A ver, pensemos juntos: ¿me caí en el pozo de barro antes o después de encontrarme con Mbyja?": "A ver, pensemos juntos: ¿me caí en el pozo de barro antes o después de encontrarme con Mbiyá?", "Kapi|A ver, pensemos juntos: ¿me caí en el pozo de barro antes o después de cruzarme con Yvytu?": "A ver, pensemos juntos: ¿me caí en el pozo de barro antes o después de cruzarme con Ivitú?", "Kapi|A ver, pensemos juntos: ¿me caí en el pozo de barro antes o después de llegar a la casa de Yrupe?": "A ver, pensemos juntos: ¿me caí en el pozo de barro antes o después de llegar a la casa de Irupé?", "Kapi|A ver, pensemos juntos: ¿corrí todo embarrado antes o después de encontrarme con Mbyja?": "A ver, pensemos juntos: ¿corrí todo embarrado antes o después de encontrarme con Mbiyá?", "Kapi|A ver, pensemos juntos: ¿corrí todo embarrado antes o después de cruzarme con Yvytu?": "A ver, pensemos juntos: ¿corrí todo embarrado antes o después de cruzarme con Ivitú?", "Kapi|A ver, pensemos juntos: ¿corrí todo embarrado antes o después de llegar a la casa de Yrupe?": "A ver, pensemos juntos: ¿corrí todo embarrado antes o después de llegar a la casa de Irupé?", "Kapi|A ver, pensemos juntos: ¿me asusté con Yvytu antes o después de esperar en la orilla?": "A ver, pensemos juntos: ¿me asusté con Ivitú antes o después de esperar en la orilla?", "Kapi|A ver, pensemos juntos: ¿me asusté con Yvytu antes o después de que se cayera el mensaje?": "A ver, pensemos juntos: ¿me asusté con Ivitú antes o después de que se cayera el mensaje?", "Kapi|A ver, pensemos juntos: ¿me asusté con Yvytu antes o después de que se largara a llover?": "A ver, pensemos juntos: ¿me asusté con Ivitú antes o después de que se largara a llover?", "Kapi|A ver, pensemos juntos: ¿me asusté con Yvytu antes o después de encontrarme con Mbyja?": "A ver, pensemos juntos: ¿me asusté con Ivitú antes o después de encontrarme con Mbiyá?", "Kapi|A ver, pensemos juntos: ¿me asusté con Yvytu antes o después de caerme en el pozo?": "A ver, pensemos juntos: ¿me asusté con Ivitú antes o después de caerme en el pozo?", "Kapi|A ver, pensemos juntos: ¿me asusté con Yvytu antes o después de correr embarrado?": "A ver, pensemos juntos: ¿me asusté con Ivitú antes o después de correr embarrado?", "Kapi|A ver, pensemos juntos: ¿me asusté con Yvytu antes o después de llegar a la casa de Yrupe?": "A ver, pensemos juntos: ¿me asusté con Ivitú antes o después de llegar a la casa de Irupé?", "Kapi|A ver, pensemos juntos: ¿me asusté con Yvytu antes o después de encontrar el pedazo del mensaje?": "A ver, pensemos juntos: ¿me asusté con Ivitú antes o después de encontrar el pedazo del mensaje?", "Kapi|A ver, pensemos juntos: ¿llegué a la casa de Yrupe antes o después de esperar en la orilla?": "A ver, pensemos juntos: ¿llegué a la casa de Irupé antes o después de esperar en la orilla?", "Kapi|A ver, pensemos juntos: ¿llegué a la casa de Yrupe antes o después de que se cayera el mensaje?": "A ver, pensemos juntos: ¿llegué a la casa de Irupé antes o después de que se cayera el mensaje?", "Kapi|A ver, pensemos juntos: ¿llegué a la casa de Yrupe antes o después de que se largara a llover?": "A ver, pensemos juntos: ¿llegué a la casa de Irupé antes o después de que se largara a llover?", "Kapi|A ver, pensemos juntos: ¿llegué a la casa de Yrupe antes o después de encontrarme con Mbyja?": "A ver, pensemos juntos: ¿llegué a la casa de Irupé antes o después de encontrarme con Mbiyá?", "Kapi|A ver, pensemos juntos: ¿llegué a la casa de Yrupe antes o después de caerme en el pozo?": "A ver, pensemos juntos: ¿llegué a la casa de Irupé antes o después de caerme en el pozo?", "Kapi|A ver, pensemos juntos: ¿llegué a la casa de Yrupe antes o después de correr embarrado?": "A ver, pensemos juntos: ¿llegué a la casa de Irupé antes o después de correr embarrado?", "Kapi|A ver, pensemos juntos: ¿llegué a la casa de Yrupe antes o después de cruzarme con Yvytu?": "A ver, pensemos juntos: ¿llegué a la casa de Irupé antes o después de cruzarme con Ivitú?", "Kapi|A ver, pensemos juntos: ¿llegué a la casa de Yrupe antes o después de encontrar el pedazo del mensaje?": "A ver, pensemos juntos: ¿llegué a la casa de Irupé antes o después de encontrar el pedazo del mensaje?", "Kapi|A ver, pensemos juntos: ¿encontramos el pedazo del mensaje antes o después de encontrarme con Mbyja?": "A ver, pensemos juntos: ¿encontramos el pedazo del mensaje antes o después de encontrarme con Mbiyá?", "Kapi|A ver, pensemos juntos: ¿encontramos el pedazo del mensaje antes o después de cruzarme con Yvytu?": "A ver, pensemos juntos: ¿encontramos el pedazo del mensaje antes o después de cruzarme con Ivitú?", "Kapi|A ver, pensemos juntos: ¿encontramos el pedazo del mensaje antes o después de llegar a la casa de Yrupe?": "A ver, pensemos juntos: ¿encontramos el pedazo del mensaje antes o después de llegar a la casa de Irupé?", "Narrador|Kapi ve que a Ñasaindy se le cae el mensaje.": "Kapi ve que a Ñasaindí se le cae el mensaje.", "Narrador|Kapi se encuentra con Mbyja.": "Kapi se encuentra con Mbiyá.", "Narrador|Kapi se asusta cuando se encuentra con Yvytu.": "Kapi se asusta cuando se encuentra con Ivitú.", "Narrador|Kapi llega a la casa de Yrupe.": "Kapi llega a la casa de Irupé.", "Narrador|Kapi e Yrupe encuentran una parte del mensaje.": "Kapi e Irupé encuentran una parte del mensaje.", "Kapi|Pensemos: cuando vi que a Ñasaindy se le caía el mensaje...": "Pensemos: cuando vi que a Ñasaindí se le caía el mensaje...", "Kapi|Pensemos: cuando me encontré con Mbyja...": "Pensemos: cuando me encontré con Mbiyá...", "Kapi|Pensemos: cuando me asusté con Yvytu...": "Pensemos: cuando me asusté con Ivitú...", "Kapi|Pensemos: cuando llegué a la casa de Yrupe...": "Pensemos: cuando llegué a la casa de Irupé...", "Yvytu|¡Hola! Soy Yvytu.": "¡Hola! Soy Ivitú.", "Kapi|Un día, Yvytu estaba saltando de rama en rama buscando frutos de ambay maduros.": "Un día, Ivitú estaba saltando de rama en rama buscando frutos de ambay maduros.", "Kapi|Un día, Yvytu estaba jugando a las escondidas entre las ramas más altas.": "Un día, Ivitú estaba jugando a las escondidas entre las ramas más altas.", "Kapi|Un día, Yvytu estaba juntando frutos para compartir con sus amigos.": "Un día, Ivitú estaba juntando frutos para compartir con sus amigos.", "Kapi|Un día, Yvytu estaba mirando todo el estero desde la copa más alta.": "Un día, Ivitú estaba mirando todo el estero desde la copa más alta.", "Tatarendy|¡Hola! Soy Tatarendy.": "¡Hola! Soy Tatarendí.", "Kapi|Un día, Tatarendy estaba volando muy alto, mirando todo el humedal.": "Un día, Tatarendí estaba volando muy alto, mirando todo el humedal.", "Kapi|Un día, Tatarendy estaba contándoles a sus amigos lo que había visto esa mañana.": "Un día, Tatarendí estaba contándoles a sus amigos lo que había visto esa mañana.", "Kapi|Un día, Tatarendy estaba paseando en bandada con otras guacamayas.": "Un día, Tatarendí estaba paseando en bandada con otras guacamayas.", "Kapi|Un día, Tatarendy estaba posado en la palmera más alta, cantando fuerte.": "Un día, Tatarendí estaba posado en la palmera más alta, cantando fuerte.", "Yvy|¡Hola! Soy Yvy.": "¡Hola! Soy Ibí.", "Kapi|Un día, Yvy estaba caminando despacito hacia el río, como todos los días.": "Un día, Ibí estaba caminando despacito hacia el río, como todos los días.", "Kapi|Un día, Yvy estaba buscando el mejor lugar para tomar sol.": "Un día, Ibí estaba buscando el mejor lugar para tomar sol.", "Kapi|Un día, Yvy estaba siguiendo un caminito nuevo que nunca había visto.": "Un día, Ibí estaba siguiendo un caminito nuevo que nunca había visto.", "Kapi|Un día, Yvy estaba cargando una hoja grande sobre el caparazón.": "Un día, Ibí estaba cargando una hoja grande sobre el caparazón."};
 
-/* ============================================================
+/* =====
    2G-M01 · ¡CUIDADO CON EL TRONCO QUE RESPIRA! — Kapi y el mensaje del viento
    Lengua · 2.º grado · Práctica de la oralidad (la anécdota)
    Sigue el documento del módulo (v1.10). Los textos marcados “PROPUESTA” en
    TEXTOS_A_REVISAR no están en el documento y los propone el prototipo.
-   ============================================================ */
+   ===== */
 
 async function ir(id, o={}){
   // 10/12 (como 1G-M01): la pantalla espera el final de la frase que está sonando (y de la cola) antes de avanzar
@@ -896,7 +897,7 @@ if(SW_OK) navigator.serviceWorker.register('../sw.js').catch(()=>{});
 const JUEGO = {codigo:'2G-M01', precarga:'modulos/recursos-2g-m01/precarga.json'};   // C-02: lo propio del juego que usa el motor común
 setTimeout(precargarModulo, 20000);
 
-/* ---------- escenografía propia ---------- */
+/* ---------- escenografía propia --- */
 /* camalote de costado (9/12): mata con el pecíolo inflado abajo, hojas redondeadas y brillantes y la espiga de flores lilas */
 function camaloteS(x,y,s=1){
   const bulbos=[[-18,-5],[-6,-7],[8,-6],[20,-4]].map(([bx,by])=>`<ellipse cx="${bx}" cy="${by}" rx="7" ry="6" fill="#A9BE7B" stroke="#3E5A22" stroke-width="2"/>`).join('');
@@ -905,7 +906,7 @@ function camaloteS(x,y,s=1){
     <path d="M2 -30 v-26" stroke="#3E5A22" stroke-width="3"/><g fill="#B9A9C9" stroke="#7E6B9E" stroke-width="1.2"><circle cx="-3" cy="-40" r="5"/><circle cx="7" cy="-44" r="5"/><circle cx="-2" cy="-50" r="5"/><circle cx="6" cy="-55" r="4.5"/><circle cx="2" cy="-60" r="4"/></g></g>`;
 }
 
-/* Loop de diseño, vuelta 1 (H066): en la miniatura de la tarjeta (mini) el aviso no lleva letras, que quedaban en 5 a 7 px:
+/* (H066): en la miniatura de la tarjeta (mini) el aviso no lleva letras, que quedaban en 5 a 7 px:
    va un signo de exclamación y tres renglones dibujados. El cartel grande de la historia sigue con su texto. */
 function papelSVG(w=340, sucio=true, mini=false){
   return `<svg viewBox="0 0 340 200" width="${w}" height="${w*200/340}" overflow="visible">
@@ -938,7 +939,7 @@ const IC_PARTE = [
 ];
 const PARTES = ['ALGO PASÓ','SE COMPLICÓ','ASÍ TERMINÓ'];
 
-/* ---------- las escenas de la anécdota (actividades 2 y 4) ---------- */
+/* ---------- las escenas de la anécdota (actividades 2 y 4) --- */
 const ESCENAS = [
   {id:'c0', t:'Kapi está esperando a la orilla de la laguna.', ev:'esperaba en la laguna', nom:'de esperar en la orilla', parte:0},
   {id:'c1', t:'Kapi ve que a Ñasaindy se le cae el mensaje.', ev:'vi que a Ñasaindy se le caía el mensaje', nom:'de que se cayera el mensaje', parte:0},
@@ -991,7 +992,7 @@ function tocable(el, fn){ el.addEventListener('click', e=>{ if(Pausa.on || S.blo
 async function oirCarta(el, id){ if(S.bloqueo) return;   // 10/12: no corta la voz; la tarjeta suena cuando le toca y reemplaza a otra tarjeta que esperaba
   await decir('narrador', TODAS[id].t, {reemplaza:'carta', alTurno:()=>{ document.querySelectorAll('.carta.suena').forEach(c=>c.classList.remove('suena')); el.classList.add('suena'); }}); el.classList.remove('suena'); }
 
-/* ---------- señal de toque (actividad 1): titileo, manito y zona ampliada ---------- */
+/* ---------- señal de toque (actividad 1): titileo, manito y zona ampliada --- */
 /* modulos-nivel-1 (pedido de Isaac): en P2-02 y P4-02 las tarjetas ocupan el piso. Kapi e Yrupe se ven en una
    ventanita redonda (como la de Kapi en 2G-M01… y en 2G-M02), parados sobre el pasto de la orilla, sin tapar nada. */
 // Animación ambiental de las pantallas de tarjetas: hojitas de camalote que cruzan con la brisa. Con «reducir movimiento» quedan quietas y ocultas.
@@ -1020,9 +1021,9 @@ function senalar(turno, el, mx, my, pista){
   });
 }
 
-/* =========================================================
+/* =====
    PORTADA
-   ========================================================= */
+   ===== */
 PANTALLAS.portada = async (turno)=>{
   escena().innerHTML = fondo();
   crear(`<div class="chip">Segundo grado · Lengua · Módulo 1</div><h2>¡Cuidado con el tronco que respira!</h2><p>Kapi y el mensaje del viento</p>`,null,null,'portada-t');
@@ -1039,9 +1040,9 @@ PANTALLAS.portada = async (turno)=>{
   S.repetir=()=>decir('narrador','Segundo grado. Lengua. Módulo 1. ¡Cuidado con el tronco que respira! Kapi y el mensaje del viento.');
 };
 
-/* =========================================================
+/* =====
    ACTIVIDAD 1 — Kapi te cuenta lo que le pasó (situación disparadora)
-   ========================================================= */
+   ===== */
 function presentarCabecera(){
   if((Estado.d.presentados||[]).includes('cabecera')) return [];
   const marca=(sel)=>()=>{ document.querySelectorAll('#controles .resalta').forEach(x=>x.classList.remove('resalta')); if(sel) $(sel).classList.add('resalta'); };
@@ -1084,7 +1085,7 @@ function escenaYrupe(modo='ocaso'){ return fondo(modo); }
      del fondo de la apertura y la cámara sólo se acerca.
    · El relato de Kapi (P1-02) pasa de día, con otro clima, en cuatro lugares pintados por capas.
    Se anima sólo el que habla (Apertura.voz, desde decirTramo). */
-/* Loop de diseño, vuelta 2 (H02 y H03): la cabecera y las bandas de los costados siguen a un lienzo testigo, invisible, que copia lo que
+/* (H02 y H03): la cabecera y las bandas de los costados siguen a un lienzo testigo, invisible, que copia lo que
    muestra la cámara (la casa) o el cielo y el suelo del recuerdo. */
 function testigoApertura(ap, recuerdo){
   const e=escena(), st=$('#stage'), cv=document.createElement('canvas'); cv.width=640; cv.height=280; cv.setAttribute('aria-hidden','true');
@@ -1234,7 +1235,7 @@ const Y3B='Mirá tu espalda... ¡hay un papel pegado!';
 PANTALLAS['P1-03'] = async (turno)=>{
   S.sinCamara=true; escena().innerHTML = escenaYrupe(); await aperturaLista(); if(!vivo(turno)) return;
   const ap=casaDeYrupe(); ap.plano(17);
-  S.vert=(x,y,el)=>{ if(el.classList.contains('fragmento')) return [Math.round(VISTA.W/2+(x-640)*.5), Math.round(TOPV()+96+(y-190)*.9)]; if(el.dataset.boton==='ESCUCHAR DE NUEVO') return [VISTA.W/2-150, VISTA.EH-VISTA.bot-16]; };   /* vuelta 4: su rótulo ya no roza el de CONTINUAR */
+  S.vert=(x,y,el)=>{ if(el.classList.contains('fragmento')) return [Math.round(VISTA.W/2+(x-640)*.5), Math.round(TOPV()+96+(y-190)*.9)]; if(el.dataset.boton==='ESCUCHAR DE NUEVO') return chico()?[90, VISTA.EH-VISTA.bot-6]:[VISTA.W/2-150, VISTA.EH-VISTA.bot-16]; };   /* vuelta 4: su rótulo ya no roza el de CONTINUAR */
   S.ayudaTxt='Escuchá a Yrupe y a Kapi. Después, tocá CONTINUAR.';
   S.repetir=()=>dialogo(turno,[['yrupe',A1.y3],['kapi',A1.k3],['yrupe',A1.y4],['kapi',A1.k4]]);
   let frag;
@@ -1263,9 +1264,9 @@ PANTALLAS['P1-03'] = async (turno)=>{
   boton('CONTINUAR', null, null, ()=>{ terminar(1); ir('P2-01'); }, {icono:'flecha'});
 };
 
-/* =========================================================
+/* =====
    ACTIVIDAD 2 — Ayudemos a Yrupe a entender lo que pasó (exploración)
-   ========================================================= */
+   ===== */
 const A2T = {
   consigna:'Poné mi aventura en orden, tal como pasó.',
   ok:'¡Eso! Así fue, tal cual.',
@@ -1276,7 +1277,7 @@ const A2T = {
   inactivo:'Tocá una tarjeta y después tocá donde va.'
 };
 const BANDEJA_A2 = ['c5','d1','c0','c7','c3','c8','d2','c1','c6','c2','c4'];
-/* Loop de diseño, vuelta 1 (H062): con el celular acostado la soga baja 24 px para que la consigna no tape los casilleros, y las dos filas de tarjetas se acomodan debajo */
+/* (H062): con el celular acostado la soga baja 24 px para que la consigna no tape los casilleros, y las dos filas de tarjetas se acomodan debajo */
 const ACOSTADO = ()=>document.documentElement.classList.contains('acostado');
 const slotA2 = i => ({x: 96+136*i, y: ACOSTADO()?199:175});
 const casaA2 = j => { const a=ACOSTADO(); return j<6 ? {x: 640+(j-2.5)*150, y:a?330:334} : {x: 640+(j-8)*150, y:a?438:442}; };
@@ -1303,21 +1304,22 @@ PANTALLAS['P2-02'] = async (turno, o={})=>{
   S.costa=()=>VISTA.ret ? L2().rielY+410*L2().f : 272;
   brisa('soga');
   /* parado: el riel en 3 × 3 y la bandeja de 4 en fondo, todo a escala f para que entre; las ventanitas a los costados del riel */
-  const L2=()=>{ const V=VISTA, top=V.bot+195, alto=V.BASE+V.PIE-190-top, f=Math.min(1, alto/(3*134+40+3*118)); return {f, top, rielY:top+20*f, bandY:top+(3*134+40)*f}; };
+  const L2=()=>{ const V=VISTA; if(chico() && V.EH>1e3) return {f:.776, c:6, rielY:322, bandY:639};   // item 275: a 320, cada tarjeta se toca en 46 px; la bandeja, en 6 + 5
+    const top=V.bot+195, alto=V.BASE+V.PIE-190-top, f=Math.min(1, alto/(3*134+40+3*118)); return {f, c:4, rielY:top+20*f, bandY:top+(3*134+40)*f}; };
   S.vert=(x,y,el)=>{ const V=VISTA, l=L2(), f=l.f; escena().style.setProperty('--fv', f.toFixed(3));
     if(el.classList.contains('casillero')){ const i=+el.textContent-1; return [Math.round(V.W/2+((i%3)-1)*150*f), Math.round(l.rielY+(67+Math.floor(i/3)*134)*f)]; }
     if(el.classList.contains('carta')){ const id=el.dataset.id, st=Estado.d.a2, i=st.rail.indexOf(id);
       if(i>=0) return [Math.round(V.W/2+((i%3)-1)*150*f), Math.round(l.rielY+(67+Math.floor(i/3)*134)*f)];
-      const j=BANDEJA_A2.indexOf(id), fila=Math.floor(j/4), enF=Math.min(4, BANDEJA_A2.length-fila*4);
-      return [Math.round(V.W/2+((j%4)-(enF-1)/2)*136*f), Math.round(l.bandY+(66+fila*118)*f)]; }
-    if(el.classList.contains('ventana')) return [x<640?92:V.W-92, Math.round(l.bandY+352*f+30)];   /* loop de diseño, vuelta 1 (H064): debajo de la última fila, con aire (antes, apretados contra las tarjetas) */
-    if(el.dataset.boton==='ESCUCHAR LA HISTORIA') return [Math.round(VISTA.W/2-120), VISTA.EH-VISTA.bot-16]; };   /* H064: más lejos de LISTO (antes, W/2-32) */
+      const j=BANDEJA_A2.indexOf(id), c=l.c, fila=Math.floor(j/c), enF=Math.min(c, BANDEJA_A2.length-fila*c);
+      return [Math.round(V.W/2+((j%c)-(enF-1)/2)*136*f), Math.round(l.bandY+(66+fila*(c>4?134:118))*f)]; }
+    if(el.classList.contains('ventana')) return l.c>4?[x<640?60:345, 938]:[x<640?92:V.W-92, Math.round(l.bandY+352*f+30)];   /* (H064): debajo de la última fila, con aire (antes, apretados contra las tarjetas) */
+    if(el.dataset.boton==='ESCUCHAR LA HISTORIA') return [Math.round(VISTA.W/2-120), VISTA.EH-VISTA.bot-(chico()?6:16)]; };   /* H064: más lejos de LISTO (antes, W/2-32) */
   let a2Lista=false;
   S.alGirar=()=>{ const l=L2(), r=escena().querySelector('.riel'), b=escena().querySelector('.bandeja'); if(!r||!b) return; r._fijoV=b._fijoV=true;
     if(a2Lista){ casillas.forEach((c,i)=>{ const p=slotA2(i); c.style.left=p.x+'px'; c.style.top=p.y+'px'; }); ubicar(); }   /* la soga y las filas cambian de lugar entre acostado y computadora */
     if(!VISTA.ret){ [r,b].forEach(e=>e.removeAttribute('style')); return; }
     Object.assign(r.style,{left:Math.round(VISTA.W/2-235*l.f)+'px', top:Math.round(l.rielY-6*l.f)+'px', width:Math.round(470*l.f)+'px', height:Math.round(416*l.f)+'px'});
-    Object.assign(b.style,{left:Math.round(VISTA.W/2-290*l.f)+'px', top:Math.round(l.bandY-4*l.f)+'px', width:Math.round(580*l.f)+'px', height:Math.round(360*l.f)+'px'}); };
+    Object.assign(b.style,{left:Math.round(VISTA.W/2-(l.c>4?410:290)*l.f)+'px', top:Math.round(l.bandY-4*l.f)+'px', width:Math.round((l.c>4?820:580)*l.f)+'px', height:Math.round((l.c>4?272:360)*l.f)+'px'}); };
   const st = Estado.d.a2 || (Estado.d.a2={rail:[]});
   if(!Array.isArray(st.rail) || st.rail.length!==9) st.rail=Array(9).fill(null);
   const casillas = Array.from({length:9},(_,i)=>{ const p=slotA2(i); const c=crear(String(i+1), p.x, p.y, 'casillero'); c.style.setProperty('--i', i); return c; });
@@ -1384,9 +1386,9 @@ PANTALLAS['P2-02'] = async (turno, o={})=>{
   fijarInact();
 };
 
-/* =========================================================
+/* =====
    ACTIVIDAD 3 — ¿Quién cuenta bien la historia? (confrontación)
-   ========================================================= */
+   ===== */
 const A3T = {
   pantalla:'Escuchá a los tres y elegí quién contó la historia tal como pasó.',
   audio:'Mbyja, Tatarendy e Yrupe cuentan mi aventura. Elegí quién la contó tal como pasó.',
@@ -1418,7 +1420,7 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
   const kapi = personaje('kapi', 96, 552, {w:120});
   /* parado: los tres pedestales con su parlante y su ELEGIR, en fila y un poco más chicos (×0,85), sobre el piso */
   S.vert=(x,y,el)=>{ const V=VISTA, X=v=>Math.round(V.W/2+(v-672)*226/280);
-    if(el===kapi){ el.style.setProperty('--kv','.98'); return [Math.round(V.W/2), V.EH-6]; }
+    if(el===kapi){ el.style.setProperty('--kv',V.W>900?'.88':'.98'); return [Math.round(V.W/2), V.EH-6]; }
     if(el.matches('.pedestal,.placa,.oye,.parl') || (el.classList.contains('pj') && el!==kapi)){ escena().style.setProperty('--fv','.85'); if(el.classList.contains('pj')) el.style.setProperty('--kv','.85');
       if(el.classList.contains('parl')) return [X(x-96)+56, Math.round(V.BASE-124-(482-y)*.85)];
       return [X(x), Math.round(V.BASE-124-(482-y)*.85)]; }
@@ -1462,9 +1464,9 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
   fijarInact();
 };
 
-/* =========================================================
+/* =====
    ACTIVIDAD 4 — Así se arma la historia que te pasó (sistematización)
-   ========================================================= */
+   ===== */
 const A4T = {
   consigna:'¡Vamos a encontrarlas!',
   ok:'Eso es una anécdota bien contada en tres partes. ¡Ganaste el collar guaraní de gran contador de anécdotas!',
@@ -1475,18 +1477,18 @@ const A4T = {
   inactivo:'Tocá una tarjeta y después tocá el cartel donde va.'
 };
 const BANDEJA_A4 = ['c4','c0','c7','c2','c6','c1','c8','c3','c5'];
-const colX = k => ACOSTADO() ? 200+k*390 : 640+(k-1)*360;   /* loop de diseño, vuelta 1 (H060): acostado, los tres carteles más anchos y corridos a la izquierda (AYUDA ya no está abajo) */   // modulos-nivel-1: columnas de 344 (antes 392): a los costados entran Kapi e Yrupe
+const colX = k => ACOSTADO() ? 200+k*390 : 640+(k-1)*360;   /* (H060): acostado, los tres carteles más anchos y corridos a la izquierda (AYUDA ya no está abajo) */   // modulos-nivel-1: columnas de 344 (antes 392): a los costados entran Kapi e Yrupe
 const casaA4 = j => ACOSTADO() ? {x: 72+j*117, y:503} : {x: 599+(j-4)*110, y:486};   // pulido 2: paso de 110 (antes 100): las tarjetas del pasto ya no se pisan, entre AYUDA y LISTO
-/* Loop de diseño, vuelta 2 (H07): con más de tres tarjetas en un cartel, van más chicas (clase «apretada») y en filas más juntas: la explicación del pie queda a la vista */
+/* (H07): con más de tres tarjetas en un cartel, van más chicas (clase «apretada») y en filas más juntas: la explicación del pie queda a la vista */
 const enCol = (k,n,tot=0) => { if(ACOSTADO()){ if(tot<=3) return {x: colX(k)+((n%3)-1)*116, y:230}; const filas=Math.ceil(tot/4); return {x: colX(k)+((n%4)-1.5)*88, y: 216+Math.floor(n/4)*(filas>2?50:77)}; }
   return tot<=3 ? {x: colX(k)+((n%3)-1)*118, y:216} : {x: colX(k)+((n%3)-1)*104, y: 202+Math.floor(n/3)*(tot>6?60:80)}; };   // pulido 2: filas de 90 (antes 80), la segunda ya no pisa la primera   // 9/12: las columnas empiezan debajo de la botonera
 const DEF_PARTE = ['Empieza la historia: pasa algo.','Se complica: aparece un problema.','Todo se arregla y la historia termina.'];
 /* parado (P4-01 y P4-02): las tres columnas, una al lado de la otra, angostas; la bandeja de 5 + 4 abajo */
-/* Loop de diseño, vuelta 1 (H061): en P4-02 (A4_BAJA) los carteles son más bajos y la bandeja va en 3 × 3 con tarjetas grandes (ft las achica si el teléfono es corto);
+/* (H061): en P4-02 (A4_BAJA) los carteles son más bajos y la bandeja va en 3 × 3 con tarjetas grandes (ft las achica si el teléfono es corto);
    en P4-01 siguen altos, para el dibujo y la explicación de cada parte. */
 let A4_BAJA=false;
-const L4=()=>{ const V=VISTA, colW=Math.floor((V.W-24)/3), top=V.bot+64, colV=k=>Math.round(V.W/2+(k-1)*colW);
-  if(A4_BAJA){ const util=V.BASE+V.PIE-175-top, colH=Math.max(330, Math.min(450, Math.round(util*.45))), ft=Math.max(.6, Math.min(1, (util-colH-56)/414)); return {colW, top, colH, ft, colV, bandY:Math.round(top+colH+50+65*ft)}; }
+const L4=()=>{ const V=VISTA, colW=Math.floor((V.W-24)/3), top=V.bot+(chico()?84:64), colV=k=>Math.round(V.W/2+(k-1)*colW);
+  if(A4_BAJA){ const util=V.BASE+V.PIE-175-top, colH=Math.max(chico()?310:330, Math.min(450, Math.round(util*.45))), ft=Math.max(.6, Math.min(1, (util-colH-56)/414)); return {colW, top, colH, ft, colV, bandY:Math.round(top+colH+50+65*ft)}; }
   const colH=Math.min(560, Math.round((V.BASE+V.PIE-top)*.5));   /* pulido 2: más altas (antes, hasta 400 y .42), para la letra de 16 px */ return {colW, top, colH, ft:1, colV, bandY:top+colH+70}; };
 function vertA4(x, y, el, enColV){ const V=VISTA, l=L4();
   if(el.classList.contains('columna')){ el.style.width=(l.colW-8)+'px'; el.style.height=l.colH+'px'; return [l.colV(+el.dataset.k)-(l.colW-8)/2, l.top, true]; }
@@ -1524,17 +1526,14 @@ PANTALLAS['P4-02'] = async (turno, o={})=>{
   S.sinCamara = true; A4_BAJA=true;
   escena().innerHTML = fondo('ocaso');
   const cols = cartelesA4();
-  /* modulos-nivel-1: Kapi e Yrupe, en ventanitas en los pasillos de los costados (antes Kapi quedaba oculto).
-     Auditoría 234: en apaisado el pasillo izquierdo queda encima de AYUDA (dos Kapis apilados) y los dos asomaban
-     detrás de los carteles. Kapi pasa al pasillo derecho, libre, mirando los carteles; Yrupe (que acá no habla) se
-     queda sólo en el parado, donde las ventanitas van al pie, entre AYUDA y LISTO. */
+  /* Kapi en el pasillo derecho, mirando los carteles; Yrupe (acá no habla), sólo en el parado, al pie, entre AYUDA y LISTO */
   const {v:venK, p:kapi} = ventanita('kapi', 1222, 380, 46, {w:84, mira:'izq'}); venK.dataset.lado='izq';
   ventanita('yrupe', 1224, 386, 46, {w:98, mira:'izq'}).v.classList.add('soloParado');
   S.costa=costaA4; brisa('cartel');
   S.vert=(x,y,el)=>vertA4(x,y,el, l=>{ const id=el.dataset.id, k=st.col[id], V=VISTA;
     escena().style.setProperty('--ft', l.ft.toFixed(3));
     if(k===undefined || k===null){ const j=BANDEJA_A4.indexOf(id); return [Math.round(V.W/2+((j%3)-1)*172*l.ft), Math.round(l.bandY+Math.floor(j/3)*142*l.ft)]; }
-    const n=lista(k).indexOf(id); return [Math.round(l.colV(k)+((n%2)-.5)*108), l.top+118+Math.floor(n/2)*96]; });
+    const n=lista(k).indexOf(id); return [Math.round(l.colV(k)+((n%2)-.5)*108), l.top+(chico()?136:118)+Math.floor(n/2)*(chico()?88:96)]; });
   let a4Lista=false;
   S.alGirar=()=>{ if(!VISTA.ret) escena().querySelectorAll('.columna').forEach(c=>{ c.style.width=''; c.style.height=''; }); if(a4Lista) ubicar(); };
   const st = Estado.d.a4 || (Estado.d.a4={col:{}});
@@ -1591,7 +1590,7 @@ PANTALLAS['P4-03'] = async (turno)=>{
   crear(`<h2>¡Una anécdota!</h2><div class="pasos"><span style="background:#F6E2AA">${PARTES[0]}</span><i>→</i><span style="background:#D6E2C4">${PARTES[1]}</span><i>→</i><span style="background:#D2E0E8">${PARTES[2]}</span></div>`, null, null, 'pizarra');
   const kapi = personaje('kapi', 342, 548, {w:170, expr:'feliz', brazos:'arriba'});
   personaje('yrupe', 942, 530, {w:200, mira:'izq'});   // 9/12: lejos de CONTINUAR
-  S.vert=(x,y,el)=>{ const V=VISTA; if(el.classList.contains('insignia')) return [V.W/2, TOPV()+330]; if(el.classList.contains('cinta')) return [V.W/2, TOPV()+470];
+  S.vert=(x,y,el)=>{ const V=VISTA; if(el.classList.contains('insignia')) return chico()?[394,690]:[V.W/2, TOPV()+330]; if(el.classList.contains('cinta')) return chico()?[394,826]:[V.W/2, TOPV()+470];
     if(el.dataset.tipo==='kapi') return [Math.round(V.W*.34), Math.round(V.BASE-(560-y))]; };
   S.repetir=()=>decir('kapi', A4T.ok); S.ayudaTxt='Escuchá a Kapi. Después, tocá CONTINUAR.';
   const ok = await dialogo(turno, [
@@ -1607,9 +1606,9 @@ PANTALLAS['P4-03'] = async (turno)=>{
   boton('CONTINUAR', null, null, ()=>ir('P5-01'), {icono:'flecha'});
 };
 
-/* =========================================================
+/* =====
    ACTIVIDAD 5 — Armemos una anécdota para el estero (producción y cierre)
-   ========================================================= */
+   ===== */
 const A5T = {
   pantalla:'Elegí un personaje y armá su anécdota: algo pasó, se complicó, así terminó.',
   audio:'Elegí a Yvytu, a Tatarendy o a Yvy. Poné una tarjeta en cada parte.',
@@ -1654,7 +1653,7 @@ PANTALLAS['P5-01'] = async (turno, o={})=>{
   const kapi = personaje('kapi', 120, 548, {w:140, expr:'feliz'});
   S.ayuda=()=>decir('kapi', A5T.audio); S.repetir=S.ayuda;
   const xs={yvytu:470, tata:780, yvy:1090};
-  S.vert=(x,y,el)=>{ const V=VISTA; if(el.classList.contains('tarjeton')){ escena().style.setProperty('--fv','.88'); return [Math.round(V.W/2+(x-780)*232/310), Math.round((TOPV()+V.BASE-180)/2)]; } };
+  S.vert=(x,y,el)=>{ const V=VISTA; if(el.classList.contains('tarjeton')){ escena().style.setProperty('--fv','.88'); return [Math.round(V.W/2+(x-780)*232/310), Math.round((TOPV()+V.BASE-180)/2)+(chico()?42:0)]; } if(chico() && el.classList.contains('pj')) return [V.W/2, V.BASE+8]; };
   const tarjetones = Object.keys(AMIGOS).map(k=>{
     const t=crear(`<div class="foto ${k}">${k==='yvytu'?timbo(160,true):imgAmigo(k)}</div><div class="nom">${AMIGOS[k].nombre.toUpperCase()}</div>`, xs[k], 330, 'tarjeton');
     t.setAttribute('role','button'); t.setAttribute('aria-label', AMIGOS[k].nombre);
@@ -1712,6 +1711,7 @@ PANTALLAS['P5-02'] = async (turno, o={})=>{
       else { SFX.vuelve(); c.classList.remove('mal'); void c.offsetWidth; c.classList.add('mal'); decir('kapi', A5T.otraParte); } };
   cajas.forEach((c,k)=>{ c.setAttribute('role','button'); c.setAttribute('aria-label', PARTES[k]);
     c.onclick=()=>{ if(S.bloqueo || Pausa.on) return; colocar(k); }; });
+  S.vert=(x,y,el)=>{ if(chico() && el.dataset.boton==='CONTAR') return [VISTA.W-70, VISTA.EH-58]; };
   const contar = boton('CONTAR', 640, 525, async ()=>{
     if(S.bloqueo) return; Inact.limpiar();
     if(a5.sel.includes(null)){ a5.sel.forEach((s,k)=>{ if(s==null){ cajas[k].classList.remove('titila'); void cajas[k].offsetWidth; cajas[k].classList.add('titila'); } });
@@ -1738,7 +1738,7 @@ PANTALLAS['P5-02'] = async (turno, o={})=>{
       e.style.setProperty('--lh5','1.08'); if(poner()>fondo){ e.style.setProperty('--lh5','1'); if(poner()>fondo){ gO=4; poner(); } }
       px(av5,{left:1082, top:136}); kapi5.style.removeProperty('--kv'); px(kapi5,{left:1100, top:418});
       hz5=100; costa5=164; e.style.setProperty('--zoom5','1.1'); e.dataset.f5=F; pintarEstero(); return; }
-    const gx=ret?8:10, gy=ret?6:14, m=ret?12:18, pw=ret?Math.floor((V.W-2*m-gx)/2):190, top=ret?V.bot+72:50, fin=ret?V.EH-176:416, gc=ret?6:10, X0=[25,453,873], Y0=[190,198,194], tope=[416,416,400];
+    const mini=chico(), gx=ret?8:10, gy=ret?(mini?3:6):14, m=ret?12:18, pw=ret?Math.floor((V.W-2*m-gx)/2):190, top=ret?V.bot+72:50, fin=ret?V.EH-(mini?120:176):416, gc=ret?(mini?3:6):10, X0=[25,453,873], Y0=[190,198,194], tope=[416,416,400];
     const cw=ret?V.W-2*m:300; let ch=96;
     e.style.setProperty('--pw', pw+'px'); med.style.width=cw+'px';
     // Alto de cada grupo con la letra F: los colgados, en dos filas parejas; los demás, apilados por columna.
@@ -1747,7 +1747,7 @@ PANTALLAS['P5-02'] = async (turno, o={})=>{
       return [0,1,2].map(g=>{ const h=[0,1,2,3].map(n=>ops[g*4+n].offsetHeight), f1=Math.max(h[0],h[1]);
         const tops= g===0 ? [0,0,f1+gy+10,f1+gy+10] : g===1 ? [0,0,h[0]+gy+(ret?8:0),h[1]+gy+(ret?8:0)] : (ret ? [0,3,h[0]+gy+7,3+h[1]+gy+7] : [0,8,h[0]+gy+4,8+h[1]+gy+4]);
         return {h, tops, borde:ret?[6,6,2][g]:[12,14,4][g], alto:Math.max(tops[2]+h[2], tops[3]+h[3])}; }); };
-    const sepC=ret?6:0, pie=ret?12:0, carteles=()=>ret ? 3*ch+2*gc+pie : 0, total=G=>carteles()+G.reduce((a,g)=>a+g.alto+2*g.borde,0)+2*sepC;
+    const sepC=ret?(mini?2:6):0, pie=ret?(mini?6:12):0, carteles=()=>ret ? 3*ch+2*gc+pie : 0, total=G=>carteles()+G.reduce((a,g)=>a+g.alto+2*g.borde,0)+2*sepC;
     // Parado, nunca menos de 16 px reales (Fmin): la letra baja hasta ahí; si aun así no entra, se achican el aire y las separaciones.
     const Fmin=Math.ceil(16/V.s*10)/10; let F=ret?Math.max(Fmin, Math.round(24/V.s)):17, G=grupos(F);   // parado, de 24 px reales para abajo
     e.style.removeProperty('--lh5');
@@ -1764,7 +1764,7 @@ PANTALLAS['P5-02'] = async (turno, o={})=>{
       g.tops.forEach((t,n)=>{ const op=ops[i*4+n]; px(op,{left:x0+(n%2)*(pw+gx)+(i===2&&!ret?[4,-3,-5,5][n]:0), top:y0+g.borde+t}); });
       if(i===0){ px(soga,caja); soga.style.setProperty('--y2', Math.round(g.tops[2])+'px'); } else if(i===1) px(cartelera,caja); else px(matas,caja);
       y+=g.alto+2*g.borde+sepC+aire; });
-    if(ret){ px(av5,{left:150, top:V.EH-av5.offsetHeight-8}); kapi5.style.setProperty("--kv","1.15"); px(kapi5,{left:350, top:V.EH-12}); }
+    if(ret){ px(av5,{left:150, top:V.EH-av5.offsetHeight-8}); kapi5.style.setProperty("--kv",mini?".66":"1.15"); px(kapi5,{left:350, top:V.EH-12}); }
     else { px(av5,{left:612, top:548-144}); kapi5.style.removeProperty('--kv'); px(kapi5,{left:556, top:548}); }
     ops.forEach((op,j)=>op.classList.toggle('der', j%2===1)); e.style.setProperty('--zoom5', Math.max(1.1, Math.min(1.3, 16.5/(F*V.s))).toFixed(3)); e.dataset.f5=F; pintarEstero(); };
   S.alGirar=armar; armar(); requestAnimationFrame(()=>S.alGirar===armar&&armar()); document.fonts?.ready.then(()=>S.alGirar===armar&&armar());
@@ -1782,8 +1782,8 @@ PANTALLAS['P5-03'] = async (turno)=>{
   escena().innerHTML = fondo('ocaso',{extra: k==='yvy'?'':''});
   const kapi = personaje('kapi', 405, 548, {w:160, expr:'feliz'});
   const prota = k==='tata' ? personaje('tata', 900, 548, {w:150}) : k==='yvytu' ? personaje('yvytu', 840, 548, {w:286}) : personaje('yvy', 900, 548, {w:150, mira:'izq'});
-  S.vert=(x,y,el)=>{ const V=VISTA; if(el.classList.contains('vineta')) return [40, V.bot+60+(+el.dataset.i)*Math.min(170,(V.BASE-300-V.bot)/3), true];
-    if(el.dataset.boton==='PROBAR OTRA') return [V.W/2-74, V.EH-V.bot-16]; };
+  S.vert=(x,y,el)=>{ const V=VISTA; if(el.classList.contains('vineta')) return [40, V.bot+(chico()?92:60)+(+el.dataset.i)*Math.min(170,(V.BASE-300-V.bot)/3), true];
+    if(el.dataset.boton==='PROBAR OTRA') return chico()?[230, V.EH-V.bot-6]:[V.W/2-74, V.EH-V.bot-16]; };
   const vin = [0,1,2].map(i=>{ const v=crear(`<span class="rotulo">${PARTES[i]}</span>${esc(frases[i])}`, null, null, 'vineta'); v.dataset.i=i; v.style.left=(28+i*416)+'px'; return v; });
   S.repetir=()=>dialogo(turno, frases.map(f=>['kapi',f])); S.ayudaTxt='Tocá PROBAR OTRA para armar otra anécdota, o CONTINUAR para seguir.';
   musica.iniciar();
@@ -1840,10 +1840,10 @@ PANTALLAS.fin = async (turno)=>{
   await presentar('REINICIAR','Para jugar otra vez, tocá REINICIAR.', bR);
 };
 
-/* ---------- pronunciación: solo para la voz; en pantalla los nombres se escriben sin tilde ---------- */
+/* ---------- pronunciación: solo para la voz; en pantalla los nombres se escriben sin tilde --- */
 const PRONUNCIA = [[PALABRA('Yrupe'),'Irupé'],[PALABRA('Mbyja'),'Embiyá'],[PALABRA('Yvytu'),'Ivitú'],[PALABRA('Yvy'),'Ibí'],[PALABRA('Tatarendy'),'Tatarendí'],[PALABRA('Ñasaindy'),'Ñasaindí']];
 
-/* ---------- sonidos propios del módulo (Web Audio, sin archivos) ---------- */
+/* ---------- sonidos propios del módulo (Web Audio, sin archivos) --- */
 Object.assign(SFX, {
   grillos(){ for(let r=0;r<3;r++) for(let i=0;i<4;i++) tono(4300+(i%2)*250,.05,'square',.025,r*.7+i*.08); },
   // la yarará: un zumbido continuo de “s”, no se lee “sssss”
@@ -1882,9 +1882,9 @@ Object.assign(SFX, {
 });
 IC.libro2=IC.libro;
 
-/* =========================================================
+/* =====
    ARRANQUE
-   ========================================================= */
+   ===== */
 
 function iniciar(){
   ajustar(); Estado.cargar();
@@ -2083,15 +2083,12 @@ html.retrato #controles .c-sonido{left:calc(14px + var(--boton)*1.3);top:18px}
 html.retrato #controles .c-oir{right:calc(22px + var(--boton)*1.3);top:18px}
 html.retrato #controles .c-kapi{left:auto;right:22px;top:18px;bottom:auto}
 html.retrato #huellas{transform-origin:50% 0;scale:1.25}
-html.retrato .b .etq{font-size:calc(14px / var(--s))}
 html.retrato .consigna{left:50%!important;top:calc(var(--boton) + 86px)!important;max-width:calc(var(--W) - 56px)!important;width:max-content;font-size:calc(18px / var(--s))!important;line-height:1.25}
 html.retrato .consigna .parlante{width:calc(46px / var(--s))!important;height:calc(46px / var(--s))!important}
 html.retrato #toast{top:calc(var(--boton) + 70px);font-size:calc(17px / var(--s));max-width:calc(var(--W) - 60px)}
 html.retrato .titulo-act{top:calc(var(--boton) + 70px)!important;max-width:calc(var(--W) - 60px);white-space:normal;text-align:center;font-size:calc(22px / var(--s))}
 html.retrato .portada-t{top:calc(var(--boton) + 80px);width:calc(var(--W) - 60px)}
-html.retrato .portada-t .chip{font-size:calc(13px / var(--s))}
 html.retrato .portada-t h2{font-size:calc(30px / var(--s))}
-html.retrato .portada-t p{font-size:calc(15px / var(--s))}
 html.retrato #escena .fin{padding-top:calc(var(--boton) + 90px)!important}
 html.retrato #escena .fin h2{font-size:calc(28px / var(--s))}
 html.retrato #escena .fin p{font-size:calc(15px / var(--s));max-width:calc(var(--W) - 60px);text-align:center}
@@ -2107,14 +2104,10 @@ html.retrato #escena>.pj>.in{scale:var(--kv,1)}
 html.retrato #escena .pedestal,html.retrato #escena .placa,html.retrato #escena .oye,html.retrato #escena .parl,html.retrato #escena .tarjeton{scale:var(--fv,1)}
 html.retrato #escena :is(.pedestal,.placa,.oye,.parl,.tarjeton){transform-origin:0 0}   /* el giro y el corrimiento se achican juntos: la pieza queda centrada en su lugar */
 html.retrato .vineta{width:calc(var(--W) - 80px);font-size:calc(14px / var(--s));padding-top:calc(16px / var(--s))}
-html.retrato .vineta .rotulo{font-size:calc(12px / var(--s))}
-html.retrato .pizarra{top:calc(var(--boton) + 40px);max-width:calc(var(--W) - 40px)}
+html.retrato .pizarra{max-width:calc(var(--W) - 40px)}
 html.retrato .pizarra h2{font-size:calc(26px / var(--s))}
-html.retrato .pizarra .pasos{flex-wrap:wrap;font-size:calc(12px / var(--s))}
 html.retrato .columna .rotulo{min-width:0;width:calc(100% - 12px);font-size:calc(11px / var(--s));padding:0 6px;justify-content:center}
-html.retrato .columna .def{font-size:calc(11px / var(--s))}
 html.retrato .columna.explica .def{top:calc(var(--boton)*.7);font-size:calc(14px / var(--s))}
-html.retrato .cinta{font-size:calc(14px / var(--s))}
 /* ===== modulos-nivel-1 · tipografía de Isaac: Playpen Sans para el texto y Andika para los números (como 1G-M01) =====
    «Cifras» es Andika sólo para los dígitos y los signos de las cuentas; todo lo demás cae en Playpen. */
 @font-face{font-family:"Cifras";font-weight:400 600;font-display:swap;unicode-range:U+0030-0039,U+002B,U+003D,U+2212,U+00D7;src:url(recursos-2g-m02/fuentes/5fb60383695fe511.woff2) format("woff2")}
@@ -2124,7 +2117,7 @@ html,body,button,#stage{font-family:"Cifras","Andika",system-ui,sans-serif}
 #escena .parl.b{position:absolute;width:var(--boton);height:calc(var(--boton)*443/383);background:none;border:0;box-shadow:none;border-radius:0;transform:translate(-50%,-50%);cursor:pointer;pointer-events:auto}   /* 15/12 (item 144): el parlante es botón; antes heredaba pointer-events:none y el dedo no lo alcanzaba */
 #escena .parl.b svg.sem{width:100%;height:100%}
 #escena .parl.b.oido{--c:#cfe0dc;--t:#2F5D50}
-/* loop de diseño, vuelta 4: el parlante se centra con transform; el llamado y el rebote comunes lo dejaban en none y saltaba media pieza
+/* : el parlante se centra con transform; el llamado y el rebote comunes lo dejaban en none y saltaba media pieza
    (con el celular parado el de Yrupe salía de la pantalla). Las mismas animaciones, con el centrado adentro */
 #escena .parl.b.llama{animation:llamaP 2.4s ease-in-out infinite}
 #escena .parl.b.suelta{animation:rebotaP .38s var(--rebote)}
@@ -2150,7 +2143,7 @@ html #escena :is(h2,.placa,.nom,.rotulo,.cinta,.titulo-act),html #stage .b .etq{
 @keyframes tallo{from{rotate:-2deg}to{rotate:2deg}}
 html #huellas{background:#fffbee;border-color:var(--tinta)}
 html #escena .portada-t{width:680px;top:63px}
-/* loop de diseño, vuelta 1 (H017): el título de portada, como en los otros juegos: letras con filete crema sobre el cielo (manana.css), sin cartel */
+/* (H017): el título de portada, como en los otros juegos: letras con filete crema sobre el cielo (manana.css), sin cartel */
 html #escena .portada-t h2{font-size:64px!important;line-height:1.04;text-wrap:balance;letter-spacing:-1px;display:inline-block;margin-top:8px;text-shadow:none}
 html #escena .portada-t p{position:relative;margin-top:10px}
 html.retrato #escena .portada-t{width:92%;top:calc(var(--boton) + 88px)}
@@ -2192,16 +2185,12 @@ html #escena[data-pantalla=portada] .accion .etq{left:50%;right:auto;translate:-
  background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cg fill=%22%236b3d22%22%3E%3Cpath d=%22M39.5 67.1Q41.7 69.0 39.9 71.1Q38.0 73.1 35.2 75.3Q32.4 77.5 28.8 75.9Q25.1 74.3 21.3 73.0Q17.5 71.8 18.1 69.1Q18.7 66.5 21.9 65.1Q25.1 63.8 28.7 62.4Q32.3 61.1 34.8 63.1Q37.4 65.2 39.5 67.1ZM80.6 73.2Q80.6 76.0 78.7 77.7Q76.8 79.4 74.6 80.4Q72.3 81.3 69.3 81.6Q66.2 81.8 63.0 80.3Q59.9 78.8 61.7 76.5Q63.6 74.1 65.2 72.5Q66.8 70.9 69.8 69.7Q72.9 68.6 76.7 69.5Q80.6 70.4 80.6 73.2ZM64.7 86.3Q67.7 88.0 65.0 89.8Q62.3 91.6 58.0 93.6Q53.7 95.5 48.7 93.7Q43.7 91.9 37.2 91.2Q30.8 90.5 33.4 88.3Q35.9 86.2 39.6 85.0Q43.2 83.8 47.8 83.6Q52.3 83.4 57.0 84.0Q61.6 84.6 64.7 86.3ZM21.5 52.9Q22.9 54.0 21.5 55.1Q20.1 56.1 19.0 57.1Q17.9 58.1 16.1 57.9Q14.3 57.7 13.5 56.5Q12.6 55.3 12.4 53.9Q12.2 52.6 13.6 52.0Q15.1 51.4 16.4 51.2Q17.7 51.0 18.9 51.4Q20.2 51.9 21.5 52.9ZM87.5 59.1Q88.4 60.0 87.7 61.0Q86.9 62.1 85.8 62.5Q84.6 63.0 83.3 63.0Q81.9 63.1 81.1 62.1Q80.3 61.1 80.5 60.0Q80.7 59.0 81.2 57.8Q81.7 56.6 83.2 56.4Q84.8 56.3 85.7 57.2Q86.6 58.1 87.5 59.1ZM28.7 7.5Q29.3 9.0 28.4 10.3Q27.4 11.6 25.5 12.7Q23.5 13.8 20.8 13.3Q18.1 12.9 17.1 11.6Q16.2 10.2 14.9 8.7Q13.7 7.3 16.5 6.8Q19.2 6.3 21.2 5.8Q23.2 5.2 25.6 5.6Q28.1 6.1 28.7 7.5ZM61.3 60.9Q61.2 62.0 61.1 63.0Q61.0 63.9 59.8 64.1Q58.5 64.2 57.2 64.5Q55.8 64.8 54.7 64.0Q53.7 63.2 53.9 62.1Q54.1 60.9 54.8 59.9Q55.6 58.9 57.1 59.1Q58.6 59.4 60.0 59.6Q61.4 59.9 61.3 60.9ZM92.8 82.6Q93.3 84.0 92.6 85.3Q92.0 86.7 90.4 87.3Q88.8 87.8 86.9 88.0Q85.0 88.1 83.6 86.9Q82.1 85.7 82.8 84.2Q83.4 82.7 84.3 81.4Q85.3 80.2 87.0 80.6Q88.7 81.0 90.5 81.1Q92.3 81.1 92.8 82.6Z%22/%3E%3Ccircle cx=%2242%22 cy=%2274%22 r=%221.5%22/%3E%3Ccircle cx=%2212%22 cy=%2264%22 r=%221.3%22/%3E%3Ccircle cx=%2279%22 cy=%2250%22 r=%221.4%22/%3E%3Ccircle cx=%2234%22 cy=%2214%22 r=%221.2%22/%3E%3Ccircle cx=%2263%22 cy=%2293%22 r=%221.6%22/%3E%3Ccircle cx=%2290%22 cy=%2272%22 r=%221.1%22/%3E%3C/g%3E%3Cpath fill=%22%238d5733%22 d=%22M33.1 66.4Q34.7 67.4 33.8 68.8Q32.9 70.2 29.9 70.5Q27.0 70.7 25.4 69.7Q23.7 68.6 23.6 67.4Q23.5 66.1 25.3 65.2Q27.1 64.2 29.3 64.9Q31.5 65.5 33.1 66.4ZM73.0 73.5Q73.9 74.4 72.9 75.3Q71.9 76.2 70.3 76.4Q68.7 76.6 67.4 76.0Q66.2 75.4 65.6 74.2Q65.0 73.1 66.8 72.7Q68.6 72.2 70.3 72.4Q72.0 72.5 73.0 73.5ZM54.8 85.4Q55.8 86.4 54.9 87.4Q54.0 88.4 50.5 88.3Q47.1 88.2 44.4 87.8Q41.7 87.4 41.6 86.4Q41.5 85.4 44.0 84.6Q46.5 83.8 50.2 84.1Q53.9 84.4 54.8 85.4Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.95}
 .pj:not(.izq) .pose:is(.mira,.corre,.sentado){scale:-1 1}
 .pj.izq .pose.habla{scale:-1 1}
-/* 19/12 (item 243, prueba de animación): la boca se mueve sólo mientras suena la voz de ese personaje. Tira de 3 cuadros
-   sacada del dibujo del kit con Nano Banana 3 (boca cerrada, a medio abrir y abierta; el cuerpo es el mismo píxel a píxel).
-   Con movimiento reducido no hay ciclo: mientras habla queda el cuadro a medio abrir y al terminar vuelve el quieto. */
+/* item 243: la boca se mueve sólo mientras suena la voz de ese personaje (tira de 3 cuadros); con movimiento reducido, a medio abrir */
 /* sin z-index: la boca queda encima del dibujo y debajo del barro (.pose::after) */
 .pose.habla::before{content:"";position:absolute;inset:0;background:50% 0/300% 100% no-repeat;opacity:0;pointer-events:none}
 html.poses .pose.habla::before{background-image:url(../arte/kit/personajes/kapi-habla-tira.webp)}
 #escena .pj.habla .pose.habla::before{opacity:1}
-/* 19/12 (item 243, el resto de los personajes): los vecinos que hablan (Mbyja, Tatarendy, Yvy) son una tira de 3 cuadros en un
-   <img> que muestra uno solo (object-fit); la boca se mueve sólo mientras suena su voz. Con movimiento reducido queda el cuadro
-   a medio abrir mientras habla. */
+/* item 243: los vecinos que hablan son la misma tira en un <img> que muestra un cuadro (object-fit) */
 .vecino.boca{object-fit:cover;object-position:0 0}
 #escena :is(.avatar5 .marco,.foto) img.boca{object-fit:cover;object-position:0 0;aspect-ratio:var(--ar)}
 #escena .pj.habla .vecino.boca,#escena .avatar5[data-habla] img.boca{object-position:50% 0}
@@ -2251,7 +2240,6 @@ html:not(.retrato) #escena .titulo-act{font-size:38px}
 html:not(.retrato) #escena .vineta{top:118px;min-height:108px}
 html.retrato #escena .pizarra{top:calc(var(--boton) + 66px)}
 html.retrato #escena .cinta{white-space:nowrap}
-html.retrato #escena [data-boton^=ESCUCHAR] .etq{font-size:calc(11px / var(--s))}
 html.retrato #escena .pj[data-tipo=yvytu]{left:66%!important}
 html.retrato #escena[data-pantalla=fin] .pj[data-tipo=kapi]{left:25%!important}
 html.retrato #escena[data-pantalla="P4-03"] .pj[data-tipo=kapi]{left:22%!important}
@@ -2379,7 +2367,6 @@ html.retrato #escena .vineta .rotulo,html.retrato #escena .pizarra .pasos{font-s
 html.retrato #escena .columna .rotulo{font-size:calc(16px / var(--s));height:auto;min-height:calc(26px / var(--s));line-height:1.02;padding:calc(3px / var(--s)) 2px calc(1px / var(--s));gap:3px;letter-spacing:0}
 html.retrato #escena .columna .rotulo svg{display:none}
 html.retrato #escena .columna .def{font-size:calc(16px / var(--s));line-height:1.1;left:4px;right:4px}
-html.retrato #escena .columna.explica .def{font-size:calc(17px / var(--s))}
 html.retrato #escena .tarjeton .nom,html.retrato #escena .placa{font-size:calc(16px / var(--s) / var(--fv,1))}
 html.retrato #escena .avatar5 b{font-size:calc(16px / var(--s))}
 html.retrato #escena .pizarra .pasos i{font-size:1.15em}
@@ -2406,7 +2393,7 @@ html:not(.retrato) #stage #escena .placa{font-size:max(22px,calc(16.5px / var(--
 /* 20/12 (pendientes chicos) · celular acostado (html.acostado: el escenario queda a menos de 0,72 de su tamaño).
    Ningún texto baja de 16 px reales: --min. */
 html.acostado{--min:calc(16.3px / var(--s,1))}
-/* Loop de diseño, vuelta 1 (peso y pendientes comunes): con el celular acostado la botonera (PAUSAR, SONIDO, VOZ, AYUDA, REINICIAR) mide 46 px reales (antes 39) */
+/* (peso y pendientes comunes): con el celular acostado la botonera (PAUSAR, SONIDO, VOZ, AYUDA, REINICIAR) mide 46 px reales (antes 39) */
 html.acostado .b:is(.c-pausa,.c-sonido,.c-oir,.c-kapi,.c-reiniciar,.c-casa,.p-ayuda){--boton:calc(46.5px / var(--s,1))}
 html.acostado .b.kapi .pregunta{font-size:var(--min);width:calc(var(--min)*1.3);height:calc(var(--min)*1.3);right:calc(var(--min)*-.62)}
 html.acostado .portada-t .chip,html.acostado .portada-t p,html.acostado #escena .fin p{font-size:var(--min)}
@@ -2428,7 +2415,7 @@ html.acostado #escena .opcion:is(.cuelga,.clava)::before{display:none}
 html.acostado #escena .avatar5{width:auto;min-width:128px}
 html.acostado #escena .avatar5 .marco{height:84px}
 html.acostado #escena .avatar5 b{font-size:var(--min)}
-/* ===== Loop de diseño, vuelta 1 · grupo 2g-m01 (21/12) =====
+/* ===== Grupo 2g-m01 (21/12) =====
    H060 · celular acostado, P4-01 y P4-02: los carteles bajan (los nombres ya no quedan debajo de PAUSAR, SONIDO y VOZ), se ensanchan
    hacia la izquierda (AYUDA ya no está abajo) y las tarjetas pasan de 56 a 60 px de alto reales, en la bandeja y en el cartel. */
 html.acostado #escena .columna{top:150px;height:244px;width:372px}
@@ -2460,7 +2447,7 @@ html.acostado #escena .consigna .parlante{width:calc(46px / var(--s,1))!importan
 /* H067 · celular acostado, final: el título no toca la barra de avance */
 html.acostado #escena .fin{padding-top:52px!important}
 
-/* ===== Loop de diseño, vuelta 2 · 2g-m01 (21/12) ===== */
+/* ===== 2g-m01 (21/12) ===== */
 /* H07 · P4-02 (escritorio y celular acostado): más de tres tarjetas en un cartel */
 html:not(.retrato):not(.acostado) #escena .carta.chica.apretada{width:88px;height:76px}
 html.acostado #escena .carta.chica.apretada{width:87px;height:76px}
@@ -2482,6 +2469,29 @@ html.retrato #escena .pizarra .pasos{flex-direction:column;flex-wrap:nowrap;gap:
 html.retrato #escena .pizarra .pasos i{rotate:90deg;line-height:.9}
 /* H14 · P4-01 con el celular parado: la explicación no toca los bordes del cartel */
 html.retrato #escena .columna.explica .def{font-size:calc(16px / var(--s));left:7px;right:7px}
+/* item 275 · el celular de 320 de ancho: ningún botón ni rótulo pisa a otro */
+@media(max-width:340px){
+html.retrato #huellas{scale:1}
+html.retrato :is(.titulo-act,#toast){top:calc(var(--boton) + 86px)!important}
+html.retrato .velo-pausa .hojaP>.b.grande{margin-bottom:46px}
+html.retrato #escena[data-pantalla=portada] .accion{top:83.8%!important}
+html.retrato #escena[data-pantalla=portada]:has([data-boton=REINICIAR]) .accion{--accion:140px;top:87%!important}
+html.retrato #escena [data-boton^=ESCUCHAR]{--boton:104px}
+#escena[data-pantalla="P2-02"] :is(.carta,.casillero)::after{content:"";position:absolute;left:50%;top:50%;width:134px;height:134px;translate:-50% -50%}
+html.retrato #escena[data-pantalla="P2-02"] .carta{rotate:none}
+#escena[data-pantalla="P2-02"] .carta.elegida::after{width:121px;height:121px}
+html.retrato #escena[data-pantalla="P1-03"] [data-boton^=ESCUCHAR] .etq{left:-20px;translate:0}
+html.retrato #escena .pizarra{top:calc(var(--boton) + 82px);width:max-content}
+html.retrato #escena .pizarra h2{white-space:nowrap}
+html.retrato #escena[data-pantalla="P4-03"] .insignia{scale:.75}
+html.retrato #escena[data-pantalla="P5-02"] [data-boton=CONTAR]{--accion:104px}
+html.retrato #escena .avatar5 .marco{height:50px}
+html.retrato #escena .avatar5 .marco :is(img,.timbo){max-height:46px;margin:0}
+html.retrato #escena [data-boton="PROBAR OTRA"]{--boton:104px}
+html.retrato #escena[data-pantalla="P5-03"]>.pj{margin-top:24px}
+html.retrato #escena[data-pantalla="P4-03"] .cinta{white-space:normal;width:310px;padding:6px 0 2px;text-align:center;line-height:1.1}
+}
+@media(max-width:340px),(min-width:600px){html.retrato #escena[data-pantalla="P4-02"] .ventana{scale:1.25}}   /* las tarjetas ya no tapan las caras */
 </style>
 </body>
 </html>

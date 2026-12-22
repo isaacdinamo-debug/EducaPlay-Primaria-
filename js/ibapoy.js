@@ -6,9 +6,11 @@ const LLEGADAS={'P1-fin':{h:[846,292],v:[.47,.5]},'P2-fin':{h:[930,284],v:[.45,.
 /* ===== Item 275 · encuadre del celular parado (ancho/alto ≤ 2/3) =====
    Un solo lugar para las medidas de cada pantalla: la línea de apoyo (L) a tres cuartos del cuadro, el alto de cada
    personaje (hk Kapi, hy Yvytu, ht Tatarendy) y dónde va lo que se toca. Las pantallas vecinas comparten lugar y tamaño.
-   Computadora, celular acostado y tableta parada no pasan por acá. */
+   Computadora y celular acostado no pasan por acá. */
 /* se mide con VISTA y no con innerWidth: leer innerWidth obliga a dibujar en el momento y los personajes entraban cayendo desde arriba */
-const fono=()=>VISTA.ret && VISTA.W*3<=VISTA.H*2;
+const angosta=()=>VISTA.W*3<=VISTA.H*2;
+/* la tableta parada usa las mismas medidas en P3-02, P3-04 y P4; la clase «fono» prende sus estilos */
+const fono=()=>{ const f=VISTA.ret && (angosta() || /^P(3-0[24]|4)/.test(S?.id)); document.documentElement.classList.toggle('fono',f); return f; };
 const altoReal=()=>Math.round(VISTA.H*VISTA.s);
 const bajito=()=>altoReal()<=695;
 const CONSIGNA_DE=id=>({'P1-01':A1T.cons,'P2-01':A2T.cons,'P2-02':A2T.cons,'P3-02':A3T.cons,'P3-04':A3T.cons,'P4-01':A4T.cons2,'P4-02':A4T.cons1,'P4-04':A4T.cons2,
@@ -50,14 +52,14 @@ function encuadre(id=S.id){
     const orden=Estado.d.a3.orden||TARJ3.map(t=>t.id), larga=i=>TARJ3.find(t=>t.id===orden[i]).t.length;
     const fila=j=>{ const n=Math.max(larga(j*2),larga(j*2+1)); return px(!baja?76:n>50?76:n>30?59:46); };
     const ch=[fila(0),fila(1)], bandH=ch[0]+ch[1]+(baja?20:28), top=cb+px(baja?3:14), bandY=baja?h-bandH-6:h-bandH-px(98);
-    const paso=(bandY-(baja?6:14)-top)/3, vf=W*(baja?.43:.46)/340;
+    const paso=(bandY-(baja?6:14)-top)/3, vf=angosta()?W*(baja?.43:.46)/340:(paso-px(5))/170;
     const vh=Math.min(216,Math.round((paso-px(5))/vf)), vx=8, vw=340*vf, ew=Math.round(W-vw-vx-12);
     Object.assign(e,{top,paso,vf,vh,vx,ch,bandH,bandY,ew,eh:Math.round(vh*vf)-2,ex:Math.round(W-6-ew/2),ht:Math.min(h*.13,px(80))});
     const fin=top+paso*3, l=id==='P3-02'?h-px(12):Math.round(Math.max(h*(baja?.9:.8),fin+h*.15));
     if(id==='P3-04'){ e.hy=Math.min(h*.24,(l-fin)*1.05); e.ht=Math.min(h*.19,(l-fin)*.86); }
     e.pos=id==='P3-02'?{tata:[W*.62,l]}:{yvytu:[W*(baja?.5:.6),l],tata:[W*(baja?.2:.25),l],higo:[W-60,l-h*.1]};
   } else if(/^P4/.test(id)){
-    const b2=altoReal()<=600, meta=cb+px(b2?2:baja?5:8)+px(b2?17:20), apoyo=meta+px(b2?47:baja?53:60), cad=apoyo+px(b2?47:baja?51:58), aj=h-px(baja?52:58), l=Math.round(baja?h-px(b2?119:126):Math.min(h*.77,h-px(168))), libre=l-cad-px(16), gran=baja&&id==='P4-01';
+    const b2=altoReal()<=600, an=W*s>=560&&altoReal()>700, meta=cb+px(b2?2:baja?5:an?18:8)+px(b2?17:20), apoyo=meta+(an?W*.13:px(b2?47:baja?53:60)), cad=apoyo+(an?W*.14:px(b2?47:baja?51:58)), aj=h-px(baja?52:58), l=Math.round(baja?h-px(b2?119:126):Math.min(h*.77,h-px(168))), libre=l-cad-px(16), gran=baja&&id==='P4-01';
     Object.assign(e,{meta,apoyo,cad,aj,L:l,res:baja?h-px(105):l+px(46),hy:gran?h*.27:Math.max(h*.14,Math.min(h*.27,libre*1.04)),ht:gran?h*.21:Math.max(h*.12,Math.min(h*.21,libre*.9)),
       pos:{yvytu:[W*.66,l],tata:[W*.28,l],higo:[W-50,cb+px(baja?20:34)]}});
   } else if(/^P5-0[1-4]/.test(id)){
@@ -103,10 +105,7 @@ function ubicacion(el,x,y){
     const {top,f}=L2();
     return tipo==='yvytu'?[W-131,top+225*f]:[W-66,top+365*f];
   }
-  if(id==='P3-02') return [W*.62,h-40];
-  if(id==='P3-04') return {yvytu:[W*.63,b],tata:[W*.35,b],higo:[W-80,b-50]}[tipo];
-  if(id==='P3-01'||id==='P4-01') return pareja[tipo];
-  if(id.startsWith('P4')) return {yvytu:[W*.68,b-150],tata:[W*.36,b-150],higo:[W-68,410]}[tipo];
+  if(id==='P3-01') return pareja[tipo];
   // 21/12 (loop de diseño, H071): Kapi y Tatarendy un poco más arriba en el pasto, para que REINICIAR quede debajo de sus pies.
   if(id==='P5-05') return {kapi:[W*.42,b-44],tata:[W*.72,b-44],yvytu:[W*.24,b-330]}[tipo];
   if(tipo==='yvytu'){
@@ -374,7 +373,6 @@ function encuadrarPaisaje(marco){
     apoyoY=[x,y];
     if(F&&(id==='P3-04'||id.startsWith('P4'))) rama(F.pos.tata[0],y);
     else if(F&&id==='P1-01'){ rama(F.alto0[0],F.alto0[1],tronco,{g:.8}); rama(x,y,tronco,{g:.8}); }
-    else if(v && (id==='P3-04'||id.startsWith('P4'))) rama(id==='P3-04'?W*.35:W*.39,y);
     else if(id==='P1-01'&&!v) rama(x-84,y,tronco,{higos:false});
     else rama(x,y,tronco,{higos:nivel>0&&Math.abs(x-tronco)>260,g:F&&F.baja&&id==='P5-05'?.5:1});
   }

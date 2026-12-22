@@ -358,7 +358,9 @@ const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 document.head.insertAdjacentHTML('beforeend', '<style id="estilo-sub">html #stage footer #sub{max-width:41ch!important;text-wrap:balance}html #stage footer #sub.chico{max-width:52ch!important}'
   /* celular acostado: el nombre de ADELANTAR va al lado del botón; el subtítulo le deja ese lugar y sigue centrado */
   /* la franja de la portada queda vacía hasta que suena AYUDA o VOZ, como en la entrega de los docentes (la invitación escrita de H018 se quitó: regla de Isaac, 21/12) */
-  +'html.acostado #stage footer #sub{line-height:1.16}html.acostado #stage footer:has(.c-adel:not([hidden])),html.acostado #stage footer.mide{padding-inline:calc(var(--min,27px)*6 + 106px)!important}</style>');
+  +'html.acostado #stage footer #sub{line-height:1.16}html.acostado #stage footer:has(.c-adel:not([hidden])),html.acostado #stage footer.mide{padding-inline:calc(var(--min,27px)*6 + 106px)!important}'
+  /* item 275: parado, 2.º M1 y M2: SONIDO se corre lo justo para que su rótulo no pise el de PAUSAR */
+  +'@media(min-width:400px){html.retrato #stage #controles .c-sonido{left:calc(14px + max(var(--boton)*1.3,84px/var(--s)))}}</style>');
 function subtitulo(quien, texto){
   const s=$('#sub');
   if(!texto){ s.innerHTML=''; return; }
