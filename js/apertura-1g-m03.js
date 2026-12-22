@@ -19,7 +19,11 @@ const AP_1G_M03 = (()=>{
   const isla={isla:{x:BX, y:BY, z:1, v:{x:BXV}}, botella:{x:BX+6, y:BY-13, z:2, v:{x:BXV+6}}, destello:{x:BX+2, y:BY-50, z:3, v:{x:BXV+2}}};
   const con=(o)=>Object.assign({}, isla, o);
   const kapi=(pose)=>({pose, x:KX, y:KY, v:{x:KXV}});
+  /* vuelta 3: en los planos 6 y 7, con el celular parado, Kapi va 30 más adentro (tocaba el borde izquierdo) */
+  const kapiV6=(pose)=>({pose, x:KX, y:KY, v:{x:KXV+30}});
   const ita=(pose, o={}, ov={})=>Object.assign({pose, x:IX, y:IY, esp:true, v:Object.assign({x:IXV}, ov)}, o);
+  /* vuelta 4: la botonera no tapa a nadie. Apaisado, los planos se abren y suben; el celular acostado (más bajo) lleva su propio encuadre */
+  const bajo=()=>innerWidth>innerHeight*1.9;
   return {
     id:'1g-m03', u:2.3, mundo:{w:2000,h:1000}, ref:{h:[1000,560,2000], v:[1000,560,900]},
     velos:['leche'],
@@ -62,41 +66,41 @@ const AP_1G_M03 = (()=>{
       /* 1 · gran plano general: la laguna ancha, Kapi chiquito de espaldas, Itá esperando, Tatarendy lejos */
       1:{luz:'clara', cam:[1000,560,2000], camV:[1010,590,860],
          act:con({kapi:kapi('kapi.espaldas'), ita:ita('ita.tierra'),
-           tata:{pose:'tata.vuelo', x:1560, y:215, esc:.5, clase:'planea', v:{x:1250, y:170}}})},
+           tata:{pose:'tata.vuelo', x:1450, y:250, esc:.5, clase:'planea', v:{x:1250, y:170}}})},
       /* 2 · la mirada cruza la laguna hasta la botella (sigue desde el plano 1, sin corte) */
       2:{luz:'clara', suave:3400, curva:'cubic-bezier(.45,0,.3,1)', cam:[BX,BY-34,430], camV:[BXV,BY-125,250], a:{cam:[BX,BY-36,390], camV:[BXV,BY-123,236], ms:2600, curva:'linear'},
          act:con({kapi:kapi('kapi.espaldas'), ita:ita('ita.tierra')})},
       /* 3 · Kapi en la orilla, de tres cuartos; Itá, quieto, al borde del cuadro */
-      3:{luz:'clara', cam:[820,770,640], camV:[850,770,430], a:{cam:[826,770,610], camV:[854,770,414], ms:3800, curva:'linear'},
+      3:{luz:'clara', get cam(){ return bajo()?[840,750,760]:[840,765,720]; }, camV:[850,770,430], a:{get cam(){ return bajo()?[845,750,740]:[845,765,700]; }, camV:[854,770,414], ms:3800, curva:'linear'},
          act:{kapi:kapi('kapi.mira'), ita:ita('ita.tierra')}},
       /* 4 · el saludo de Itá, por encima del hombro de Kapi */
-      4:{luz:'clara', cam:[1070,760,640], camV:[1085,780,540],
-         act:{ita:ita('ita.saluda'), kapiF:{pose:'kapi.espaldas', x:800, y:985, esc:1.25, v:{x:830, y:1010, esc:1.1}}}},
+      4:{luz:'clara', get cam(){ return bajo()?[1070,752,730]:[1070,760,680]; }, camV:[1085,780,540],
+         act:{ita:ita('ita.saluda'), kapiF:{pose:'kapi.espaldas', x:800, y:1040, esc:1.25, v:{x:830, y:1010, esc:1.1}}}},
       /* 5 · plano de conjunto: Itá le ofrece el lomo */
       5:{luz:'clara', cam:[960,760,1000], camV:[1050,770,770], a:{cam:[972,756,950], camV:[1056,768,745], ms:3000, curva:'linear'},
          act:{kapi:kapi('kapi.mira'), ita:ita('ita.tierra')}},
       /* 6 · Itá se da vuelta y se zambulle (3 s, como en los docentes; el chapuzón suena a los 2,2 s) */
-      6:{luz:'clara', cam:[1080,720,1300], camV:[1090,750,800],
-         act:{kapi:kapi('kapi.mira'), ita:ita('ita.vuelta', {x:IX+40, a:{x:IX+150, y:IY-66, ms:1500, curva:'ease-in'}}, {x:IXV+30, a:{x:IXV+90, y:IY-66, ms:1500, curva:'ease-in'}})},
+      6:{luz:'clara', get cam(){ return bajo()?[1080,650,1400]:[1080,690,1340]; }, camV:[1090,750,800],
+         act:{kapi:kapiV6('kapi.mira'), ita:ita('ita.vuelta', {x:IX+40, a:{x:IX+150, y:IY-66, ms:1500, curva:'ease-in'}}, {x:IXV+30, a:{x:IXV+90, y:IY-66, ms:1500, curva:'ease-in'}})},
          luego:[[1500, ap=>ap.poner('ita',{pose:'ita.vuelta', x:(ap.vertical()?IXV+170:IX+300), y:IY-150, gira:16, esc:.9, clase:'hunde'}, 700)],
                 [2200, ap=>{ ap.poner('chapuzon',{x:(ap.vertical()?IXV+160:IX+290), y:742, clase:'salta'}); ap.poner('ita',{op:0}, 200); }]]},
       /* 7 · asoma pegado a la orilla, salpicando (1,3 s), y Kapi salta a su lomo (0,75 s) */
-      7:{luz:'clara', cam:[1080,720,1300], camV:[1090,750,800],
-         act:{kapi:kapi('kapi.mira'), ita:{pose:'ita.nada', x:NX, y:NY+34, esp:true, clase:'asoma', a:{y:NY, ms:500, curva:'ease-out'}, v:{x:NXV}},
+      7:{luz:'clara', get cam(){ return bajo()?[1080,650,1400]:[1080,690,1340]; }, camV:[1090,750,800],
+         act:{kapi:kapiV6('kapi.mira'), ita:{pose:'ita.nada', x:NX, y:NY+34, esp:true, clase:'asoma', a:{y:NY, ms:500, curva:'ease-out'}, v:{x:NXV}},
            chapuzon:{x:NX-60, y:NY+4, clase:'salta', v:{x:NXV-60}}},
          luego:[[1300, ap=>ap.poner('kapi',{pose:'kapi.corre', x:(ap.vertical()?NXV:NX)+30, y:NY-70, clase:'brinca', z:900}, 750)]]},
       /* 7b · Kapi ya está sentado en el lomo */
-      71:{luz:'clara', cam:[1080,720,1300], camV:[1090,750,800],
+      71:{luz:'clara', get cam(){ return bajo()?[1080,650,1400]:[1080,690,1340]; }, camV:[1090,750,800],
          act:{ita:{pose:'ita.kapi', x:NX, y:NY, esp:true, v:{x:NXV}}, chapuzon:{x:NX+20, y:NY+4, clase:'salta chico', v:{x:NXV+20}}}},
       /* 8 · contrapicado: Tatarendy pasa por encima de los dos, hablando */
-      8:{luz:'clara', cam:[1190,520,900], camV:[NXV-10,560,600], a:{cam:[1180,512,860], camV:[NXV-14,556,580], ms:3400, curva:'linear'},
+      8:{luz:'clara', get cam(){ return bajo()?[1260,534,1120]:[1260,520,1010]; }, camV:[NXV-10,560,600], a:{get cam(){ return bajo()?[1256,532,1090]:[1256,518,980]; }, camV:[NXV-14,556,580], ms:3400, curva:'linear'},
          act:{ita:{pose:'ita.kapi', x:NX, y:NY, esp:true, v:{x:NXV}},
-           tata:{pose:'tata.vuelo', x:1560, y:250, esc:1.15, a:{x:1130, y:330, ms:3300, curva:'ease-out'}, v:{x:NXV+190, y:300, esc:.85, a:{x:NXV+10, y:370, ms:3300, curva:'ease-out'}}}}},
+           tata:{pose:'tata.vuelo', x:1560, y:475, esc:.8, a:{x:1470, y:450, ms:3300, curva:'ease-out'}, v:{x:NXV+190, y:300, esc:.85, a:{x:NXV+10, y:370, ms:3300, curva:'ease-out'}}}}},
       /* 9 · el plano del principio, ahora con los tres en camino hacia la botella */
       9:{luz:'clara', cam:[1000,560,2000], camV:[1010,590,860],
          act:con({ita:{pose:'ita.kapi', x:NX, y:NY, a:{x:NX+760, y:NY-70, ms:3000, curva:'ease-in'}, v:{x:NXV, a:{x:NXV+420, y:NY-60, ms:3000, curva:'ease-in'}}},
            estela:{x:NX-150, y:NY, a:{x:NX+610, y:NY-70, ms:3000, curva:'ease-in'}, v:{x:NXV-150, a:{x:NXV+270, y:NY-60, ms:3000, curva:'ease-in'}}},
-           tata:{pose:'tata.vuelo', x:1300, y:330, esc:.7, esp:true, a:{x:2150, y:250, ms:2400, curva:'ease-in'}, v:{x:1150, y:300, a:{x:1700, y:230, ms:2400, curva:'ease-in'}}}})}
+           tata:{pose:'tata.vuelo', x:1490, y:415, esc:.7, esp:true, a:{x:2330, y:425, ms:2400, curva:'ease-in'}, v:{x:1150, y:300, a:{x:1700, y:230, ms:2400, curva:'ease-in'}}}})}
     },
     css:`
 .ap[data-ap="1g-m03"]{--h:440px}

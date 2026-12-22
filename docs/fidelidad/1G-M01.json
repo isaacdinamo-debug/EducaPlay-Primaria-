@@ -747,6 +747,45 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a12",
+   "pantalla": "P1-01 y P1-02 (apertura), P1-03, P2-01, P2-02, P2-03, P5-01 y fin",
+   "categoria": "a",
+   "docente": "Los docentes no tienen apertura por planos ni piden un tamaño de toque; la mecánica de la canasta (tocar un fruto para sacarlo), el nido de P5-01 y el cartel del final son los mismos.",
+   "nuestro": "En la apertura, cielo y agua cerrados (sin la rendija por la que asomaba el tablero) y el pasto de la otra orilla llega al agua, sin franja de arena; con el celular parado, los planos 10 y 11 encuadran a los siete pichones y a Kapi enteros. En P2-01 y P2-03 las crías están a 96 de paso y los nidos de 3 van en los claros de abajo. En P5-01 las crías del nido están a 80 de paso (92 con el celular parado) en las dos filas, el nido es más ancho y más hondo, los números miden 46 px con el celular parado, Kapi y Tatarendy no se enciman y la primera consigna se quita al llegar la segunda (antes quedaba tapada debajo, con su parlante). En la canasta de P1-03 y P2-02 la fila de frutos entra en la boca; tocar la pila sigue sacando un fruto, y para el teclado y el lector de pantalla el botón es el fruto de arriba. En P2-02, con el celular parado, la fila de arriba de frutos queda fuera de la copa. En el final, el cartel «¡Módulo completado!» tiene las puntas redondas del kit y Tatarendy el tamaño que tiene al lado de Kapi en el resto del juego. Todo lo que se toca mide 46 px en celular parado, acostado y computadora. No cambian textos, voces, mecánica ni el orden de las pantallas.",
+   "donde": "main local (loop de diseño, vuelta 2, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 2 (21/12/2026), 1.º M1: hallazgos V2-1GM01-01 a 10 de loop-diseno-2026-12-20/vuelta-2/1g-m01/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "Quitar del módulo el bloque de estilos «Loop de diseño, vuelta 2 (21/12), 1.º M1», volver las líneas marcadas «loop de diseño, vuelta 2» del código (DIST_A2, DX_NIDO, ANCHO_NIDO, ranura, ranura2, pilaCesta, CAMPO_A2_V, SCAT_A5, NIDO_A5, slotNido, la Tatarendy del final) y, en js/apertura-1g-m01.js, el cielo, el agua y las cámaras de los planos 10 y 11. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a13",
+   "pantalla": "todas las pantallas",
+   "categoria": "a",
+   "docente": "Los docentes no definen estos tamaños, lugares ni cortes de renglón; la mecánica, los textos y el orden son los mismos.",
+   "nuestro": "El velo entre pantallas cubre toda la ventana y en la apertura es celeste. En P1-02 los pichones están dentro del nido y, con el celular parado, Kapi está más cerca del centro. Los subtítulos y los títulos se cortan en renglones parejos. Mientras se puede ADELANTAR, el LISTO todavía apagado no se muestra (vuelve al terminar el relato). La cámara no corta los pies del que habla. En P2-01 Kapi dice la pregunta sin la pose de pensar. En P3-01 las tarjetas mezcladas no quedan bajo VOZ; en P3-02, P4-04 y P5-02 Tatarendy no toca la tarjeta, el bolsito ni el mapa. En P4-03 las tres formas tienen más aire. En P5-01 los pichones de afuera se acomodan debajo de la serie de números cuando aparece. En la portada y el final, los carteles tienen aire a los costados y el papel picado pasa por detrás. Hasta COMENZAR se bajan menos de 250 KB.",
+   "donde": "main local (loop de diseño, vuelta 3, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 3 (21/12/2026), 1.º M1: hallazgos V3-1GM01-01 a 19 de loop-diseno-2026-12-20/vuelta-3/1g-m01/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "Quitar del módulo el bloque de estilos «Loop de diseño, vuelta 3» y volver acomodarAfuera, el corte de subtitulo(), Camara.enfocar, LUG de P3-01 y los lugares de Tatarendy y del mapa; en js/apertura-1g-m01.js, CRIAS y la cámara del plano 11. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M01-a14",
+   "pantalla": "P1-01 y P1-02 (apertura), P1-03, P2-01, P2-02, P2-04, P3-01, P3-02, P5-01 y fin",
+   "categoria": "a",
+   "docente": "Los docentes no definen estos encuadres, recorridos ni tiempos de entrada; la mecánica, los textos y el orden son los mismos.",
+   "nuestro": "En la apertura, Tatarendy llega volando por el cielo libre (antes entraba tapada por VOZ), Kapi se ve entero en sus primeros planos y de espaldas asoma debajo de los botones, y con el celular parado la orilla se funde con el pasto. En P2-01 y P5-01 Tatarendy espera a que Kapi pase, se posa a su lado y habla recién cuando está posada. En P2-04 CONTINUAR aparece cuando Kapi ya salió. En P3-01 las tarjetas aparecen ordenadas y se desordenan cuando Kapi lo dice. En P3-02, con computadora y celular acostado, Tatarendy está en el pasto con su sombra. La cámara no se mueve mientras hay una consigna, el cartel de la consigna se ajusta a su texto y los botones entran una sola vez.",
+   "donde": "main local (loop de diseño, vuelta 4, 21/12/2026)",
+   "motivo": "Loop de diseño de Isaac, vuelta 4 (21/12/2026), 1.º M1: hallazgos V4-1GM01-01 a 11 de loop-diseno-2026-12-20/vuelta-4/1g-m01/hallazgos.json. Sólo pulido dentro de la estética aprobada.",
+   "como_volver": "Quitar del módulo cenirConsigna(), yaPosada() y el corte de Camara.enfocar con consigna, y volver presentar(), entrar(), tataSale, el repartir de P3-01 y el lugar de Tatarendy de P3-02; en js/apertura-1g-m01.js, las cámaras de los planos 3, 6, 7 y 11, la entrada del plano 4 y la máscara de la orilla. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

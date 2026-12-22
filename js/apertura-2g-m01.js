@@ -33,17 +33,22 @@ const AP_2G_M01 = (()=>{
 `;
   /* ------------------------------------------------------------------ la casa de Yrupe (actos 1 y 3) */
   const EKC=.279, EYR=.299;
-  const casa=(pieV=1180, altoV=1680)=>{
+  const casa=(pieV=1180, altoV=1680, aco=false)=>{
     const KX=875, KY=978, YX=1420, YY=952, KXV=830, YXV=1170, EV=.8;
     const k=(pose,o={},ov={})=>Object.assign({pose, x:KX, y:KY, clase:'barro', v:Object.assign({x:KXV, y:pieV, esc:EV}, ov)}, o);
     const y=(pose,o={},ov={})=>Object.assign({pose, x:YX, y:YY, v:Object.assign({x:YXV, y:pieV-22, esc:EV}, ov)}, o);
     const luces=Array.from({length:16},(_,i)=>`<i class="${i>7?'tarde':''}" style="left:${150+(i*397)%1700}px;top:${640+(i*173)%300}px;animation-delay:${-(i*.7)}s"></i>`).join('');
-    const MY=[YX-110,826,860], MYV=[YXV-60,pieV-130,520], MK=[KX+20,826,800], MKV=[KXV,pieV-120,480], CJ=[1090,690,1500], CJV=[1000,560,900];
+    const MY=[YX-110,826,860], MYV=[YXV-110,pieV-130,560], MK=[KX+20,826,800], MKV=[KXV,pieV-120,480], CJ=[1090,690,1500], CJV=[1000,560,900];
     /* la cámara no sale del lienzo del juego: 2000 × 875 apaisado; 900 × altoV con el celular parado */
     const med=(a,b,c)=>Math.max(a, Math.min(b, c));
     const H=c=>[med(c[2]/2, c[0], 2000-c[2]/2), med(122.5+c[2]*.21875, c[1], 997.5-c[2]*.21875), c[2]];
     const Vv=c=>[med(550+c[2]/2, c[0], 1450-c[2]/2), med(560-altoV/2+c[2]*altoV/1800, c[1], 560+altoV/2-c[2]*altoV/1800), c[2]];
-    const ajustar=P=>{ for(const n in P){ const p=P[n]; if(p.cam) p.cam=H(p.cam); if(p.camV) p.camV=Vv(p.camV); if(p.a){ if(p.a.cam) p.a.cam=H(p.a.cam); if(p.a.camV) p.a.camV=Vv(p.a.camV); } } return P; };
+    /* Loop de diseño, vuelta 2 (H04) · celular acostado: la botonera ocupa el cuarto de arriba. Los planos medios y los primeros planos
+       se abren un poco y la cámara sube, para que las cabezas y el papel queden debajo de los botones y de las huellas. */
+    const ACO={3:[0,-22,1.1], 4:[0,-34,1.16], 5:[0,-22,1.1], 6:[0,-34,1.2], 18:[0,-24,1.08], 19:[10,-40,1.3], 20:[-70,-40,1.16], 21:[-20,-30,1.12]};
+    const abrir=(c,m)=>c && [c[0]+m[0], c[1]+m[1], Math.round(c[2]*m[2])];
+    const ajustar=P=>{ if(aco) for(const n in ACO){ const p=P[n]; p.cam=abrir(p.cam, ACO[n]); if(p.a && p.a.cam) p.a.cam=abrir(p.a.cam, ACO[n]); }
+      for(const n in P){ const p=P[n]; if(p.cam) p.cam=H(p.cam); if(p.camV) p.camV=Vv(p.camV); if(p.a){ if(p.a.cam) p.a.cam=H(p.a.cam); if(p.a.camV) p.a.camV=Vv(p.a.camV); } } return P; };
     return {
       id:'2g-m01', vestido:BARRO, u:2.3, mundo:{w:2000,h:1000}, ref:{h:[1000,560,2000], v:[1000,560,900]},
       velos:['tarde2'],
@@ -64,8 +69,9 @@ const AP_2G_M01 = (()=>{
         /* 4 · plano medio de Kapi: agita los brazos y saltan gotas de barro */
         4:{luz:'ocaso', cam:MK, camV:MKV, act:{yrupe:y('yrupe.quieta'), kapi:k('kapi.habla', {clase:'barro agita', esp:true}), gotas:{x:KX, y:KY-150, clase:'salpica', z:990, v:{x:KXV, y:pieV-120}}}},
         5:{luz:'ocaso', cam:MY, camV:MYV, a:{cam:[MY[0],MY[1],MY[2]-40], camV:MYV, ms:2400, curva:'linear'}, act:{yrupe:y('yrupe.quieta', {clase:'inclina'}), kapi:k('kapi.mira')}},
-        /* 6 · primer plano de Kapi: toma aire; el plano queda vivo mientras espera el toque en ESCUCHAR */
-        6:{luz:'ocaso', cam:[KX+6,800,560], camV:[KXV,pieV-150,360], act:{yrupe:y('yrupe.quieta'), kapi:k('kapi.mira', {clase:'barro respira'})}},
+        /* 6 · primer plano de Kapi: toma aire; el plano queda vivo mientras espera el toque en ESCUCHAR.
+           Vuelta 3 (H02): apaisado, la cámara se abre (560 → 780) para que las orejas queden debajo de la botonera y el dibujo no se agrande de más */
+        6:{luz:'ocaso', cam:[KX+6,760,780], camV:[KXV,pieV-150,360], act:{yrupe:y('yrupe.quieta'), kapi:k('kapi.mira', {clase:'barro respira'})}},
         /* 17 · plano conjunto: pasó el tiempo del relato (el sol más bajo, más luciérnagas) */
         17:{luz:'ocaso2', cam:CJ, camV:CJV, act:{yrupe:y('yrupe.quieta'), kapi:k('kapi.mira')}},
         /* 18 · plano medio desde atrás de Kapi: tiene un papel pegado en la espalda; Yrupe se acerca */
@@ -158,9 +164,9 @@ const AP_2G_M01 = (()=>{
       /* 8 · travelling por el borde de la laguna: Kapi arranca al trote; se levanta brisa */
       8:{luz:'plata', clima:{cielo:'plata', lluvia:0, viento:1}, cam:[Z1+1050,640,1500], camV:[Z1+950,640,900], a:{cam:[Z1+2900,640,1500], camV:[Z1+2900,640,900], ms:5700, curva:'cubic-bezier(.3,0,.7,1)'},
          act:{kapi:kp('kapi.corre', Z1+640, Y1, {clase:'trota', a:{x:Z1+2640, ms:5700, curva:'cubic-bezier(.3,0,.7,1)'}})}},
-      /* 9 · contrapicado suave sobre el pajonal: entra la tormenta. Señal 1: la nube */
-      9:{luz:'tormenta', clima:{cielo:'tormenta', lluvia:0, viento:2}, cam:[Z2+1050,420,1750], camV:[Z2+1000,420,900],
-         act:{kapi:kp('kapi.sorpresa', Z2+700, Y2, {v:{x:Z2+820}}), nube:{x:Z2+1330, y:210, z:5, clase:'entra', v:{x:Z2+1140, y:60}}}},
+      /* 9 · contrapicado suave sobre el pajonal: entra la tormenta. Señal 1: la nube (vuelta 4: más abierto y la nube más baja, entera; Kapi ya no pisa el borde) */
+      9:{luz:'tormenta', clima:{cielo:'tormenta', lluvia:0, viento:2}, cam:[Z2+1050,420,1900], camV:[Z2+1000,420,900],
+         act:{kapi:kp('kapi.sorpresa', Z2+700, Y2, {v:{x:Z2+820}}), nube:{x:Z2+1330, y:240, z:5, clase:'entra', v:{x:Z2+1140, y:60}}}},
       /* 10 · travelling bajo la lluvia, del pajonal al claro */
       10:{luz:'lluvia', clima:{cielo:'lluvia', lluvia:2, viento:2}, cam:[Z2+1050,560,1600], camV:[Z2+1000,560,900], a:{cam:[Z2+2900,570,1500], camV:[Z2+2950,570,900], ms:3600, curva:'cubic-bezier(.3,0,.6,1)'},
          act:{kapi:kp('kapi.corre', Z2+700, Y2, {clase:'trota', a:{x:Z2+2700, ms:3600, curva:'cubic-bezier(.3,0,.6,1)'}}),
@@ -212,7 +218,8 @@ html[data-apertura="2g-m01r"] #escena>.estero{visibility:hidden}
 .ap-velo.frio{background:linear-gradient(180deg,#2c3f66,#3d5a78);mix-blend-mode:multiply}
 .ap[data-luz="plata"] .ap-velo.frio{opacity:.1}.ap[data-luz="tormenta"] .ap-velo.frio{opacity:.34}.ap[data-luz="lluvia"] .ap-velo.frio{opacity:.4}.ap[data-luz="abre"] .ap-velo.frio{opacity:.2}
 .ap-velo.ocaso{background:linear-gradient(180deg,#b98ac9,#f5a184 45%,#fbc36a);--ap-luz:2.4s}
-.ap[data-luz="ocaso"] .ap-velo.ocaso{opacity:.92}
+/* Loop de diseño, vuelta 3 (H01): la vuelta al presente tiñe el cuadro de ocaso sin borrarlo; Kapi sigue a la vista mientras termina la frase */
+.ap[data-luz="ocaso"] .ap-velo.ocaso{opacity:.42;mix-blend-mode:multiply}
 .ap-velo.rayo{background:#f4f8ff}
 .ap[data-rayo="1"] .ap-velo.rayo{animation:ap-rayo 1s ease-out 1}
 @keyframes ap-rayo{0%,100%{opacity:0}6%{opacity:.85}14%{opacity:.15}22%{opacity:.7}}

@@ -79,7 +79,7 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
   width:var(--boton);height:var(--boton);border-radius:50%;border:3px solid var(--contorno);background:var(--c);color:var(--t);
   display:grid;place-items:center;cursor:pointer;position:relative;padding:0;
   box-shadow:0 5px 0 var(--canto);transition:transform .12s ease-out,box-shadow .12s ease-out,filter .2s}
-/* item 237: área de toque de 46 px reales como mínimo, aun con la escena achicada (--s) */
+/* item 237 */
 .b::after{content:"";position:absolute;inset:min(-10px, calc((100% - 46px / var(--s,1)) / 2));border-radius:50%}
 .consigna .parlante::after,.parlante::after{content:"";position:absolute;inset:min(-4px, calc((100% - 46px / var(--s,1)) / 2));border-radius:50%}
 .parlante{position:relative}
@@ -119,17 +119,16 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
 .accion.b:disabled .etq{opacity:.75}
 .accion.b.entra{animation:entraB .45s var(--rebote) both}
 .accion.b.llama:not(.entra){animation:llamaB 2.4s ease-in-out infinite}
-
 .velo-pausa{position:absolute;inset:0;z-index:70;background:rgba(43,42,38,.45);display:grid;place-items:center}
 .velo-pausa .hojaP{background:var(--papel);border:3px solid var(--contorno);border-radius:32px;padding:22px 34px 16px;display:grid;gap:18px;justify-items:center;animation:entraB .35s var(--rebote)}
 .velo-pausa .fila{display:flex;gap:44px;padding-bottom:54px}
 .velo-pausa .hojaP>.b.grande{margin-bottom:34px}
 .velo-pausa .hojaP>.b.grande .etq{white-space:nowrap;max-width:none}
 .velo-pausa .b .etq{white-space:normal;width:max-content;max-width:110px;text-align:center}
-/* auditoría 234: parado, el menú común crece hasta que sus botones midan 54 px de pantalla (--s es la escala del escenario) */
+/* auditoría 234 */
 html.vertical #stage .velo-pausa .hojaP{scale:calc(.8 / var(--s,1));padding-inline:78px}
 html.vertical #stage .velo-pausa .fila{display:grid;grid-template-columns:repeat(2,auto);justify-items:center;gap:96px 90px;padding-bottom:84px}
-html.vertical #stage .velo-pausa .fila .b .etq{max-width:none;white-space:nowrap}   /* 19/12 (item 237): rótulos de un renglón */
+html.vertical #stage .velo-pausa .fila .b .etq{max-width:none;white-space:nowrap}   /* 19/12 · item 237 */
 #stage.pausado #controles .b{pointer-events:none}
 #stage.pausado #controles #btnPausa{pointer-events:auto}
 #stage{height:640px!important}
@@ -138,7 +137,7 @@ footer{top:560px!important;border:0!important;background:#FFFDF6!important;box-s
 #toast{top:110px}
 #titulo{display:none!important}
 #controles .c-pausa{left:26px;top:14px}
-#controles .c-sonido{left:150px;top:14px}   /* 19/12 (item 237): margen a la izquierda y aire entre los rótulos PAUSAR y SONIDO */
+#controles .c-sonido{left:150px;top:14px}   /* 19/12 · item 237 */
 #controles .c-oir{right:16px;top:14px}
 footer .b{position:absolute!important;top:12px!important;width:56px!important;height:56px!important;margin:0;translate:none!important}
 footer .p-ayuda{left:22px!important}
@@ -146,9 +145,8 @@ footer .enPie{right:20px!important;left:auto!important;z-index:5}
 footer .b.der .etq{top:50%;left:calc(100% + 8px);right:auto;translate:0 -50%}
 footer .b.izq .etq{top:50%;right:calc(100% + 8px);left:auto;translate:0 -50%}
 .b.kapi.p-ayuda{--boton:56px}
-/* 20/12 (item 244, decisión de Isaac): acostado y en computadora AYUDA también va arriba, debajo de VOZ, como con el celular
-   parado: «Arriba tenés PAUSAR, SONIDO, VOZ y AYUDA» vale siempre. El botón sigue siendo del pie; sólo se dibuja arriba. */
-html:not(.vertical) footer #ayuda.p-ayuda{top:-442px!important;left:auto!important;right:20px!important;z-index:60}   /* debajo de VOZ: al lado pisaría el cartel de la adivinanza */
+/* 20/12 · item 244 */
+html:not(.vertical) footer #ayuda.p-ayuda{top:-442px!important;left:auto!important;right:20px!important;z-index:60}
 html:not(.vertical) footer #ayuda.p-ayuda .etq{top:calc(100% + 7px);left:50%;right:auto;translate:-50% 0}
 footer #sub{position:absolute!important;left:250px;right:236px;top:0;bottom:0;margin:auto!important;height:max-content;max-width:none!important;text-align:center}
 .accion.b .etq{white-space:nowrap!important;max-width:none!important;width:max-content}
@@ -205,7 +203,6 @@ header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;alig
 .madera{white-space:nowrap;--c:#617944;--canto:#4a5e33;--tinta-b:#F5EEDC;position:relative;height:56px;padding:0 14px;border-radius:15px 19px 15px 20px;font-weight:700;font-size:24px;letter-spacing:.3px;display:flex;align-items:center;gap:8px;color:var(--tinta-b);border:3px solid #513322;background:linear-gradient(180deg,color-mix(in srgb,var(--c),white 22%),var(--c));box-shadow:inset 0 3px 0 #ffffff45,inset 0 0 0 2px var(--canto),inset 0 -3px 0 #24361c26,0 5px 0 #986139,0 8px 0 #513322,0 14px 8px -3px #49332330;transition:transform .18s}
 .madera:active{transform:translateY(3px)}
 .madera img{height:30px;width:auto;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
-
 .madera svg{width:24px;height:24px}
 #titulo{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
 #titulo .ava{width:52px;height:52px;border-radius:50%;background-color:#fff;border:3px solid var(--arena);overflow:hidden;display:grid;place-items:center}
@@ -245,7 +242,6 @@ header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;alig
 @keyframes salta{0%,100%{transform:translateY(0)}45%{transform:translateY(-34px) scale(1.03,.97)}}
 @keyframes duda{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}}
 @keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-
 @keyframes respira{0%,100%{transform:rotate(0)}50%{transform:rotate(1.6deg) translateY(-1px)}}
 @keyframes abre{0%{transform:rotate(0)}40%{transform:rotate(-14deg) scale(1.06)}100%{transform:rotate(0)}}
 @keyframes pista{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
@@ -253,7 +249,6 @@ header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;alig
 .fruto.aparece{animation:aparece .45s ease-out}
 .fruto.sobra{filter:drop-shadow(0 0 0 #fff)}
 @keyframes aparece{0%{transform:translate(-50%,-50%) scale(.2)}70%{transform:translate(-50%,-50%) scale(1.3)}100%{transform:translate(-50%,-50%) scale(1)}}
-
 @keyframes globo{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 .pichon{position:absolute;transform:translate(-50%,-100%);transition:left .7s ease-in-out,top .7s cubic-bezier(.3,-.5,.5,1);z-index:8}
 .pichon.toca{cursor:pointer}
@@ -274,7 +269,6 @@ header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;alig
 .accion.sec{--c:#617944;--canto:#4a5e33}
 .accion.grande{min-width:300px;height:84px;font-size:32px;border-radius:26px}
 .accion.entra{animation:entra .5s cubic-bezier(.3,1.5,.5,1)}
-
 @keyframes entra{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
 .consigna{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:12px;
   background:#FFFBF2;border:3px solid var(--arena);border-radius:22px;padding:8px 22px 8px 12px;font-weight:400;font-size:30px;line-height:1.3;max-width:1100px;text-align:center;color:#2B2B2B;
@@ -297,7 +291,6 @@ header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;alig
 @media (hover:hover){.tarjeta:not(.sel):hover{border-color:#B5884A}}
 @keyframes brilla{0%,100%{box-shadow:0 0 0 4px #F6D27A,0 0 18px 6px rgba(246,210,122,.7)}50%{box-shadow:0 0 0 6px #F6D27A,0 0 30px 12px rgba(246,210,122,.95)}}
 @keyframes titila{0%,100%{opacity:1}50%{opacity:.35}}
-
 @keyframes entra2{from{opacity:0;transform:translate(-50%,-14px)}}
 .num{width:74px;height:74px;border-radius:16px;background:#FFFDF6;border:4px solid var(--arena);font-weight:700;font-size:48px;color:#2B2B2B;
   box-shadow:0 5px 0 rgba(107,78,55,.3);display:grid;place-items:center;transition:transform .15s}
@@ -308,19 +301,16 @@ header{position:absolute;left:0;top:0;width:1280px;height:80px;display:flex;alig
   border:4px solid var(--arena);box-shadow:0 8px 0 rgba(107,78,55,.25);padding:26px 40px;display:flex;flex-direction:column;align-items:center;animation:entra2 .5s ease-out}
 .panel h2{font-size:44px;font-weight:700;color:#2B2B2B;line-height:1.15;text-align:center}
 .panel p{font-size:25px;font-weight:600;line-height:1.3;text-align:center;margin-top:14px;max-width:880px}
-
 .hoja{position:absolute;z-index:14;transform:translate(-50%,-50%);transition:left 1.2s ease-in-out,top 1.2s ease-in-out,transform 1.2s ease-in-out}
 footer{position:absolute;left:0;top:640px;width:1280px;height:80px;background:rgba(255,255,255,.85);border-top:3px solid var(--arena);display:flex;align-items:center;justify-content:center;padding:0 16px;z-index:30}
 #pieVoz{flex:none}
 #quien{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--laguna);min-width:0}
-
 #quien:empty{display:none}
 #sub{font-weight:400;font-size:24px;line-height:1.4;color:#2B2B2B;text-align:center}
 #sub b{font-weight:700}
 #ayuda{flex:none}
 #velo{position:absolute;inset:0;background:var(--papel);opacity:0;pointer-events:none;z-index:60;transition:opacity .5s}
 #velo.on{opacity:1}
-
 #toast{position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:80;background:var(--laguna);color:var(--papel);font-weight:700;font-size:21px;
   padding:10px 24px;border-radius:16px;opacity:0;transition:opacity .4s;pointer-events:none}
 #toast.on{opacity:1}
@@ -328,7 +318,6 @@ footer{position:absolute;left:0;top:640px;width:1280px;height:80px;background:rg
 .portada-t .chip{display:inline-block;background:#FFFBF2;color:#2B2B2B;border:3px solid var(--arena);font-weight:400;font-size:24px;border-radius:999px;padding:4px 18px}
 .portada-t h2{font-size:64px;font-weight:700;line-height:1;margin-top:10px;color:var(--tinta);text-shadow:0 3px 0 #FFFBF2}
 .portada-t p{font-size:26px;font-weight:400;margin-top:8px;color:#2B2B2B;background:#FFFBF2;display:inline-block;padding:2px 16px;border-radius:12px}
-
 .cartel-fin{position:absolute;left:50%;top:22px;transform:translateX(-50%);z-index:15;background:#FFFBF2;border:4px solid #C99A1A;border-radius:24px;padding:8px 34px;
   font-size:44px;font-weight:700;color:#2B2B2B;animation:entra2 .6s ease-out}
 .fin{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(245,238,220,.92)}
@@ -341,13 +330,10 @@ footer{position:absolute;left:0;top:640px;width:1280px;height:80px;background:rg
 #titulo .ava.cara{width:56px;height:56px}
 .pj>.in>div{transform-origin:50% 100%;rotate:var(--lean,0deg);transition:rotate .5s ease-out}
 .pj[data-tipo=kapi]>.in>div{animation:respirar 3.4s ease-in-out infinite}
-
 .pj>.in>div:not(.tvuelo)>img{transition:transform .55s ease-out;transform:perspective(700px) rotateY(var(--gy,0deg))}
 @keyframes respirar{0%,100%{scale:1 1}50%{scale:1.015 .988}}
-
 .pj[data-tipo=kapi].habla>.in>div:not(.conSprite){animation:hablar 1.15s ease-in-out infinite}
 @keyframes hablar{0%,100%{translate:0 0;scale:1 1}18%{translate:0 -4px;scale:1.01 .99}32%{translate:0 -1px;scale:1 1}50%{translate:0 -6px;scale:1.015 .985}66%{translate:0 -2px;scale:1 1}82%{translate:0 -5px;scale:1.01 .99}}
-
 .pj[data-tipo=kapi].habla.pregunta>.in>div:not(.conSprite){animation:preguntar 1.4s ease-in-out infinite alternate}
 @keyframes preguntar{from{rotate:5deg;translate:0 0}to{rotate:8deg;translate:0 -4px}}
 .pj.atiende>.in>div{animation:atiende .75s ease-out 1}
@@ -390,17 +376,13 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .pj[data-tipo=kapi]>.in>div.sale{position:absolute;left:50%;bottom:0;transform:translateX(-50%);animation:fundeSale .24s ease-out forwards!important}
 @keyframes fundeSale{to{opacity:0}}
 @keyframes fundeEntra{from{opacity:0}}
-
 .pj[data-tipo=kapi].camina>.in{animation:none}
-
 .pj[data-barro].camina>.in{animation:camina .5s ease-in-out infinite!important}
-
 @keyframes rodar{to{transform:rotate(360deg)}}
 .pj.festeja>.in{animation:salta .55s ease-in-out 3}
 .pj.susto>.in{animation:susto .7s ease-out 1}
 @keyframes susto{0%,100%{transform:translateY(0)}35%{transform:translateY(-60px) rotate(-6deg)}}
 #escena svg.fondo{transition:transform 2.6s ease-in-out,opacity 1.2s;transform-origin:0 50%}
-
 .franja{position:absolute;left:0;top:0;width:3840px;height:560px;z-index:3;transition:transform 2.6s ease-in-out}
 .franja>.obj{z-index:4}
 @keyframes titilaH{0%,100%{filter:drop-shadow(0 0 0 rgba(246,210,122,0))}50%{filter:drop-shadow(0 0 16px #F6D27A) drop-shadow(0 0 5px #fff)}}
@@ -414,27 +396,19 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .carta{position:absolute;width:120px;height:104px;border-radius:14px;background:#FFFDF6;border:4px solid var(--arena);box-shadow:0 5px 0 rgba(107,78,55,.3);
   z-index:10;touch-action:none;cursor:grab;transform:translate(-50%,-50%);transition:left .35s ease,top .35s ease,box-shadow .2s,width .25s,height .25s}
 .carta>svg{width:100%;height:100%;border-radius:10px;display:block;pointer-events:none}
-
 .carta .oreja{position:absolute;right:-12px;top:-12px;width:32px;height:32px;border-radius:50%;background:#E8D5AE;border:2px solid #9C7A57;display:grid;place-items:center;pointer-events:none}
 .carta .oreja svg{width:17px;height:17px;fill:#6B4E37}
 .carta.suena{box-shadow:0 0 0 5px #F6D27A,0 5px 0 rgba(107,78,55,.3)}
 .carta.titila{animation:titila .5s ease-in-out 6}
-
 .riel{position:absolute;left:24px;top:98px;width:1232px;height:136px;border-radius:22px;z-index:4;
   background:linear-gradient(#B5884A,#9C7A57);border:4px solid #6B4E37;box-shadow:inset 0 3px 0 #ffffff40,0 6px 0 rgba(74,46,26,.35)}
 .riel::after{content:'';position:absolute;left:14px;right:14px;top:50%;height:3px;background:repeating-linear-gradient(90deg,#6B4E3780 0 20px,transparent 20px 34px)}
-
 @keyframes medalla2{from{transform:translate(-50%,-50%) scale(0) rotate(-30deg)}to{transform:translate(-50%,-50%) scale(1) rotate(0)}}
-
 @keyframes brinca{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.18)}}
-
 #titulo h1{font-size:19px;white-space:normal;line-height:1.08;max-width:210px}
-
 .pj.corre>.in{animation:camina .32s ease-in-out infinite!important}
 @keyframes hablaB{0%,100%{translate:0 0;scale:1 1;rotate:0deg}20%{translate:0 -8px;scale:1.025 .975;rotate:-1.4deg}45%{translate:0 -2px;scale:1 1;rotate:0deg}70%{translate:0 -9px;scale:1.03 .97;rotate:1.4deg}}
-
 #sub.chico{font-size:20px;line-height:1.22}
-
 .pj>.in{transition:transform .35s ease-out}
 #huellas i{width:46px;height:40px;border-radius:12px}
 #huellas i svg{width:34px;height:28px}
@@ -446,14 +420,12 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 #huellas i.actual svg .capa{fill:#9FC3B8}
 #huellas i.enciende{animation:enciende 1.2s ease-out 1}
 @keyframes enciende{0%{transform:scale(1)}40%{transform:scale(1.5) rotate(-8deg)}100%{transform:scale(1)}}
-
 .pj.rasca>.in{animation:rasca .9s ease-in-out 1}
 @keyframes rasca{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
 .pj.retrocede>.in{animation:retrocede .7s ease-out 1}
 @keyframes retrocede{0%,100%{transform:translateX(0)}40%{transform:translateX(-26px) rotate(-4deg)}}
 .duda3{position:absolute;z-index:9;font-size:46px;font-weight:700;color:#2F5D50;transform:translate(-50%,-50%);animation:entra2 .4s ease-out;pointer-events:none;text-shadow:0 2px 0 #FFFBF2}
 .fondo3{position:absolute;inset:0;width:1280px;height:560px;object-fit:cover;object-position:50% 100%;transition:opacity 1s,filter 1.2s}
-
 .fondo3.noche{filter:brightness(.42) saturate(.7) hue-rotate(-8deg)}
 .velo3{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s}
 .cartel{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:15;width:max-content;max-width:1080px;
@@ -501,7 +473,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .corteza{position:absolute;z-index:8;transform:translate(-50%,-50%);transition:top .9s ease-in,opacity .9s;pointer-events:none}
 .onda{position:absolute;z-index:6;border:3px solid rgba(255,251,242,.8);border-radius:50%;transform:translate(-50%,-50%);animation:onda 1.4s ease-out forwards;pointer-events:none}
 @keyframes onda{from{width:30px;height:10px;opacity:1}to{width:320px;height:70px;opacity:0}}
-
 .fruta{position:absolute;transform:translate(-50%,-50%);z-index:10;width:118px;height:118px;cursor:pointer;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease,opacity .4s}
 .fruta>svg{width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
 .fruta.oida::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:5px solid #7A3E16;box-shadow:inset 0 0 0 2px #E8A25A}
@@ -516,13 +487,10 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 @keyframes crece{from{transform:translate(-50%,-50%) scale(.2);opacity:0}}
 .textoFruta .p{display:inline-block;padding:0 3px;border-radius:6px}
 .textoFruta .p.on{background:rgba(90,30,6,.22);color:#2A0E02;font-weight:800;text-decoration:underline 3px #5A1E06;text-underline-offset:5px}
-
 .frutaMini{position:absolute;transform:translate(-50%,-50%);z-index:10;width:330px;min-height:170px;border-radius:40px;padding:16px 18px;
   background:radial-gradient(circle at 40% 35%,#FFC36B,#F08A1E 70%);border:5px solid #8A4512;font-size:21px;font-weight:700;line-height:1.25;color:#3B1A06;text-align:center;transition:transform .4s,box-shadow .4s}
 .frutaMini .p{display:inline-block;padding:0 2px;border-radius:5px}
-
 .frutaMini.grande{transform:translate(-50%,-50%) scale(1.15);box-shadow:0 0 0 6px #F6D27A,0 0 30px 10px rgba(246,210,122,.8);z-index:13}
-
 .marca{display:flex;align-items:center;gap:4px;background:#FFFBF2;border:3px solid var(--arena);border-radius:999px;padding:2px 10px 2px 3px;font-size:16px;font-weight:700;opacity:0;transform:scale(.4);transition:all .4s}
 .marca.on{opacity:1;transform:scale(1)}
 .marca img{width:30px;height:30px;object-fit:contain;border-radius:50%;background:#fff}
@@ -533,7 +501,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .idea b{font-size:28px;color:#FFFBF2;background:linear-gradient(#7d9a58,#617944);border:3px solid #3e5226;border-radius:14px;padding:2px 20px}
 .idea.decide3 b{font-size:22px;padding:3px 14px;white-space:nowrap}
 .idea.sel{border-color:#C99A1A;box-shadow:0 0 0 6px #F6D27A,0 7px 0 rgba(107,78,55,.3)}
-
 @keyframes traza{to{stroke-dashoffset:0}}
 .luci{position:absolute;transform:translate(-50%,-50%);z-index:12;width:150px;height:150px;cursor:pointer;transition:left 1.1s ease-in-out,top 1.1s ease-in-out}
 .luci>svg{width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -582,7 +549,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .consigna.oculta3{opacity:0;transition:opacity .2s}
 .frutaMini.verso3{width:auto;max-width:420px;min-height:0;padding:14px 26px;font-size:26px;border-radius:30px}
 .frutaMini.grande{transform:translate(-50%,-50%);box-shadow:0 0 0 6px #F6D27A,0 0 26px 8px rgba(246,210,122,.8)}
-
 .pj[data-tipo=kapi]{z-index:7}
 .luci.farol{z-index:5}
 @keyframes mece3{0%,100%{transform:skewX(0deg)}30%{transform:skewX(-2.6deg)}55%{transform:skewX(.8deg)}80%{transform:skewX(-1.4deg)}}
@@ -590,11 +556,8 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 .luci.farol .pal{font-size:18px;padding:0 6px}
 .collar3{width:250px;height:295px;background-image:var(--sp-collar);background-repeat:no-repeat;background-size:800% 100%;animation:sprite 1.5s steps(8,jump-none) infinite alternate;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 .luci.farol .pal{top:auto;bottom:100%;margin-bottom:6px;z-index:2}
-
 @keyframes pasoTortuga{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -3px;rotate:-1.2deg}}
-
 .pj[data-tipo=yvy].camina>.in{animation:none!important}
-
 .marca{font-size:24px;padding:4px 16px 4px 4px;border-width:4px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .marca img{width:56px!important;height:56px!important;object-fit:contain;background:#fff}
 .marca.vos{padding:4px 18px;font-size:26px;min-height:62px}
@@ -604,7 +567,6 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 </style>
 </head>
 <body>
-
 <div id="wrap"><div id="stage">
   <!-- 14/12 · estética del prototipo 1: botonera «semilla», con su nombre -->
   <div id="controles">
@@ -630,11 +592,12 @@ svg.fondo path[stroke="#FFFBF2"]{animation:brillo 2.8s ease-in-out infinite alte
 <script src="../js/motor-juego-caminata.js?v=af2d645e"></script>
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script src="../js/motor-juego.js?v=438701a4"></script>
-<script src="../js/motor-juego-vertical.js?v=d589ed40"></script>
-<script src="../js/motor-juego-2g.js?v=3f27ff0e"></script>   <!-- 14/12: motor común, como 2G-M01 y 2G-M02 (lo igual salió del juego; ver LEEME) -->
-<script src="../js/escenario-camalotal.js?v=d0675601"></script>
-<script src="../js/apertura.js?v=c063ec42"></script>   <!-- item 256: las aperturas como cortometraje -->
-<script src="../js/apertura-2g-m03.js?v=add296b9"></script>
+<script src="../js/motor-juego-vertical.js?v=3aac66a1"></script>
+<script src="../js/motor-juego-2g.js?v=93a1a404"></script>   <!-- 14/12: motor común, como 2G-M01 y 2G-M02 (lo igual salió del juego; ver LEEME) -->
+<script src="../js/escenario-camalotal.js?v=251abde8"></script>
+<script type="tarde" src="../js/apertura.js?v=75b27a82"></script>   <!-- item 256: las aperturas como cortometraje -->
+<script type="tarde" src="../js/apertura-2g-m03.js?v=37a46a98"></script>
+<script src="../js/tarde.js?v=97a7d380"></script>   <!-- vuelta 2 (común): la apertura se pide después de la portada -->
 <script>// Rutas literales para que generar_precarga incluya todas las piezas del kit sin conexión.
 const KIT = {
   mira:'../arte/kit/personajes/kapi-mira.webp',
@@ -656,13 +619,11 @@ const KIT = {
   garza:'recursos-2g-m03/img/yrupe.webp',   // 19/12 (item 237): la Yrupe nueva (H1) de 2.º M1
   yvyEspaldas:'recursos-2g-m03/img/yvy-espaldas.webp',   // pulido 207, aprobada por Isaac (18/12)
   tataVuelo:'../arte/kit/personajes/tatarendy-vuelo.webp',   // item 243: el vuelo del kit (3 cuadros)
-
   mbyja:'recursos-1g-m01/img/vecino-yarara.webp',
-  tata:'recursos-1g-m01/img/tata-k-saluda.webp',   /* loop de diseño, vuelta 1 (H087): un solo dibujo de Tatarendy, el del kit (antes quedaban nombradas la pose y la cara del piloto, que no se veían en pantalla) */
+  tata:'recursos-1g-m01/img/tata-k-saluda.webp',   /* vuelta 1 · H087 */
   tataCara:'recursos-1g-m01/img/tata-k-cara.webp'
 };
-/* 19/12 (item 243): tiras de boca del kit, de 3 cuadros (cerrada, a medio abrir, abierta): archivo, ancho y alto de un cuadro.
-   El primer cuadro es el dibujo del kit; los otros dos sólo cambian la boca. */
+/* 19/12 · item 243 */
 const TIRA = {
   tata:['../arte/kit/personajes/tatarendy-parada-tira.webp',416,362],
   mbyja:['../arte/kit/personajes/mbyja-habla-tira.webp',189,170],
@@ -670,30 +631,19 @@ const TIRA = {
   aguara:['../arte/kit/personajes/jasy-habla-tira.webp',430,456],
   yacare:['../arte/kit/personajes/ita-nada-habla-tira.webp',680,179]
 };
-/* ancho y alto de cada dibujo, para apoyarlo sin que salte al cargar */
 const TAM = {moroti:[447,233], aguara:[430,456], yacare:[680,179], asoma:[252,101], carpincho:[468,465], tacuru:[330,272], piedra:[249,186], collar:[251,297], tronco:[304,160], yvy:[256,392], garza:[260,368], mbyja:[189,170], tata:[271,240]};
 const IMG = {};
-
-/* Integración 184 (14/12): como 2G-M01 y 2G-M02, servido por http(s) el juego registra el service worker y, después de
-   jugar un rato, pide guardar todo el módulo para jugar sin internet (recursos-2g-m03/precarga.json). */
+/* 14/12 */
 const JUEGO = {codigo:'2G-M03', precarga:'modulos/recursos-2g-m03/precarga.json'};   // lo propio del juego que usa el motor común
 if(SW_OK) navigator.serviceWorker.register('../sw.js').catch(()=>{});
 setTimeout(precargarModulo, 20000);
 const IDS_VOZ = {};
-/* ============================================================
-   ARTE DEL REARMADO (item 207) — todo sale del kit del Iberá (arte/kit) o está dibujado acá con su trazo:
-   contorno castaño en la madera, verde tinta en las hojas, rellenos planos con un brillo.
-   De los prototipos docentes sólo quedan la mecánica, la secuencia y los textos.
-   ============================================================ */
+/* item 207 */
 const TR='#54321f', TV='#1f4a36', MAD='#a96038', MADC='#c9834b';
 const azar=(i,k=1)=>{ const v=Math.sin(i*127.1+k*311.7)*43758.5453; return v-Math.floor(v); };   // azar fijo: el dibujo no cambia entre pantallas
 const n1=v=>+v.toFixed(1);
-
-/* ---------- el estero de fondo: el mismo lienzo de 1.º M3 y 2.º M1, con el paisaje intercambiable ---------- */
 const PALMERAS_ACOSTADO=[[.022,.6,.74],[.982,.68,.8]];   // acostado: una palmera baja por borde
 const ESTEROS={};   // un lienzo pintado por encuadre: se reutiliza de pantalla en pantalla
-/* Acostado, el lienzo apaisado ocupa la escena. Parado se pinta el lienzo vertical del kit, que va de arriba de la pantalla
-   hasta el pie, y la costa se calcula para que caiga donde la escena ampliada tiene su orilla (y 440). */
 function pintarEstero(){
   const e=escena(), luz=e.dataset.luz; if(!luz) return;
   const V=VISTA3, orilla=e.dataset.orilla!=='0', paisaje=document.documentElement.dataset.paisaje||'C';
@@ -707,15 +657,11 @@ function pintarEstero(){
     pintarCamalotal(lienzo,V.v,orilla,paisaje,costa, V.v?null:{palmeras:PALMERAS_ACOSTADO}); }
   if(marco.parentNode!==e || e.firstChild!==marco){ e.querySelectorAll(':scope>.estero').forEach(x=>x!==marco && x.remove()); e.prepend(marco); }
 }
-/* ---------- parado: la escena se amplía y cada pantalla encuadra su foco ----------
-   Las piezas conservan sus coordenadas de 1280 × 560: se agrandan con `zoom` (--K) y se corren para que el foco (--cx)
-   quede al centro. [centro, aumento]; el aumento baja solo si la pantalla es más baja que un celular. */
 const VISTA3={v:false, K:1, cx:640, alto:640, pie:80, arriba:0};
 const CAM={ portada:[640,2.05], fin:[640,2.05], 'P1-01':[512,1.72], 'P1-02':[512,1.72], 'P1-03':[880,1.55], 'P1-04':[760,1.72],
   'P2-01':[815,1.8,.59,320], 'P2-02':[815,1.8,.59,320], 'P2-03':[815,1.8,.59,320], 'P2-04':[640,1.6], 'P3-01':[640,1.6], 'P3-02':[640,1.6], 'P3-06':[860,1.5], 'P3-07':[640,1.8],
   'P4-01':[655,1.5], 'P4-02':[655,1.5], 'P4-03':[690,1.5], 'P4-04':[640,1.45], 'P4-05':[640,1.45],
   'P4-07':[690,1.7], 'P5-01':[690,1.7], 'P5-02':[660,1.7], 'P5-03':[690,1.7], 'P5-04':[690,1.7], 'P5-05':[690,1.7] };
-/* [centro, aumento, reparto del margen (celular), lugar debajo de la escena (tableta)] */
 const LISTA5=524;   // alto de cada lista de A5 en el celular parado
 function camara(){
   const st=$('#stage'), V=VISTA3, id=(typeof S!=='undefined' && S.id) || 'portada';
@@ -746,7 +692,6 @@ function camara(){
   const c=$('#escena>.cartel'); if(c) escena().style.setProperty('--hc', c.offsetHeight+'px');
   pintarEstero();
 }
-/** Arma la escena: la luz del momento ('dia', 'sombra', 'tarde', 'ocaso' o 'noche') y, si hace falta, sólo agua (sin orilla). */
 function escenario(luz='dia', orilla=true){
   const e=escena(); e.innerHTML=''; e.dataset.luz=luz; e.dataset.orilla=orilla?'1':'0'; camara();
   if(luz==='ocaso' || luz==='noche') crear(cieloNoche(luz==='noche'), null, null, 'cielo3');
@@ -756,21 +701,22 @@ function cieloNoche(luna){
   let e=''; for(let i=0;i<46;i++){ const r=1+azar(i,3)*1.8; e+=`<circle cx="${n1(azar(i,1)*1280)}" cy="${n1(azar(i,2)*215)}" r="${n1(r)}" opacity="${n1(.35+azar(i,4)*.6)}"${i%5===0?' class="titila"':''} style="animation-delay:${-n1(azar(i,5)*4)}s"/>`; }
   return `<svg viewBox="0 0 1280 560" width="1280" height="560" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff8d6">${e}</g>${luna?'<g class="luna3"><circle cx="1068" cy="92" r="64" fill="#fff6c2" opacity=".2"/><circle cx="1068" cy="92" r="40" fill="#fff8d6" stroke="#e9d999" stroke-width="3"/><circle cx="1055" cy="84" r="7" fill="#f1e3a4"/><circle cx="1080" cy="104" r="5" fill="#f1e3a4"/><circle cx="1076" cy="78" r="3.5" fill="#f1e3a4"/></g>':''}</svg>`;
 }
-
-/* ---------- personajes del kit: poses fijas sobre la misma línea de pies ---------- */
+/* vuelta 2 */
+let POSES_YA=false;
+const despues=()=>POSES_YA?'':' loading="lazy"';
+function pedirPoses(){ if(POSES_YA) return; POSES_YA=true; document.querySelectorAll('#escena img[loading=lazy]').forEach(i=>{ i.loading='eager'; }); }
 function kapiIMG(e){
   const h=Math.round(e.w*1.25);
-  const pose=(k,escala=1)=>`<span class="pose ${k}" style="height:${Math.round(h*escala)}px"><img draggable="false" src="${KIT[k]}" alt=""></span>`;
+  const pose=(k,escala=1)=>`<span class="pose ${k}" style="height:${Math.round(h*escala)}px"><img draggable="false"${k==='habla'?'':despues()} src="${KIT[k]}" alt=""></span>`;
   return `<div class="explorador" style="height:${h}px;width:${Math.round(h*.78)}px" role="img" aria-label="Kapi">
     ${pose('mira')}${pose('habla')}${pose('corre',.95)}${pose('sorpresa')}${pose('espaldas')}
   </div>`;
 }
-/* hacia dónde mira cada dibujo tal como viene en el kit */
 const NAT={yvy:'frente', mbyja:'frente', tata:'izq', moroti:'izq', aguara:'izq', garza:'izq', carpincho:'izq', yacare:'der'};
 function bichoIMG(tipo, e){
   const voltea = e.mira && NAT[tipo]!=='frente' && e.mira!==NAT[tipo];
   const nombre = tipo==='tata' ? 'Tatarendy, la guacamaya roja' : QUIEN[tipo].nombre;
-  const otra = tipo==='yvy' ? `<img class="vecino espalda3" height="${e.w}" src="${KIT.yvyEspaldas}" alt="" draggable="false">` : tipo==='tata' ? `<i class="vuelo3${voltea?' voltea':''}" style="height:${Math.round(e.w*1.55)}px;background-image:url(${KIT.tataVuelo})"></i>` : '';
+  const otra = tipo==='yvy' ? `<img class="vecino espalda3" height="${e.w}"${despues()} src="${KIT.yvyEspaldas}" alt="" draggable="false">` : tipo==='tata' ? `<i class="vuelo3${voltea?' voltea':''}" style="height:${Math.round(e.w*1.55)}px;background-image:url(${KIT.tataVuelo})"></i>` : '';
   // auditoría 234: Tatarendy mueve el pico al hablar. Sin cuadros nuevos: una copia recortada del pico (el de su pose del
   // kit, ya abierto) baja un poco más mientras suena su voz; quieta, coincide con el dibujo.
   // 19/12 (item 243): los que hablan se dibujan con su tira de boca del kit (ver TIRA): quietos muestran el primer cuadro, que es
@@ -780,13 +726,10 @@ function bichoIMG(tipo, e){
   return `<img class="vecino${voltea?' voltea':''}" height="${e.w}" src="${KIT[tipo]}" alt="${nombre}" draggable="false">`+otra;
 }
 const imgK = (k, h, estilo='') => TIRA[k] ? `<img class="boca" src="${TIRA[k][0]}" alt="" draggable="false" style="display:block;height:${h}px;width:${Math.round(h*TAM[k][0]/TAM[k][1])}px;${estilo}">` : `<img src="${KIT[k]}" alt="" draggable="false" style="display:block;height:${h}px;width:${Math.round(h*TAM[k][0]/TAM[k][1])}px;${estilo}">`;
-/* Tatarendy siempre está posada: en su tronco, en una rama o en la orilla */
 function tataEnTronco(x, y, alto, mira='der'){
   const tr=crear(imgK('tronco', Math.round(alto*.56)), x+8, y, 'set apoyo percha3'); tr.style.zIndex='6';
   const t=personaje('tata', x, y-Math.round(alto*.43), {w:alto, mira}); t.dataset.apoyo='1'; t.style.zIndex='7'; return t;
 }
-
-/* ---------- matas: pajas coloradas, juncos y pastos (cada mata se mece entera, sin mover hoja por hoja) ---------- */
 const PALETA_PAJA=['#b8492c','#d9713a','#ec9a4b','#a03c2b','#cf6034','#e58a44'];
 const PALETA_JUNCO=['#2f7d4a','#58a548','#8abf42','#3f8f4c','#73a536','#4c9a48'];
 function mata(x, y, h, sem, tipo='paja'){
@@ -800,25 +743,22 @@ function mata(x, y, h, sem, tipo='paja'){
   }
   return `<g transform="translate(${x} ${y})">${g}${plumas}<path d="M${n1(-h*.2)} 0q${n1(h*.2)} -9 ${n1(h*.4)} 0Z" fill="${paja?'#8a9a3a':'#3f8f4c'}" stroke="${borde}" stroke-width="2"/></g>`;
 }
-/** Un grupo de matas en un SVG propio, apoyado en (x, y) por el centro de su base. `lista`: [dx, alto, semilla]. */
 function matas(x, y, lista, tipo='paja', clase=''){
   const ancho=Math.max(...lista.map(m=>Math.abs(m[0])+m[1]*.5))*2+20, alto=Math.max(...lista.map(m=>m[1]))+44;
   const d=crear(`<svg viewBox="${-ancho/2} ${-alto} ${ancho} ${alto+4}" width="${ancho}" height="${alto+4}" overflow="visible" aria-hidden="true">${lista.map(([dx,h,s])=>mata(dx,0,h,s,tipo)).join('')}</svg>`, x, y, ('set mata '+clase).trim());
   d.style.setProperty('--d', (-azar(x,7)*5).toFixed(1)+'s'); d.style.setProperty('--t', (4.4+azar(x,9)*2.4).toFixed(1)+'s');
   return d;
 }
-
-/* ---------- A1: el pajonal colorado. Una pared de matas con un paso en el medio que se cierra y se abre como cortina ---------- */
 const PASO_X=770;   // el centro del sendero entre las pajas
 function pajonal(cerrado){
   const piezas=[];
   // el sendero: una lengua de pasto que sigue entre las pajas, estero adentro
-  /* 19/12 (item 237): el sendero es un camino de tierra con bordes de pasto que se pierde entre las pajas (antes, un trapecio verde liso) */
-  crear(`<svg viewBox="0 0 260 112" width="260" height="112" aria-hidden="true"><defs><linearGradient id="gSend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99a5a" stop-opacity="0"/><stop offset=".3" stop-color="#c99a5a" stop-opacity=".85"/><stop offset="1" stop-color="#d9b47a"/></linearGradient>
-    <linearGradient id="gSendB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5a32" stop-opacity="0"/><stop offset=".35" stop-color="#7a5a32"/></linearGradient></defs>
+  /* 19/12 · item 237 · vuelta 2 · Vuelta 3 */
+  crear(`<svg viewBox="0 0 260 112" width="260" height="112" aria-hidden="true"><defs><linearGradient id="gSend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9c44" stop-opacity="0"/><stop offset=".3" stop-color="#7f9c44" stop-opacity=".9"/><stop offset=".72" stop-color="#97b04f" stop-opacity=".85"/><stop offset="1" stop-color="#9db552" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gSendB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6a2c" stop-opacity="0"/><stop offset=".35" stop-color="#3f6a2c"/><stop offset=".75" stop-color="#3f6a2c" stop-opacity=".8"/><stop offset="1" stop-color="#3f6a2c" stop-opacity="0"/></linearGradient></defs>
     <path d="M18 112Q64 80 92 44Q108 18 118 2H142Q152 18 168 44Q196 80 242 112Z" fill="url(#gSend)"/>
     <path d="M18 112Q64 80 92 44Q108 18 118 2M142 2Q152 18 168 44Q196 80 242 112" fill="none" stroke="url(#gSendB)" stroke-width="3" stroke-linecap="round"/>
-    <path d="M112 98q6 -4 12 0M136 82q5 -3 10 0M118 64q4 -3 8 0M134 46q3 -2 6 0" fill="none" stroke="#9c7442" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+    <path d="M112 98q6 -4 12 0M136 82q5 -3 10 0M118 64q4 -3 8 0M134 46q3 -2 6 0" fill="none" stroke="#5f8236" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
     <g fill="#73a536" stroke="#234532" stroke-width="2.4" stroke-linejoin="round"><path d="M22 112q2 -16 8 -4q3 -14 7 2q6 -8 6 2Z"/><path d="M216 112q2 -14 8 -2q4 -16 7 2q6 -8 6 0Z"/><path d="M62 84q2 -12 6 -2q3 -10 6 2Z"/><path d="M186 86q2 -12 6 -2q3 -10 6 2Z"/></g></svg>`, PASO_X, 486, 'set sendero3');
   // fila de atrás (más alta) y fila de adelante; el paso queda libre entre x 690 y 850
   [[450,[[-40,250,1],[10,285,2],[58,240,3]]],[575,[[-36,270,4],[14,300,5],[60,255,6]]],[965,[[-50,265,7],[0,300,8],[52,250,9]]],[1090,[[-46,280,10],[6,255,11],[60,290,12]]],[1215,[[-40,260,13],[14,295,14],[66,250,15]]]]
@@ -834,13 +774,10 @@ function pajonal(cerrado){
     abrir(){ fijar(false); return esperar(2200); },
     mecer(){ [cortI,cortD,...piezas.slice(1,4)].forEach(m=>{ m.classList.remove('sacude'); void m.offsetWidth; m.classList.add('sacude'); setTimeout(()=>m.classList.remove('sacude'),900); }); return esperar(800); } };
 }
-/* el claro donde se asoma cada animal: una ventana al estero con el pasto del suelo y matas a los costados */
 function claro(k, h, x, y, etiqueta){
   const el=crear(`<span class="suelo3"></span>${imgK(k,h)}${etiqueta?`<b>${etiqueta}</b>`:''}<svg class="borde3" viewBox="0 0 200 60" aria-hidden="true">${mata(22,58,54,x,'junco')}${mata(178,58,50,x+3,'junco')}</svg>`, x, y, 'carta3');
   el.setAttribute('role','button'); return el;
 }
-
-/* ---------- A2: la orilla en sombras ---------- */
 function troncoMusgo(w=250){
   return `<svg viewBox="0 0 250 96" width="${w}" height="${n1(w*96/250)}" overflow="visible" aria-hidden="true"><g stroke="${TR}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
     <path fill="#8a5a36" d="M30 24Q20 20 26 34L18 38Q10 60 26 82Q120 92 214 84Q232 70 226 40Q222 22 206 20Q120 12 30 24Z"/>
@@ -852,11 +789,7 @@ function troncoMusgo(w=250){
   </g></svg>`;
 }
 function ondas(x, y){ [0,260,520].forEach(ms=>setTimeout(()=>{ const o=crear('', x, y, 'onda'); setTimeout(()=>o.remove(),1500); }, ms)); }
-
-/* ---------- A3: la enredadera de mburucuyá. Cuelga de la copa y se abre en dos mitades ---------- */
 const HOJA_M='M0 0C-7 -8 -22 -6 -25 -24C-18 -22 -12 -24 -8 -30C-8 -40 -4 -48 0 -52C4 -48 8 -40 8 -30C12 -24 18 -22 25 -24C22 -6 7 -8 0 0Z';
-/* Cada guía baja desde la rama: un cuerpo de follaje, hojas de tres lóbulos a los costados, zarcillos, pimpollos, flores y
-   frutos verdes. Las de atrás van sin contorno y más azuladas; entre guía y guía queda el estero a la vista. */
 const GUIAS=[[26,330,44,0],[112,236,40,1],[204,300,40,0],[300,206,36,1],[400,172,44,0],[474,338,38,1],[548,404,42,0],[604,236,34,1],
   [640,128,44,0],[716,352,38,1],[792,420,44,0],[850,296,40,1],[880,172,44,0],[944,432,46,0],[1012,404,44,1],[1078,446,48,0],[1146,380,42,1],[1206,440,46,0],[1262,330,44,1]];
 function guiaSVG(x, largo, ancho, atras, i){
@@ -884,7 +817,6 @@ function enredaderaSVG(lado){
   let copa=''; mias.forEach(([x,l,a,t,i])=>{ const c=x-x0; copa+=`<g fill="${t?'#377a5c':['#3f8f4c','#58a548','#4c9a48'][i%3]}" ${t?'':`stroke="${TV}" stroke-width="2.4" stroke-linejoin="round"`}>${[-64,-8,52].map((r,k)=>`<use href="#hojaM" transform="translate(${n1(c+(k-1)*9)} ${n1(36+azar(i,40+k)*6)}) rotate(${n1(r+azar(i,44+k)*22)}) scale(${n1(1.15+azar(i,48+k)*.4)})"/>`).join('')}</g>`; });
   return `<svg viewBox="0 0 640 470" width="640" height="470" overflow="visible" aria-hidden="true">${capa(true)}${capa(false)}${copa}</svg>`;
 }
-/* la rama que sostiene la enredadera: nace del tronco de la orilla izquierda y cruza la escena; no se mueve cuando la enredadera se abre */
 function ramaEnredadera(){
   return `<svg viewBox="0 0 1280 470" width="1280" height="470" overflow="visible" aria-hidden="true"><g stroke="${TR}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
     <path fill="${MAD}" d="M-40 -260Q-8 -120 -6 20Q-4 250 -46 470H-150V-260Z"/>
@@ -892,6 +824,8 @@ function ramaEnredadera(){
     <path fill="none" stroke="${MADC}" stroke-width="5" opacity=".75" d="M20 18Q320 34 640 27Q940 20 1200 34"/>
     <path fill="none" stroke="#7a4426" stroke-width="3" d="M-30 -40Q-22 120 -34 300M150 40q30 6 60 2M520 40q40 -4 70 -2M930 30q40 2 80 6"/>
     <path fill="${MAD}" d="M1150 26Q1200 6 1232 -18L1242 -8Q1210 22 1176 36Z"/>
+    <g class="tr-v"><path fill="${MAD}" d="M-40 -700Q-10 -300 -6 20Q-4 250 -26 430Q-14 492 34 512Q-40 528 -150 520V-700Z"/><path fill="none" stroke="#7a4426" stroke-width="3" d="M-34 -420Q-26 -120 -30 130M-58 60Q-50 260 -62 420M-22 440Q-30 476 -6 500"/><path fill="none" stroke="${MADC}" stroke-width="5" opacity=".6" d="M-18 -300Q-12 -80 -14 150"/>
+      <path fill="#73a536" stroke="#234532" stroke-width="2.4" d="M-4 520q2 -16 8 -4q3 -14 7 2q6 -8 6 2ZM24 524q2 -12 6 -2q3 -10 6 2Z"/></g>
   </g><g stroke="${TV}" stroke-width="2.6" stroke-linejoin="round"><path d="M1262 38q22 -14 40 0q-18 14 -40 0Z" fill="#58a548"/><path d="M1236 -14q4 -24 26 -28q2 22 -26 28Z" fill="#8abf42"/><path d="M1226 -16q-22 -8 -24 -30q22 4 24 30Z" fill="#58a548"/></g></svg>`;
 }
 function enredaderaMuro(){
@@ -903,11 +837,8 @@ function enredaderaMuro(){
 }
 function frutaSVG(){ return `<svg viewBox="-60 -74 120 134" aria-hidden="true"><path d="M0 -50q2 -14 12 -20" stroke="${TV}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M2 -52q24 -10 34 6q-20 8 -34 -6Z" fill="#58a548" stroke="${TV}" stroke-width="3" stroke-linejoin="round"/>
   <ellipse cx="0" cy="2" rx="47" ry="52" fill="#f39a2c" stroke="#8a4512" stroke-width="5"/><path d="M-30 30Q0 58 32 28Q8 44 -30 30Z" fill="#d9761c"/><ellipse cx="-17" cy="-18" rx="11" ry="17" fill="#ffd07a" transform="rotate(18 -17 -18)"/><path d="M-46 4Q-44 46 0 54Q-30 40 -38 4Z" fill="#c9620e" opacity=".5"/><circle cx="-7" cy="18" r="2.4" fill="#ffe2a0" opacity=".85"/><circle cx="31" cy="13" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="-8" cy="12" r="2.4" fill="#ffe2a0" opacity=".85"/><circle cx="3" cy="17" r="2" fill="#ffe2a0" opacity=".85"/><circle cx="12" cy="8" r="2" fill="#ffe2a0" opacity=".85"/><circle cx="26" cy="13" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="26" cy="14" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="12" cy="0" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="-4" cy="19" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="-6" cy="-12" r="2.4" fill="#ffe2a0" opacity=".85"/><circle cx="-12" cy="-2" r="1.6" fill="#ffe2a0" opacity=".85"/><circle cx="16" cy="20" r="3" fill="#c9620e"/><circle cx="26" cy="2" r="2.5" fill="#c9620e"/><circle cx="-4" cy="30" r="2.5" fill="#c9620e"/><path d="M-24 -40Q-40 -28 -42 -6" stroke="#ffe7b0" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg>`; }   // 19/12 (item 237): pintas claras, sombra al costado y brillo de borde: el mburucuyá con la textura del kit
-/* Yvytu, la mona carayá, en su árbol. Una unidad del dibujo mide h/100 px. El suelo queda en el borde inferior.
-   21/12 (loop de diseño, P04, decisión de Isaac: manda el registro de los docentes): el árbol es un timbó, el del kit, el mismo dibujo de
-   la apertura de 1.º M2 (tronco y copa en una sola imagen reducida y espejada). La mona está sentada en la rama larga del timbó: de su
-   recorte del kit se ve sólo ella (su rama coincide con la del árbol), con sombra de contacto en la rama y al pie del tronco. */
-function timbo(h, carta){   /* en la tarjeta de la actividad 1 el encuadre se abre para que entre el árbol, y el CSS lo recorta con el redondel */
+/* 21/12 */
+function timbo(h, carta){
   const u=h/100;
   return `<svg class="timbo" viewBox="${carta?'-26 -96 276 276':'0 -52 232 232'}" width="${232*u}" height="${232*u}" overflow="visible" role="img" aria-label="La mona carayá">
     <ellipse cx="152" cy="176" rx="50" ry="5" fill="#1f3d2a55"/>
@@ -916,22 +847,21 @@ function timbo(h, carta){   /* en la tarjeta de la actividad 1 el encuadre se ab
     <svg class="mona3" x="5" y="12" width="98" height="100" overflow="hidden"><image href="${KIT.yvytu}" width="237" height="100" clip-path="polygon(14px 0,98px 0,98px 100px,31px 100px,31px 62px,14px 62px)"/></svg>
   </svg>`;
 }
-
-/* ---------- A4: el arroyo al anochecer. Dos orillas de pasto, el agua del estero en el medio y el tronco que las une ---------- */
 const camalote3=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="8" rx="52" ry="9" fill="#0c2233" opacity=".28"/>
   <g stroke="${TV}" stroke-width="3" stroke-linejoin="round"><path d="M-40 6Q-52 -18 -26 -22Q-6 -18 -12 6Z" fill="#4c9a48"/><path d="M-8 8Q-16 -26 12 -28Q34 -18 22 8Z" fill="#58a548"/><path d="M20 8Q22 -14 44 -12Q58 -2 46 10Z" fill="#3f8f4c"/>
   <path d="M4 -24V-50" fill="none"/><path d="M4 -66Q-8 -58 -4 -46Q4 -40 12 -46Q16 -58 4 -66Z" fill="#b79ae0" stroke="#5b4c8a"/></g><circle cx="4" cy="-54" r="3" fill="#ffcc4c"/></g>`;
 function arroyoSVG(){
   const tramos=[0,1,2].map(i=>`<rect class="tramo" data-i="${i}" x="${300+i*226}" y="330" width="232" height="62" rx="20" fill="transparent"/>`).join('');
   const orilla=(esp)=>`<g${esp?' transform="translate(1280 0) scale(-1 1)"':''}>
-    <path d="M-10 352Q150 338 318 352Q340 400 306 440Q322 486 292 524Q300 548 280 570H-10Z" fill="#3f7a44" stroke="${TV}" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M-10 470Q120 452 300 470Q318 500 292 524Q300 548 280 570H-10Z" fill="#2c5c3c" opacity=".7"/>
+    <path d="M-10 352Q150 338 318 352Q340 400 306 440Q322 486 292 524Q300 548 280 570Q262 640 240 720Q214 820 150 920Q90 1010 -10 1060Z" fill="#3f7a44" stroke="${TV}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-10 470Q120 452 300 470Q318 500 292 524Q300 548 280 570Q262 640 240 720Q214 820 150 920Q90 1010 -10 1060Z" fill="#2c5c3c" opacity=".7"/>
     <path d="M40 420q10 -22 20 0M110 432q10 -24 22 0M190 424q10 -22 20 0M250 440q8 -20 18 0M70 500q10 -22 20 0M160 510q10 -24 22 0M236 500q8 -20 18 0" fill="none" stroke="#7ab648" stroke-width="4" stroke-linecap="round" opacity=".8"/>
     <path d="M296 452q18 6 30 -4M286 532q18 8 34 -2" fill="none" stroke="#eaf7f6" stroke-width="3" stroke-linecap="round" opacity=".5"/>
     <path d="M-10 336Q150 322 322 338Q336 352 318 366Q300 358 286 372Q262 360 244 376Q220 362 198 378Q170 364 148 380Q120 366 96 380Q70 368 44 380Q20 368 -10 378Z" fill="#5e9c3e" stroke="${TV}" stroke-width="4" stroke-linejoin="round"/>
     <path d="M10 346Q150 334 300 346" fill="none" stroke="#a4d552" stroke-width="5" stroke-linecap="round" opacity=".8"/>
   </g>`;
-  return `<svg class="arroyo3" viewBox="0 0 1280 560" width="1280" height="560" aria-hidden="true">
+  /* vuelta 3 */
+  return `<svg class="arroyo3" viewBox="0 0 1280 560" width="1280" height="560" overflow="visible" aria-hidden="true">
     <g fill="none" stroke="#fff8d6" stroke-width="3" stroke-linecap="round" opacity=".28"><path d="M360 430h120M560 470h160M800 440h110M430 520h150M700 530h170"/></g>
     ${camalote3(388,516,.9)}${camalote3(905,528,1)}${camalote3(650,538,.7)}${orilla(false)}${orilla(true)}
     <g stroke="${TR}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -950,11 +880,7 @@ function luciSVG(){ return `<svg viewBox="-56 -56 112 112" aria-hidden="true"><c
   <g stroke="#3b2a1c" stroke-width="2.4" stroke-linejoin="round"><ellipse cx="-14" cy="-11" rx="15" ry="8.5" fill="#eaf7f6" opacity=".9" transform="rotate(-32 -14 -11)"/><ellipse cx="14" cy="-11" rx="15" ry="8.5" fill="#eaf7f6" opacity=".9" transform="rotate(32 14 -11)"/>
   <ellipse cx="0" cy="6" rx="11" ry="17" fill="#5a4030"/><path d="M-10 9Q0 14 10 9Q10 22 0 23Q-10 22 -10 9Z" fill="#fff3a8"/><circle cx="0" cy="-15" r="8.5" fill="#3b2a1c"/></g>
   <circle cx="-3.2" cy="-16" r="2.2" fill="#fff"/><circle cx="3.2" cy="-16" r="2.2" fill="#fff"/></svg>`; }
-
-/* ---------- A5: el ombú. Tronco ancho de raíces abiertas, el hueco en la base (x 645, piso en y 531) y la rama baja de Tatarendy ---------- */
-/* 21/12 (loop de diseño, P05): el ombú es un dibujo pintado con el trazo del kit (antes, un vector de trazo plano), con el mismo lugar,
-   el mismo hueco y la misma rama baja. Encima lleva la luz de la luna, recortada con su propia silueta: clara del lado de la luna
-   (arriba a la derecha) y sombra azul del otro; al pie, la sombra de contacto y la que tira la luna. */
+/* 21/12 */
 function ombuSVG(){
   const img='href="recursos-2g-m03/img/ombu-mbyja.webp" x="297.1" y="28.6" width="851.4" height="517.1"';
   return `<svg class="ombu3" viewBox="0 0 1280 560" width="1280" height="560" aria-hidden="true">
@@ -969,27 +895,20 @@ function ombuSVG(){
     <path d="M880 542Q870 512 888 526Q896 498 902 532Q922 510 908 542Z" fill="#73a536" stroke="#234532" stroke-width="3" stroke-linejoin="round"/>
   </svg>`;
 }
-/* el pedacito del mensaje: una hoja de papel rasgada, como el aviso de 2.º M1 */
 const HOJA_AVISO='<path fill="#fff2c3" stroke="#744328" stroke-width="6" stroke-linejoin="round" d="M8 18L99 5L117 26L163 11L326 8L334 143L307 150L322 186L168 191L153 176L133 194L12 185Z"/>';
 function papelDobladoSVG(){ return `<svg viewBox="0 0 60 44" width="46" height="34" aria-hidden="true"><path d="M4 6L30 2L56 6L54 38L30 42L6 38Z" fill="#fff2c3" stroke="#744328" stroke-width="3" stroke-linejoin="round"/><path d="M30 2V42" stroke="#744328" stroke-width="2.5"/><path d="M10 16h14M10 24h12M36 16h14M36 24h10" stroke="#c9a66b" stroke-width="2.5" stroke-linecap="round"/></svg>`; }
 function papelMensajeSVG(w=520){ return `<svg viewBox="0 0 340 200" width="${w}" height="${w*200/340}" overflow="visible" role="img" aria-label="El agua sube por el bañado">${HOJA_AVISO}
   <text x="170" y="92" text-anchor="middle" font-family="Andika Edu" font-weight="700" font-size="33" fill="#153f40">EL AGUA SUBE</text>
   <text x="170" y="138" text-anchor="middle" font-family="Andika Edu" font-weight="700" font-size="33" fill="#153f40">POR EL BAÑADO</text></svg>`; }
-/* dibujos que se repiten: una sola definición para toda la página */
 document.body.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
   <radialGradient id="gLuz"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#ffd95e" stop-opacity=".8"/><stop offset="1" stop-color="#ffd95e" stop-opacity="0"/></radialGradient>
   <path id="hojaM" d="${HOJA_M}"/>
   <g id="florM">${[0,36,72,108,144,180,216,252,288,324].map(a=>`<ellipse cx="0" cy="-15" rx="6" ry="13" fill="#fffdf2" stroke="#8a9a86" stroke-width="1.4" transform="rotate(${a})"/>`).join('')}<circle r="12.5" fill="none" stroke="#5b4c8a" stroke-width="7" stroke-dasharray="1.6 1.9"/><circle r="8" fill="none" stroke="#b79ae0" stroke-width="4" stroke-dasharray="1.4 1.6"/><circle r="5" fill="#dff0a0" stroke="#3f8f4c" stroke-width="1.4"/><path d="M0 0v-7M0 0l6 4M0 0l-6 4" stroke="#8a6a1c" stroke-width="2" stroke-linecap="round"/><circle r="2" fill="#ffcc4c"/></g>
 </defs></svg>`);
-/* ============================================================
-   MOTOR — escenario, voz, sonidos, estado y utilidades
-   ============================================================ */
            // modo de prueba: sin voz y tiempos cortos
                // factor de velocidad de esperas
-/* 18/12 (auditoría 2, item 237): como 2G-M01 y 2G-M02, el avance del chico se guarda sólo dentro de Descubrir; el visor de la guía y el juego suelto usan otra clave. */
+/* 18/12 · auditoría 2 · item 237 */
 const CLAVE = 'educaplay_2G-M03_modulo' + (new URLSearchParams(location.search).get('marco')==='descubrir' && window.parent!==window ? '' : '_visor');
-
-/* ---------- escalado del escenario 1280×720 ---------- */
 function ajustar(){
   const w=innerWidth, h=innerHeight, vertical=h>=w;
   const extra=vertical?0:tabletAcostada(w,h);   // 18/12 (item 234): tablet acostada, sin franjas (motor-juego-vertical.js)
@@ -1003,11 +922,6 @@ function ajustar(){
   camara();
 }
 addEventListener('resize', ajustar); addEventListener('orientationchange', ()=>setTimeout(ajustar,250));
-
-/* ---------- control de pantalla activa (cancela secuencias viejas) ---------- */
-/* PAUSA: detiene voz, música, animaciones y secuencias hasta que se vuelve a tocar PAUSAR */
-
-/* ---------- inactividad ---------- */
 const Inact = {
   t:[], fijar(lista){ this.limpiar(); this.lista=lista; this.arrancar(); },
   arrancar(){ this.t.forEach(clearTimeout); this.t=[]; if(!this.lista) return; const turno=TURNO;
@@ -1015,18 +929,7 @@ const Inact = {
   tocar(){ if(this.lista) this.arrancar(); },
   limpiar(){ this.t.forEach(clearTimeout); this.t=[]; this.lista=null; }
 };
-
-/* ---------- VOZ ----------
-   Orden de prioridad (igual que la plataforma, js/sonido.js):
-   1) Grabación producida: AUDIOS_VOZ['personaje|texto'] (arte/voces/audios.js) o
-      arte/voces/<id>.mp3 (id = sha256('personaje|texto') a 16 caracteres; ver guion de locución).
-   2) Respaldo: la voz más natural disponible en el dispositivo (voces "Natural/Online"
-      de Paraguay o Argentina primero: es la tonada más cercana a la correntina).        */
 if('speechSynthesis' in window){ Voz.elegir(); speechSynthesis.onvoiceschanged=()=>Voz.elegir(); }
-/* texto que se le pasa a la síntesis: «Mmm…» se dice como un murmullo (no «eme eme eme») y los
-   puntos suspensivos no frenan la frase. Las grabaciones usan siempre el texto original. */
-/* La síntesis dice cada frase por separado: las preguntas suben el tono y las exclamaciones
-   suenan con más energía. «Mmm…» se dice «Ummm» estirando la m, como dudando. */
 const VOCES_FALTAN = new Set();
 function rutaGrabada(quien, texto){
   const clave=QUIEN[quien].clave+'|'+texto;
@@ -1037,23 +940,16 @@ function rutaGrabada(quien, texto){
   if(id && !VOCES_FALTAN.has(id) && location.protocol!=='about:') return {src:'arte/voces/'+id+'.mp3', manifiesto:false, id, respaldo:null};
   return null;
 }
-
-/* SUBTÍTULOS (Normas de estilo): franja inferior, máximo 2 líneas de 40 caracteres contando
-   espacios y signos. Si la frase es más larga, se divide por oraciones (y, si hace falta, por
-   comas) y cada parte suena con su propio tramo de audio. El narrador va sin nombre; los
-   personajes llevan su nombre en negrita y dos puntos. El subtítulo se va cuando termina el audio. */
 function envolver(t, max=SUB_MAX){
   const L=[]; let a='';
   for(const p of t.split(' ')){ if(!a) a=p; else if((a+' '+p).length<=max) a+=' '+p; else { L.push(a); a=p; } }
   if(a) L.push(a); return L;
 }
-/** Dice un texto con la voz del personaje, tramo por tramo, cada uno con su subtítulo. Devuelve promesa.
-    o.subtitulo=false: el texto ya está escrito en pantalla (consigna, título): no va en la franja. */
 async function decir(quien, texto, o={}){
   texto=limpiarTexto(texto);
   if(!o.sinGuardar) Voz.ultima={quien,texto,o:{subtitulo:o.subtitulo, mostrar:o.mostrar}};
   const partes = o.mostrar ? [texto] : trozos(quien, texto);
-  /* item 242 (tanda 2): si el chico tocó ADELANTAR, las frases de relato no se dicen (js/adelantar.js); una consigna, siempre entera */
+  /* item 242 */
   const rel=Adelantar.esRelato(texto, o);
   if(rel && Adelantar.saltando) return false;
   // 10/12: cola de voces (motor-juego-2g.js): si ya hay alguien hablando, espera a que termine; no la corta
@@ -1062,7 +958,7 @@ async function decir(quien, texto, o={}){
     const sale=Adelantar.entra(rel);
     try{
       for(const p of partes){
-        await aireVoz(quien);   /* item 242: 0,4 s de aire cuando cambia el que habla (motor común) */
+        await aireVoz(quien);   /* item 242 */
         if(!o.forzar) await Pausa.esperar();
         if(gen!==Voz.gen || (rel && Adelantar.saltando)) return;
         if(typeof p==='string') await decirTramo(quien, p, o); else await decirTramo(quien, p.t, {...o, paginas:p.paginas});
@@ -1133,21 +1029,12 @@ function decirTramo(quien, texto, o={}){
       if(g.respaldo) grabada(g.respaldo, ()=>{ Voz.audio=null; if(Voz.hablando) sintetizar(); }); else sintetizar(); });
   });
 }
-/** Secuencia de diálogo: [[quien,texto,antes?,despues?],...]. Se corta si cambia la pantalla. */
-
-/* ---------- SONIDOS (Web Audio, sin archivos) ---------- */
-/* música de fondo suave (volumen bajo, se agacha cuando hablan) */
-
-/* ---------- estado guardado (reingreso / pérdida de conexión) ---------- */
-
-/* ---------- utilidades de escena ---------- */
 function juntarQuienSoy(root){ root.querySelectorAll('.p').forEach(p=>{ if(!/^¿quién$/i.test(p.textContent.trim())) return; const n=p.nextSibling, s2=n&&n.nextSibling;
   if(n && n.nodeType===3 && s2 && s2.classList && s2.classList.contains('p') && /^soy\?/i.test(s2.textContent.trim()) && !p.parentNode.classList.contains('junto')){ const w=document.createElement('span'); w.className='junto'; w.style.whiteSpace='nowrap'; p.before(w); w.append(p,n,s2); } }); }
 function crear(html, x, y, clase='obj', padre=escena()){
   const d=document.createElement('div'); d.className=clase; d.innerHTML=html; juntarQuienSoy(d); if(clase==='pichon') d.style.setProperty('--d',(-Math.random()*2.6).toFixed(2)+'s');
   if(x!=null){ d.style.left=x+'px'; d.style.top=y+'px'; } padre.appendChild(d); return d;
 }
-/** Personaje posicionado por los pies */
 function personaje(tipo, x, y, o={}){
   const d=document.createElement('div'); d.className='pj'+(o.izq?' izq':''); d.dataset.tipo=tipo;
   d.innerHTML='<div class="in"></div>'; d.style.left=x+'px'; d.style.top=y+'px';
@@ -1169,26 +1056,19 @@ function personaje(tipo, x, y, o={}){
   if(tipo==='kapi') Gesto.orientar(d);
   return d;
 }
-
-/* ---------- GESTOS ----------
-   Las poses del kit son fijas: el que habla se hamaca apenas y Kapi mira siempre hacia el centro de la escena
-   (o hacia donde camina). Kapi nunca queda triste: ante un error duda un momento y alienta con su pose de hablar. */
 const Gesto = {
   pjs(){ return [...escena().querySelectorAll('.pj')]; },
   de(tipo){ return escena().querySelector(`.pj[data-tipo="${tipo}"]`); },
-  /* `izq` es la clase heredada del motor para «mira a la derecha» */
   orientar(k=this.de('kapi')){ if(k && !k.dataset.camina) k.classList.toggle('izq', (parseFloat(k.style.left)||0)<640); },
   pulso(p,cl,ms){ if(!p) return; p.classList.remove(cl); void p.offsetWidth; p.classList.add(cl); setTimeout(()=>p.classList.remove(cl),ms); },
   aletear(t){ if(!t || t.classList.contains('aletea')) return; t.classList.add('aletea'); SFX.aleteo(4); setTimeout(()=>t.classList.remove('aletea'),1150); },
   inicio(quien){ this.fin(); if(quien && quien!=='narrador') this.de(quien)?.classList.add('habla'); },
   fin(){ try{ escena().querySelectorAll('.pj.habla').forEach(p=>p.classList.remove('habla')); }catch(e){} }
 };
-/* BOTONES (tabla de Botones y rótulos): ícono + una sola palabra en IMPRENTA MAYÚSCULA,
-   siempre la misma en todo el juego, en su posición fija. */
 IC.reiniciar=`<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.4 5h2.3A6 6 0 1 0 12 6v3L7.5 5 12 1z"/></svg>`;
 IC.salir=`<svg viewBox="0 0 24 24"><path d="M4 2h10v4h-2V4H6v16h6v-2h2v4H4z"/><path d="M15 7l5 5-5 5v-3.5H9v-3h6z"/></svg>`;
 IC.reproducir=`<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>`;
-/* 14/12 · botones de acción «semilla», como en el prototipo 1: CONTINUAR y LISTO en el pie, a la derecha */
+/* 14/12 */
 const ICB = {
   listo:'<svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-listo"/></svg>',
   flecha:'<svg class="sem" aria-hidden="true" viewBox="0 0 383 443"><use href="#i-adelante"/></svg>',
@@ -1217,8 +1097,6 @@ function boton(texto, x, y, fn, o={}){
 }
 addEventListener('pointerdown', e=>{ const b=e.target.closest && e.target.closest('.b'); if(!b || b.disabled) return; b.classList.remove('suelta'); b.classList.add('apreta'); });
 addEventListener('pointerup', soltarB); addEventListener('pointercancel', soltarB);
-/* CONSIGNA: arriba, en el lugar del título; dice palabra por palabra lo mismo que el audio.
-   Aparece cuando empieza su audio y queda fija; no se repite en la franja de subtítulos. */
 function consigna(texto, conParlante=true, estilo='', quien='narrador'){
   $('.titulo-act')?.remove();
   const c=document.createElement('div'); c.className='consigna'+(conParlante?'':' sinBoton'); if(estilo) c.style.cssText=estilo; if(!c.style.top && !c.style.bottom) c.style.top='46px';   // debajo de la pestaña de las huellas
@@ -1227,26 +1105,17 @@ function consigna(texto, conParlante=true, estilo='', quien='narrador'){
   if(conParlante) c.querySelector('.parlante').onclick=e=>{ e.stopPropagation(); if(Pausa.on) return; Inact.tocar(); Voz.detener(); consignaSuena(c, texto, quien); };
   return c;
 }
-/** Muestra la consigna en el momento en que empieza su audio y atenúa la actividad mientras suena. */
-/* TÍTULO DE LA ACTIVIDAD: nombre del Bloque E.1, 44 px, negrita, centrado arriba, con su audio.
-   Aparece solo al comienzo y se va al empezar la consigna. */
-/* La primera vez que aparece un botón, el narrador dice su nombre y para qué sirve. */
-/* MENÚ DE PAUSA: auditoría 234, el mismo del motor común (motor-juego-2g.js), como en 2.º M1 y M2: Seguir jugando,
-   Empezar de nuevo (pide dos toques), Música, Salir y, dentro del sitio, Volver al mapa; botones de 54 px. */
+/* auditoría 234 */
 function reiniciarActividad(a){ if(a===2) Estado.d.a2={rail:[]}; if(a===3) Estado.d.a3oidos=[]; if(a===4) Estado.d.a4={col:{}}; if(a===5) Estado.d.a5=null; Estado.guardar(); }
 function huellas(actual){
   const h=$('#huellas'); h.innerHTML='';
   for(let i=1;i<=5;i++){ const e=document.createElement('i'); e.innerHTML=IC.huella; e.title='Actividad '+i;
     if(Estado.d.hechas.includes(i)) e.className='hecha'; else if(i===actual) e.className='actual'; h.appendChild(e); }
 }
-
 const AUDIOS_VOZ={"narrador|Seguimos donde estábamos.": "recursos-2g-m03/voces/9f7c55c0b63aba15.mp3", "narrador|Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.": "recursos-2g-m03/voces/d634e419447c5452.mp3", "narrador|Tocá COMENZAR para empezar la aventura.": "recursos-2g-m03/voces/70a3cb6df5eb55e0.mp3", "narrador|Segundo grado. Lengua. Módulo 3. Adivina adivinador.": "recursos-2g-m03/voces/7e51e8e1d36fe3a5.mp3", "narrador|Las adivinanzas del monte.": "recursos-2g-m03/voces/49eec6703be97271.mp3", "narrador|Kapi e Yvy buscan un pedacito del mensaje perdido.": "recursos-2g-m03/voces/ce52343b9a7c91bc.mp3", "narrador|¡Pero las pajas coloradas les cierran el camino! Para abrirlas, hay que adivinar.": "recursos-2g-m03/voces/1726d853d8b1f4d4.mp3", "narrador|La adivinanza de las pajas coloradas": "recursos-2g-m03/voces/57935ca1b5d04d37.mp3", "narrador|Tengo hocico muy flaquito, busco hormigas, ¡qué apetito! ¿Quién soy?": "recursos-2g-m03/voces-niveladas/3e9e4c9f68a1a7bc.mp3", "narrador|¿Querés escuchar de nuevo?": "recursos-2g-m03/voces/c12ac05caf547bb9.mp3", "narrador|Escuchá y elegí.": "recursos-2g-m03/voces/32fbc3af99183168.mp3", "narrador|Escuchemos la adivinanza otra vez.": "recursos-2g-m03/voces/ec975c51dcf95687.mp3", "narrador|¡Eso es! Es Morotí, el oso hormiguero.": "recursos-2g-m03/voces/7901e296d1c1e934.mp3", "narrador|Tiene el hocico flaquito y busca hormigas. ¡Qué genial! ¿Viste? Nunca dijo su nombre, solo dio pistas.": "recursos-2g-m03/voces/d55902907d6c440e.mp3", "narrador|Kapi e Yvy siguen caminando. El monte todavía guarda más adivinanzas.": "recursos-2g-m03/voces/21fb95577c497024.mp3", "narrador|El camino sigue, pero hay muchas sombras. Algo se esconde acá. Escuchá bien para poder descubrirlo.": "recursos-2g-m03/voces/8ef4994475e7aad8.mp3", "narrador|Lo que se esconde entre las sombras": "recursos-2g-m03/voces/83b16ee51227454c.mp3", "narrador|Mi boca es grande y mi piel muy dura, asusto a todos con mi figura. ¿Quién soy?": "recursos-2g-m03/voces/9aa0fd5de232c2f6.mp3", "narrador|¿Querés escuchar la adivinanza otra vez?": "recursos-2g-m03/voces/29e9a823279711dc.mp3", "narrador|Tocá donde se esconde.": "recursos-2g-m03/voces/1e0b6af716f74746.mp3", "narrador|¡Ahí está! El yacaré se escondía en la orilla del agua. No quiere asustar a nadie.": "recursos-2g-m03/voces/34ba8d3ed97d136f.mp3", "narrador|Kapi e Yvy dejan atrás al yacaré. El camino se pone más enredado. Pero esta vez, Kapi e Yvy no están solos.": "recursos-2g-m03/voces/85f0e218dc7a2087.mp3", "narrador|¿Te deja adivinar?": "recursos-2g-m03/voces/8d4a97474a23892f.mp3", "narrador|El puente de las palabras que suenan parecido": "recursos-2g-m03/voces/fe8a48de5e3a4eac.mp3", "narrador|El sol ya empieza a esconderse. Hay un tronco para cruzar, pero está muy oscuro.": "recursos-2g-m03/voces/1f0f2316c2520267.mp3", "narrador|Las luciérnagas pueden iluminar el paso si escuchamos las palabras que esconden.": "recursos-2g-m03/voces/1796a4bbf6ebcc22.mp3", "narrador|¿Te acordás de la adivinanza del oso hormiguero, Morotí?": "recursos-2g-m03/voces/5d8968d4a433da73.mp3", "narrador|Escuchá cómo termina cada palabra.": "recursos-2g-m03/voces/04576a95abc31174.mp3", "narrador|Flaquito y apetito suenan parecido al final.": "recursos-2g-m03/voces/721359a20e35b269.mp3", "narrador|Las luciérnagas guardan las palabras de las adivinanzas que ya escuchaste.": "recursos-2g-m03/voces/561adbd0b62b7367.mp3", "narrador|Flaquito": "recursos-2g-m03/voces/332c574a726558b8.mp3", "narrador|Dura": "recursos-2g-m03/voces/d68497ccaf0b3007.mp3", "narrador|Saltando": "recursos-2g-m03/voces/8fde77c8cd84de87.mp3", "narrador|Apetito": "recursos-2g-m03/voces-niveladas/fc6f4aa3f8528521.mp3", "narrador|Colgando": "recursos-2g-m03/voces/c2aa4b080e7c6e03.mp3", "narrador|Figura": "recursos-2g-m03/voces/4d96102ef9647684.mp3", "narrador|Dos palabras que suenan parecido. ¡Mirá cómo se ilumina el tronco!": "recursos-2g-m03/voces/c488e612f1d0d711.mp3", "narrador|Otro tramo con luz. Ya se ve mejor dónde pisar.": "recursos-2g-m03/voces/435c43844eb7a2f3.mp3", "narrador|Tocá una luciérnaga y escuchá su palabra.": "recursos-2g-m03/voces/b074e614141c997a.mp3", "narrador|Tocá las luciérnagas y escuchá las palabras. Después elegí dos que suenen parecido al final para que iluminen el camino.": "recursos-2g-m03/voces/848b638cee168275.mp3", "narrador|¡Lo lograron! El tronco brilla de punta a punta.": "recursos-2g-m03/voces/52365b22da18d48f.mp3", "narrador|Cuando las palabras suenan parecido al final, decimos que riman.": "recursos-2g-m03/voces/f098490c305bf9e6.mp3", "narrador|La rima hace que las adivinanzas suenen lindo y se recuerden fácil.": "recursos-2g-m03/voces/758981f0ff91926c.mp3", "narrador|Las palabras que lo iluminaron suenan parecido al final:": "recursos-2g-m03/voces/42c49dbde1547244.mp3", "narrador|flaquito y apetito,": "recursos-2g-m03/voces/492c6e286ceda7d9.mp3", "narrador|dura y figura,": "recursos-2g-m03/voces/d4379ca16bd57db5.mp3", "narrador|saltando y colgando.": "recursos-2g-m03/voces/52da03c2860bc067.mp3", "narrador|Con mis patas largas pesco en la laguna,": "recursos-2g-m03/voces/bfcf05b54852f719.mp3", "narrador|y tengo plumas blancas como la…": "recursos-2g-m03/voces/9e561e8f9a588e22.mp3", "narrador|¿Quién soy?": "recursos-2g-m03/voces/39226ce50dbe183c.mp3", "narrador|Las tres palabras son blancas. Elegí la que rima con laguna.": "recursos-2g-m03/voces/cd0a355887a357fa.mp3", "narrador|Escuchá esta adivinanza. Le falta una palabra.": "recursos-2g-m03/voces/33283f62b81b7246.mp3", "narrador|Escuchemos si suenan parecido: laguna… luna.": "recursos-2g-m03/voces/2218b782c5917e5a.mp3", "narrador|Escuchemos si suenan parecido: laguna… nube.": "recursos-2g-m03/voces/8f50e222382179d5.mp3", "narrador|Escuchemos si suenan parecido: laguna… leche.": "recursos-2g-m03/voces/f7f6f3a6b1cd0309.mp3", "narrador|¡Luna! Laguna y luna riman. Ahora sí suena como una adivinanza.": "recursos-2g-m03/voces/d6d0054279c7df03.mp3", "narrador|Laguna y nube no suenan parecido al final. Elegí otra palabra.": "recursos-2g-m03/voces/0445bbaab4788bf1.mp3", "narrador|Laguna y leche no suenan parecido al final. Elegí otra palabra.": "recursos-2g-m03/voces/5c416a6edbfce8e5.mp3", "narrador|¿Quién soy? Tocá la respuesta.": "recursos-2g-m03/voces/c8ac56598f4a1f5e.mp3", "narrador|¡Es la garza! Esta adivinanza tiene pistas, una pregunta y rima.": "recursos-2g-m03/voces/8b9ddc00bc3d8795.mp3", "narrador|Volvamos a escuchar las pistas: patas largas, pesca en la laguna, plumas blancas. ¿Quién puede ser?": "recursos-2g-m03/voces/a4c7af7ac059f513.mp3", "narrador|Ya conocés las tres claves para armar una adivinanza: pistas que no dicen el nombre, una pregunta al final y, si querés, rima.": "recursos-2g-m03/voces/2b9143fb6cc33c00.mp3", "narrador|Ahora te toca a vos. Vas a armar una adivinanza con pistas, con rima y con pregunta.": "recursos-2g-m03/voces/77c81f0288d6058c.mp3", "narrador|Al otro lado, el sendero sube hasta un ombú muy grande. En el hueco de la base hay alguien esperándolos. Se llama Mbyja.": "recursos-2g-m03/voces/c2870039680cf1f2.mp3", "narrador|Una adivinanza para Mbyja": "recursos-2g-m03/voces/1c97e373ab95070b.mp3", "narrador|gruesa y parda": "recursos-2g-m03/voces/961b47b982500e37.mp3", "narrador|manchada y atenta": "recursos-2g-m03/voces/8a255cdfe422ca04.mp3", "narrador|silenciosa y paciente": "recursos-2g-m03/voces/9ec9144c3146d42f.mp3", "narrador|peluda y saltarina": "recursos-2g-m03/voces/9179eca4e22a6633.mp3", "narrador|verde y voladora": "recursos-2g-m03/voces/1a8b781f8d58cee7.mp3", "narrador|me deslizo como un rizo": "recursos-2g-m03/voces/f087c1a4c8202fbf.mp3", "narrador|me enrosco al sol como un caracol": "recursos-2g-m03/voces-niveladas/c61b0019ca719fb7.mp3", "narrador|me escondo en un hueco hondo": "recursos-2g-m03/voces/ff820b0389d9a6aa.mp3", "narrador|me arrastro entre las hojas": "recursos-2g-m03/voces/2654f1e883efc93a.mp3", "narrador|vuelo bajito como un pajarito": "recursos-2g-m03/voces/3353777ffaab50d4.mp3", "narrador|Mbyja no tiene pelos y no salta. Elegí una pista que sirva para ella.": "recursos-2g-m03/voces/fd1b36e292579a41.mp3", "narrador|Mbyja no es verde y no vuela. Elegí una pista que sirva para ella.": "recursos-2g-m03/voces/ee321b2fda24bc39.mp3", "narrador|Ese cierre no rima: arrastro y hojas no suenan parecido. Elegí un cierre que rime.": "recursos-2g-m03/voces-niveladas/91bf2922ec8e40c2.mp3", "narrador|Ese cierre rima, pero Mbyja no vuela. Elegí un cierre que sirva para ella.": "recursos-2g-m03/voces/3f48ca529a28bd07.mp3", "narrador|Ya tenés tu adivinanza. Cuando quieras, tocá LISTO.": "recursos-2g-m03/voces/8e62f451a2782487.mp3", "narrador|Muy bien. Ahora elegí la otra parte.": "recursos-2g-m03/voces/ee3f36bf4f25ad28.mp3", "narrador|Primero tocá y escuchá una opción de la lista de Pistas": "recursos-2g-m03/voces/b4edb333a3ae190a.mp3", "narrador|y de la lista Cierre con rima.": "recursos-2g-m03/voces/3637420a351b8c08.mp3", "narrador|Primero tocá y escuchá una opción de la lista de Pistas y de la lista Cierre con rima.": "recursos-2g-m03/voces/6df839468e385d02.mp3", "narrador|Mbyja quiere una adivinanza sobre ella. Vamos a armarla.": "recursos-2g-m03/voces/69e42512f664990f.mp3", "narrador|Soy gruesa y parda, me deslizo como un rizo. ¿Quién soy?": "recursos-2g-m03/voces/3c433d74a87d88fe.mp3", "narrador|Soy gruesa y parda, me enrosco al sol como un caracol. ¿Quién soy?": "recursos-2g-m03/voces/3e5125f069ccbb23.mp3", "narrador|Soy gruesa y parda, me escondo en un hueco hondo. ¿Quién soy?": "recursos-2g-m03/voces-niveladas/253ca11b1591668d.mp3", "narrador|Soy manchada y atenta, me deslizo como un rizo. ¿Quién soy?": "recursos-2g-m03/voces/cbf788c879a819e4.mp3", "narrador|Soy manchada y atenta, me enrosco al sol como un caracol. ¿Quién soy?": "recursos-2g-m03/voces/b6841c22969c1a02.mp3", "narrador|Soy manchada y atenta, me escondo en un hueco hondo. ¿Quién soy?": "recursos-2g-m03/voces/5fc6d25486baa43e.mp3", "narrador|Soy silenciosa y paciente, me deslizo como un rizo. ¿Quién soy?": "recursos-2g-m03/voces/f2c5aad7c1be33f0.mp3", "narrador|Soy silenciosa y paciente, me enrosco al sol como un caracol. ¿Quién soy?": "recursos-2g-m03/voces/b92f4ed40751b32d.mp3", "narrador|Soy silenciosa y paciente, me escondo en un hueco hondo. ¿Quién soy?": "recursos-2g-m03/voces/17fcbab27ddb46d7.mp3", "narrador|¿Querés escuchar tu adivinanza otra vez?": "recursos-2g-m03/voces/13c61020b02344b1.mp3", "narrador|Kapi encuentra el pedacito del mensaje. Escuchá lo que dice.": "recursos-2g-m03/voces/85dd8bf39b292179.mp3", "narrador|El agua sube por el bañado.": "recursos-2g-m03/voces/a9db4ddda074202f.mp3", "narrador|¡Módulo completado! Ganaste el collar de las adivinanzas.": "recursos-2g-m03/voces/3c7ae385a6c251f0.mp3", "narrador|Si querés jugar otra vez, tocá REINICIAR.": "recursos-2g-m03/voces/5f9cde0b57cbbf78.mp3", "guacamayo|En la enredadera de mburucuyá, cada fruta guarda pistas sobre una amiga del monte: dos son adivinanzas y una es solo un versito.": "recursos-2g-m03/voces/581391d90b9f6b50.mp3", "guacamayo|De rama en rama voy saltando, con mi colita me voy colgando. ¿Quién soy?": "recursos-2g-m03/voces/58ac0e1389a3f98a.mp3", "guacamayo|¡Mona, monita carayá, qué contenta que está!": "recursos-2g-m03/voces/fe2b2b619013573f.mp3", "guacamayo|Vivo arriba, entre las hojas, como un acróbata sin red. ¿Quién soy?": "recursos-2g-m03/voces/0d4726d7cc10b9f9.mp3", "guacamayo|¡Sí! Da pistas: salta de rama en rama y se cuelga con la cola. No dice el nombre y termina preguntando: ¿Quién soy?": "recursos-2g-m03/voces/58a84aa75f2b887f.mp3", "guacamayo|¡Muy bien! Dice “Mona Carayá”: ya nos cuenta de quién se trata. Es solo un versito, no una adivinanza.": "recursos-2g-m03/voces/d0d93d0325d8f218.mp3", "guacamayo|¡Sí! Da pistas: vive arriba, entre las hojas. No dice el nombre y termina con una pregunta.": "recursos-2g-m03/voces-niveladas/61385dadc163c4cd.mp3", "guacamayo|Volvamos a escuchar. ¿Nos pide que adivinemos o ya nos dice de quién se trata?": "recursos-2g-m03/voces/8ee65e045ae45727.mp3", "guacamayo|¿Es una adivinanza o es solo un versito?": "recursos-2g-m03/voces/05ec7e65b023f13e.mp3", "guacamayo|Tocá una fruta y escuchá su versito.": "recursos-2g-m03/voces/85dafa03eec91311.mp3", "guacamayo|¡Es la mona carayá! Las adivinanzas dan pistas y terminan con una pregunta. El versito de la mona ya dice quién es: por eso no es una adivinanza.": "recursos-2g-m03/voces/2da4dc6c278ae02d.mp3", "guacamayo|¡La respuesta es la yarará!": "recursos-2g-m03/voces/4df6b096d3de9c97.mp3", "yarara|Yo soy Mbyja, la yarará, y cuido este lugar. Para dejarte pasar, deben decirme una adivinanza en la que la respuesta sea yo. Pero no digan mi nombre.": "recursos-2g-m03/voces/18c1d7fd875cd664.mp3", "yarara|Me gustó. ¿Cuáles son las dos palabras que suenan parecido?": "recursos-2g-m03/voces/cfb3c91505ecb028.mp3", "yarara|Tocá las dos palabras que riman.": "recursos-2g-m03/voces/e19932064a8bc8aa.mp3", "yarara|Soy yo. Ya tengo tu adivinanza. Me la quedo para siempre. Pasen, pasen.": "recursos-2g-m03/voces/81343d075144c166.mp3", "oso|¡Sí, soy yo! ¡Me encantan las hormigas!": "recursos-2g-m03/voces/771cdd130af8d8e7.mp3", "aguara|Yo también tengo hocico largo, pero no busco hormigas.": "recursos-2g-m03/voces/e68e7d14e689ee6d.mp3", "yacare|¡Mi hocico no es flaquito!": "recursos-2g-m03/voces/51a07c4e0324326f.mp3", "caraya|Tengo hocico, pero es redondeado.": "recursos-2g-m03/voces/1fb169e421d03fb5.mp3", "narrador|¡Qué genial!": "recursos-2g-m03/voces/55a4c5cd754458c6.mp3", "narrador|El camino sigue, pero hay muchas sombras. Algo se esconde acá.": "recursos-2g-m03/voces/86489163a097c3b9.mp3", "narrador|Kapi e Yvy dejan atrás al yacaré. El camino se pone más enredado.": "recursos-2g-m03/voces/f435aa175c24f4ac.mp3", "narrador|Pero esta vez, Kapi e Yvy no están solos.": "recursos-2g-m03/voces/977fbde6ffd78b51.mp3", "guacamayo|Tocá cada fruta y escuchá.": "recursos-2g-m03/voces/4ab3580c3b89a922.mp3", "guacamayo|Tocá una fruta y escuchá.": "recursos-2g-m03/voces/b5b4363335b60f06.mp3", "guacamayo|Las tres hablan de la misma amiga. Pero no todas te dejan adivinar quién es.": "recursos-2g-m03/voces/022cb33e332e1eb7.mp3", "guacamayo|Ya elegiste. Ahora mirá cómo eligieron Kapi e Yvy.": "recursos-2g-m03/voces/4e6c195fa09cd605.mp3", "guacamayo|Elegí las dos que te dejan adivinar.": "recursos-2g-m03/voces/6ddd5075fcae56a9.mp3", "guacamayo|Kapi eligió las que suenan parecido al final.": "recursos-2g-m03/voces/829554c1c4feb6e6.mp3", "guacamayo|Yvy eligió las que dan pistas y terminan con una pregunta.": "recursos-2g-m03/voces/43ad0186763326b7.mp3", "guacamayo|Piensa así: si da pistas y pregunta, te deja adivinar.": "recursos-2g-m03/voces/b9da33bed146d837.mp3", "guacamayo|Elegiste igual que Kapi.": "recursos-2g-m03/voces/e5425f0ad0ce5176.mp3", "guacamayo|Elegiste igual que Yvy.": "recursos-2g-m03/voces/912a5bfd4f0bca11.mp3", "guacamayo|Elegiste distinto que Kapi y que Yvy.": "recursos-2g-m03/voces/02e80b8f2dadbd0b.mp3", "guacamayo|Tres maneras de pensar. Vamos a probarlas.": "recursos-2g-m03/voces/bf4dd0af1db20bf1.mp3", "guacamayo|Escuchá otra vez: «¡Mona, monita carayá, qué contenta que está!».": "recursos-2g-m03/voces/b71b97f4eccf61b0.mp3", "guacamayo|Fijate si te deja adivinar o si ya te dice quién es.": "recursos-2g-m03/voces/ca4fb73fba578311.mp3", "guacamayo|¿Con qué idea te quedás?": "recursos-2g-m03/voces/6bbe716057efb6bd.mp3", "guacamayo|Probemos la idea de Kapi. «Mona, monita carayá» suena parecido al final, pero ya te dice quién es.": "recursos-2g-m03/voces/5e4c3cd80b554be5.mp3", "guacamayo|¿Querés escuchar otra vez las ideas de Kapi y de Yvy?": "recursos-2g-m03/voces/a2716101845eeb96.mp3", "guacamayo|Las dos con pistas y pregunta te dejan adivinar.": "recursos-2g-m03/voces/02625803cd894f4a.mp3", "guacamayo|Una suena parecido al final y la otra no.": "recursos-2g-m03/voces/bf2f5922f1668b1e.mp3", "guacamayo|Guardá esto en la memoria, que más adelante lo vamos a necesitar.": "recursos-2g-m03/voces/c2b055ab6db6751c.mp3", "narrador|Tocá las luciérnagas y escuchá las palabras.": "recursos-2g-m03/voces/b5f363fcfcdab164.mp3", "narrador|Después elegí dos que suenen parecido al final para que iluminen el camino.": "recursos-2g-m03/voces-niveladas/3bfc2fcae4f8c9ee.mp3", "narrador|Una adivinanza da varias pistas y puede terminar con una pregunta: ¿Quién soy?": "recursos-2g-m03/voces/d0378497b21d9eb5.mp3", "narrador|La rima también puede ayudarte a adivinar.": "recursos-2g-m03/voces/189388408029dacb.mp3", "narrador|Escuchá: Cuido mi nido entero y grito fuerte, ligero. ¿Quién soy?": "recursos-2g-m03/voces/6bd168d8b3cc130f.mp3", "narrador|Entero y ligero suenan parecido a tero. ¡Es el tero!": "recursos-2g-m03/voces/43de6fe031a7d6c6.mp3", "narrador|Para adivinar no hace falta que haya rima.": "recursos-2g-m03/voces/ada07fb44f0700a7.mp3", "narrador|Y rimar no alcanza: una adivinanza tiene pistas y pregunta.": "recursos-2g-m03/voces/bfba9d1bbed8cb14.mp3", "narrador|Al otro lado, el sendero sube hasta un ombú muy grande.": "recursos-2g-m03/voces/b982226fa358c988.mp3", "narrador|En el hueco de la base hay alguien esperándolos. Se llama Mbyja.": "recursos-2g-m03/voces/1da829e52c4b7fcc.mp3", "yarara|Yo soy Mbyja, la yarará, y cuido este lugar.": "recursos-2g-m03/voces/86f1ea3d863786dd.mp3", "yarara|Antes, recordá. ¿Cuántas pistas necesita una adivinanza? ¿Y cómo termina?": "recursos-2g-m03/voces/4b1d981a2c56a4e3.mp3", "narrador|Soy": "recursos-2g-m03/voces/3443533435ef2591.mp3", "narrador|gruesa": "recursos-2g-m03/voces/2596aff085db0a9a.mp3", "narrador|paciente": "recursos-2g-m03/voces/0fc3af06c3c40876.mp3", "narrador|en": "recursos-2g-m03/voces/8bd495b85e346d3c.mp3", "guacamayo|¡Eso es! Con pistas y pregunta, podés adivinar.": "recursos-2g-m03/voces/88c50f6affa08cb8.mp3", "guacamayo|Y el versito de la mona no tiene ni pistas ni pregunta, porque ya te dice quién es.": "recursos-2g-m03/voces/938c76226df15b92.mp3", "guacamayo|No hay nada para adivinar.": "recursos-2g-m03/voces/d246ac9144ad79e3.mp3", "guacamayo|Y «Vivo arriba, entre las hojas» no suena parecido, pero sí te deja adivinar.": "recursos-2g-m03/voces/9b7a16f55dd9aae0.mp3", "narrador|y": "recursos-2g-m03/voces/dc8b9e3cca7383fa.mp3", "narrador|parda": "recursos-2g-m03/voces/47be024d6d4043f3.mp3", "narrador|manchada": "recursos-2g-m03/voces/0b9dd7166a533152.mp3", "narrador|atenta": "recursos-2g-m03/voces/e2af89e2396845a4.mp3", "narrador|silenciosa": "recursos-2g-m03/voces/359e5d2e6dbf612a.mp3", "narrador|me": "recursos-2g-m03/voces/5377019a09c2131a.mp3", "narrador|deslizo": "recursos-2g-m03/voces/50c24a505845b491.mp3", "narrador|como": "recursos-2g-m03/voces/e91f277eab8cbba7.mp3", "narrador|un": "recursos-2g-m03/voces/1931130beb2f1ea8.mp3", "narrador|rizo": "recursos-2g-m03/voces/1dc7f371525fff88.mp3", "narrador|enrosco": "recursos-2g-m03/voces/25922d8bd6110754.mp3", "narrador|al": "recursos-2g-m03/voces/332cfc3565334e72.mp3", "narrador|sol": "recursos-2g-m03/voces/9a4381e4955b5502.mp3", "narrador|caracol": "recursos-2g-m03/voces/fda2e811ce7e2915.mp3", "narrador|escondo": "recursos-2g-m03/voces/1b1e7f233c84fed8.mp3", "narrador|hueco": "recursos-2g-m03/voces/01f60693b57714b3.mp3", "narrador|hondo": "recursos-2g-m03/voces/e0906687e9d3b15f.mp3", "narrador|Quién": "recursos-2g-m03/voces/c417fc980f248ca2.mp3", "narrador|Tiene el hocico flaquito y busca hormigas.": "recursos-2g-m03/voces/01de7d33387754b1.mp3", "narrador|Primera clave para armar una adivinanza: da pistas.": "recursos-2g-m03/voces/aecb78c5246e6f57.mp3", "narrador|Segunda clave: termina con una pregunta. ¿Quién soy?": "recursos-2g-m03/voces/94a7dd88580bcbe9.mp3", "narrador|Tercera clave: muchas adivinanzas riman. Así suenan lindo y se recuerdan fácil.": "recursos-2g-m03/voces/22581bd9bb48cc46.mp3", "narrador|Arriba tenés PAUSAR, SONIDO, VOZ y AYUDA.": "recursos-2g-m03/voces/48a8fff6230ed127.mp3"};
-/* (pulido 207) la tabla vieja de IDS_VOZ se borraba al cargar: ya no viaja */
-
+/* pulido 2 */
 const TRAMOS={"Narrador": ["Kapi e Yvy buscan otro pedacito del mensaje perdido. Yvy sabe dónde está, pero tienen que hacer todo el camino. Por eso avanzan despacio, juntos.", "Las palabras que lo iluminaron suenan parecido al final: flaquito y apetito, dura y figura, saltando y colgando.", "Ahora te toca a vos. Vas a armar una adivinanza con pistas, con rima y con pregunta.", "¡Ahí está! El yacaré se escondía en la orilla del agua. No quiere asustar a nadie.", "Las luciérnagas pueden iluminar el paso. Cada una guarda una palabra. Escuchalas.", "El sol ya empieza a esconderse. Hay un tronco para cruzar, pero está muy oscuro.", "Mi boca es grande y mi piel muy dura, asusto a todos con mi figura. ¿Quién soy?", "Una adivinanza da varias pistas y puede terminar con una pregunta: ¿Quién soy?", "Después elegí dos que suenen parecido al final para que iluminen el camino.", "Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.", "Soy silenciosa y paciente, me enrosco al sol como un caracol. ¿Quién soy?", "Mbyja quiere una adivinanza sobre ella. Mirala bien y elegí las pistas.", "Soy manchada y atenta, me enrosco al sol como un caracol. ¿Quién soy?", "Soy silenciosa y paciente, me escondo en un hueco hondo. ¿Quién soy?", "Tengo hocico muy flaquito, busco hormigas, ¡qué apetito! ¿Quién soy?", "Podrán pasar si descubren el secreto escondido. Hay que escucharlo.", "Soy gruesa y parda, me enrosco al sol como un caracol. ¿Quién soy?", "Kapi e Yvy siguen caminando. El monte todavía guarda más secretos.", "Dos palabras que suenan parecido. ¡Mirá cómo se ilumina el tronco!", "Escuchá: Cuido mi nido entero y grito fuerte, ligero. ¿Quién soy?", "Kapi e Yvy dejan atrás al yacaré. El camino se pone más enredado.", "Cuando las palabras suenan parecido al final, decimos que riman.", "Soy manchada y atenta, me escondo en un hueco hondo. ¿Quién soy?", "En el hueco de la base hay alguien esperándolos. Se llama Mbyja.", "Soy silenciosa y paciente, me deslizo como un rizo. ¿Quién soy?", "El camino sigue, pero hay muchas sombras. Algo se esconde acá.", "Soy gruesa y parda, me escondo en un hueco hondo. ¿Quién soy?", "Kapi encuentra el pedacito del mensaje. Escuchá lo que dice.", "Soy manchada y atenta, me deslizo como un rizo. ¿Quién soy?", "Y rimar no alcanza: una adivinanza tiene pistas y pregunta.", "¡Módulo completado! Ganaste el collar de las adivinanzas.", "Soy gruesa y parda, me deslizo como un rizo. ¿Quién soy?", "Al otro lado, el sendero sube hasta un ombú muy grande.", "De pronto, las pajas coloradas les cierran el camino.", "¡El último tramo! El tronco brilla de punta a punta.", "Segundo grado. Lengua. Módulo 3. Adivina adivinador.", "Entero y ligero suenan parecido a tero. ¡Es el tero!", "¡Lo lograron! El tronco brilla de punta a punta.", "Ya tenés tu secreto. Cuando quieras, tocá LISTO.", "Otro tramo con luz. Ya se ve mejor dónde pisar.", "El puente de las palabras que suenan parecido", "Tocá las luciérnagas y escuchá las palabras.", "Para adivinar no hace falta que haya rima.", "La rima también puede ayudarte a adivinar.", "Tiene el hocico flaquito y busca hormigas.", "Si querés jugar otra vez, tocá REINICIAR.", "Pero esta vez, Kapi e Yvy no están solos.", "Tocá una luciérnaga y escuchá su palabra.", "Tres maneras de contar el mismo secreto", "Con SONIDO, apagás o prendés la música.", "Tocá COMENZAR para empezar la aventura.", "¡Eso es! Es Morotí, el oso hormiguero.", "¿Querés escuchar tu secreto otra vez?", "¿Querés escuchar el secreto otra vez?", "Muy bien. Ahora elegí la otra parte.", "El secreto entre las pajas coloradas", "Lo que se esconde entre las sombras", "me enrosco al sol, como un caracol", "Escuchá bien para poder descubrir.", "Escuchemos el secreto otra vez.", "Con AYUDA, te damos una pista.", "me escondo, en un hueco hondo", "Con PAUSAR, detenés el juego.", "Un secreto para dejar entrar", "Con VOZ, volvés a escuchar.", "El agua sube por el bañado.", "¿Querés escuchar de nuevo?", "Seguimos donde estábamos.", "me deslizo, como un rizo", "Armá tu propio secreto.", "Los secretos del monte.", "Tocá dónde se esconde.", "silenciosa y paciente", "manchada y atenta", "Escuchá y elegí.", "gruesa y parda", "¡Qué genial!", "silenciosa", "Flaquito", "Colgando", "manchada", "paciente", "Saltando", "escondo", "Apetito", "deslizo", "caracol", "enrosco", "Figura", "gruesa", "atenta", "hueco", "hondo", "Quién", "parda", "rizo", "como", "Dura", "sol", "Soy", "en", "un", "al", "me", "y"], "Tatarendy": ["Probemos la idea de Kapi. «Mona, monita carayá» suena parecido al final, pero ya te dice quién es.", "Y el versito de la mona no tiene ni pistas ni pregunta, porque ya te dice quién es.", "Esta es la enredadera de mburucuyá, y cada fruta guarda una manera de contarlo.", "Y «Vivo arriba, entre las hojas» no suena parecido, pero sí te deja adivinar.", "Las tres hablan de la misma amiga. Pero no todas te dejan adivinar quién es.", "De rama en rama voy saltando, con mi colita me voy colgando. ¿Quién soy?", "Vivo arriba, entre las hojas, como un acróbata sin red. ¿Quién soy?", "Guardá esto en la memoria, que más adelante lo vamos a necesitar.", "Escuchá otra vez: «¡Mona, monita carayá, qué contenta que está!».", "Yvy eligió las que dan pistas y terminan con una pregunta.", "Piensa así: si da pistas y pregunta, te deja adivinar.", "¿Querés escuchar otra vez las ideas de Kapi y de Yvy?", "Fijate si te deja adivinar o si ya te dice quién es.", "Ya elegiste. Ahora mirá cómo eligieron Kapi e Yvy.", "Las dos con pistas y pregunta te dejan adivinar.", "¡Eso es! Con pistas y pregunta, podés adivinar.", "Kapi eligió las que suenan parecido al final.", "¡Mona, monita carayá, qué contenta que está!", "Tres maneras de pensar. Vamos a probarlas.", "Una suena parecido al final y la otra no.", "Elegiste distinto que Kapi y que Yvy.", "Elegí las dos que te dejan adivinar.", "¡La respuesta es la yarará!", "Tocá cada fruta y escuchá.", "No hay nada para adivinar.", "Tocá una fruta y escuchá.", "Elegiste igual que Kapi.", "¿Con qué idea te quedás?", "Elegiste igual que Yvy."], "Mbyja": ["Para dejarte pasar, armá una adivinanza donde la respuesta sea yo. Pero no digas mi nombre.", "Antes, recordá. ¿Cuántas pistas necesita una adivinanza? ¿Y cómo termina?", "Soy yo. Ya tengo tu adivinanza. Me la quedo para siempre. Pasen, pasen.", "Me gustó. ¿Cuáles son las dos palabras que suenan parecido?", "Yo soy Mbyja, la yarará, y cuido este lugar.", "Varias pistas, y una pregunta al final.", "Tocá las dos palabras que riman."]};
-/* sólo las frases que se pronuncian distinto de como se escriben (las demás se dicen tal cual) */
 const LOCUCION={"Narrador|Kapi e Yvy siguen caminando. El monte todavía guarda más secretos.": "Kapi e Iví siguen caminando. El monte todavía guarda más secretos.", "Narrador|Kapi e Yvy dejan atrás al yacaré. El camino se pone más enredado.": "Kapi e Iví dejan atrás al yacaré. El camino se pone más enredado.", "Narrador|Pero esta vez, Kapi e Yvy no están solos.": "Pero esta vez, Kapi e Iví no están solos.", "Tatarendy|Ya elegiste. Ahora mirá cómo eligieron Kapi e Yvy.": "Ya elegiste. Ahora mirá cómo eligieron Kapi e Iví.", "Tatarendy|Yvy eligió las que dan pistas y terminan con una pregunta.": "Iví eligió las que dan pistas y terminan con una pregunta.", "Tatarendy|Elegiste igual que Yvy.": "Elegiste igual que Iví.", "Tatarendy|Elegiste distinto que Kapi y que Yvy.": "Elegiste distinto que Kapi y que Iví.", "Tatarendy|¿Querés escuchar otra vez las ideas de Kapi y de Yvy?": "¿Querés escuchar otra vez las ideas de Kapi y de Iví?", "Narrador|En el hueco de la base hay alguien esperándolos. Se llama Mbyja.": "En el hueco de la base hay alguien esperándolos. Se llama Mbiyá.", "Mbyja|Yo soy Mbyja, la yarará, y cuido este lugar.": "Yo soy Mbiyá, la yarará, y cuido este lugar.", "Narrador|Mbyja quiere una adivinanza sobre ella. Mirala bien y elegí las pistas.": "Mbiyá quiere una adivinanza sobre ella. Mirala bien y elegí las pistas.", "Narrador|Kapi e Yvy buscan otro pedacito del mensaje perdido. Yvy sabe dónde está, pero tienen que hacer todo el camino. Por eso avanzan despacio, juntos.": "Kapi e Iví buscan otro pedacito del mensaje perdido. Iví sabe dónde está, pero tienen que hacer todo el camino. Por eso avanzan despacio, juntos.", "Narrador|¡Módulo completado! Ganaste el collar de las adivinanzas.": "¡Módulo completado! Ganaste el collar de las adivinanzas, por adivinar y por armar tu propia adivinanza."};
-
 async function ir(id, o={}){
   // 15/12 (item 144, como 2G-M01 y 2G-M02): la pantalla espera el final de la frase que está sonando (y de la cola) antes de avanzar
   if(!o.cortar && (Voz.hablando || Voz.n>0)){ if(ir.esperando) return; ir.esperando=true; try{ await vozLibre(); } finally{ ir.esperando=false; } }
@@ -1264,26 +1133,17 @@ async function ir(id, o={}){
   setTimeout(()=>$('#velo').classList.remove('on'), 60);
   await pr;
 }
-/* ============================================================
-   2G-M03 · ADIVINA ADIVINADOR — Las adivinanzas del monte
-   Lengua · 2.º grado · Práctica de la oralidad (la adivinanza)
-   Sigue el formulario del Módulo 3 (v2) y el guion de locución v2.
-   Kapi no habla en este módulo: reacciona con gestos.
-   ============================================================ */
 Object.assign(QUIEN, {
   moroti:{nombre:'Morotí', clave:'oso'}, aguara:{nombre:'Aguará guazú', clave:'aguara'},
   yacare:{nombre:'Yacaré', clave:'yacare'}, caraya:{nombre:'Mona carayá', clave:'caraya'}
 });
-/* Escala del kit: Kapi de pie mide 100 unidades; el resto se mide contra él (arte/kit/README.md). `w` de Kapi × 1,25 = su alto. */
 const U=136, U2=112;   // Kapi en las orillas abiertas (170 px) y en el arroyo y el ombú (140 px)
 const alto=(tipo,u=U)=>Math.round(u*1.25*({yvy:.6, tata:.7, mbyja:.56, moroti:.78, aguara:1.17, garza:1.03, carpincho:.92})[tipo]);
-/* Camina hasta x en ms. Kapi usa su pose de correr; los demás, un paso corto sobre el suelo. */
 function camina(pj, x, ms, y){
   pj.style.transition=`left ${ms/VEL}ms linear, top ${ms/VEL}ms linear, scale ${ms/VEL}ms linear, opacity ${600/VEL}ms`;
   if(pj.dataset.tipo==='kapi') pj.ir(x,y); else { pj.classList.add('camina'); pj.style.left=x+'px'; if(y!==undefined) pj.style.top=y+'px'; setTimeout(()=>pj.classList.remove('camina'), ms/VEL); }
   return esperar(ms+120);
 }
-/* Kapi entra caminando desde fuera de la escena hasta su lugar (no se repite al reingresar) */
 let KAPI_YA=false;
 async function entraKapi(kapi, o={}, desde=-140, ms=2800){
   if(o.reingreso) return;
@@ -1292,18 +1152,12 @@ async function entraKapi(kapi, o={}, desde=-140, ms=2800){
   kapi.style.transition=`left ${ms/VEL}ms linear`; kapi.ir(x,y);
   await esperar(ms+250);
 }
-/* ícono de la tortuguita del riel */
 IC.huella = `<svg viewBox="0 0 40 32"><ellipse cx="20" cy="17" rx="12" ry="10" class="capa" stroke="#6B4E37" stroke-width="2"/><path d="M14 12 l6 -3 6 3 0 8 -6 3 -6 -3z" fill="none" stroke="#6B4E37" stroke-width="1.6"/><circle cx="35" cy="16" r="4.5" class="capa" stroke="#6B4E37" stroke-width="2"/><circle cx="36.5" cy="15" r="1" fill="#2B2A26"/><g stroke="#6B4E37" stroke-width="2" stroke-linecap="round"><path d="M11 9 l-4 -4M29 9 l3 -4M11 25 l-4 4M29 25 l3 4M8 17 h-5"/></g></svg>`;
 IC.oreja = `<svg viewBox="0 0 26 24"><path d="M2 8h5l7-6v20l-7-6H2z"/><path d="M18 7q3 5 0 10M21 4q6 8 0 16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
-
-/* ---------- utilidades del módulo ---------- */
-/* ---------- utilidades del módulo ---------- */
 function rasca(k){ if(!k) return; Gesto.pulso(k,'rasca',900); Gesto.pulso(k,'explica',1100); const q=crear('?', parseFloat(k.style.left)+46, parseFloat(k.style.top)-parseFloat(k.querySelector('.explorador').style.height)-8, 'duda3'); const ek=getComputedStyle(k); ['--dx','--dy'].forEach(v=>q.style.setProperty(v, ek.getPropertyValue(v))); setTimeout(()=>q.remove(), 1100); }
 function inactivo(fn){ Inact.fijar([[20000, async()=>{ await fn(); Inact.arrancar(); }]]); }
 const palabras = t => t.split(' ');
 const limpio = w => w.replace(/[¡!¿?.,:;«»"“”]/g,'').toLowerCase();
-
-/* CARTEL pirograbado: cada palabra en su caja para resaltarla al ritmo de la voz */
 function cartel(texto, o={}){
   $('.titulo-act')?.remove();
   const c=document.createElement('div'); c.className='cartel'+(o.chico?' chico':'');
@@ -1312,7 +1166,6 @@ function cartel(texto, o={}){
   c.innerHTML = lineas.map(l=>`<span class="linea">${palabras(l).map(w=>`<span class="p${(o.hondas||[]).includes(limpio(w))?' hondo':''}">${esc(w)}</span>`).join(' ')}</span>`).join('');
   juntarQuienSoy(c); escena().appendChild(c); escena().style.setProperty('--hc', c.offsetHeight+'px'); return c;
 }
-/** Dice el texto y resalta, palabra por palabra, las cajas [desde, desde+n) del contenedor. */
 async function leer(cont, quien, texto, o={}){
   const ps=[...cont.querySelectorAll('.p')].slice(o.desde||0, (o.desde||0)+(o.n||palabras(texto).length));
   const pesos=ps.map(p=>p.textContent.length+1), tot=pesos.reduce((a,b)=>a+b,0);
@@ -1344,12 +1197,7 @@ function btnEscuchar(x, y, fn, o={}){
 function sonar(nombre){ return SFX[nombre]?.(); }
 function guitarra(){ [392,494,587,784,587,784,988].forEach((f,i)=>{ tono(f,.5,'triangle',.13,i*.12); tono(f/2,.6,'sine',.06,i*.12); }); }
 function enciendeTortuguita(n){ terminar(n); const i=$('#huellas').children[n-1]; if(i){ i.classList.add('enciende'); } SFX.campanitas(); }
-
 async function reingreso(o){ if(o.reingreso){ await decir('narrador','Seguimos donde estábamos.'); } }
-
-/* =========================================================
-   PORTADA
-   ========================================================= */
 PANTALLAS.portada = async (turno)=>{
   escenario('dia');
   crear(`<div class="chip">Segundo grado · Lengua · Módulo 3</div><h2>Adivina adivinador</h2><p>Las adivinanzas del monte</p>`,null,null,'portada-t');
@@ -1364,10 +1212,6 @@ PANTALLAS.portada = async (turno)=>{
   } else { boton('COMENZAR', 640, 420, empezar, {icono:'play', grande:true}); S.ayudaTxt='Tocá COMENZAR para empezar la aventura.'; }
   S.repetir=async()=>{ await decir('narrador','Segundo grado. Lengua. Módulo 3. Adivina adivinador.'); await decir('narrador','Las adivinanzas del monte.'); };
 };
-
-/* =========================================================
-   ACTIVIDAD 1 — La adivinanza de las pajas coloradas (situación disparadora)
-   ========================================================= */
 function presentarCabecera(){
   if((Estado.d.presentados||[]).includes('cabecera')) return [];
   const marca=(sel)=>()=>{ document.querySelectorAll('header .resalta').forEach(x=>x.classList.remove('resalta')); if(sel) $(sel).classList.add('resalta'); };
@@ -1389,11 +1233,6 @@ const T1 = {
   transicion:'Kapi e Yvy siguen caminando. El monte todavía guarda más adivinanzas.',
   mision:'Lo tiene Mbyja, la yarará. Para dejarlos pasar, les va a pedir una adivinanza.'
 };
-/* =========================================================
-   LAS TRES CLAVES PARA ARMAR UN SECRETO (hilo del módulo)
-   Se ganan en la actividad 1 (pistas), 2 (pregunta) y 4 (rima).
-   En la actividad 5, Mbyja pide una adivinanza que las use.
-   ========================================================= */
 const CLAVES = [
   {t:'PISTAS', d:'Da pistas.', voz:'Primera clave para armar una adivinanza: da pistas.'},
   {t:'PREGUNTA', d:'Termina con una pregunta: ¿Quién soy?', voz:'Segunda clave: termina con una pregunta. ¿Quién soy?'},
@@ -1416,11 +1255,7 @@ async function ganarClave(turno, n){
   await esperar(700); c.style.transition=v.style.transition='opacity .5s'; c.style.opacity='0'; v.style.opacity='0'; await esperar(500); c.remove(); v.remove();
   return vivo(turno);
 }
-/* 20/12 (item 256): la apertura como cortometraje. El relato, el orden, los textos y las voces son los mismos (cartel,
-   dos frases del narrador, las pajas que se cierran en 3,2 s mientras suena la segunda, Kapi que las empuja y no ceden,
-   y pasa sola a la adivinanza). Cambia la puesta en escena: cuatro planos de un sendero entre pajas coloradas pintado por
-   capas (js/apertura.js y js/apertura-2g-m03.js), con Kapi e Yvy siempre de espaldas. Habla sólo el narrador: nadie
-   mueve la boca. */
+/* 20/12 · item 256 */
 PANTALLAS['P1-01'] = async (turno, o={})=>{
   escenario('dia');
   const ap=Apertura.montar(AP_2G_M03); ap.plano(0);
@@ -1446,7 +1281,6 @@ PANTALLAS['P1-01'] = async (turno, o={})=>{
   if(vivo(turno)) ir('P1-02');
 };
 const CARTAS1 = [ {k:'moroti', ok:true}, {k:'aguara'}, {k:'yacare'}, {k:'yvytu'} ];
-/* lo que dice cada animal cuando se toca su ficha y no es la respuesta */
 const FB1 = { yvytu:['caraya','Tengo hocico, pero es redondeado.'], aguara:['aguara','Yo también tengo hocico largo, pero no busco hormigas.'], yacare:['yacare','¡Mi hocico no es flaquito!'] };
 function escenaPajas(abiertas=false){
   escenario('dia');
@@ -1456,7 +1290,6 @@ function escenaPajas(abiertas=false){
   const yvy=personaje('yvy', 150, 548, {w:alto('yvy')}), kapi=personaje('kapi', 300, 548, {w:U});   // delante del pajonal, donde quedaron
   return {pj,kapi,yvy};
 }
-/* Morotí junto al tacurú, con el hocico en las hormigas */
 function morotiCome(){ const m=personaje('moroti', 1022, 550, {w:alto('moroti'), mira:'der'}); m.style.zIndex='9'; m.classList.add('come'); return m; }
 PANTALLAS['P1-02'] = async (turno, o={})=>{
   const {pj,kapi,yvy}=escenaPajas(false);
@@ -1527,10 +1360,6 @@ PANTALLAS['P1-04'] = async (turno, o={})=>{
   await seVan; if(!vivo(turno)) return;
   await esperar(600); if(vivo(turno)) ir('P2-01');
 };
-
-/* =========================================================
-   ACTIVIDAD 2 — Lo que se esconde entre las sombras (exploración)
-   ========================================================= */
 const T2 = {
   inicio:'El camino sigue, pero hay muchas sombras. Algo se esconde acá. Escuchá bien para poder descubrirlo.',
   adiv:'Mi boca es grande y mi piel muy dura, asusto a todos con mi figura. ¿Quién soy?',
@@ -1617,7 +1446,6 @@ PANTALLAS['P2-03'] = async (turno, o={})=>{
   enciendeTortuguita(2);
   await esperar(1400); if(!await ganarClave(turno,1)) return; ir('P2-04');
 };
-/* Kapi no queda como estatua: de vez en cuando levanta la vista hacia las frutas (siempre de frente) */
 function miraFrutas(kapi, primero=1500){
   const vuelta=()=>{ if(!kapi.isConnected) return;
     if(!kapi.classList.contains('camina') && !kapi.classList.contains('habla') && !Pausa.on) Gesto.pulso(kapi,'mira',1700);
@@ -1643,10 +1471,6 @@ PANTALLAS['P2-04'] = async (turno, o={})=>{
   KAPI_YA=true;
   await esperar(1800); if(vivo(turno)) ir('P3-01');
 };
-
-/* =========================================================
-   ACTIVIDAD 3 — ¿Te deja adivinar? (adivinanza o versito)
-   ========================================================= */
 const T3 = {
   intro:'En la enredadera de mburucuyá, cada fruta guarda pistas sobre una amiga del monte: dos son adivinanzas y una es solo un versito.',
   consN:'Tocá una fruta y escuchá su versito.',
@@ -1673,7 +1497,7 @@ const T3 = {
   transicion:'El sol ya empieza a esconderse. Pero algo brilla entre las raíces, iluminando el paso.'
 };
 const POS_FRUTA=[[400,250],[640,205],[880,250]];
-/* la consigna queda fija abajo, al centro. Loop de diseño, vuelta 1 (H088): desde el principio, en un solo lugar (antes se leía arriba y después bajaba) */
+/* vuelta 1 · H088 */
 function consignaAbajo(c){
   Object.assign(c.style,{position:'absolute', left:'50%', top:'auto', bottom:'16px', transform:'translateX(-50%)', margin:'0', zIndex:'8'}); c.classList.add('abajo3');
 }
@@ -1685,7 +1509,6 @@ function escenaEnredadera(o={}){
   const frutas = o.sinFrutas ? [] : POS_FRUTA.map(([x,y],i)=>{ const f=crear(frutaSVG(), x, y, 'fruta'); f.style.width=f.style.height='150px'; f.classList.add('llama3'); f.dataset.i=i; f.setAttribute('role','button'); f.setAttribute('aria-label','Fruta '+(i+1)); return f; });
   return {en,t,kapi,yvy,frutas};
 }
-/* cuadro explicativo: adivinanza o versito (misma estética que el cartel de las claves) */
 function cuadroVersito(x, y, titulo='¡Es la mona carayá!'){
   const c=crear(`<div class="clave3-tit">${titulo}</div>
     <div class="fila-av"><div class="iconos-av"><div class="cuenta3 on"><i>${IC_CLAVE[0]}</i></div><div class="cuenta3 on"><i>${IC_CLAVE[1]}</i></div></div>
@@ -1744,7 +1567,6 @@ PANTALLAS['P3-02'] = async (turno, o={})=>{
   if(!(Object.keys(res).length)){ await consignaSuena(cons, T3.consN, 'tata'); if(!vivo(turno)) return; }
   inactivo(()=>decir('tata',T3.consN));
 };
-/* pantallas de la versión anterior (comparar las ideas de Kapi e Yvy): ya no se usan */
 PANTALLAS['P3-06'] = async (turno, o={})=>{
   const {t,kapi,yvy,en}=escenaEnredadera({sinFrutas:true, kx:330, yx:1010});
   S.ayudaTxt=T3.cierreN; S.repetir=()=>decir('tata',T3.cierreN);
@@ -1754,19 +1576,17 @@ PANTALLAS['P3-06'] = async (turno, o={})=>{
   // la enredadera se corre sola y aparece la mona carayá
   en.abrir(); SFX.hojas();
   // Yvy se aparta caminando del tronco para dejarle lugar a la mona
-  camina(yvy, 600, 3000);
+  camina(yvy, 560, 3000);
   setTimeout(()=>{ if(arbol.isConnected) arbol.classList.add('saluda3'); }, 2200/VEL);
   Gesto.aletear(t);
   setTimeout(()=>{ if(t.isConnected) cuadroVersito(530, 215); }, 1200/VEL);
   await decir('tata',T3.cierreN); if(!vivo(turno)) return;
   Gesto.aletear(t); Gesto.pulso(yvy,'asiente',900);
   enciendeTortuguita(3);
-  btnEscuchar(1105, 428, ()=>decir('tata',T3.cierreN));
+  btnEscuchar(775, 452, ()=>decir('tata',T3.cierreN));   /* vuelta 2 */
   boton('CONTINUAR', null, null, ()=>ir('P3-07'), {icono:'flecha'});
 };
-/* luciérnagas sueltas sobre el arroyo: ambiente, no se tocan */
-/* 19/12 (item 237): en vertical la cámara muestra solo cx ± 640/k; ninguna luciérnaga queda cortada por el borde:
-   las de las palabras se acercan al centro (luciX) y las del ambiente que caerían en el borde entran un poco (enCuadro). */
+/* 19/12 · item 237 */
 const esVertical=()=>document.documentElement.classList.contains('vertical');
 const luciX=x=>{ const c=esVertical() && CAM[S.id]; return c ? Math.round(c[0]+(x-c[0])*.74) : x; };
 function enCuadro(x, ancho){ const c=esVertical() && CAM[S.id]; if(!c) return x; const [cx,k]=c, med=640/k, m=ancho/2+14;
@@ -1778,15 +1598,11 @@ function lucisAmbiente(pos, escalonadas, chicas){
 }
 PANTALLAS['P3-07'] = async (turno, o={})=>{
   escenaArroyo(false);
-  lucisAmbiente([...Array(6)].map((_,i)=>[340+i*120, 190+((i*53)%120)]), true);   /* H079: debajo del título de dos renglones */
+  lucisAmbiente([...Array(6)].map((_,i)=>[340+i*120, 190+((i*53)%120)]), true);   /* H079 */
   S.repetir=async()=>{};
   await reingreso(o);
   await esperar(3600); if(vivo(turno)) ir('P4-01');
 };
-
-/* =========================================================
-   ACTIVIDAD 4 — El puente de las palabras que suenan parecido (sistematización)
-   ========================================================= */
 const T4 = {
   inicio:'El sol ya empieza a esconderse. Hay un tronco para cruzar, pero está muy oscuro.',
   inicio2:'Las luciérnagas pueden iluminar el paso si escuchamos las palabras que esconden.',
@@ -1821,7 +1637,6 @@ const T4 = {
 };
 const LUCIS=[{w:'Flaquito',par:0},{w:'Dura',par:1},{w:'Saltando',par:2},{w:'Apetito',par:0},{w:'Colgando',par:2},{w:'Figura',par:1}];
 const POS_LUCI=[[390,220],[650,220],[910,220],[520,285],[780,285],[1040,285]];   // debajo de la consigna, sin tocarla (loop de diseño, vuelta 1, H081: la fila de arriba bajó 40 px; la consigna de tres renglones la tapaba)
-/* cada vez que se entra, las palabras cambian de lugar; las que riman nunca quedan una al lado de la otra */
 const VECINAS_LUCI=[[0,1],[1,2],[3,4],[4,5],[0,3],[1,3],[1,4],[2,4],[2,5]];
 function posLuciAzar(){
   for(let n=0;n<500;n++){
@@ -1832,7 +1647,6 @@ function posLuciAzar(){
   }
   return POS_LUCI;
 }
-/* el arroyo al anochecer: las dos orillas, el tronco y los juncos que se mecen */
 function escenaArroyo(conElenco=true){
   escenario('ocaso', false);
   crear(arroyoSVG(), null, null, 'set fondo3');
@@ -1856,7 +1670,7 @@ PANTALLAS['P4-01'] = async (turno, o={})=>{
   await decir('narrador',T4.inicio); if(!vivo(turno)) return;
   await decir('narrador',T4.inicio2); if(!vivo(turno)) return;
   // puente: se vuelve a escuchar la adivinanza de Moroti y se marcan las palabras del final
-  const c=cartel(T1.adiv,{top:40}); c.style.zIndex='20';   /* H081: arriba, sin tapar las luciérnagas */
+  const c=cartel(T1.adiv,{top:40}); c.style.zIndex='20';   /* H081 */
   await decir('narrador',T4.puente1); if(!vivo(turno)) return;
   await decir('narrador',T4.puente1b); if(!vivo(turno)) return;
   await leer(c,'narrador',T1.adiv); if(!vivo(turno)) return;
@@ -1930,12 +1744,12 @@ function escenaCartel(){ setTimeout(()=>{ const c=$('.cartel'); if(c) c.style.ma
 PANTALLAS['P4-04'] = async (turno, o={})=>{
   escenaCartel();
   const c=cartel(T4.compVerso, {top:40});
-  const ult=c.querySelectorAll('.linea')[1]; const hueco=document.createElement('span'); hueco.className='hueco3'; hueco.textContent=' '; 
+  const ult=c.querySelectorAll('.linea')[1]; const hueco=document.createElement('span'); hueco.className='hueco3'; hueco.textContent=' ';
   const pts=[...ult.querySelectorAll('.p')]; const ultimo=pts[pts.length-1]; ultimo.textContent='la'; ult.appendChild(document.createTextNode(' ')); ult.appendChild(hueco);
   const laguna=[...c.querySelectorAll('.p')].find(p=>limpio(p.textContent)==='laguna');
   const cons=consigna(T4.compCons,false); cons.style.top='auto'; cons.style.bottom='14px'; cons.style.fontSize='25px';
   const OPS=[{w:'nube'},{w:'luna',ok:true},{w:'leche'}].sort(()=>Math.random()-.5);
-  const cartas=OPS.map((op,i)=>{ const e=crear(`<i class="brillo3"></i><b>${op.w}</b>`, esVertical()?430+i*170:420+i*220, 330, 'palabra3');   /* 19/12 (item 237): en vertical, más juntas para dejar lugar al elenco; loop de diseño, vuelta 1 (H090): la primera ya no sale por la izquierda */ e.setAttribute('role','button'); e.dataset.w=op.w; e.style.setProperty('--d',(-i*.7)+'s'); return e; });
+  const cartas=OPS.map((op,i)=>{ const e=crear(`<i class="brillo3"></i><b>${op.w}</b>`, esVertical()?430+i*170:420+i*220, 330, 'palabra3');   /* 19/12 · item 237 · vuelta 1 · H090 */ e.setAttribute('role','button'); e.dataset.w=op.w; e.style.setProperty('--d',(-i*.7)+'s'); return e; });
   const leerTodo=async()=>{ await leer(c,'narrador',T4.compVerso.join(' ')); };
   S.repetir=leerTodo; S.ayuda=()=>decir('narrador',T4.compCons);
   await reingreso(o);
@@ -1965,7 +1779,6 @@ PANTALLAS['P4-04'] = async (turno, o={})=>{
   enciendeTortuguita(4);
   boton('CONTINUAR', null, null, ()=>ir('P4-05',{sinVelo:true}), {icono:'flecha'});
 };
-/* Resumen: las tres claves juntas, en positivo */
 PANTALLAS['P4-05'] = async (turno, o={})=>{
   escenaCartel();
   const c=crear(`<div class="clave3-tit">Cómo se arma una adivinanza</div>${collarClaves(2,-1)}<div class="claves3-lista">${CLAVES.map((k,i)=>`<div><span class="num">${i+1}</span>${k.d}</div>`).join('')}</div>`, 640, 270, 'clave3 resumen3');
@@ -1986,10 +1799,6 @@ PANTALLAS['P4-07'] = async (turno, o={})=>{
   await decir('narrador',T4.transicion); if(!vivo(turno)) return;
   await esperar(1200); if(vivo(turno)) ir('P5-01');
 };
-
-/* =========================================================
-   ACTIVIDAD 5 — Una adivinanza para Mbyja (producción y cierre)
-   ========================================================= */
 const T5 = {
   pres:'Yo soy Mbyja, la yarará, y cuido este lugar. Para dejarte pasar, deben decirme una adivinanza en la que la respuesta sea yo. Pero no digan mi nombre.',
   recu:'Antes, recordá. ¿Cuántas pistas necesita una adivinanza? ¿Y cómo termina?',
@@ -2012,13 +1821,11 @@ const ADJ=['gruesa y parda','manchada y atenta','silenciosa y paciente'];
 const VER=[{t:'me deslizo como un rizo', s:'me deslizo como un rizo', rima:['deslizo','rizo']},
            {t:'me enrosco al sol como un caracol', s:'me enrosco al sol como un caracol', rima:['sol','caracol']},
            {t:'me escondo en un hueco hondo', s:'me escondo en un hueco hondo', rima:['escondo','hondo']}];
-/* distractores: una pista que no describe a Mbyja y un cierre que no rima */
 const DISTR = {a:[{t:'peluda y saltarina', fb:'Mbyja no tiene pelos y no salta. Elegí una pista que sirva para ella.'},
                   {t:'verde y voladora', fb:'Mbyja no es verde y no vuela. Elegí una pista que sirva para ella.'}],
                v:[{t:'me arrastro entre las hojas', fb:'Ese cierre no rima: arrastro y hojas no suenan parecido. Elegí un cierre que rime.'},
                   {t:'vuelo bajito como un pajarito', fb:'Ese cierre rima, pero Mbyja no vuela. Elegí un cierre que sirva para ella.'}]};
 const adivinanzaArmada = (a,v)=>`Soy ${ADJ[a]}, ${VER[v].s}. ¿Quién soy?`;
-/* el ombú de noche, con luna: Mbyja enroscada en la entrada del hueco y Tatarendy en la rama baja */
 function escenaOmbu(o={}){
   escenario('noche');
   crear(ombuSVG(), null, null, 'set fondo3');
@@ -2029,11 +1836,10 @@ function escenaOmbu(o={}){
   const t=personaje('tata', 1016, 361, {w:alto('tata',U2), mira:'izq'}); t.dataset.apoyo='1';   // posada en la rama baja del ombú
   return {mb,kapi,yvy,t};
 }
-/* item 242 (tanda 2): ADELANTAR saltea el relato del camino (acá suena suelto, fuera de un diálogo). No entran las adivinanzas,
-   las consignas, las devoluciones ni las claves que enseñan. */
+/* item 242 */
 Adelantar.marcar({relatos:[T1.inicio, T1.obstaculo, T1.moroti, T1.transicion, T2.inicio, T2.transicion, T3.transicion, T4.inicio, T4.inicio2, T4.transicion,
   T5.armado, T5.respuesta, T5.acepta, T5.frag, '¡Módulo completado! Ganaste el collar de las adivinanzas.'],
-  /* 19/12 (item 253): el mensaje que encuentra Kapi («El agua sube por el bañado.») se oye siempre: ADELANTAR no lo saltea */
+  /* 19/12 · item 253 */
   fijas:[T5.mensaje]});
 PANTALLAS['P5-01'] = async (turno, o={})=>{
   const {mb,kapi}=escenaOmbu({kx:470, yx:340});
@@ -2051,8 +1857,8 @@ PANTALLAS['P5-01'] = async (turno, o={})=>{
   boton('CONTINUAR', null, null, ()=>ir('P5-02',{sinVelo:true}), {icono:'flecha'});
 };
 PANTALLAS['P5-02'] = async (turno, o={})=>{
-  const {mb,kapi,t}=escenaOmbu(); t.style.left='1105px'; t.style.top='552px'; t.style.zIndex='14'; delete t.dataset.apoyo;   // Tatarendy baja al suelo para que la lista no la tape; 19/12 (item 237): más adentro y por delante de las luciérnagas
-  const cons=consigna(T5.consigna,false); $('#sub').dataset.consigna=T5.consigna;   /* 20/12: acostado, la consigna se lee en la franja de papel cuando no hay voz (el CSS la toma de acá) */
+  const {mb,kapi,t:enRama}=escenaOmbu(); enRama.remove(); const t=tataEnTronco(1105, 556, alto('tata',U2), 'izq'); t.style.zIndex='14'; $('.percha3').style.zIndex='13'; { const l=escena().querySelectorAll('.luci.amb')[3]; if(l) l.style.display='none'; }      /* vuelta 2 */   // Tatarendy baja al suelo para que la lista no la tape; 19/12 (item 237): más adentro y por delante de las luciérnagas
+  const cons=consigna(T5.consigna,false); $('#sub').dataset.consigna=T5.consigna;   /* 20/12 */
   const est=Estado.d.a5||{}; let a=est.adj??null, v=est.ver??null, listoB=null, dicho=false;
   const ic=IC.oreja;
   const mezcla=l=>l.sort(()=>Math.random()-.5);   // las opciones aparecen en otro orden cada vez
@@ -2101,9 +1907,9 @@ PANTALLAS['P5-03'] = async (turno, o={})=>{
   const {mb,kapi,t}=escenaOmbu();
   const {adj:a=0, ver:v=0}=Estado.d.a5||{};
   const texto=adivinanzaArmada(a,v);
-  const c=cartel(texto,{top:40}); c.classList.add('verso5');   /* H084: renglones abiertos, como en P5-04 */
+  const c=cartel(texto,{top:40}); c.classList.add('verso5');   /* H084 */
   const recitar=()=>leer(c,'narrador',texto);
-  bajoCartel(c, null, null); btnEscuchar(175, 505, recitar);
+  bajoCartel(c, null, null); btnEscuchar(1040, 505, recitar);   /* vuelta 2 */
   S.repetir=recitar; S.ayuda=()=>decir('narrador',T5.sinResp);
   await reingreso(o);
   // las pistas se resaltan juntas y la pregunta final se agranda, como en la sistematización
@@ -2115,11 +1921,12 @@ PANTALLAS['P5-04'] = async (turno, o={})=>{
   const {mb,kapi,t}=escenaOmbu();
   const {adj:a=0, ver:v=0}=Estado.d.a5||{};
   const texto=adivinanzaArmada(a,v), rima=VER[v].rima;
-  const c=cartel(texto,{top:40}); c.classList.add('verso5');   /* H084: cada palabra con 46 px de toque */
+  const c=cartel(texto,{top:40}); c.classList.add('verso5');   /* H084 */
   const ps=[...c.querySelectorAll('.p')]; ps.slice(-2).forEach(p=>p.classList.add('grande'));
   const cons=consigna(T5.consRima,false);
   const recitar=()=>leer(c,'narrador',texto);
-  bajoCartel(c, cons, recitar);
+  /* vuelta 2 */
+  if(VISTA3.v) bajoCartel(c, cons, recitar); else { bajoCartel(c, cons, null); btnEscuchar(1040, 505, recitar); }
   let toc=[], fallos=0, listo=false, ocupado=false;
   ps.forEach(p=>{ p.classList.add('toca'); p.setAttribute('role','button');
     p.addEventListener('click', async ()=>{
@@ -2185,10 +1992,6 @@ PANTALLAS['P5-05'] = async (turno, o={})=>{
   enciendeTortuguita(5);
   await esperar(1600); if(vivo(turno)) ir('fin');
 };
-
-/* =========================================================
-   CIERRE DEL MÓDULO (propuesta: el formulario deja pendiente qué aparece después)
-   ========================================================= */
 PANTALLAS.fin = async (turno)=>{
   escenario('dia');
   personaje('kapi',300,540,{w:150}).classList.add('explica');
@@ -2210,11 +2013,7 @@ PANTALLAS.fin = async (turno)=>{
   bR.classList.add('resalta'); await decir('narrador','Si querés jugar otra vez, tocá REINICIAR.'); bR.classList.remove('resalta');
 };
 function reiniciarActividad(a){ if(a===2) Estado.d.a2=null; if(a===3) Estado.d.a3=null; if(a===4) Estado.d.a4=null; if(a===5) Estado.d.a5=null; Estado.guardar(); }
-
-/* ---------- pronunciación: solo para la voz; en pantalla los nombres se escriben sin tilde ---------- */
 const PRONUNCIA = [[PALABRA('Moroti'),'Morotí'],[PALABRA('Mbyja'),'Mbiyá'],[PALABRA('Yvytu'),'Ivitú'],[PALABRA('Yvy'),'Iví'],[PALABRA('Yví'),'Iví'],[PALABRA('Tatarendy'),'Tatarendí'],[PALABRA('Ñasaindy'),'Ñasaindí']];
-
-/* ---------- sonidos propios del módulo (Web Audio, sin archivos) ---------- */
 Object.assign(SFX, {
   grillos(){ for(let r=0;r<3;r++) for(let i=0;i<4;i++) tono(4300+(i%2)*250,.05,'square',.025,r*.7+i*.08); },
   // la yarará: un zumbido continuo de «s», no se lee «sssss»
@@ -2252,12 +2051,8 @@ Object.assign(SFX, {
   pagina(){ ruido(.3,.09,0,2600); }
 });
 IC.libro2=IC.libro;
-/* =========================================================
-   ARRANQUE
-   ========================================================= */
 function iniciar(){
   ajustar(); Estado.cargar();
-
   document.documentElement.style.setProperty('--img-kapi',`url(${KIT.mira})`); document.documentElement.style.setProperty('--img-tata',`url(${KIT.tataCara})`);
   [].forEach(([s,k])=>{ const b=$(s); b.querySelector('svg')?.remove(); b.insertAdjacentHTML('afterbegin',`<img src="${IMG[k]}" alt="">`); });
   $('#titulo .ava').classList.add('cara','kapi');
@@ -2275,14 +2070,11 @@ function iniciar(){
   const pedida=QS.get('p');
   // 18/12 (auditoría 2, item 237, grave): ya no se borra el avance al abrir; la portada ofrece CONTINUAR, como 2G-M01 y 2G-M02
   if(pedida && PANTALLAS[pedida]) ir(pedida,{sinVelo:true}); else ir('portada',{sinVelo:true});
+  setTimeout(pedirPoses, 1200);
 }
 addEventListener('load', iniciar);
-
 </script>
-
-<script>/* Voces del módulo (14/12): todas regrabadas con nuestro banco de voces (voz fija por personaje), en
-   recursos-2g-m03/voces/ (catálogo: catalogo.json; se generan con herramientas/generar_voces.py). Cada frase completa está en
-   AUDIOS_VOZ; acá van sus duraciones y los tramos con que se arman las frases largas. Sin IDS_VOZ: ninguna voz sale de arte/voces/. */
+<script>/* 14/12 */
 (function(){ window.DUR_VOZ={"narrador|Seguimos donde estábamos.": 1.54, "narrador|Tocá CONTINUAR para seguir donde estabas o REINICIAR para empezar de nuevo.": 5.13, "narrador|Tocá COMENZAR para empezar la aventura.": 2.73, "narrador|Segundo grado. Lengua. Módulo 3. Adivina adivinador.": 4.41, "narrador|Las adivinanzas del monte.": 2.24, "narrador|Kapi e Yvy buscan un pedacito del mensaje perdido.": 3.89, "narrador|¡Pero las pajas coloradas les cierran el camino! Para abrirlas, hay que adivinar.": 7.71, "narrador|La adivinanza de las pajas coloradas": 3.58, "narrador|Tengo hocico muy flaquito, busco hormigas, ¡qué apetito! ¿Quién soy?": 5.68, "narrador|¿Querés escuchar de nuevo?": 1.45, "narrador|Escuchá y elegí.": 1.61, "narrador|Escuchemos la adivinanza otra vez.": 2.3, "narrador|¡Eso es! Es Morotí, el oso hormiguero.": 4.14, "narrador|Tiene el hocico flaquito y busca hormigas. ¡Qué genial! ¿Viste? Nunca dijo su nombre, solo dio pistas.": 8.88, "narrador|Kapi e Yvy siguen caminando. El monte todavía guarda más adivinanzas.": 5.93, "narrador|El camino sigue, pero hay muchas sombras. Algo se esconde acá. Escuchá bien para poder descubrirlo.": 10.0, "narrador|Lo que se esconde entre las sombras": 3.16, "narrador|Mi boca es grande y mi piel muy dura, asusto a todos con mi figura. ¿Quién soy?": 8.12, "narrador|¿Querés escuchar la adivinanza otra vez?": 2.21, "narrador|Tocá donde se esconde.": 1.51, "narrador|¡Ahí está! El yacaré se escondía en la orilla del agua. No quiere asustar a nadie.": 7.55, "narrador|Kapi e Yvy dejan atrás al yacaré. El camino se pone más enredado. Pero esta vez, Kapi e Yvy no están solos.": 11.96, "narrador|¿Te deja adivinar?": 1.12, "narrador|El puente de las palabras que suenan parecido": 3.23, "narrador|El sol ya empieza a esconderse. Hay un tronco para cruzar, pero está muy oscuro.": 7.03, "narrador|Las luciérnagas pueden iluminar el paso si escuchamos las palabras que esconden.": 6.4, "narrador|¿Te acordás de la adivinanza del oso hormiguero, Morotí?": 4.39, "narrador|Escuchá cómo termina cada palabra.": 2.16, "narrador|Flaquito y apetito suenan parecido al final.": 2.73, "narrador|Las luciérnagas guardan las palabras de las adivinanzas que ya escuchaste.": 4.4, "narrador|Flaquito": 0.85, "narrador|Dura": 0.55, "narrador|Saltando": 0.82, "narrador|Apetito": 0.82, "narrador|Colgando": 0.73, "narrador|Figura": 0.66, "narrador|Dos palabras que suenan parecido. ¡Mirá cómo se ilumina el tronco!": 4.77, "narrador|Otro tramo con luz. Ya se ve mejor dónde pisar.": 4.8, "narrador|Tocá una luciérnaga y escuchá su palabra.": 5.3, "narrador|Tocá las luciérnagas y escuchá las palabras. Después elegí dos que suenen parecido al final para que iluminen el camino.": 8.59, "narrador|¡Lo lograron! El tronco brilla de punta a punta.": 5.18, "narrador|Cuando las palabras suenan parecido al final, decimos que riman.": 4.08, "narrador|La rima hace que las adivinanzas suenen lindo y se recuerden fácil.": 4.68, "narrador|Las palabras que lo iluminaron suenan parecido al final:": 3.76, "narrador|flaquito y apetito,": 1.55, "narrador|dura y figura,": 1.33, "narrador|saltando y colgando.": 1.49, "narrador|Con mis patas largas pesco en la laguna,": 3.13, "narrador|y tengo plumas blancas como la…": 2.1, "narrador|¿Quién soy?": 0.78, "narrador|Las tres palabras son blancas. Elegí la que rima con laguna.": 5.44, "narrador|Escuchá esta adivinanza. Le falta una palabra.": 4.09, "narrador|Escuchemos si suenan parecido: laguna… luna.": 3.65, "narrador|Escuchemos si suenan parecido: laguna… nube.": 3.14, "narrador|Escuchemos si suenan parecido: laguna… leche.": 3.56, "narrador|¡Luna! Laguna y luna riman. Ahora sí suena como una adivinanza.": 6.64, "narrador|Laguna y nube no suenan parecido al final. Elegí otra palabra.": 4.25, "narrador|Laguna y leche no suenan parecido al final. Elegí otra palabra.": 5.74, "narrador|¿Quién soy? Tocá la respuesta.": 3.04, "narrador|¡Es la garza! Esta adivinanza tiene pistas, una pregunta y rima.": 5.74, "narrador|Volvamos a escuchar las pistas: patas largas, pesca en la laguna, plumas blancas. ¿Quién puede ser?": 8.99, "narrador|Ya conocés las tres claves para armar una adivinanza: pistas que no dicen el nombre, una pregunta al final y, si querés, rima.": 10.66, "narrador|Ahora te toca a vos. Vas a armar una adivinanza con pistas, con rima y con pregunta.": 7.68, "narrador|Al otro lado, el sendero sube hasta un ombú muy grande. En el hueco de la base hay alguien esperándolos. Se llama Mbyja.": 11.68, "narrador|Una adivinanza para Mbyja": 2.18, "narrador|gruesa y parda": 1.58, "narrador|manchada y atenta": 1.55, "narrador|silenciosa y paciente": 1.59, "narrador|peluda y saltarina": 1.43, "narrador|verde y voladora": 1.27, "narrador|me deslizo como un rizo": 1.86, "narrador|me enrosco al sol como un caracol": 2.79, "narrador|me escondo en un hueco hondo": 2.53, "narrador|me arrastro entre las hojas": 2.52, "narrador|vuelo bajito como un pajarito": 2.14, "narrador|Mbyja no tiene pelos y no salta. Elegí una pista que sirva para ella.": 6.46, "narrador|Mbyja no es verde y no vuela. Elegí una pista que sirva para ella.": 6.96, "narrador|Ese cierre no rima: arrastro y hojas no suenan parecido. Elegí un cierre que rime.": 7.39, "narrador|Ese cierre rima, pero Mbyja no vuela. Elegí un cierre que sirva para ella.": 6.94, "narrador|Ya tenés tu adivinanza. Cuando quieras, tocá LISTO.": 4.72, "narrador|Muy bien. Ahora elegí la otra parte.": 3.06, "narrador|Primero tocá y escuchá una opción de la lista de Pistas": 3.8, "narrador|y de la lista Cierre con rima.": 2.51, "narrador|Primero tocá y escuchá una opción de la lista de Pistas y de la lista Cierre con rima.": 8.32, "narrador|Mbyja quiere una adivinanza sobre ella. Vamos a armarla.": 5.18, "narrador|Soy gruesa y parda, me deslizo como un rizo. ¿Quién soy?": 5.59, "narrador|Soy gruesa y parda, me enrosco al sol como un caracol. ¿Quién soy?": 6.5, "narrador|Soy gruesa y parda, me escondo en un hueco hondo. ¿Quién soy?": 5.74, "narrador|Soy manchada y atenta, me deslizo como un rizo. ¿Quién soy?": 4.71, "narrador|Soy manchada y atenta, me enrosco al sol como un caracol. ¿Quién soy?": 5.35, "narrador|Soy manchada y atenta, me escondo en un hueco hondo. ¿Quién soy?": 5.95, "narrador|Soy silenciosa y paciente, me deslizo como un rizo. ¿Quién soy?": 5.94, "narrador|Soy silenciosa y paciente, me enrosco al sol como un caracol. ¿Quién soy?": 6.43, "narrador|Soy silenciosa y paciente, me escondo en un hueco hondo. ¿Quién soy?": 6.44, "narrador|¿Querés escuchar tu adivinanza otra vez?": 2.25, "narrador|Kapi encuentra el pedacito del mensaje. Escuchá lo que dice.": 4.5, "narrador|El agua sube por el bañado.": 2.58, "narrador|¡Módulo completado! Ganaste el collar de las adivinanzas.": 6.57, "narrador|Si querés jugar otra vez, tocá REINICIAR.": 4.22, "guacamayo|En la enredadera de mburucuyá, cada fruta guarda pistas sobre una amiga del monte: dos son adivinanzas y una es solo un versito.": 9.93, "guacamayo|De rama en rama voy saltando, con mi colita me voy colgando. ¿Quién soy?": 7.26, "guacamayo|¡Mona, monita carayá, qué contenta que está!": 2.72, "guacamayo|Vivo arriba, entre las hojas, como un acróbata sin red. ¿Quién soy?": 6.2, "guacamayo|¡Sí! Da pistas: salta de rama en rama y se cuelga con la cola. No dice el nombre y termina preguntando: ¿Quién soy?": 10.83, "guacamayo|¡Muy bien! Dice “Mona Carayá”: ya nos cuenta de quién se trata. Es solo un versito, no una adivinanza.": 9.88, "guacamayo|¡Sí! Da pistas: vive arriba, entre las hojas. No dice el nombre y termina con una pregunta.": 8.98, "guacamayo|Volvamos a escuchar. ¿Nos pide que adivinemos o ya nos dice de quién se trata?": 6.78, "guacamayo|¿Es una adivinanza o es solo un versito?": 2.91, "guacamayo|Tocá una fruta y escuchá su versito.": 2.75, "guacamayo|¡Es la mona carayá! Las adivinanzas dan pistas y terminan con una pregunta. El versito de la mona ya dice quién es: por eso no es una adivinanza.": 13.14, "guacamayo|¡La respuesta es la yarará!": 1.85, "yarara|Yo soy Mbyja, la yarará, y cuido este lugar. Para dejarte pasar, deben decirme una adivinanza en la que la respuesta sea yo. Pero no digan mi nombre.": 13.83, "yarara|Me gustó. ¿Cuáles son las dos palabras que suenan parecido?": 5.16, "yarara|Tocá las dos palabras que riman.": 2.15, "yarara|Soy yo. Ya tengo tu adivinanza. Me la quedo para siempre. Pasen, pasen.": 8.57, "oso|¡Sí, soy yo! ¡Me encantan las hormigas!": 4.26, "aguara|Yo también tengo hocico largo, pero no busco hormigas.": 3.81, "yacare|¡Mi hocico no es flaquito!": 2.07, "caraya|Tengo hocico, pero es redondeado.": 2.63, "narrador|Los secretos del monte.": 2.2, "narrador|Con PAUSAR, detenés el juego.": 2.16, "narrador|Con SONIDO, apagás o prendés la música.": 2.73, "narrador|Con VOZ, volvés a escuchar.": 2.07, "narrador|Con AYUDA, te damos una pista.": 2.49, "narrador|El secreto entre las pajas coloradas": 2.45, "narrador|De pronto, las pajas coloradas les cierran el camino.": 3.75, "narrador|Podrán pasar si descubren el secreto escondido. Hay que escucharlo.": 5.93, "narrador|Escuchemos el secreto otra vez.": 1.93, "narrador|¡Qué genial!": 0.85, "narrador|Kapi e Yvy siguen caminando. El monte todavía guarda más secretos.": 6.18, "narrador|El camino sigue, pero hay muchas sombras. Algo se esconde acá.": 6.16, "narrador|Escuchá bien para poder descubrir.": 1.96, "narrador|Tocá dónde se esconde.": 1.59, "narrador|¿Querés escuchar el secreto otra vez?": 3.27, "narrador|Kapi e Yvy dejan atrás al yacaré. El camino se pone más enredado.": 6.68, "narrador|Pero esta vez, Kapi e Yvy no están solos.": 3.76, "narrador|Tres maneras de contar el mismo secreto": 3.86, "guacamayo|Esta es la enredadera de mburucuyá, y cada fruta guarda una manera de contarlo.": 7.05, "guacamayo|Tocá cada fruta y escuchá.": 2.0, "guacamayo|Tocá una fruta y escuchá.": 2.06, "guacamayo|Las tres hablan de la misma amiga. Pero no todas te dejan adivinar quién es.": 7.0, "guacamayo|Ya elegiste. Ahora mirá cómo eligieron Kapi e Yvy.": 5.1, "guacamayo|Elegí las dos que te dejan adivinar.": 2.45, "guacamayo|Kapi eligió las que suenan parecido al final.": 4.42, "guacamayo|Yvy eligió las que dan pistas y terminan con una pregunta.": 3.68, "guacamayo|Piensa así: si da pistas y pregunta, te deja adivinar.": 4.03, "guacamayo|Elegiste igual que Kapi.": 1.83, "guacamayo|Elegiste igual que Yvy.": 1.59, "guacamayo|Elegiste distinto que Kapi y que Yvy.": 2.81, "guacamayo|Tres maneras de pensar. Vamos a probarlas.": 4.06, "guacamayo|Escuchá otra vez: «¡Mona, monita carayá, qué contenta que está!».": 4.31, "guacamayo|Fijate si te deja adivinar o si ya te dice quién es.": 4.6, "guacamayo|¿Con qué idea te quedás?": 1.62, "guacamayo|Probemos la idea de Kapi. «Mona, monita carayá» suena parecido al final, pero ya te dice quién es.": 8.32, "guacamayo|¿Querés escuchar otra vez las ideas de Kapi y de Yvy?": 3.67, "guacamayo|Las dos con pistas y pregunta te dejan adivinar.": 3.14, "guacamayo|Una suena parecido al final y la otra no.": 3.66, "guacamayo|Guardá esto en la memoria, que más adelante lo vamos a necesitar.": 5.74, "narrador|Las luciérnagas pueden iluminar el paso. Cada una guarda una palabra. Escuchalas.": 6.92, "narrador|Tocá las luciérnagas y escuchá las palabras.": 2.81, "narrador|Después elegí dos que suenen parecido al final para que iluminen el camino.": 5.13, "narrador|¡El último tramo! El tronco brilla de punta a punta.": 4.14, "narrador|Las palabras que lo iluminaron suenan parecido al final: flaquito y apetito, dura y figura, saltando y colgando.": 9.06, "narrador|Una adivinanza da varias pistas y puede terminar con una pregunta: ¿Quién soy?": 6.51, "narrador|La rima también puede ayudarte a adivinar.": 4.03, "narrador|Escuchá: Cuido mi nido entero y grito fuerte, ligero. ¿Quién soy?": 6.24, "narrador|Entero y ligero suenan parecido a tero. ¡Es el tero!": 3.98, "narrador|Para adivinar no hace falta que haya rima.": 2.93, "narrador|Y rimar no alcanza: una adivinanza tiene pistas y pregunta.": 4.64, "narrador|Al otro lado, el sendero sube hasta un ombú muy grande.": 6.12, "narrador|En el hueco de la base hay alguien esperándolos. Se llama Mbyja.": 6.44, "narrador|Un secreto para dejar entrar": 2.49, "yarara|Yo soy Mbyja, la yarará, y cuido este lugar.": 3.31, "yarara|Antes, recordá. ¿Cuántas pistas necesita una adivinanza? ¿Y cómo termina?": 6.11, "yarara|Varias pistas, y una pregunta al final.": 2.86, "narrador|Mbyja quiere una adivinanza sobre ella. Mirala bien y elegí las pistas.": 6.25, "narrador|Armá tu propio secreto.": 1.75, "narrador|me deslizo, como un rizo": 2.52, "narrador|me enrosco al sol, como un caracol": 4.17, "narrador|me escondo, en un hueco hondo": 2.41, "narrador|Ya tenés tu secreto. Cuando quieras, tocá LISTO.": 4.5, "narrador|¿Querés escuchar tu secreto otra vez?": 2.27, "narrador|Soy": 0.63, "narrador|gruesa": 0.66, "narrador|paciente": 0.76, "narrador|en": 0.41, "guacamayo|¡Eso es! Con pistas y pregunta, podés adivinar.": 3.99, "guacamayo|Y el versito de la mona no tiene ni pistas ni pregunta, porque ya te dice quién es.": 8.15, "guacamayo|No hay nada para adivinar.": 1.73, "guacamayo|Y «Vivo arriba, entre las hojas» no suena parecido, pero sí te deja adivinar.": 6.93, "narrador|y": 0.98, "narrador|parda": 0.48, "narrador|manchada": 0.82, "narrador|atenta": 0.69, "narrador|silenciosa": 0.98, "narrador|me": 0.44, "narrador|deslizo": 0.84, "narrador|como": 0.5, "narrador|un": 0.49, "narrador|rizo": 0.63, "narrador|enrosco": 0.82, "narrador|al": 0.51, "narrador|sol": 0.63, "narrador|caracol": 0.69, "narrador|escondo": 0.77, "narrador|hueco": 0.56, "narrador|hondo": 0.66, "narrador|Quién": 0.49, "narrador|Kapi e Yvy buscan otro pedacito del mensaje perdido. Yvy sabe dónde está, pero tienen que hacer todo el camino. Por eso avanzan despacio, juntos.": 12.48, "narrador|Tiene el hocico flaquito y busca hormigas.": 3.16, "yarara|Para dejarte pasar, armá una adivinanza donde la respuesta sea yo. Pero no digas mi nombre.": 7.54, "narrador|Primera clave para armar una adivinanza: da pistas.": 3.88, "narrador|Segunda clave: termina con una pregunta. ¿Quién soy?": 3.3, "narrador|Tercera clave: muchas adivinanzas riman. Así suenan lindo y se recuerdan fácil.": 4.84, "narrador|Arriba tenés PAUSAR, SONIDO, VOZ y AYUDA.": 3.02};
   Object.keys(IDS_VOZ).forEach(k=>delete IDS_VOZ[k]);
   const porClave={}; Object.values(QUIEN).forEach(q=>{ (porClave[q.clave]=porClave[q.clave]||[]).push(q.nombre); });
@@ -2290,8 +2082,7 @@ addEventListener('load', iniciar);
   Object.keys(T).forEach(n=>{ TRAMOS[n]=T[n].sort((a,b)=>b.length-a.length); });
 })();</script>
 <style id="kit-207">
-/* ===== Rearmado con el kit del rediseño (item 207). El estero es el mismo lienzo de 1.º M3 y 2.º M1;
-   la hora del día se da con luz sobre ese lienzo. De los prototipos docentes quedan la mecánica y los textos. ===== */
+/* item 207 */
 @font-face{font-family:Grandstander;src:url(recursos-1g-m01/fuentes/grandstander-700.woff2);font-weight:700;font-display:swap}
 html[data-paisaje]{--fuente-titulo:Grandstander,Andika,sans-serif;--tinta3:#153f40;--papel3:#fffbee;--miel3:#ffcc4c;--agua3:#12665e}
 html #escena :is(h2,.titulo-act,.clave3-tit,.rotulo,.cartel-fin,.cuenta3 b,.idea b,.txt-av b,.chip,.etqF),html #stage .b .etq{font-family:var(--fuente-titulo)}
@@ -2307,7 +2098,6 @@ html #escena :is(h2,.titulo-act,.clave3-tit,.rotulo,.cartel-fin,.cuenta3 b,.idea
 @keyframes brisa{to{translate:22% 0}}
 @keyframes destello3{to{opacity:.24}}
 @keyframes tallo{from{rotate:-2deg}to{rotate:2deg}}
-/* la luz de cada momento del viaje */
 #escena[data-luz=sombra] .estero{filter:brightness(.66) saturate(.72) hue-rotate(14deg)}
 #escena[data-luz=sombra] .estero::after{opacity:1;background:linear-gradient(#17384a66,#1d3f3a40 60%,#12302e80)}
 #escena[data-luz=tarde] .estero{filter:sepia(.16) saturate(1.2) hue-rotate(-6deg)}
@@ -2316,7 +2106,6 @@ html #escena :is(h2,.titulo-act,.clave3-tit,.rotulo,.cartel-fin,.cuenta3 b,.idea
 #escena[data-luz=ocaso] .estero::after{opacity:1;background:linear-gradient(#3b2a6c99,#b6567a66 38%,#f39a4c44 52%,#1c2f4a8c 78%)}
 #escena[data-luz=noche] .estero{filter:brightness(.34) saturate(.7) hue-rotate(28deg)}
 #escena[data-luz=noche] .estero::after{opacity:1;background:linear-gradient(#0e1d4a99,#16305a66 60%,#0c2233a6)}
-
 #escena[data-luz=ocaso] :is(.aire-ave,.aire-nube),#escena[data-luz=noche] :is(.aire-ave,.aire-nube){display:none}
 .cielo3{position:absolute;inset:0;pointer-events:none;z-index:0}
 .cielo3 svg{display:block}
@@ -2324,7 +2113,6 @@ html #escena :is(h2,.titulo-act,.clave3-tit,.rotulo,.cartel-fin,.cuenta3 b,.idea
 #escena[data-luz=ocaso] :is(.pj,.fondo3,.mata,.apoyo){filter:brightness(.8) saturate(.9)}
 #escena[data-luz=noche] :is(.pj,.fondo3,.mata,.apoyo){filter:brightness(.72) saturate(.85)}
 @keyframes titila3{50%{opacity:.25}}
-/* piezas de escenografía */
 .set{position:absolute;transform:translate(-50%,-100%);pointer-events:none;z-index:4}
 .set>svg,.set>img{display:block;max-width:none}
 .set.fondo3{inset:0;transform:none;z-index:1}
@@ -2336,7 +2124,6 @@ html #escena :is(h2,.titulo-act,.clave3-tit,.rotulo,.cartel-fin,.cuenta3 b,.idea
 .mata.sacude{animation:sacude3 .28s ease-in-out 3!important}
 @keyframes sacude3{25%{rotate:-3deg}75%{rotate:3deg}}
 @keyframes mece3{from{rotate:-1.3deg}to{rotate:1.3deg}}
-/* personajes: poses fijas apoyadas en la misma línea de pies, con sombra de contacto */
 .pj>.in{position:relative}
 .pj:not([data-apoyo])>.in::before{content:"";position:absolute;bottom:-4%;height:11%;width:92%;left:4%;border-radius:50%;background:radial-gradient(ellipse,#1f3d2a8c,#1f3d2a2e 64%,transparent 72%)}
 .pj[data-tipo=mbyja]>.in::before{bottom:0}
@@ -2353,12 +2140,11 @@ html #escena :is(h2,.titulo-act,.clave3-tit,.rotulo,.cartel-fin,.cuenta3 b,.idea
 .pj.camina:not(.susto2,.sorprendido,.de-espaldas) .corre,.pj.de-espaldas:not(.susto2,.sorprendido) .espaldas,.pj.susto2 .sentado,.pj.sorprendido:not(.susto2) .sorpresa,
 .pj:not(.camina,.de-espaldas,.susto2,.sorprendido):is(.habla,.explica) .pose.habla,
 .pj:not(.camina,.de-espaldas,.susto2,.sorprendido,.habla,.explica) .mira{display:block}
-/* auditoría 234: el balanceo de 3 px casi no se notaba; ahora el que habla se hamaca desde los pies, bien visible */
+/* auditoría 234 */
 .pj:not([data-tipo=kapi]).habla>.in{animation:hablaK .72s ease-in-out infinite}
 @keyframes hablaK{0%,100%{transform:none}25%{transform:translateY(-7px) rotate(-4deg) scale(1.03,.97)}50%{transform:translateY(-2px)}75%{transform:translateY(-7px) rotate(4deg) scale(1.03,.97)}}
-/* 19/12 (item 243): la tira de boca en un <img> que muestra un cuadro (object-fit). Con movimiento reducido, mientras habla
-   queda el cuadro a medio abrir. Vale para los personajes de la escena y para las tarjetas que hablan (aguará, yacaré). */
-img.boca{object-fit:cover;object-position:0 0;animation:none;transform:none}   /* 20/12: la regla vieja .boca (abreBoca, de una boca dibujada aparte) no tiene que alcanzar a las tiras: aplastaba el dibujo cuando no hablaba */
+/* 19/12 · item 243 */
+img.boca{object-fit:cover;object-position:0 0;animation:none;transform:none}   /* 20/12 */
 .pj.habla>.in>.vecino.boca,.carta3[data-habla]>img.boca{object-position:50% 0}
 @keyframes boca3o{0%{object-position:50% 0}18%{object-position:100% 0}36%{object-position:50% 0}52%{object-position:0 0}66%{object-position:100% 0}84%{object-position:50% 0}}
 @media (prefers-reduced-motion:no-preference){.pj.habla>.in>.vecino.boca,html #escena .carta3[data-habla]>img.boca{animation:boca3o .6s step-end infinite}}
@@ -2372,15 +2158,15 @@ img.boca{object-fit:cover;object-position:0 0;animation:none;transform:none}   /
 @keyframes llega3{0%{translate:-250px 37px;opacity:0}12%{opacity:1}28%{translate:-185px -22px}46%{translate:-125px 37px}74%{translate:-52px -40px}100%{translate:0 0}}
 .pj[data-tipo=moroti]{transition:left 2.2s ease-in-out,top 2.2s ease-in-out,translate .9s ease-out,scale .9s ease-out,opacity .5s}
 .pj.asoma3{translate:0 -62px;scale:.62;opacity:0}
-.pj.come>.in{transform-origin:30% 100%;animation:come3 1.3s ease-in-out infinite alternate}
+.pj.come>.in{transform-origin:82% 100%;animation:come3 1.3s ease-in-out infinite alternate}   /* vuelta 2 */
 @keyframes come3{from{rotate:5deg}to{rotate:9deg}}
 .pj.repta3>.in{animation:repta3 .55s ease-in-out infinite}
 @keyframes repta3{50%{transform:scale(1.07,.93)}}
-/* poses del pulido: Yvy de espaldas cuando se aleja y Tatarendy en vuelo cuando llega */
+/* pulido */
 .pj>.in>.vecino.espalda3{display:none;position:absolute;left:0;bottom:0}
 .pj.de-espaldas>.in>.vecino.espalda3{display:block}
 .pj.de-espaldas>.in>.vecino:not(.espalda3):has(~.espalda3){visibility:hidden}
-/* 19/12 (item 243): el vuelo es el del kit, 3 cuadros de aleteo (antes, un cuadro del piloto que se estiraba) */
+/* 19/12 · item 243 */
 .vuelo3{display:none;position:absolute;left:50%;bottom:-16%;translate:-50% 0;aspect-ratio:620/600;background-size:300% 100%;background-position:50% 0;background-repeat:no-repeat}
 @keyframes vuela3k{from{background-position:0 0}to{background-position:100% 0}}
 @media (prefers-reduced-motion:no-preference){.pj.llega3 .vuelo3{animation:vuela3k .36s steps(3,jump-none) infinite}}
@@ -2388,7 +2174,6 @@ img.boca{object-fit:cover;object-position:0 0;animation:none;transform:none}   /
 .pj.llega3 .vuelo3{display:block}
 .pj.llega3>.in>.vecino{visibility:hidden}
 @keyframes bate3{to{transform:scaleY(.86) translateY(5%)}}
-/* el cartel de la adivinanza, la consigna y los títulos: papel del kit, tinta verde, sin madera pirograbada */
 html #escena .cartel{background:var(--papel3);border:3px solid var(--tinta3);border-radius:26px 22px 28px 22px;box-shadow:0 6px 0 #153f4038;color:var(--tinta3);padding:10px 34px 12px}
 html #escena .cartel::before,html #escena .cartel::after{display:none}
 html #escena .cartel .p.hondo{color:var(--tinta3);text-shadow:none}
@@ -2399,13 +2184,12 @@ html #escena .hueco3{border-bottom-color:var(--agua3)}
 html #escena .consigna,html #escena .titulo-act,html #escena .cartel-fin{background:var(--papel3);border:3px solid var(--tinta3);color:var(--tinta3);box-shadow:0 5px 0 #153f4033}
 html #escena .consigna{border-radius:24px}
 html #escena .titulo-act{border-radius:26px;letter-spacing:-.5px}
-/* loop de diseño, vuelta 1 (H017): el título de portada, como en los otros juegos: letras con filete crema sobre el cielo (manana.css), sin cartel */
+/* vuelta 1 · H017 */
 html #escena .portada-t{background:none;border:0;border-radius:0;box-shadow:none;padding-inline:0}
 html #escena .portada-t h2{letter-spacing:-1px}
 html #escena .portada-t p{color:#153f40;background:#fffbee;border-radius:1em;padding:.08em .6em;margin-top:.1em}
 html #huellas{background:var(--papel3);border-color:var(--tinta3)}
 html #escena .duda3{color:var(--tinta3);font-family:var(--fuente-titulo)}
-/* las tres claves */
 html #escena .clave3{background:var(--papel3);border:3px solid var(--tinta3);border-radius:34px 28px 36px 30px;box-shadow:0 7px 0 #153f4038}
 html #escena :is(.clave3-tit,.cuenta3 b,.txt-av b,.es-av){color:var(--tinta3)}
 html #escena .cuenta3 i{background:radial-gradient(circle at 35% 30%,#fff1b8,var(--miel3));border:4px solid var(--tinta3)}
@@ -2415,7 +2199,6 @@ html #escena .clave3 .num{background:var(--agua3);color:var(--papel3)}
 html #escena .versito3 .fila-av+.fila-av{border-top-color:#bfe3d6}
 html #escena .clave3{z-index:12}
 .velo3{background:linear-gradient(#0e2a3a8c,#0e2a3a59);z-index:3}
-/* A1: los claros del pajonal por donde se asoma cada animal */
 html #escena .carta3{width:186px;height:186px;padding:0;border:4px solid var(--tinta3);border-radius:50% 50% 46% 46%/54% 54% 44% 44%;background:linear-gradient(#bfeaf0,#eafbe6 64%);box-shadow:0 0 0 6px #fffbeecc,0 9px 0 #153f4038;display:grid;place-items:end center;padding-bottom:26px;animation:claro3 4.6s ease-in-out infinite alternate}
 html #escena .carta3:nth-of-type(odd){animation-delay:-2.1s}
 @keyframes claro3{to{translate:0 -5px}}
@@ -2427,25 +2210,25 @@ html #escena .carta3:nth-of-type(odd){animation-delay:-2.1s}
 .carta3 .borde3{position:absolute;left:-12px;right:-12px;bottom:-10px;width:calc(100% + 24px);overflow:visible;pointer-events:none}
 html #escena .carta3.toca{transform:translate(-50%,-50%) scale(1.06)}
 html #escena .carta3.bien,html #escena .carta3.lee3{box-shadow:0 0 0 7px var(--miel3),0 0 26px 8px #ffd95ecc}
-/* auditoría 234: el animal que habla desde su opción se hamaca (y su tarjeta se ilumina) mientras dura su audio */
+/* auditoría 234 */
 @media(prefers-reduced-motion:no-preference){
  html #escena .carta3[data-habla]>:not(.suelo3,.borde3,b){animation:charla .66s ease-in-out infinite;transform-origin:50% 100%}
 }
 @keyframes charla{0%,100%{transform:none}25%{transform:rotate(-4deg) scale(1.04,.96)}50%{transform:translateY(-3px)}75%{transform:rotate(4deg) scale(1.04,.96)}}
-/* A2: formas en la sombra */
-/* item 237: la misma sombra para escondites, personajes y juncos (antes sólo los escondites, brillo .42) */
+/* item 237 */
 #escena[data-luz=sombra] :is(.forma:not(.yacare3), .pj, .junco3){filter:brightness(.78) saturate(.85)}
 .forma.yacare3{animation:sale3 .9s ease-out both;transition:scale .8s ease-in-out,translate 2s ease-in,opacity 1.2s ease-in .8s,clip-path 2s ease-in;clip-path:inset(-20% -20% 0 -20%)}
 @keyframes sale3{from{opacity:0;translate:0 14px}}
 .forma.yacare3.gira3{scale:-1 1}
 .forma.yacare3.hunde3{translate:-70px 30px;opacity:0;clip-path:inset(-20% -20% 60% -20%)}
 html #escena .onda{border-color:#eaf7f6cc}
-/* A3: la enredadera de mburucuyá */
 .muro3{left:0;top:0;width:1280px;height:470px;transform:none;z-index:4;transition:opacity 1.2s}
 .rama3{position:absolute;left:0;top:0}
 .mitad3{position:absolute;top:0;width:640px;transition:translate 2.6s ease-in-out;transform-origin:50% 0}
 .mitad3.a{left:0}.mitad3.b{left:640px}
 .muro3.abierto .mitad3.a{translate:-585px 0}.muro3.abierto .mitad3.b{translate:585px 0}
+/* vuelta 4 · cierre: las hojas de la enredadera siguen sobre la franja de cielo de más */
+html.alta:not([data-apertura]) #stage.cielo-alto>#escena:has(>.muro3){clip-path:inset(-80px 0 0 0)}
 .arbol3{z-index:3}
 html #escena .fruta{filter:drop-shadow(0 5px 0 #153f4030)}
 html #escena .fruta .numF{background:var(--papel3);border:3px solid var(--tinta3);color:var(--tinta3);font-family:var(--fuente-titulo)}
@@ -2456,7 +2239,7 @@ html #escena .fruta.oida::after{border-color:var(--tinta3);box-shadow:none}
 html #escena .fruta.si3::after{border-color:#2f7d4a;box-shadow:none}
 html #escena .textoFruta{border-color:#8a4512;color:#3b1a06}
 html #escena .textoFruta .p.on{background:#fff2c3;color:#3b1a06;text-decoration:none}
-/* 19/12 (item 237): el versito, sobre papel crema opaco dentro de la fruta (antes se leía con poco contraste) y la palabra que suena, en miel */
+/* 19/12 · item 237 */
 html #escena .textoFruta{background:radial-gradient(circle at 40% 35%,#FFC36B,#F08A1E 60%,#C9620E)!important;opacity:1!important}
 html #escena .textoFruta .txt{background:#FFFBF2;border:3px solid #8a4512;border-radius:30px 26px 32px 28px;padding:16px 20px;box-shadow:0 5px 0 #8a451255}
 html #escena .textoFruta .p.on{background:#ffd27a;color:#3b1a06;text-decoration:none}
@@ -2467,7 +2250,6 @@ html #escena .idea b{background:var(--agua3);border:2px solid var(--tinta3);colo
 html #escena .idea .ic3{background:#fff1b8;border:3px solid var(--tinta3);color:var(--tinta3);font-family:var(--fuente-titulo)}
 html #escena .idea .ic3.nom{background:#e9e4f7;border-color:#5b4c8a;color:#3d3168}
 html #escena .idea.sel{border-color:var(--tinta3);box-shadow:0 0 0 6px var(--miel3),0 7px 0 #153f4038}
-/* A4: el arroyo, las luciérnagas y las palabras */
 html #escena .luci .pal{background:var(--papel3);border:2px solid var(--tinta3);color:var(--tinta3);border-radius:14px;padding:1px 12px}
 html #escena .luci.dice4 .pal{background:var(--miel3)}
 html #escena .tramo.luz{fill:#ffe98a!important;fill-opacity:.42;filter:drop-shadow(0 0 16px #ffd95e)}
@@ -2480,7 +2262,6 @@ html #escena .idea.quien3 .suelo3{height:38%;border-radius:0 0 26px 26px}
 html #escena .idea.quien3>img{height:auto;margin:0 0 12px;max-width:none}
 html #escena .idea.quien3>b{position:absolute;left:50%;bottom:-16px;translate:-50% 0;font-size:20px;padding:2px 14px;z-index:2}
 html #escena .idea.quien3 .borde3{display:none}
-/* A5: las listas cuelgan como carteles del ombú */
 html #escena .bandeja3{background:#fffbeeeb;border:3px solid var(--tinta3);border-radius:26px 22px 28px 24px;box-shadow:0 6px 0 #0c223366}
 html #escena .bandeja3::before{content:"";position:absolute;left:18%;right:18%;top:-66px;height:66px;border:solid #c9834b;border-width:0 4px;pointer-events:none;z-index:-1}
 html #escena .bandeja3 .rotulo{background:var(--agua3);border:2px solid var(--tinta3);color:var(--papel3);border-radius:14px}
@@ -2492,14 +2273,12 @@ html #escena .pieza.sel{background:#fff1b8;border-color:var(--tinta3);box-shadow
 html #escena .pieza.suena{box-shadow:0 0 0 4px #7fd3dc}
 .papel3 svg{filter:drop-shadow(0 6px 0 #0c223355)}
 .collar3{display:block;height:236px;width:auto;filter:drop-shadow(0 8px 0 #153f4030)}
-/* botón ESCUCHAR y parlante: semilla del kit */
 html #escena .parlante{background:#cdf6ee;border:2px solid var(--tinta3);border-radius:50%}
 html #escena .parlante svg{fill:var(--tinta3)}
 html .b .etq{color:var(--tinta3);border-color:var(--tinta3);background:var(--papel3);border-radius:10px}
 html #escena .fruta.no3>svg{filter:saturate(.8)}
 html #escena .luci.amb{width:78px;height:78px}
 html:not(.vertical) #escena .cartel-fin{top:48px}
-/* P3-02: el versito y las dos respuestas son carteles de papel atados a la enredadera */
 html #escena .frutaMini.decide3{background:var(--papel3);border:3px solid var(--tinta3);color:var(--tinta3);border-radius:22px 26px 20px 28px;box-shadow:0 6px 0 #153f4038;rotate:-1deg;z-index:11}
 html #escena .frutaMini.decide3 .p.on{background:var(--miel3);color:var(--tinta3);text-decoration:none}
 html #escena :is(.frutaMini,.idea).decide3::before{content:"";position:absolute;left:16%;right:16%;bottom:100%;height:150px;border:solid #5a8f3a;border-width:0 4px;border-radius:0 0 3px 3px;pointer-events:none;z-index:-1}
@@ -2508,10 +2287,9 @@ html #escena .idea.decide3::before{left:30%;right:30%;height:130px}
 html #escena .idea.decide3::after{content:"";position:absolute;left:calc(30% - 7px);right:calc(30% - 7px);top:8px;height:14px;background:radial-gradient(circle at 9px 7px,#153f40 5px,transparent 6px),radial-gradient(circle at calc(100% - 9px) 7px,#153f40 5px,transparent 6px);pointer-events:none}
 html #escena .idea.decide3+.idea.decide3{rotate:1.6deg}
 html #escena .idea.decide3{rotate:-1.4deg}
-/* A5: las opciones son tablitas de papel en dos escaleras de liana que cuelgan del ombú */
 html #escena .bandeja3{background:none;border:0;box-shadow:none;border-radius:0}
 html #escena .bandeja3::before{left:9%;right:9%;top:-74px;bottom:6px;height:auto;border:solid #8a6a3c;border-width:0 5px;border-radius:0 0 4px 4px;filter:drop-shadow(1px 0 0 #3b2a1c)}
-/* 19/12 (item 237): la punta de cada liana termina en una hoja con trazo (antes, dos óvalos verdes lisos sueltos) */
+/* 19/12 · item 237 */
 html #escena .bandeja3::after{content:"";position:absolute;left:calc(9% - 16px);right:calc(9% - 16px);bottom:-22px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 1C24 6 27 18 16 29C6 22 4 9 15 1Z' fill='%2358a548' stroke='%23173d2c' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M15 3Q16 15 16 27' stroke='%23173d2c' stroke-width='1.5' fill='none'/%3E%3Cpath d='M11 8Q9 14 11 20' stroke='%23a6dc6e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 3px 0/30px 30px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 1C24 6 27 18 16 29C6 22 4 9 15 1Z' fill='%2358a548' stroke='%23173d2c' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M15 3Q16 15 16 27' stroke='%23173d2c' stroke-width='1.5' fill='none'/%3E%3Cpath d='M11 8Q9 14 11 20' stroke='%23a6dc6e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") calc(100% - 3px) 0/30px 30px no-repeat;pointer-events:none;z-index:-1}
 html #escena .bandeja3 .rotulo{top:0;border-radius:12px 16px 12px 14px;font-size:20px;padding:3px 18px;box-shadow:0 4px 0 #0c223366}
 html #escena .bandeja3 .pieza{border:3px solid var(--tinta3);background:var(--papel3);border-radius:10px 16px 12px 15px;box-shadow:0 4px 0 #0c223366}
@@ -2534,8 +2312,7 @@ html #escena .papel3{left:300px;top:190px}
 }
 html.vertical #stage #escena .papel3{left:50%;top:calc((-.5*var(--arriba) + 190px)/1.9);zoom:1.9}
 html.vertical #stage #escena .cartel-fin{top:calc(-.5*var(--arriba) + 150px);font-size:76px;padding:14px 44px;white-space:nowrap}
-/* ===== Pulido (item 207) · parado: el estero ocupa la pantalla y la escena se amplía sobre su foco =====
-   La banda mide 560 × K; sus piezas se agrandan con zoom sin cambiar de coordenadas (ver camara()). */
+/* Pulido · item 207 */
 .estero .lienzo3{position:absolute;inset:0}
 .cielo3 svg{width:100%;height:100%}
 html.vertical #stage{--escena:calc(560px*var(--K,1));--arriba:calc(var(--margen)*var(--frac,.59));--abajo:calc(var(--margen)*(1 - var(--frac,.59)));background:#cfeef0}
@@ -2548,7 +2325,6 @@ html.vertical #stage #escena>:not(.estero,.cielo3,.cartel,.consigna,.titulo-act,
   zoom:var(--K);margin-left:calc(640px/var(--K) - var(--cx) + var(--dx,0px));margin-top:var(--dy,0px)}
 html.vertical #stage #escena>.set.fondo3{inset:auto;left:0;top:0;width:1280px;height:560px}
 html.vertical #stage #escena>.velo3{top:calc(-1*var(--arriba));bottom:auto;height:calc(var(--alto) - var(--pie))}
-/* quién entra en el cuadro: los que no se mueven de su lugar se acercan al foco */
 html.vertical #escena:is([data-pantalla=portada],[data-pantalla=fin]) .pj[data-tipo=kapi]{--dx:172px}
 html.vertical #escena:is([data-pantalla=portada],[data-pantalla=fin]) .pj[data-tipo=yvy]{--dx:-178px}
 html.vertical #escena:is([data-pantalla=P1-01],[data-pantalla=P1-02]) .pj[data-tipo=yvy]{--dx:34px}
@@ -2556,21 +2332,23 @@ html.vertical #escena:is([data-pantalla=P2-04],[data-pantalla=P3-01],[data-panta
 html.vertical #escena:is([data-pantalla=P2-04],[data-pantalla=P3-01],[data-pantalla=P3-02]) .pj:is([data-tipo=kapi],[data-tipo=yvy]){--dx:-200px}
 html.vertical #escena[data-pantalla=P1-03] .pj[data-tipo=kapi]{--dx:300px}
 html.vertical #escena[data-pantalla=P1-03] .pj[data-tipo=yvy]{--dx:370px}
-html.vertical #escena[data-pantalla=P3-06] :is(.pj[data-tipo=tata],.percha3){--dx:330px}
-html.vertical #escena[data-pantalla=P3-06] .pj[data-tipo=kapi]{--dx:380px}
+html.vertical #escena[data-pantalla=P3-06] :is(.pj[data-tipo=tata],.percha3){--dx:345px}
+html.vertical #escena[data-pantalla=P3-06] .pj[data-tipo=kapi]{--dx:395px}
+html.vertical #escena[data-pantalla=P3-06] .pj[data-tipo=yvy]{--dx:62px}
 html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) .pj[data-tipo=kapi]{--dx:125px}
 html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) .pj[data-tipo=yvy]{--dx:185px}
 html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) :is(.pj[data-tipo=tata],.percha3){--dx:-212px}
 html.vertical #escena[data-pantalla=P4-03] .pj:is([data-tipo=kapi],[data-tipo=yvy]){--dx:-60px}
 html.vertical #escena[data-pantalla=P4-03] :is(.pj[data-tipo=tata],.percha3){--dx:-166px}
-/* 19/12 (item 237): las palabras un poco a la izquierda y Yvy, Kapi y Tatarendy separados, sin encimarse ni tocar el borde */
+/* 19/12 · item 237 */
 html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) :is(.palabra3,.quien3){--dx:-120px}
 html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) .pj[data-tipo=yvy]{--dx:-222px}
 html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) .pj[data-tipo=kapi]{--dx:-222px}
 html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) :is(.pj[data-tipo=tata],.percha3){--dx:-214px}
 html.vertical #escena[data-pantalla=P5-01] .pj[data-tipo=yvy]{--dx:30px}
 html.vertical #escena:is([data-pantalla=P5-03],[data-pantalla=P5-04],[data-pantalla=P5-05]) .pj[data-tipo=yvy]{--dx:55px}
-/* P3-02 parado: el versito se lee de lejos y ESCUCHAR queda dentro del cartel, sin tapar palabras */
+html.vertical #escena:is([data-pantalla=P5-03],[data-pantalla=P5-04]) .pj[data-tipo=yvy]{--dx:70px}
+html.vertical #escena:is([data-pantalla=P5-03],[data-pantalla=P5-04]) .pj[data-tipo=kapi]{--dx:105px}
 html.vertical #stage #escena .frutaMini.decide3{top:110px!important;width:1090px;max-width:1090px;font-size:50px;line-height:1.25;padding:24px 150px 24px 96px!important}
 html.vertical #stage #escena .frutaMini.decide3 .numV{width:56px;height:56px;font-size:30px;left:20px}
 html.vertical #stage #escena .frutaMini.decide3 .oirV{right:22px;bottom:auto;top:50%;translate:0 -50%;width:104px;height:104px}
@@ -2579,45 +2357,38 @@ html.vertical #escena .idea.decide3+.idea.decide3{left:70%!important}
 @media(max-aspect-ratio:2/3){
  html.vertical #stage #escena .bandeja3 .pieza{font-size:50px!important}
 }
-/* celular bajo (360 × 640): el título no pisa las huellas y LISTO no pisa la última opción */
 @media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){
  html.vertical #stage #escena>.portada-t{bottom:auto!important;top:calc(-1*var(--arriba) + 388px)!important}
  html.vertical #stage #escena .bandeja3 .pieza{font-size:44px!important}
  html.vertical #stage:has(.bandeja3) footer .enPie{top:-128px!important;--tam:140px}
 }
-html.vertical #escena[data-pantalla=P5-02] .pj[data-tipo=tata]{--dx:-188px}
+html.vertical #escena[data-pantalla=P5-02] :is(.pj[data-tipo=tata],.percha3){--dx:-188px}
 html.vertical #escena[data-pantalla=P5-02] .pj[data-tipo=yvy]{--dx:32px}
 html.vertical #escena[data-pantalla=P1-04] .pj[data-tipo=moroti]{--dx:-34px}
-/* A1: los cuatro claros, de a dos */
 html.vertical #stage #escena .carta3:not(.quien3){scale:none;left:calc(var(--cx) + 62px + (var(--c) - .5)*212px)!important;top:calc(132px + var(--r)*214px)!important}
 html.vertical #stage #escena .palabra3{font-size:inherit}
 html.vertical #stage #escena .clave3:not(.versito3){top:calc(50% - 40px)!important;scale:var(--ec);transform-origin:0 0}
 html.vertical #stage #escena .clave3.versito3{top:calc(max(-.5*var(--arriba), var(--boton) + 240px - var(--arriba)) + 150px)!important;scale:var(--ec);transform-origin:0 0}
-
-/* ===== Pulido 2 (item 207) ===== */
-/* A2 parado: los escondites se juntan en dos filas y la escena se amplía a 1,8 */
+/* Pulido 2 · item 207 */
 html.vertical #escena.a2s{--dyA2:calc(min(var(--abajo) - 34px, max(var(--abajo)*.75, 285px))/var(--K))}
 html.vertical .a2s .pj[data-tipo=kapi]{--dx:290px;--dy:var(--dyA2)}
-html.vertical .a2s .pj[data-tipo=yvy]{--dx:1045px;--dy:var(--dyA2)}
+html.vertical .a2s .pj[data-tipo=yvy]{--dx:1020px;--dy:var(--dyA2)}
 html.vertical .a2s :is(.forma[data-k=yacare],.yacare3,.junco3,.onda){--dx:138px}
 html.vertical .a2s [data-k=tronco]{--dx:-65px}
 html.vertical .a2s [data-k=piedra]{--dx:-84px}
 html.vertical .a2s [data-k=carpincho]{--dx:-55px}
 html.vertical .a2s [data-k=garza]{--dx:-92px}
 html.vertical .a2s :is(.forma[data-k=rugoso],.corteza){--dx:-109px}
-/* Tabletas paradas: los carteles van sobre el cielo de la escena (ver camara()) */
 @media(min-aspect-ratio:2/3){
  html.vertical #stage #escena>:is(.consigna,.titulo-act,.cartel,.titulo,.portada-t,.etiqueta){bottom:auto!important;top:10px!important}
  html.vertical #stage #escena:has(>.cartel)>.consigna{top:calc(var(--hc,120px) + 20px)!important}
  html.vertical #stage:has(.bandeja3) #escena>.consigna{top:auto!important;bottom:calc(100% + 10px)!important}
-
  html.vertical #stage #escena .carta3:not(.quien3){top:calc(120px + (var(--hc,110px) + 14px)/var(--K) + var(--r)*214px)!important}
  html.vertical #stage #escena .papel3{top:calc(330px/1.9)}
  html.vertical #stage #escena .cartel-fin{top:230px}
  html.vertical #stage .bandeja3 .rotulo{font-size:max(20px,var(--m))}
  html.vertical #stage .fila3 .escuchar .etq{font-size:max(20px,var(--m))}
 }
-/* Textos legibles: parado, ningún texto baja de 16 px de pantalla (--u: un píxel de pantalla; --m: el mínimo en el lienzo) */
 html.vertical #stage{--m:calc(16.2*var(--u,3.28px));--mk:calc(var(--m)/var(--K,1));--ec:1.45;--me:calc(var(--m)/var(--ec));--letra:max(clamp(30px,calc(var(--alto)*.019),52px),var(--ml,var(--m)))}
 html.vertical #stage .b .etq{font-size:var(--letra)}
 html.vertical #stage #escena>.consigna{max-width:1244px!important;padding:14px 18px}
@@ -2633,7 +2404,7 @@ html.vertical #escena .versito3 .es-av{font-size:max(21px,var(--me))}
 html.vertical #escena .fruta .numF{font-size:max(24px,var(--mk));width:1.75em;height:1.75em;left:-.5em;top:-.45em}
 html.vertical #escena .fruta .etqF{font-size:max(19px,var(--mk));white-space:normal;width:max-content;max-width:6.4em;text-align:center;line-height:1.08;text-wrap:balance}
 html.vertical #stage .luci:not(.farol) .pal{font-size:max(23px,var(--mk))}
-html.vertical #stage .luci:not(.farol) .pal{top:auto;bottom:calc(100% - 8px)}   /* 19/12 (item 237): la palabra se abre arriba de la luciérnaga, no sobre Kapi */
+html.vertical #stage .luci:not(.farol) .pal{top:auto;bottom:calc(100% - 8px)}   /* 19/12 · item 237 */
 html.vertical #stage .luci.farol .pal{font-size:max(17px,var(--mk))}
 @media(max-aspect-ratio:2/3){
  html.vertical #stage{--ec:1.56}
@@ -2649,14 +2420,12 @@ html.vertical #stage .luci.farol .pal{font-size:max(17px,var(--mk))}
  html.vertical #escena .idea.decide3 .ic3.nom{margin-top:38px}
  html.vertical #escena .idea.decide3 b{font-size:max(30px,calc(var(--m)/1.22));white-space:normal;line-height:1.05;text-wrap:balance;text-align:center;max-width:94%;padding:4px 10px 6px}
  html.vertical #escena .idea.decide3 .ic3.nom{font-size:max(34px,calc(var(--m)/1.22));width:auto;padding:0 18px;height:1.9em}
- /* las dos palabras de cada tramo, una sobre la otra: la rima queda alineada */
  html.vertical #stage .luci.farol .pal{top:calc(100% - 4px);bottom:auto;margin:0;left:calc(50% + 59px);padding:0 .45em .08em;line-height:1.25;border-radius:.5em}
  html.vertical #stage .luci.farol[data-j="1"] .pal{top:calc(100% - 4px + 1.62em);left:calc(50% - 59px)}
 }
-/* Acostado (tableta de 1024 × 768 y menores): los rótulos tampoco bajan de 16 px de pantalla */
 html:not(.vertical) #stage{--mh:calc(16.2*var(--u,1px))}
 html:not(.vertical) #stage .b .etq{font-size:max(16px,var(--mh))}
-/* 19/12 (item 237): con el celular acostado, los números de las frutas tampoco bajan de 16 px reales */
+/* 19/12 · item 237 */
 html:not(.vertical) #stage #escena .numF{font-size:max(22px,var(--mh))}
 html:not(.vertical) #stage .b.grande .etq{font-size:max(18px,var(--mh))}
 html:not(.vertical) #stage .escuchar.b .etq{font-size:max(15px,var(--mh))}
@@ -2664,22 +2433,17 @@ html:not(.vertical) #stage .escuchar.b.chico .etq{font-size:max(14px,var(--mh))}
 html:not(.vertical) #stage .luci .pal{font-size:max(18px,var(--mh))}
 html:not(.vertical) #stage .luci:not(.farol) .pal{font-size:max(22px,var(--mh))}
 html:not(.vertical) #escena .fruta .etqF{font-size:max(19px,var(--mh))}
-/* celular bajo: el texto corrido sube a 14 px */
 @media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){
  html.vertical #stage{--ml:calc(14*var(--u,3.5px))}
  html.vertical #stage #escena .frutaMini.decide3{width:1220px;max-width:1220px;padding-right:132px!important}
 }
 @media(max-aspect-ratio:13/25){
  html.vertical #stage #escena .bandeja3 .pieza{font-size:max(50px,var(--m))!important}
- /* ¿Quién soy?: las tres respuestas a lo ancho, debajo del tronco */
  html.vertical #escena .idea.quien3{--dx:0px;left:calc(var(--cx) + (var(--i) - 1)*286px)!important;top:522px!important}
  html.vertical #escena .idea.quien3>b{font-size:max(20px,calc(var(--mk)/1.09));bottom:-.9em}
  html.vertical #stage #escena:has(.quien3)>.consigna{top:calc(100% + 196px)!important}
 }
-/* Auditoría 234 (medios): opciones y palabras para el dedo. En el parado cada opción de P5-02 mide al menos 46 px de
-   pantalla (--s es la escala del escenario) y quedan separadas; en P5-03 los renglones se abren para que la zona de cada
-   palabra llegue a 44 px sin pisar la del renglón de al lado; en P2-01 las formas escondidas tienen zona de 46 px.
-   En tablet acostada las opciones de P5-02 también crecen (letra de 16 px). */
+/* Auditoría 234 */
 html.vertical #stage #escena .bandeja3 .pieza{min-height:max(86px,calc(46px / var(--s,1)))!important}
 html.vertical #stage #escena .bandeja3{gap:max(9px,calc(9px / var(--s,1)))!important}
 html.alta #stage #escena .bandeja3 .pieza{min-height:max(38px,calc(46px / var(--s,1)))!important;font-size:max(19px,calc(16.5px / var(--s,1)))!important}
@@ -2688,14 +2452,12 @@ html.vertical #stage #escena .cartel:has(.p.toca) .linea{line-height:2.75}
 html.vertical #stage #escena .cartel:has(.p.toca) .p{line-height:1.25}
 html.vertical #stage #escena .cartel .p.toca::after{inset:auto -6px;top:50%;height:2.7em;translate:0 -50%}
 html.vertical #stage #escena .forma::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,calc(48px / var(--s,1) / var(--K,1)));height:max(100%,calc(48px / var(--s,1) / var(--K,1)));translate:-50% -50%}
-@media(max-aspect-ratio:13/25){   /* celular alto (390 × 844): las diez opciones entran enteras sobre el pie, de 44 px */
+@media(max-aspect-ratio:13/25){
  html.vertical #stage #escena .bandeja3 .pieza{min-height:max(86px,calc(44px / var(--s,1)))!important}
  html.vertical #stage #escena .bandeja3{gap:max(9px,calc(3px / var(--s,1)))!important}
   html.vertical #stage #escena .bandeja3+.bandeja3{top:min(calc(100% + 26px),calc(100% + var(--abajo) - 74px - 232px / var(--s,1)))!important}
 }
-/* 20/12 (item 244, decisión de Isaac): P5-02 con el celular acostado tiene su propia distribución. Las dos listas van al medio,
-   entre los botones de arriba, y ocupan todo el alto, con letra de 16 px y renglones de 46 px de pantalla (--s es la escala del
-   escenario); el árbol queda detrás; la consigna baja a la franja de papel; Kapi e Yvy quedan a la izquierda y Tatarendy a la derecha. */
+/* 20/12 · item 244 */
 @media (orientation:landscape) and (max-height:520px){
  html:not(.vertical) #stage #escena[data-pantalla=P5-02] .bandeja3{top:34px!important;transform:none;left:252px!important;width:384px!important;gap:calc(2px / var(--s,1))!important;padding:calc(24px / var(--s,1)) 0 0!important}
  html:not(.vertical) #stage #escena[data-pantalla=P5-02] .bandeja3~.bandeja3{left:646px!important;width:410px!important}
@@ -2706,17 +2468,16 @@ html.vertical #stage #escena .forma::after{content:"";position:absolute;left:50%
  html:not(.vertical) #escena[data-pantalla=P5-02] .pj[data-tipo=yvy]{margin-left:-235px}
  html:not(.vertical) #escena[data-pantalla=P5-02] .pj[data-tipo=kapi]{margin-left:-250px}
  html:not(.vertical) #escena[data-pantalla=P5-02] .pj[data-tipo=tata]{margin-left:60px}
- html:not(.vertical) #stage footer #sub{font-size:calc(16.5px / var(--s,1));line-height:1.15}   /* el pie también a 16 px */
+ html:not(.vertical) #stage footer #sub{font-size:calc(16.5px / var(--s,1));line-height:1.15}
 }
 @media(prefers-reduced-motion:no-preference){
  .mata{animation:mece3 var(--t,5s) ease-in-out var(--d,0s) infinite alternate}
  .titila{animation:titila3 3.2s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){#escena *,#escena *::before,#escena *::after{animation:none!important;transition:none!important}}
-/* 20/12 (pendientes chicos) · celular acostado (html.acostado: el escenario queda a menos de 0,72 de su tamaño).
-   Ningún texto baja de 16 px reales: --min. (AYUDA pasó a la fila de VOZ el 21/12, ver H011 más abajo.) */
+/* 20/12 · 21/12 · H011 */
 html.acostado #stage{--min:calc(16.3px / var(--s,1))}
-/* Loop de diseño, vuelta 1 (peso y pendientes comunes): con el celular acostado la botonera (PAUSAR, SONIDO, VOZ, AYUDA, REINICIAR) mide 46 px reales (antes 39) */
+/* vuelta 1 */
 html.acostado .b:is(.c-pausa,.c-sonido,.c-oir,.c-kapi,.c-reiniciar,.c-casa,.p-ayuda){--boton:calc(46.5px / var(--s,1))}
 html.acostado #stage .b.kapi .pregunta{font-size:var(--min);width:calc(var(--min)*1.3);height:calc(var(--min)*1.3);right:calc(var(--min)*-.62)}
 html.acostado #stage .portada-t :is(.chip,p){font-size:var(--min)}
@@ -2727,69 +2488,76 @@ html.acostado #stage #escena .idea.decide3 b{font-size:var(--min);padding:3px 8p
 html.acostado #stage #escena .idea.quien3>b{font-size:var(--min);bottom:-22px}
 html.acostado #stage #escena :is(.cuenta3 b,.versito3 .es-av,.versito3 .txt-av b,.clave3 .num){font-size:var(--min)}
 html.acostado #stage footer:has(.c-adel:not([hidden])) #sub{left:110px;right:calc(var(--min)*6 + 112px)}
-/* loop de diseño, vuelta 1 (H011; propuesta aprobada por Isaac el 21/12): con el celular acostado VOZ y AYUDA van en la misma fila, como
-   PAUSAR y SONIDO del otro lado y como en 2.º M1 y M2. Para que entren, el cartel de la adivinanza se angosta (de 900 a 790 px del escenario,
-   centrado entre los dos grupos de botones) y su letra baja de 34 a 28 px del escenario, que con el celular acostado siguen siendo más de 16 px reales. */
+/* vuelta 1 · H011 · 21/12 */
 html.acostado #controles .c-oir{right:149px}
-html.acostado footer #ayuda.p-ayuda{top:-545px!important;right:30px!important;width:var(--boton)!important;height:var(--boton)!important}   /* y mide 46 px reales, como el resto de la botonera (peso y pendientes comunes) */
+html.acostado footer #ayuda.p-ayuda{top:-545px!important;right:30px!important;width:var(--boton)!important;height:var(--boton)!important}
 html.acostado #stage #escena>.cartel{left:652px!important;max-width:790px!important;font-size:max(28px,var(--min))!important;text-wrap:balance}
-/* H014: cuando el cielo sigue hacia arriba (tablet y computadora de 16:9), AYUDA sube con VOZ en vez de quedarse abajo con la escena */
+/* H014 */
 html.alta footer #ayuda.p-ayuda{top:calc(-430px - var(--extra,0px))!important}
-/* ===== Loop de diseño, vuelta 1 · 2.º M3 (H078 a H090) ===== */
-/* H078: con el celular acostado las seis palabras no entran en una fila sobre el tronco: la primera de cada par queda sobre el tronco y la segunda debajo de su luciérnaga */
+/* vuelta 1 · H078 · H090 */
+/* H078 */
 html.acostado #stage .luci.farol[data-j="1"] .pal{bottom:auto;top:calc(100% - 22px);margin:0}
-/* H079: acostado (y en pantallas donde los botones quedan sobre la escena) el título va entre los dos grupos de botones, en dos renglones si hace falta */
+/* H079 */
 html:not(.vertical):not(.alta) #stage #escena>.titulo-act{max-width:770px;width:max-content;text-wrap:balance;text-align:center}
-/* H080 · P5-02. Parado: la consigna sube y se afina para no pisar el rótulo PISTAS. Acostado ancho y computadora: cada opción mide 46 px de pantalla
-   y, donde los botones quedan sobre la escena, la consigna va entre los dos grupos. (Con el celular acostado sigue la distribución que Isaac decidió el 20/12.) */
+/* H080 · 20/12 */
 @media(max-aspect-ratio:2/3){
- html.vertical #stage:has(.bandeja3) #escena>.consigna{top:auto!important;bottom:calc(100% + var(--arriba) - 505px + 12px)!important;padding-top:5px;padding-bottom:5px;line-height:1.1}   /* se apoya justo arriba de la lista, tenga dos renglones o tres, sin llegar a las huellas */
+ html.vertical #stage:has(.bandeja3) #escena>.consigna{top:auto!important;bottom:calc(100% + var(--arriba) - 505px + 12px)!important;padding-top:5px;padding-bottom:5px;line-height:1.1}
 }
 html:not(.vertical):not(.acostado) #stage #escena[data-pantalla=P5-02] .bandeja3 .pieza{min-height:max(38px,calc(46px / var(--s,1)))!important}
 html:not(.vertical):not(.alta):not(.acostado) #stage #escena[data-pantalla=P5-02]>.consigna{max-width:780px!important;text-wrap:balance;text-align:center;top:44px!important}
-/* H082 · parado: nadie queda cortado contra el borde. Tatarendy entra por la izquierda y Kapi por la derecha en la enramada; Yvy y Kapi entran en el arroyo */
+/* H082 */
 html.vertical #escena:is([data-pantalla=P2-04],[data-pantalla=P3-01],[data-pantalla=P3-02]) :is(.pj[data-tipo=tata],.percha3){--dx:192px}
 html.vertical #escena:is([data-pantalla=P2-04],[data-pantalla=P3-01],[data-pantalla=P3-02]) .pj:is([data-tipo=kapi],[data-tipo=yvy]){--dx:-234px}
 html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) .pj[data-tipo=kapi]{--dx:152px}
 html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) .pj[data-tipo=yvy]{--dx:212px}
-html.vertical #escena[data-pantalla=P4-03] .pj:is([data-tipo=kapi],[data-tipo=yvy]){--dx:-195px}   /* al cruzar, Kapi quedaba tapado por Tatarendy contra el borde */
+html.vertical #escena[data-pantalla=P4-03] .pj:is([data-tipo=kapi],[data-tipo=yvy]){--dx:-195px}
 html.vertical #escena[data-pantalla=P4-03] :is(.pj[data-tipo=tata],.percha3){--dx:-178px}
-/* H083 · formas del paisaje (P1-04 a P2-03): 46 px de toque también acostado; parado, el tronco baja un poco para no meterse en la zona del yacaré */
+/* H083 */
 html:not(.vertical) #stage #escena .forma::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,calc(48px / var(--s,1)));height:max(100%,calc(48px / var(--s,1)));translate:-50% -50%}
 html.vertical .a2s [data-k=tronco]{--dy:24px}
-/* H084 · P5-03 y P5-04: las palabras del verso se tocan. Los renglones se abren a 48 px de pantalla y las palabras cortas («y», «un», «me») se ensanchan a 46 px */
-html #stage #escena .cartel.verso5 .linea{line-height:max(1.75em,calc(48px / var(--s,1)))!important}   /* 1,75: la letra grande de «¿Quién soy?» no se mete en la zona del renglón de arriba */
+/* H084 */
+html #stage #escena .cartel.verso5 .linea{line-height:max(1.75em,calc(48px / var(--s,1)))!important}
 html #stage #escena .cartel.verso5 .p{line-height:1.3!important;vertical-align:middle;min-width:calc(46px / var(--s,1));box-sizing:border-box;text-align:center;margin:0 1px}
 html #stage #escena .cartel.verso5 .p.toca::after{inset:auto -3px!important;top:50%!important;height:calc(48px / var(--s,1))!important;translate:0 -50%}
-/* H086 · ESCUCHAR DE NUEVO abajo a la izquierda (acostado y computadora): sube para que su nombre no toque la franja; en P4-04 va junto a la consigna,
-   con 12 px de aire, y la consigna no cambia de ancho entre las dos preguntas */
+/* H086 */
 html:not(.vertical) #stage #escena>.escuchar.b[style*="top: 488px"]{top:472px!important}
 html:not(.vertical) #stage #escena[data-pantalla=P4-04]>.consigna{min-width:640px;box-sizing:border-box}
-html:not(.vertical) #stage #escena[data-pantalla=P4-04]>.escuchar.b{left:calc(308px - 5.2*max(15px,var(--mh)))!important}   /* el nombre mide unas 10,4 veces su letra */
-/* H085 · el ombú de noche (P4-07 y P5): la copa se apaga y se enfría, la luna le deja un borde claro del lado de arriba y los personajes reciben un punto más de luz */
+html:not(.vertical) #stage #escena[data-pantalla=P4-04]>.escuchar.b{left:calc(308px - 5.2*max(15px,var(--mh)))!important}
+/* H085 */
 #escena[data-luz=noche] .fondo3:has(.ombu3){filter:brightness(.72) saturate(.85) drop-shadow(2px -3px 0 #cfe0ff59)}
-/* P05 (21/12) · más luz de luna en la noche del ombú: el estero se aclara y se azula, con el resplandor de la luna arriba a la derecha, y el ombú
-   pintado se enfría un punto (la luz clara y la sombra azul van dentro de su dibujo, ver ombuSVG) */
+/* 21/12 */
 #escena[data-luz=noche] .estero{filter:brightness(.5) saturate(.78) hue-rotate(30deg)}
 #escena[data-luz=noche] .estero::after{background:radial-gradient(62% 78% at 83% 14%,#cfdcff40,transparent 70%),linear-gradient(#0e1d4a80,#16305a4d 60%,#0c223380)}
 #escena[data-luz=noche] .ombu3 .arbol-ombu{filter:saturate(.78) hue-rotate(6deg)}
 #escena[data-luz=noche] .pj{filter:brightness(.86) saturate(.92) drop-shadow(1.5px -2px 0 #cfe0ff40)}
-@media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){   /* celular bajo (360 × 640): el verso queda en dos renglones, como estaba; con tres taparía los botones de arriba */
+@media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){
  html.vertical #stage #escena .cartel.verso5 .linea{line-height:2.75!important}
  html.vertical #stage #escena .cartel.verso5 .p{min-width:0;line-height:1.25!important}
  html.vertical #stage #escena .cartel.verso5 .p.toca::after{inset:auto -6px!important;height:2.7em!important}
 }
-@media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){   /* celular bajo (360 × 640, 375 × 667): diez opciones de 46 px no entran; las dos listas se encimaban y la última opción quedaba fuera. Cada opción toma el alto que hay (unos 36 px) y la segunda lista empieza donde termina la primera */
+@media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){
  html.vertical #stage{--h5:calc((var(--alto) - var(--pie) - 735px)/10)}
  html.vertical #stage #escena[data-pantalla=P5-02] .bandeja3{gap:10px!important;padding-top:60px!important}
  html.vertical #stage #escena[data-pantalla=P5-02] .bandeja3 .pieza{min-height:var(--h5)!important;line-height:1.05}
  html.vertical #stage #escena[data-pantalla=P5-02] .bandeja3+.bandeja3{top:calc(-1*var(--arriba) + 625px + 5*var(--h5))!important}
- html.vertical #stage #escena[data-pantalla=P5-02] .pj[data-tipo=tata]{z-index:11!important}   /* acá no hay lugar para el elenco: queda detrás de las listas */
+ html.vertical #stage #escena[data-pantalla=P5-02] .pj[data-tipo=tata]{z-index:11!important}
+ html.vertical #stage #escena[data-pantalla=P5-02] .percha3{z-index:10!important}
 }
-@media(max-aspect-ratio:13/25) and (max-width:379px){   /* celular alto y angosto (360 × 800): la consigna ocupa tres renglones y taparía las huellas o el rótulo; se lee en la franja de papel, como con el celular acostado */
+@media(max-aspect-ratio:13/25) and (max-width:379px){
  html.vertical #stage #escena[data-pantalla=P5-02]>.consigna{visibility:hidden}
  html.vertical #stage:has(#escena[data-pantalla=P5-02]) footer #sub:empty::before{content:attr(data-consigna)}
 }
+/* vuelta 2 · 21/12 */
+.rama3 .tr-v{display:none}
+html.vertical .rama3 .tr-v{display:inline;transform:translateX(calc(var(--cx) - 640px/var(--K) + 150px - 52px))}
+html.vertical #escena:is([data-pantalla=P4-01],[data-pantalla=P4-02]) :is(.pj[data-tipo=tata],.percha3){--dx:-228px}
+html.vertical #escena:is([data-pantalla=P4-04],[data-pantalla=P4-05]) :is(.pj[data-tipo=tata],.percha3){--dx:-230px}
+html.acostado #escena[data-pantalla=P5-02] :is(.pj[data-tipo=tata],.percha3){margin-left:56px}
+/* vuelta 3 */
+html.acostado #stage #escena .cielo3 .luna3{transform:translate(-44px,104px);transition:opacity .4s}
+html.acostado #escena:is([data-pantalla=P5-02],:has(>.cartel)) .cielo3 .luna3{opacity:0}
+html.vertical #escena[data-pantalla=P5-02] .cielo3 .luna3{display:none}
+html.vertical #escena:is([data-pantalla=P5-03],[data-pantalla=P5-04]) .cielo3 .luna3{opacity:0}
 </style>
 </body>
 </html>

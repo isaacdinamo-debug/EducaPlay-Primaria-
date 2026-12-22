@@ -13,7 +13,7 @@
   "commit": "f08701b",
   "rama": "main local",
   "comparado_en": "66a9441",
-  "nota": "La comparación se ejecutó sobre 66a9441. El 19/12/2026 (item 253) se volvió a lo de los docentes en lo que Isaac decidió; lo que cambió se revisó pantalla por pantalla, ejecutándola, contra este registro (método del LEEME). El 20/12/2026 (item 256) la apertura pasó a ser un cortometraje por planos: sólo cambia la imagen (diferencia 2G-M02-a8). El 20/12/2026 (pendientes chicos) los textos pasan a 16 px o más con el celular acostado: sólo estética (diferencia 2G-M02-a9). El 21/12/2026 (loop de diseño, vuelta 1, motor común) se pulieron la franja de subtítulos, la botonera, el marco, el fundido y la portada: sólo estética y la invitación escrita en la franja de la portada (diferencias 2G-M02-a10 y 2G-M02-b11). El 21/12/2026 (loop de diseño, vuelta 1, grupo 2g-m02) se pulieron tamaños y lugares de piezas y botones en el celular: sólo estética (diferencia 2G-M02-a12). El 21/12/2026 (loop de diseño, propuestas aprobadas) la apertura pasó a luz de atardecer (2G-M02-a13): sólo luz.",
+  "nota": "La comparación se ejecutó sobre 66a9441. El 19/12/2026 (item 253) se volvió a lo de los docentes en lo que Isaac decidió; lo que cambió se revisó pantalla por pantalla, ejecutándola, contra este registro (método del LEEME). El 20/12/2026 (item 256) la apertura pasó a ser un cortometraje por planos: sólo cambia la imagen (diferencia 2G-M02-a8). El 20/12/2026 (pendientes chicos) los textos pasan a 16 px o más con el celular acostado: sólo estética (diferencia 2G-M02-a9). El 21/12/2026 (loop de diseño, vuelta 1, motor común) se pulieron la franja de subtítulos, la botonera, el marco, el fundido y la portada: sólo estética y la invitación escrita en la franja de la portada (diferencias 2G-M02-a10 y 2G-M02-b11). El 21/12/2026 (loop de diseño, vuelta 1, grupo 2g-m02) se pulieron tamaños y lugares de piezas y botones en el celular: sólo estética (diferencia 2G-M02-a12). El 21/12/2026 (loop de diseño, propuestas aprobadas) la apertura pasó a luz de atardecer (2G-M02-a13): sólo luz. El 21/12/2026 (loop de diseño, vuelta 3) se pulieron encuadres, lugares y tamaños en las tres vistas y la fuente de los números: sólo estética (diferencia 2G-M02-a16).",
   "archivos": [
    "modulos/2G-M02-mision-en-las-alturas.html",
    "js/adelantar.js",
@@ -719,6 +719,34 @@
    "donde": "main local (loop de diseño, vuelta 2, 21/12/2026)",
    "motivo": "Hallazgos de estética de la vuelta 2 del loop de diseño (loop-diseno-2026-12-20/vuelta-2/2g-m02/hallazgos.json). Es estética (tipo a).",
    "como_volver": "Revertir el commit de la vuelta 2 de 2.º M2 (modulos/2G-M02-mision-en-las-alturas.html y js/apertura-2g-m02.js): subirCamara(), el bloque de estilos «Loop de diseño, vuelta 2», los left de .h5, .h10, .h5b y .h3 en la viñeta 3, la posición de higoEnergia() en P2-02 y camV de los planos 4 y 6.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a16",
+   "pantalla": "P1-01 (apertura y tablero), P2-01, P2-02, P3-02, P3-04, P5-05, pausa",
+   "categoria": "a",
+   "titulo": "Pulido de la vuelta 3 del loop de diseño",
+   "docente": "Lo de los docentes no fija la puesta en escena de estos detalles: el encuadre del contrapicado de la apertura, el lugar del panel de los dieces, del papelito y del higo, por dónde vuelan los alguaciles, el tamaño de las viñetas y de Tatarendy con el celular acostado, el lugar de Yvytu y Kapi en el cierre, la hoja de pausa ni la fuente de los números.",
+   "nuestro": "Pulido de la vuelta 3 del loop de diseño, sin tocar textos, voces, mecánica ni orden: en el contrapicado de la apertura el papel queda en el cielo libre; el panel «Dieces» ya no queda pegado a la mata del fondo (y, acostado, tampoco al nombre SONIDO); con el celular parado el papelito y el higo quedan sobre el tronco, lejos del tablero; acostado, Yvytu no queda debajo del nombre VOZ; los seis alguaciles vuelan sobre cielo o agua (ninguno sobre el tronco, los higos ni COMENZAR) y los carteles de las ramas responden en 46 px; en P3-02 y P3-04 acostado las viñetas no tocan los nombres de los botones y Tatarendy se ve entera; parado, los cuatro parlantes de las tarjetas se ven enteros; en el cierre Yvytu y Kapi no se enciman; la hoja de pausa en el celular no encima sus rótulos; los números usan un recorte de la misma Andika (sólo dígitos y signos), y hasta COMENZAR bajan 243 KB (antes 258).",
+   "donde": "main local (loop de diseño, vuelta 3, 21/12/2026)",
+   "motivo": "Hallazgos de estética de la vuelta 3 del loop de diseño (loop-diseno-2026-12-20/vuelta-3/2g-m02/hallazgos.json). Es estética (tipo a).",
+   "como_volver": "Revertir el commit de la vuelta 3 de 2.º M2 (modulos/2G-M02-mision-en-las-alturas.html, js/ibapoy.js y js/apertura-2g-m02.js): el bloque de estilos «Loop de diseño, vuelta 3», VUELO2 y vertA2, la clase fila2 de vertA3, las posiciones de Kapi e Yvytu en P5-05, el papel y el higo de P1-01 en ubicacion(), a.cam del plano 2 y los @font-face de «Cifras» (con sus dos archivos de recursos-2g-m02/fuentes).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M02-a17",
+   "pantalla": "P1-01 (apertura), P3-02, P3-04",
+   "categoria": "a",
+   "titulo": "Pulido de la vuelta 4 del loop de diseño",
+   "docente": "Lo de los docentes no fija la puesta en escena de estos detalles: el encuadre del plano del higo y el salto de Yvytu en la apertura, el lugar de la fila de números dentro de las viñetas ni la rama de Tatarendy.",
+   "nuestro": "Pulido de la vuelta 4 del loop de diseño, sin tocar textos, voces, mecánica ni orden: en la apertura, el plano del higo arranca un poco más abierto y la cabeza de Yvytu ya no queda cortada por la barra de arriba, y en el salto de la rama alta a la baja Yvytu baja al ritmo de la cámara y no sale del cuadro (computadora y celular acostado); en las viñetas de P3-02 y P3-04 la fila del 8 al 13 entra entera, con Yvytu y la marca del 10 (antes el borde de abajo cortaba los casilleros en los tres tamaños); en P3-02, con computadora y celular acostado, Tatarendy se apoya en una rama que sale del tronco (antes flotaba delante de la corteza).",
+   "donde": "main local (loop de diseño, vuelta 4, 21/12/2026)",
+   "motivo": "Hallazgos de estética de la vuelta 4 del loop de diseño (loop-diseno-2026-12-20/vuelta-4/2g-m02/hallazgos.json). Es estética (tipo a).",
+   "como_volver": "Revertir el commit de la vuelta 4 de 2.º M2 (modulos/2G-M02-mision-en-las-alturas.html, js/ibapoy.js y js/apertura-2g-m02.js): la regla translate de .vin3 .cas, .ymini y .marca10, la rama de Tatarendy de P3-02 después de fuste() y, en la apertura, cam del plano 7 y la curva top de .salta.",
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"

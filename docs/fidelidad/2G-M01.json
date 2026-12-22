@@ -811,6 +811,48 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "2G-M01-a14",
+   "pantalla": "portada, P1-01, P1-02, P1-03, P4-01, P4-02, P4-03, P5-02, P5-03",
+   "categoria": "a",
+   "titulo": "Pulido de la vuelta 2 del loop de diseño",
+   "docente": "Lo de los docentes no fija la puesta en escena de estos detalles: cuándo se piden los dibujos, el color del marco y los encuadres de la apertura, el tamaño y lugar de tarjetas, carteles, frases y viñetas, ni el área de toque.",
+   "nuestro": "Pulido de la vuelta 2 del loop de diseño, sin tocar textos, voces, mecánica ni orden: hasta el primer botón se piden 243 KB (antes 396): las otras poses de Kapi y los guiones de la apertura llegan cuando la portada ya está en pantalla; en la apertura la cabecera y las bandas de los costados toman los colores de lo que muestra la cámara; con el celular acostado los planos medios de la casa de Yrupe se abren para que las cabezas queden debajo de los botones, y con el celular parado Kapi entra entero en los planos 3 y 5; en P1-03 el papel grande del plano 20 va más a la derecha; en P4-01 la explicación tiene letra de 16 px y más margen; en P4-02 con más de tres tarjetas en un cartel van más chicas y no tapan la explicación; en P4-03 con el celular parado las tres partes van en columna con las flechas hacia abajo; en P5-02 la pista del cartel vacío va entera, el cartel lleno muestra la frase completa con el celular acostado, y con el celular parado las frases no se pisan y tienen 46 px de toque (un área invisible, como en los botones); en P5-03 con el celular acostado las viñetas van debajo de la botonera con letra de 16 px.",
+   "donde": "main local (loop de diseño, vuelta 2, 21/12/2026)",
+   "motivo": "Hallazgos de estética de la vuelta 2 del loop de diseño (loop-diseno-2026-12-20/vuelta-2/2g-m01/hallazgos.json). Es estética (tipo a).",
+   "como_volver": "Revertir los commits de la vuelta 2 de 2.º M1 (modulos/2G-M01-cuidado-con-el-tronco-que-respira.html y js/apertura-2g-m01.js): el <template id=\"guiones-apertura\"> y aperturaLista(), pedirPoses(), testigoApertura(), ACO en AP_2G_M01.casa, enCol y la clase «apretada», las separaciones de P5-02 parado y el bloque de estilos «Loop de diseño, vuelta 2 · 2g-m01».",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M01-a15",
+   "pantalla": "P1-01, P1-02, P1-03, P5-01, P5-02, fin",
+   "categoria": "a",
+   "titulo": "Pulido de la vuelta 3 del loop de diseño",
+   "docente": "Lo de los docentes no fija la puesta en escena de estos detalles: la luz y los encuadres de la apertura, dónde aparece el papel grande, el recorte del dibujo de las tarjetas ni el orden de capas del papel picado.",
+   "nuestro": "Pulido de la vuelta 3 del loop de diseño, sin tocar textos, voces, mecánica ni orden: en P1-02, al volver al presente, la luz de ocaso tiñe el cuadro sin borrarlo y Kapi se ve mientras termina su frase; en P1-01 el primer plano de Kapi se abre (apaisado) para que la cabeza quede debajo de la botonera y el dibujo no se agrande de más; en P1-03 el papel grande aparece con el plano medio y, apaisado, ya al costado (parado, un poco más arriba), así no tapa a Kapi ni a Yrupe; en P5-01 y P5-02 la copa del timbó de Yvytu llega al borde de la tarjeta, sin cortes rectos; en el fin el papel picado pasa detrás del título, la frase y los botones.",
+   "donde": "main local (loop de diseño, vuelta 3, 21/12/2026)",
+   "motivo": "Hallazgos de estética de la vuelta 3 del loop de diseño (loop-diseno-2026-12-20/vuelta-3/2g-m01/hallazgos.json). Es estética (tipo a).",
+   "como_volver": "Revertir el commit de la vuelta 3 de 2.º M1: en js/apertura-2g-m01.js el velo de ocaso del recuerdo (0,42 multiply → 0,92) y la cámara del plano 6 ([KX+6,760,780] → [KX+6,800,560]); en modulos/2G-M01-cuidado-con-el-tronco-que-respira.html el paso del papel en P1-03 (plano 19 → 20), el S.vert del fragmento (TOPV()+96 → +130), el overflow visible del timbó y el z-index del papel picado (19 → 41).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M01-a16",
+   "pantalla": "P1-02, P1-03, P3-02",
+   "categoria": "a",
+   "titulo": "Pulido de la vuelta 4 del loop de diseño",
+   "docente": "Lo de los docentes no fija la puesta en escena de estos detalles: el encuadre de la tormenta, dónde va el botón ESCUCHAR DE NUEVO con el celular parado ni cómo se mueven los parlantes cuando llaman.",
+   "nuestro": "Pulido de la vuelta 4 del loop de diseño, sin tocar textos, voces, mecánica ni orden: en P3-02 los parlantes llaman y rebotan en su lugar (antes saltaban media pieza y, con el celular parado, el de Yrupe salía de la pantalla); en P1-02, apaisado, el plano de la tormenta se abre un poco y la nube baja, así entra entera y Kapi queda apoyado sobre el pasto; en P1-03, con el celular parado, ESCUCHAR DE NUEVO se corre a la izquierda y su rótulo ya no se cruza con el de CONTINUAR.",
+   "donde": "main local (loop de diseño, vuelta 4, 21/12/2026)",
+   "motivo": "Hallazgos de estética de la vuelta 4 del loop de diseño (loop-diseno-2026-12-20/vuelta-4/2g-m01/hallazgos.json). Es estética (tipo a).",
+   "como_volver": "Revertir el commit de la vuelta 4 de 2.º M1: en js/apertura-2g-m01.js la cámara apaisada del plano 9 (1900 → 1750) y la nube (y 240 → 210); en modulos/2G-M01-cuidado-con-el-tronco-que-respira.html las animaciones llamaP y rebotaP del parlante y el S.vert de ESCUCHAR DE NUEVO en P1-03 (VISTA.W/2-150 → -74).",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

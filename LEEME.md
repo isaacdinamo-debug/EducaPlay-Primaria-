@@ -165,6 +165,17 @@ compartidos, que cada juego carga antes de su script principal (`<script src="..
 - Lo que **no** se unificó (mismo nombre, código distinto: 1G-M01 tiene su propio motor de voz, pausa y subtítulos; 1G-M02 difiere de 2.º en la
   voz, la música y los tiempos de lectura) está listado en `herramientas/peso-y-motor-12-09/INFORME.html`, con lo que haría falta para unirlo.
 - Prueba: capturas de las 67 pantallas en 7 tamaños antes y después (`capturar.js` + `comparar.py`) y partidas completas.
+- **Lo que la portada no usa se pide después** (loop de diseño, vuelta 2, 21/12): en los seis juegos, `js/apertura.js` y la apertura
+  del juego van como `<script type="tarde" src="…">` seguidos de `js/tarde.js`. El navegador no los baja al abrir; `tarde.js` los
+  pide cuando la portada terminó de cargar (con COMENZAR ya a la vista). Hasta que llegan, `Apertura` es un suplente mudo y `ir()`
+  hace esperar a toda pantalla que no sea la portada; entrando directo con `?p=` se cargan en su lugar, como antes. `versionar.py`
+  y `generar_precarga.py` los siguen viendo. Peso hasta COMENZAR: `herramientas/loop-diseno-261/comun-v2/primer_boton.js`
+  (perfil nuevo, 3G rápido, bytes que llegan hasta que se ve el botón).
+- **Marco con el celular acostado** (vuelta 2, común): a los lados del escenario de 2.º, el borde del lienzo en espejo (el paisaje
+  sigue), sobre el degradé de antes; si el lienzo no se puede copiar (doble clic), queda el degradé. **Hoja de PAUSA con el celular**:
+  los rótulos en un renglón y con aire, desde `js/motor-juego-2g.js` para los tres juegos de 2.º (antes sólo en 2.º M2).
+- **Unión de la franja y la escena** (computadora): el recorte de arriba de la escena sube 1 px sobre la franja del mismo color, así no
+  queda la línea oscura de 1 px cuando la escena arranca en una fracción de píxel (1366 × 768).
 
 ## Reemplazos de contenido, para que los revise el equipo
 

@@ -7,7 +7,7 @@ function ubicacion(el,x,y){
   if(x>1320) return [W+200,y];
   const pareja={yvytu:[W*.35,b-230],tata:[W*.7,b-230]};
   if(id==='portada') return {kapi:[W*.21,b],yvytu:[W*.81,b-85]}[tipo];
-  if(id==='P1-01') return {kapi:[W*.21,b],yvytu:[W*.76,b-55],papel:[W-71,440],higo:[W-70,593]}[tipo];
+  if(id==='P1-01') return {kapi:[W*.21,b],yvytu:[W*.76,b-55],papel:[W-46,440],higo:[W-48,593]}[tipo];   // vuelta 3: el papelito y el higo, sobre el tronco y con aire contra el marco del tablero
   if(id.startsWith('P2')){
     const {top,f}=L2();
     return tipo==='yvytu'?[W-131,top+225*f]:[W-66,top+365*f];
@@ -301,6 +301,9 @@ function encuadrar(){
   }
   // El borde interior del tronco tapa los arranques de las ramas.
   fuste(tronco,pie,1,true);
+  // Vuelta 4: en P3-02 (computadora y celular acostado) Tatarendy queda delante del tronco y su rama corta la tapaba el
+  // fuste: quedaba flotando sobre la corteza. Su rama sale de la cara del tronco, por encima, y se apoya bajo sus patas.
+  if(id==='P3-02'&&!v&&tata){ const x=LX(tata),y=LY(tata); rama(x-36,y,tronco+40,{g:.78,mas:56}); }
   if(!centro){
     const lx=izq?1:-1, x0=tronco+lx*96;
     liana(x0,H*(v?.2:.34),lx*14);

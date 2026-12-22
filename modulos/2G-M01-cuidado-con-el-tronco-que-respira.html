@@ -3,7 +3,7 @@
 
 html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 
-.confeti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:41}
+.confeti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:19}   /* vuelta 3 (H04): el papel picado pasa detrás del título y de los botones */
 .confeti i{position:absolute;top:-24px;width:12px;height:18px;border-radius:3px;animation:cae linear infinite}
 @keyframes cae{to{transform:translateY(780px) rotate(540deg)}}
 @keyframes medalla{0%{transform:translate(-50%,-50%) scale(0) rotate(-40deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
@@ -286,7 +286,6 @@ footer{position:absolute;left:0;top:640px;width:1280px;height:80px;background:rg
 .parl svg{width:32px;height:32px;fill:#6B4E37}
 .parl.oido{background:linear-gradient(#cfe0dc,#a9c8c0);border-color:#2F5D50}
 .parl.oido svg{fill:#2F5D50}
-.parl.llama{animation:llama 1s ease-in-out infinite}
 .placa{position:absolute;transform:translate(-50%,-50%);z-index:6;font-size:22px;font-weight:700;color:#F5EEDC;letter-spacing:.5px;pointer-events:none}
 
 /* ===== actividad 4: carteles de tres columnas ===== */
@@ -391,11 +390,12 @@ svg.fondo.tormenta{filter:grayscale(.55) brightness(.7) contrast(1.05) saturate(
 <script src="../js/motor-juego-caminata.js?v=af2d645e"></script>
 <script src="../js/adelantar.js?v=b70858ad"></script>   <!-- item 242: ADELANTAR, igual en los seis juegos -->
 <script src="../js/motor-juego.js?v=438701a4"></script>
-<script src="../js/motor-juego-vertical.js?v=d589ed40"></script>
-<script src="../js/motor-juego-2g.js?v=3f27ff0e"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
-<script src="../js/escenario-camalotal.js?v=d0675601"></script>
-<script src="../js/apertura.js?v=c063ec42"></script>   <!-- item 256: las aperturas como cortometraje -->
-<script src="../js/apertura-2g-m01.js?v=0fb46706"></script>
+<script src="../js/motor-juego-vertical.js?v=3aac66a1"></script>
+<script src="../js/motor-juego-2g.js?v=93a1a404"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
+<script src="../js/escenario-camalotal.js?v=251abde8"></script>
+<!-- item 256: las aperturas como cortometraje. Loop de diseño, vuelta 2 (peso): van en un <template>, que no las pide; el juego las carga
+     cuando la portada ya está en pantalla (aperturaLista) -->
+<template id="guiones-apertura"><script src="../js/apertura.js?v=75b27a82"></script><script src="../js/apertura-2g-m01.js?v=170b3d43"></script></template>
 <script>
 const IDS_VOZ = {};
 // Rutas literales para que generar_precarga incluya todas las poses sin conexión.
@@ -423,6 +423,12 @@ const TIRA = {
   tata:['../arte/kit/personajes/tatarendy-parada-tira.webp',416,362],
   yvy:['../arte/kit/personajes/yvy-habla-tira.webp',141,215]
 };
+/* Loop de diseño, vuelta 2 (peso hasta el primer botón): las aperturas (17 KB) se piden con la portada en pantalla. Hasta entonces
+   Apertura es este suplente; las pantallas de la apertura esperan aperturaLista(). */
+window.Apertura={suena(){}, voz(){}, tiene(){ return false; }};
+let APERTURA_PEDIDA=null;
+function aperturaLista(){ return APERTURA_PEDIDA || (APERTURA_PEDIDA=new Promise(ok=>{ const ss=[...document.getElementById('guiones-apertura').content.querySelectorAll('script')];
+  (function sig(){ const t=ss.shift(); if(!t) return ok(); const g=document.createElement('script'); g.src=t.getAttribute('src'); g.onload=g.onerror=sig; document.head.appendChild(g); })(); })); }
 function fondo(){ return '<div class="estero" aria-hidden="true"></div>'; }
 // Punto de entrada del motor vertical para fondos SVG. Este juego usa canvas.
 function retFondo1(){ pintarEstero(); }
@@ -492,9 +498,16 @@ function bichoIMG(tipo,e){
   if(TIRA[tipo]){ const [src,cw,ch]=TIRA[tipo]; return `<img class="vecino boca" height="${alto}" width="${Math.round(alto*cw/ch)}" src="${src}" alt="${etiqueta}" draggable="false">`; }
   return `<img class="vecino" height="${alto}" src="${KIT[tipo]}" alt="${etiqueta}" draggable="false">`;
 }
+/* Loop de diseño, vuelta 2 (peso hasta el primer botón): la portada sólo pide la pose de Kapi que muestra. Las otras cinco
+   y la tira de bocas (119 KB) se piden cuando la portada ya está en pantalla (pedirPoses), mucho antes de que hagan falta. */
+let POSES_PEDIDAS=false;
+function pedirPoses(){ if(POSES_PEDIDAS) return; POSES_PEDIDAS=true; document.documentElement.classList.add('poses');
+  document.querySelectorAll('.pose img[loading="lazy"]').forEach(i=>{ i.loading='eager'; });
+  ['mira','habla','corre','espaldas','sorpresa','sentado'].forEach(k=>{ new Image().src=KIT[k]; }); }
+{ const luego=()=>setTimeout(()=>{ pedirPoses(); aperturaLista(); }, 700); if(document.readyState==='complete') luego(); else addEventListener('load', luego, {once:true}); }
 function kapiIMG(e){
   const h=Math.round(e.w*1.25);
-  const pose=(k,escala=1)=>`<span class="pose ${k}" style="height:${Math.round(h*escala)}px;--dibujo:url('${KIT[k]}')"><img draggable="false" src="${KIT[k]}" alt=""></span>`;
+  const pose=(k,escala=1)=>`<span class="pose ${k}" style="height:${Math.round(h*escala)}px;--dibujo:url('${KIT[k]}')"><img draggable="false" ${POSES_PEDIDAS?'':'loading="lazy" '}src="${KIT[k]}" alt=""></span>`;
   return `<div class="explorador" style="height:${h}px;width:${h*.78}px" role="img" aria-label="${e.barro?'Kapi embarrado':'Kapi'}">
     ${pose('mira')}${pose('habla')}${pose('corre',.95)}${pose('sorpresa')}${pose('espaldas')}${pose('sentado',.78)}
   </div>`;
@@ -1070,20 +1083,51 @@ function escenaYrupe(modo='ocaso'){ return fondo(modo); }
      del fondo de la apertura y la cámara sólo se acerca.
    · El relato de Kapi (P1-02) pasa de día, con otro clima, en cuatro lugares pintados por capas.
    Se anima sólo el que habla (Apertura.voz, desde decirTramo). */
+/* Loop de diseño, vuelta 2 (H02 y H03): la cabecera y las bandas de los costados siguen a un lienzo testigo, invisible, que copia lo que
+   muestra la cámara (la casa) o el cielo y el suelo del recuerdo. */
+function testigoApertura(ap, recuerdo){
+  const e=escena(), st=$('#stage'), cv=document.createElement('canvas'); cv.width=640; cv.height=280; cv.setAttribute('aria-hidden','true');
+  cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;visibility:hidden;pointer-events:none';
+  e.prepend(cv); const ctx=cv.getContext('2d',{willReadFrequently:true}), W=cv.width, H=cv.height;
+  const CIELO={plata:['#b9c7d2','#eef2f1'], tormenta:['#4a4660','#9a93a8'], lluvia:['#5d6f86','#a9bbc8'], abre:['#8fa3a6','#dfe9d2'], escampa:['#9fb6c9','#ffdfa0']}, FRIO={plata:.1, tormenta:.34, lluvia:.4, abre:.2};
+  const velo=(a,c1,c2,c3)=>{ if(!a) return; const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,c1); if(c3) g.addColorStop(.55,c3); g.addColorStop(1,c2);
+    ctx.globalCompositeOperation='multiply'; ctx.globalAlpha=a; ctx.fillStyle=g; ctx.fillRect(0,0,W,H); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; };
+  let antes='';
+  const pintar=()=>{ if(!cv.isConnected || !ap.raiz.isConnected){ clearInterval(t); return; }
+    const r=e.getBoundingClientRect(); if(!r.width || !r.height) return; const fx=W/r.width, fy=H/r.height; let clave;
+    try{
+      if(recuerdo){ const bajo=ap.raiz.querySelector('.ap-bajo-r'), q=bajo?.getBoundingClientRect(); if(!q || !q.height) return;
+        const cielo=ap.raiz.dataset.cielo||'plata', luz=ap.raiz.dataset.luz||'', k=q.height/6000, hz=Math.round((q.top-r.top)*fy), alto=Math.round(900*k*fy), agua=q.left>r.left+r.width/2;
+        clave=[cielo,luz,hz,alto,agua].join('|'); if(clave===antes) return;
+        const c=CIELO[cielo]||CIELO.plata, y0=Math.max(0, Math.min(H, hz));
+        if(y0>0){ const g=ctx.createLinearGradient(0,hz-alto,0,hz); g.addColorStop(0,c[0]); g.addColorStop(1,c[1]); ctx.fillStyle=g; ctx.fillRect(0,0,W,y0); }
+        if(y0<H){ const g=ctx.createLinearGradient(0,y0,0,H); g.addColorStop(0, agua?'#b9d0da':'#a9c98a'); g.addColorStop(1, agua?'#9cbfd0':'#b8ce6d'); ctx.fillStyle=g; ctx.fillRect(0,y0,W,H-y0); }
+        velo(FRIO[luz], '#2c3f66', '#3d5a78'); }
+      else { const est=ap.raiz.querySelector('.ap-lienzo canvas'); if(!est || !est.width) return; const q=est.getBoundingClientRect(), luz=ap.raiz.dataset.luz||'';
+        clave=[luz, Math.round(q.left-r.left), Math.round(q.top-r.top), Math.round(q.width)].join('|'); if(clave===antes) return;
+        ctx.drawImage(est, (q.left-r.left)*fx-1, (q.top-r.top)*fy-1, q.width*fx+2, q.height*fy+2);
+        if(luz==='ocaso2') velo(.16, '#3b2a6c', '#1c2f4a', '#f39a4c'); }
+      antes=clave; if(typeof cieloAlto==='function') cieloAlto(); if(typeof marcoPintar==='function' && !VISTA.ret && document.documentElement.classList.contains('marco-paisaje')) marcoPintar(st, e, cv);
+    }catch(err){}
+  };
+  const t=setInterval(pintar, 200); [0,60,400,1200].forEach(ms=>setTimeout(()=>{ antes=''; pintar(); }, ms));
+}
 function casaDeYrupe(){
   S.sinCamara=true;
   escena().innerHTML = escenaYrupe();
   const e=escena(), alto=900*(e.clientHeight||560)/(e.clientWidth||1280);
-  const def=AP_2G_M01.casa(Math.round(560-alto/2+.855*alto), alto);   // con el celular parado, la línea de pies sale del alto real de la escena
+  const def=AP_2G_M01.casa(Math.round(560-alto/2+.855*alto), alto, ACOSTADO());   // con el celular parado, la línea de pies sale del alto real de la escena
   def.actores.pegado.html=`<div class="ap-fig ap-pegado">${papelSVG(64,true,true)}</div>`;   /* H066: el papelito de la espalda, sin letras de 5 px */
   const ap=Apertura.montar(def), lienzo=ap.capas.fondo.querySelector('.ap-lienzo'), marco=e.querySelector(':scope>.estero');
   const cuadro=()=>{ const r=ap.vertical() ? def.ref.v : def.ref.h, h=r[2]*(ap.raiz.clientHeight||560)/(ap.raiz.clientWidth||1280);
     Object.assign(lienzo.style, {left:(r[0]-r[2]/2)+'px', top:(r[1]-h/2)+'px', width:r[2]+'px', height:h+'px'}); };
   cuadro(); if(marco){ lienzo.appendChild(marco); pintarEstero(); }
+  testigoApertura(ap, false);
   try{ new ResizeObserver(()=>{ if(ap.raiz.isConnected) cuadro(); }).observe(ap.raiz); }catch(err){}
   return ap;
 }
 PANTALLAS['P1-01'] = async (turno, o={})=>{
+  S.sinCamara=true; escena().innerHTML = escenaYrupe(); await aperturaLista(); if(!vivo(turno)) return;
   const ap=casaDeYrupe(); ap.plano(1);
   S.ayudaTxt='Escuchá lo que se dicen Kapi e Yrupe. Después, tocá ESCUCHAR.';
   const charla=[['yrupe',A1.y1,()=>{ ap.plano(3); }],['kapi',A1.k1,()=>{ ap.plano(4); }],['yrupe',A1.y2,()=>{ ap.plano(5); }],['kapi',A1.k2,()=>{ ap.plano(6); }]];
@@ -1106,10 +1150,11 @@ PANTALLAS['P1-02'] = async (turno, o={})=>{
   S.soloEscuchar = !!o.desdeOrden;   // 14/12: vino de «ESCUCHAR LA HISTORIA» en la actividad 2
   S.sinCamara=true;
   escena().innerHTML = fondo();
+  await aperturaLista(); if(!vivo(turno)) return;
   const D=AP_2G_M01.recuerdo, L=AP_2G_M01.lugares, P=D.planos;
   D.actores.nasa.html=`<div class="ap-fig ap-nasa"><svg viewBox="0 0 270 140" role="img" aria-label="Ñasaindy">${vuelo()}</svg></div>`;
   for(let i=1;i<=6;i++) D.actores['p'+i].html=`<div class="ap-fig ap-pedazo"><svg viewBox="0 0 340 200">${hojaAviso}</svg></div>`;
-  const ap=Apertura.montar(D); ap.plano(7);
+  const ap=Apertura.montar(D); ap.plano(7); testigoApertura(ap, true);
   const V=()=>ap.vertical();
   let tramo = A1.r1a, lluvia=null;
   S.ayuda = ()=>decir('kapi', tramo);
@@ -1186,8 +1231,9 @@ PANTALLAS['P1-02'] = async (turno, o={})=>{
 const Y3A='¡Todo eso te pasó!';
 const Y3B='Mirá tu espalda... ¡hay un papel pegado!';
 PANTALLAS['P1-03'] = async (turno)=>{
+  S.sinCamara=true; escena().innerHTML = escenaYrupe(); await aperturaLista(); if(!vivo(turno)) return;
   const ap=casaDeYrupe(); ap.plano(17);
-  S.vert=(x,y,el)=>{ if(el.classList.contains('fragmento')) return [Math.round(VISTA.W/2+(x-640)*.5), Math.round(TOPV()+130+(y-190)*.9)]; if(el.dataset.boton==='ESCUCHAR DE NUEVO') return [VISTA.W/2-74, VISTA.EH-VISTA.bot-16]; };
+  S.vert=(x,y,el)=>{ if(el.classList.contains('fragmento')) return [Math.round(VISTA.W/2+(x-640)*.5), Math.round(TOPV()+96+(y-190)*.9)]; if(el.dataset.boton==='ESCUCHAR DE NUEVO') return [VISTA.W/2-150, VISTA.EH-VISTA.bot-16]; };   /* vuelta 4: su rótulo ya no roza el de CONTINUAR */
   S.ayudaTxt='Escuchá a Yrupe y a Kapi. Después, tocá CONTINUAR.';
   S.repetir=()=>dialogo(turno,[['yrupe',A1.y3],['kapi',A1.k3],['yrupe',A1.y4],['kapi',A1.k4]]);
   let frag;
@@ -1200,11 +1246,12 @@ PANTALLAS['P1-03'] = async (turno)=>{
     // Yrupe se lo saca de la espalda con la punta del pico (item 235: termina de caminar y se agacha con la pose de picotear)
     async ()=>{ ap.plano(19); await esperar(350); SFX.pop();
       const a=ap.actores.pegado; ap.poner('pegado', {x:parseFloat(a.style.left)+70, y:parseFloat(a.style.top)-150, gira:22}, 700/VEL); await esperar(900); },
-    ()=>{ SFX.campanitas(); ap.poner('pegado', {op:0});
-      frag=crear(papelSVG(340,true), 655, 330, 'fragmento'); requestAnimationFrame(()=>{ frag.style.left='640px'; frag.style.top='190px'; frag.classList.add('grande'); });
+    /* vuelta 3 (H03): el papel grande aparece ya en el plano medio (20) y, apaisado, al costado: en el inserto tapaba la cabeza de Kapi */
+    ()=>{ SFX.campanitas(); ap.poner('pegado', {op:0}); ap.plano(20); ap.poner('kapi', {pose:'kapi.mira', clase:'barro brinco', esp:true});
+      frag=crear(papelSVG(340,true), 655, 330, 'fragmento'); requestAnimationFrame(()=>{ frag.style.left=VISTA.ret?'640px':(ACOSTADO()?'905px':'960px'); frag.style.top='190px'; frag.classList.add('grande'); });
       return esperar(1300); },
     // apaisado, en los planos medios el papel grande se corre a un costado para no tapar a nadie; al abrirse el plano vuelve al centro
-    ['kapi', A1.k3, ()=>{ ap.plano(20); if(!VISTA.ret && frag) frag.style.left='905px'; }],
+    ['kapi', A1.k3, ()=>{ if(ap.n!==20) ap.plano(20); ap.poner('kapi', {pose:'kapi.habla', clase:'barro', esp:true}); if(!VISTA.ret && frag) frag.style.left=ACOSTADO()?'905px':'960px'; }],
     ['yrupe', A1.y4, ()=>{ ap.plano(21); const l=frag.querySelector('.limpio'); if(l) l.style.opacity='0'; SFX.campanitas(); }],
     ['kapi', A1.k4, ()=>{ ap.plano(22); if(!VISTA.ret && frag) frag.style.left='640px'; }]
   ]);
@@ -1429,7 +1476,9 @@ const A4T = {
 const BANDEJA_A4 = ['c4','c0','c7','c2','c6','c1','c8','c3','c5'];
 const colX = k => ACOSTADO() ? 200+k*390 : 640+(k-1)*360;   /* loop de diseño, vuelta 1 (H060): acostado, los tres carteles más anchos y corridos a la izquierda (AYUDA ya no está abajo) */   // modulos-nivel-1: columnas de 344 (antes 392): a los costados entran Kapi e Yrupe
 const casaA4 = j => ACOSTADO() ? {x: 72+j*117, y:503} : {x: 599+(j-4)*110, y:486};   // pulido 2: paso de 110 (antes 100): las tarjetas del pasto ya no se pisan, entre AYUDA y LISTO
-const enCol = (k,n,tot=0) => ACOSTADO() ? {x: colX(k)+((n%3)-1)*116, y: 230+Math.floor(n/3)*(tot>6?52:103)} : {x: colX(k)+((n%3)-1)*118, y: 216+Math.floor(n/3)*90};   // pulido 2: filas de 90 (antes 80), la segunda ya no pisa la primera   // 9/12: las columnas empiezan debajo de la botonera
+/* Loop de diseño, vuelta 2 (H07): con más de tres tarjetas en un cartel, van más chicas (clase «apretada») y en filas más juntas: la explicación del pie queda a la vista */
+const enCol = (k,n,tot=0) => { if(ACOSTADO()){ if(tot<=3) return {x: colX(k)+((n%3)-1)*116, y:230}; const filas=Math.ceil(tot/4); return {x: colX(k)+((n%4)-1.5)*88, y: 216+Math.floor(n/4)*(filas>2?50:77)}; }
+  return tot<=3 ? {x: colX(k)+((n%3)-1)*118, y:216} : {x: colX(k)+((n%3)-1)*104, y: 202+Math.floor(n/3)*(tot>6?60:80)}; };   // pulido 2: filas de 90 (antes 80), la segunda ya no pisa la primera   // 9/12: las columnas empiezan debajo de la botonera
 const DEF_PARTE = ['Empieza la historia: pasa algo.','Se complica: aparece un problema.','Todo se arregla y la historia termina.'];
 /* parado (P4-01 y P4-02): las tres columnas, una al lado de la otra, angostas; la bandeja de 5 + 4 abajo */
 /* Loop de diseño, vuelta 1 (H061): en P4-02 (A4_BAJA) los carteles son más bajos y la bandeja va en 3 × 3 con tarjetas grandes (ft las achica si el teléfono es corto);
@@ -1492,7 +1541,7 @@ PANTALLAS['P4-02'] = async (turno, o={})=>{
   const lista = k => BANDEJA_A4.filter(id=>st.col[id]===k).sort((a,b)=>(st.orden?.[a]||0)-(st.orden?.[b]||0));
   const ubicar = ()=>{ BANDEJA_A4.forEach((id,j)=>{ const el=cartas[id], k=st.col[id]; let p;
       if(k===undefined || k===null) p=casaA4(j); else p=enCol(k, lista(k).indexOf(id), lista(k).length);
-      el.style.left=p.x+'px'; el.style.top=p.y+'px'; el.classList.toggle('clavada', k!=null); });
+      el.style.left=p.x+'px'; el.style.top=p.y+'px'; el.classList.toggle('clavada', k!=null); el.classList.toggle('apretada', k!=null && lista(k).length>3); });
     listo.classList.toggle('apagado', BANDEJA_A4.some(id=>st.col[id]==null)); Estado.guardar(); };
   const colEn = (x,y) => { for(let k=0;k<3;k++){ if(Math.abs(x-colX(k))<226 && y<420) return k; } return -1; };
   BANDEJA_A4.forEach(id=>{
@@ -1695,7 +1744,7 @@ PANTALLAS['P5-02'] = async (turno, o={})=>{
     const grupos=F=>{ e.style.setProperty('--f5', F+'px');
       if(ret){ ch=0; A.tarjetas.forEach((fila,k)=>fila.forEach(t=>{ med.innerHTML=`<span class="rotulo">${IC_PARTE[k]}${PARTES[k]}</span>${esc(t)}`; ch=Math.max(ch, med.offsetHeight); })); }
       return [0,1,2].map(g=>{ const h=[0,1,2,3].map(n=>ops[g*4+n].offsetHeight), f1=Math.max(h[0],h[1]);
-        const tops= g===0 ? [0,0,f1+gy+10,f1+gy+10] : g===1 ? [0,0,h[0]+gy,h[1]+gy] : [0,8,h[0]+gy+4,8+h[1]+gy+4];
+        const tops= g===0 ? [0,0,f1+gy+10,f1+gy+10] : g===1 ? [0,0,h[0]+gy+(ret?8:0),h[1]+gy+(ret?8:0)] : (ret ? [0,3,h[0]+gy+7,3+h[1]+gy+7] : [0,8,h[0]+gy+4,8+h[1]+gy+4]);
         return {h, tops, borde:ret?[6,6,2][g]:[12,14,4][g], alto:Math.max(tops[2]+h[2], tops[3]+h[3])}; }); };
     const sepC=ret?6:0, pie=ret?12:0, carteles=()=>ret ? 3*ch+2*gc+pie : 0, total=G=>carteles()+G.reduce((a,g)=>a+g.alto+2*g.borde,0)+2*sepC;
     // Parado, nunca menos de 16 px reales (Fmin): la letra baja hasta ahí; si aun así no entra, se achican el aire y las separaciones.
@@ -1711,7 +1760,7 @@ PANTALLAS['P5-02'] = async (turno, o={})=>{
     hz5=ret?top-40:100; costa5=ret?top-12:164;
     const aire=ret?Math.max(0, Math.min(48, (fin-top-total(G))/3)):0; let y=top+carteles()+aire;
     G.forEach((g,i)=>{ const x0=ret?m:X0[i], y0=ret?y:Y0[i], w=2*pw+gx, caja={left:x0-g.borde, top:y0, width:w+2*g.borde, height:g.alto+2*g.borde};
-      g.tops.forEach((t,n)=>{ const op=ops[i*4+n]; px(op,{left:x0+(n%2)*(pw+gx)+(i===2?[4,-3,-5,5][n]:0), top:y0+g.borde+t}); });
+      g.tops.forEach((t,n)=>{ const op=ops[i*4+n]; px(op,{left:x0+(n%2)*(pw+gx)+(i===2&&!ret?[4,-3,-5,5][n]:0), top:y0+g.borde+t}); });
       if(i===0){ px(soga,caja); soga.style.setProperty('--y2', Math.round(g.tops[2])+'px'); } else if(i===1) px(cartelera,caja); else px(matas,caja);
       y+=g.alto+2*g.borde+sepC+aire; });
     if(ret){ px(av5,{left:150, top:V.EH-av5.offsetHeight-8}); kapi5.style.setProperty("--kv","1.15"); px(kapi5,{left:350, top:V.EH-12}); }
@@ -2074,6 +2123,12 @@ html,body,button,#stage{font-family:"Cifras","Andika",system-ui,sans-serif}
 #escena .parl.b{position:absolute;width:var(--boton);height:calc(var(--boton)*443/383);background:none;border:0;box-shadow:none;border-radius:0;transform:translate(-50%,-50%);cursor:pointer;pointer-events:auto}   /* 15/12 (item 144): el parlante es botón; antes heredaba pointer-events:none y el dedo no lo alcanzaba */
 #escena .parl.b svg.sem{width:100%;height:100%}
 #escena .parl.b.oido{--c:#cfe0dc;--t:#2F5D50}
+/* loop de diseño, vuelta 4: el parlante se centra con transform; el llamado y el rebote comunes lo dejaban en none y saltaba media pieza
+   (con el celular parado el de Yrupe salía de la pantalla). Las mismas animaciones, con el centrado adentro */
+#escena .parl.b.llama{animation:llamaP 2.4s ease-in-out infinite}
+#escena .parl.b.suelta{animation:rebotaP .38s var(--rebote)}
+@keyframes llamaP{0%,78%,100%{transform:translate(-50%,-50%)}84%{transform:translate(-50%,-50%) scale(1.1) rotate(-6deg)}90%{transform:translate(-50%,-50%) scale(1.1) rotate(6deg)}96%{transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes rebotaP{0%{transform:translate(-50%,-50%) translateY(4px) scale(1.06,.88)}55%{transform:translate(-50%,-50%) translateY(-4px) scale(.96,1.06)}100%{transform:translate(-50%,-50%)}}
 </style>
 <link rel="stylesheet" href="manana.css">
 <style>
@@ -2140,7 +2195,8 @@ html #escena[data-pantalla=portada] .accion .etq{left:50%;right:auto;translate:-
    sacada del dibujo del kit con Nano Banana 3 (boca cerrada, a medio abrir y abierta; el cuerpo es el mismo píxel a píxel).
    Con movimiento reducido no hay ciclo: mientras habla queda el cuadro a medio abrir y al terminar vuelve el quieto. */
 /* sin z-index: la boca queda encima del dibujo y debajo del barro (.pose::after) */
-.pose.habla::before{content:"";position:absolute;inset:0;background:url(../arte/kit/personajes/kapi-habla-tira.webp) 50% 0/300% 100% no-repeat;opacity:0;pointer-events:none}
+.pose.habla::before{content:"";position:absolute;inset:0;background:50% 0/300% 100% no-repeat;opacity:0;pointer-events:none}
+html.poses .pose.habla::before{background-image:url(../arte/kit/personajes/kapi-habla-tira.webp)}
 #escena .pj.habla .pose.habla::before{opacity:1}
 /* 19/12 (item 243, el resto de los personajes): los vecinos que hablan (Mbyja, Tatarendy, Yvy) son una tira de 3 cuadros en un
    <img> que muestra uno solo (object-fit); la boca se mueve sólo mientras suena su voz. Con movimiento reducido queda el cuadro
@@ -2310,7 +2366,7 @@ html.retrato #escena .opcion .ic{left:-.52em;top:-.6em}
 #escena .avatar5 .marco{display:grid;place-items:end center;width:100%;height:98px;overflow:hidden;border:2px solid var(--trazo);border-radius:4px;background:linear-gradient(#cff6ff,#f5fce0 80%,#b6dd72 80%)}
 #escena .avatar5 .marco img{max-height:88px;max-width:100px;margin-bottom:4px;object-fit:contain}
 #escena .avatar5 .marco img.tata{translate:-10% 0}
-#escena .avatar5 .timbo,#escena .foto .timbo{display:block;flex:none;position:relative}
+#escena .avatar5 .timbo,#escena .foto .timbo{display:block;flex:none;position:relative;overflow:visible}   /* vuelta 3 (H06): la copa del timbó sigue hasta el borde redondeado de la tarjeta, sin un corte recto en el medio */
 #escena .avatar5 b{font-family:var(--fuente-titulo);background:#12665e;color:#fffbed;border:2px solid var(--tinta);border-radius:10px;padding:2px 10px 0;font-size:18px;letter-spacing:.3px}
 #escena .avatar5 .poste.a{left:50%;margin-left:-8px}
 html.retrato #escena .avatar5{scale:1;transform-origin:50% 100%}
@@ -2402,6 +2458,29 @@ html.acostado #escena .parl.b{margin-top:22px}
 html.acostado #escena .consigna .parlante{width:calc(46px / var(--s,1))!important;height:calc(46px / var(--s,1))!important;flex:none}   /* el parlante de la consigna también (antes 28 px) */   /* el parlante, más grande, no toca la consigna de dos renglones */
 /* H067 · celular acostado, final: el título no toca la barra de avance */
 html.acostado #escena .fin{padding-top:52px!important}
+
+/* ===== Loop de diseño, vuelta 2 · 2g-m01 (21/12) ===== */
+/* H07 · P4-02 (escritorio y celular acostado): más de tres tarjetas en un cartel */
+html:not(.retrato):not(.acostado) #escena .carta.chica.apretada{width:88px;height:76px}
+html.acostado #escena .carta.chica.apretada{width:87px;height:76px}
+/* H08 y H12 · P5-02 acostado: la pista del cartel vacío, entera; la frase elegida, completa */
+html.acostado #escena .caja5{line-height:1.02;padding:.1em .3em .04em}
+html.acostado #escena .caja5.lleno{padding-bottom:.22em}
+html.acostado #escena .caja5 .rotulo{padding:.14em .45em 0}
+html.acostado #escena .caja5 .pista5{display:block}
+/* H09 · P5-02 con el celular parado: las frases no se pisan, y 46 px de toque con un área invisible (item 237); filas más separadas en armar() */
+html.retrato #escena .opcion.suelo{rotate:calc(var(--g,0deg)*.35)}
+html.retrato #escena .opcion::before{pointer-events:none}
+html.retrato #escena .opcion{min-height:calc(var(--f5,17px) * (2 * var(--lh5,1.08) + .36) + 4px)}
+html.retrato #escena .opcion::after{content:"";position:absolute;left:0;right:0;top:min(0px,calc(50% - 23px / var(--s,1)));bottom:min(0px,calc(50% - 23px / var(--s,1)))}
+/* H11 · P5-03 con el celular acostado: las viñetas, debajo de la botonera y con letra de 16 px reales */
+html.acostado #escena .vineta{top:160px;width:394px;min-height:0;font-size:var(--min);line-height:1.08;padding:24px 10px 8px}
+html.acostado #escena .vineta .rotulo{font-size:var(--min);top:-22px;padding:1px 12px 0}
+/* H13 · P4-03 con el celular parado: las tres partes van una debajo de la otra, y las flechas apuntan hacia abajo */
+html.retrato #escena .pizarra .pasos{flex-direction:column;flex-wrap:nowrap;gap:0}
+html.retrato #escena .pizarra .pasos i{rotate:90deg;line-height:.9}
+/* H14 · P4-01 con el celular parado: la explicación no toca los bordes del cartel */
+html.retrato #escena .columna.explica .def{font-size:calc(16px / var(--s));left:7px;right:7px}
 </style>
 </body>
 </html>

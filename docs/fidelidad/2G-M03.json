@@ -13,7 +13,7 @@
   "commit": "f08701b",
   "rama": "main local",
   "comparado_en": "66a9441",
-  "nota": "La comparación se ejecutó sobre 66a9441. El 19/12/2026 (item 253) se volvió a lo de los docentes en lo que Isaac decidió; lo que cambió se revisó pantalla por pantalla, ejecutándola, contra este registro (método del LEEME). El 20/12/2026 (item 256) la apertura pasó a ser un cortometraje por planos: sólo cambia la imagen (diferencia 2G-M03-a17). El 20/12/2026 (pendientes chicos) los textos pasan a 16 px o más con el celular acostado: sólo estética (diferencia 2G-M03-a18). El 21/12/2026 (loop de diseño, vuelta 1, motor común) se pulieron la franja de subtítulos, la botonera, el marco, el fundido y la portada: sólo estética y la invitación escrita en la franja de la portada (diferencias 2G-M03-a19 y 2G-M03-b20). El 21/12/2026 (loop de diseño, vuelta 1, grupo 2g-m03) se pulieron ubicaciones y zonas de toque de las actividades 2 a 5: sólo estética (diferencia 2G-M03-a21). El 21/12/2026 (loop de diseño, propuestas aprobadas) cambiaron el árbol de la mona, que es un timbó como en los docentes (2G-M03-a22), el ombú y su noche (2G-M03-a23) y, con el celular acostado, la fila de VOZ y AYUDA (2G-M03-a24): sólo estética.",
+  "nota": "La comparación se ejecutó sobre 66a9441. El 19/12/2026 (item 253) se volvió a lo de los docentes en lo que Isaac decidió; lo que cambió se revisó pantalla por pantalla, ejecutándola, contra este registro (método del LEEME). El 20/12/2026 (item 256) la apertura pasó a ser un cortometraje por planos: sólo cambia la imagen (diferencia 2G-M03-a17). El 20/12/2026 (pendientes chicos) los textos pasan a 16 px o más con el celular acostado: sólo estética (diferencia 2G-M03-a18). El 21/12/2026 (loop de diseño, vuelta 1, motor común) se pulieron la franja de subtítulos, la botonera, el marco, el fundido y la portada: sólo estética y la invitación escrita en la franja de la portada (diferencias 2G-M03-a19 y 2G-M03-b20). El 21/12/2026 (loop de diseño, vuelta 1, grupo 2g-m03) se pulieron ubicaciones y zonas de toque de las actividades 2 a 5: sólo estética (diferencia 2G-M03-a21). El 21/12/2026 (loop de diseño, propuestas aprobadas) cambiaron el árbol de la mona, que es un timbó como en los docentes (2G-M03-a22), el ombú y su noche (2G-M03-a23) y, con el celular acostado, la fila de VOZ y AYUDA (2G-M03-a24): sólo estética. El 21/12/2026 (loop de diseño, vuelta 2) se pulieron el sendero, Morotí en el tacurú, el lugar de ESCUCHAR DE NUEVO, el tronco de Tatarendy y la rama de la enredadera con el celular parado: sólo estética (diferencia 2G-M03-a25).",
   "archivos": [
    "modulos/2G-M03-adivina-adivinador.html",
    "js/adelantar.js",
@@ -1147,6 +1147,59 @@
    "como_volver": "En modulos/2G-M03-adivina-adivinador.html, quitar la regla «html.acostado .b:is(.c-pausa,…){--boton:…}» y el tamaño de «html.acostado footer #ayuda.p-ayuda».",
    "regrabar_voces": false,
    "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a26",
+   "pantalla": "P1-03, P1-04, P2-04, P3-01, P3-02, P3-06, P4-01 a P4-05, P5-02, P5-03 y P5-04",
+   "categoria": "a",
+   "docente": "Los docentes tienen su propia puesta en escena. En lo nuestro, mirando el juego en computadora, con el celular parado y con el celular acostado: el sendero que se abre entre las pajas tenía color de tierra clara y se leía como arena; Morotí, al comer en el tacurú, se hundía bajo la franja; ESCUCHAR DE NUEVO tapaba el tronco del timbó (P3-06), pisaba a Yvy (P5-03) y, con el celular acostado, tapaba a Tatarendy (P5-04); Tatarendy quedaba parada en el suelo en P5-02; con el celular parado la rama de la enredadera quedaba flotando en el cielo, el tronco de Tatarendy se cortaba contra el borde en el arroyo y la luna asomaba cortada en P5-02.",
+   "nuestro": "El sendero es pasto pisado, como en la apertura. Morotí come girando sobre las manos y se ve entero. ESCUCHAR DE NUEVO va en el pasto, entre Yvy y el timbó (P3-06; Yvy se corre 40 px más), y a la derecha de las raíces del ombú (P5-03 y, acostado o en computadora, también P5-04, donde ya no salta de lugar). En P5-02 Tatarendy está posada en su tronco, como en la enramada. Con el celular parado la rama de la enredadera nace de un tronco que se ve en el borde izquierdo, Tatarendy y su tronco entran en el cuadro del arroyo y en P5-02 no se dibuja la luna (las listas cubren el cielo). Hasta el primer botón sólo se descarga la pose de Kapi que se ve en la portada; las otras se piden 1,2 s después. No cambian textos, voces, botones, mecánica ni orden.",
+   "donde": "main local (loop de diseño, vuelta 2, 21/12/2026)",
+   "motivo": "Hallazgos de la vuelta 2 del loop de diseño (item 261) en 2.º M3: criterios del kit (el suelo se lee como estero y nunca como arena, animales apoyados y enteros, botones que no tapan la escena, 250 KB hasta el primer botón). Sólo dibujo, lugar de un botón y orden de descarga.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, deshacer lo marcado «vuelta 2»: los colores del sendero en pajonal(), el transform-origin de «.pj.come», los btnEscuchar de P3-06, P5-03 y P5-04, tataEnTronco en P5-02, el grupo «tr-v» de ramaEnredadera(), POSES_YA/pedirPoses y el bloque de estilos «Loop de diseño, vuelta 2».",
+   "regrabar_voces": false,
+   "verificado": "mirando las capturas de antes y después a 1366 × 768, 390 × 844 y 844 × 390, y midiendo (sin texto menor a 16 px ni toques menores a 46 px; 234 KB hasta el primer botón)",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a27",
+   "pantalla": "P1-01 (apertura), P1-02, P1-03, P4-01 a P4-05, P4-07, P5-01, P5-03 y P5-04",
+   "categoria": "a",
+   "docente": "Los docentes tienen su propia puesta en escena. En lo nuestro, mirando el juego en computadora, con el celular parado y con el celular acostado: en la apertura, las matas del telón de pajas terminaban en un corte recto sobre el pasto y sobre el charco; el sendero entre las pajas de P1-02 y P1-03 terminaba en un borde recto más claro que el suelo; con el celular parado, las orillas del arroyo (P4-01 a P4-05) se cortaban en una línea recta sobre el agua; con el celular acostado, VOZ tapaba la luna de la noche del ombú y, en P5-02 a P5-04, la luna asomaba cortada entre las listas o debajo del cartel.",
+   "nuestro": "En la apertura cada lado del telón apoya sobre una sombra de suelo húmedo, la base de las matas se funde con el suelo y un borde de pasto bajo la tapa (los mismos planos, tiempos, textos y voces). El sendero se funde con el pasto. Las orillas del arroyo siguen hacia abajo y se abren hacia los costados. Con el celular acostado la luna baja y queda a la izquierda, debajo de VOZ y al costado de la copa; donde las listas o el cartel la tapan no está (como ya pasaba en P5-02 con el celular parado). No cambian textos, voces, botones, mecánica ni orden.",
+   "donde": "main local (loop de diseño, vuelta 3, 21/12/2026)",
+   "motivo": "Hallazgos de la vuelta 3 del loop de diseño (item 261) en 2.º M3: uniones y recortes limpios, y botones que no tapan la escena. Sólo dibujo y lugar de la luna.",
+   "como_volver": "En js/apertura-2g-m03.js, quitar «pie»/«mechon» de lado() y la máscara de «.ap-telon img». En modulos/2G-M03-adivina-adivinador.html, deshacer lo marcado «vuelta 3»: las paradas nuevas de los degradados gSend y gSendB de pajonal(), el final de las orillas y overflow=\"visible\" en arroyoSVG(), y las dos reglas «html.acostado … .luna3».",
+   "regrabar_voces": false,
+   "verificado": "mirando las capturas de antes y después a 1366 × 768, 390 × 844 y 844 × 390, y midiendo (sin texto menor a 16 px ni toques menores a 46 px; 3,55 MB sin red y 226 KB hasta el primer botón; quién habla y reducir movimiento sin fallas)",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a28",
+   "pantalla": "P2-01 a P2-03, P3-06, P5-02, P5-03 y P5-04 (celular parado); todo el HTML del juego (comentarios)",
+   "categoria": "a",
+   "docente": "Los docentes tienen su propia puesta en escena. En lo nuestro, con el celular parado: en P5-02 Tatarendy quedaba flotando sobre el pasto porque su tronco no se corría con ella; en P3-06 Yvy terminaba encimada sobre el tronco y la cola de Tatarendy, que además se cortaba en el borde; en P5-03 y P5-04 la luna asomaba cortada detrás del cartel y Kapi e Yvy quedaban apretados contra el borde izquierdo; en las sombras (P2-01 a P2-03) Yvy tocaba el borde derecho. Además, el código propio del juego pasaba el presupuesto (0,46 MB contra 0,44).",
+   "nuestro": "Con el celular parado Tatarendy está posada en su tronco en P5-02 (el tronco queda detrás de las listas); en P3-06 Tatarendy, Yvy y Kapi quedan enteros y separados; en P5-03 y P5-04 la luna no asoma detrás del cartel (como con el celular acostado) y Kapi e Yvy quedan donde terminaron en P5-01; en las sombras Yvy tiene aire con el borde. Los comentarios de bloque del HTML quedan reducidos a sus marcas (vuelta N, Hnnn, item, fecha): las marcas que citan los «cómo volver» de este registro siguen ahí y el texto completo está en git (commit 5f78d8f). No cambian textos, voces, botones, mecánica ni orden.",
+   "donde": "main local (loop de diseño, vuelta 4, 21/12/2026)",
+   "motivo": "Hallazgos de la vuelta 4 del loop de diseño (item 261) en 2.º M3: animales apoyados y enteros, un solo foco sin encimarse, recortes limpios y presupuesto de peso. Sólo lugar de personajes, la luna y comentarios.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, quitar «.percha3» del corrimiento de P5-02 parado y la regla «.percha3{z-index:10!important}» del celular bajo; volver a --dx:330px (Tatarendy y su tronco) y 380px (Kapi) en P3-06 y quitar la de Yvy; quitar las reglas de P5-03 y P5-04 de Yvy (70px), Kapi (105px) y «.luna3{opacity:0}»; volver Yvy de «.a2s» a --dx:1045px. Los comentarios completos están en 5f78d8f.",
+   "regrabar_voces": false,
+   "verificado": "mirando las capturas de antes y después a 1366 × 768, 390 × 844 y 844 × 390 y midiendo cajas (sin personajes encimados ni cortados por el borde, salvo Tatarendy cuando llega volando en P2-03); sin texto menor a 16 px ni toques menores a 46 px; los tokens del JS iguales antes y después de reducir los comentarios; 3,37 MB sin red y 230 KB hasta el primer botón; quién habla y reducir movimiento sin fallas",
+   "estado": "aceptada"
+  },
+  {
+   "id": "2G-M03-a29",
+   "pantalla": "P3-01 a P3-07 (computadora y tablet acostada)",
+   "categoria": "a",
+   "titulo": "cierre del loop de diseño: la enredadera sin corte recto",
+   "docente": "Los docentes tienen su propia puesta en escena. En lo nuestro, en computadora, las hojas de la enredadera se cortaban en una línea recta contra la franja de cielo de arriba.",
+   "nuestro": "Las hojas de arriba siguen sobre la franja de cielo y terminan en sus puntas. No cambian textos, voces, botones, mecánica ni orden.",
+   "donde": "main local (cierre del loop de diseño, 22/12/2026)",
+   "motivo": "Recortes limpios (item 261). Sólo dibujo.",
+   "como_volver": "En modulos/2G-M03-adivina-adivinador.html, quitar la regla marcada «vuelta 4 · cierre».",
+   "regrabar_voces": false,
+   "verificado": "mirando las capturas de antes y después a 1366 × 768 y 1024 × 768",
    "estado": "aceptada"
   }
  ],

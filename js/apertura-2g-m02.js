@@ -51,8 +51,8 @@ const AP_2G_M02 = (()=>{
       1:{luz:'tarde', clima:{rayos:0}, cam:[640,690,1500], camV:[470,560,1000], a:{cam:[650,680,1420], camV:[470,550,960], ms:2600, curva:'ease-out'},
          act:con({kapi:{pose:'kapi.corre', x:KX-330, y:KY, esp:true, clase:'trota', a:{x:KX, ms:1900, curva:'ease-out'}}}),
          luego:[[1950, ap=>ap.poner('kapi',{pose:'kapi.mira', clase:''})]]},
-      /* 2 · contrapicado: la mirada sube de la raíz a la copa, donde flamea el papel a contraluz */
-      2:{luz:'tarde', clima:{rayos:1}, cam:[1000,560,1300], camV:[1000,400,950], a:{cam:[1010,-800,1250], camV:[1010,-640,1100], ms:2300, curva:'cubic-bezier(.45,0,.25,1)'},
+      /* 2 · contrapicado: la mirada sube de la raíz a la copa, donde flamea el papel a contraluz (vuelta 3: la cámara termina un poco más arriba y el papel queda en el cielo libre, no pegado a los botones de arriba) */
+      2:{luz:'tarde', clima:{rayos:1}, cam:[1000,560,1300], camV:[1000,400,950], a:{cam:[1010,-850,1250], camV:[1010,-640,1100], ms:2300, curva:'cubic-bezier(.45,0,.25,1)'},
          act:con({kapi:{pose:'kapi.mira', x:KX, y:KY}, kapiF:{pose:'kapi.espaldas', x:900, y:1040, esc:1.35, v:{x:960, y:1180}}, yvytu:{pose:'yvytu.sola', x:RX, y:RY, esp:true}})},
       /* 3 · plano medio en la copa: Yvytu, entre los higos */
       3:{luz:'tarde', clima:{rayos:1}, cam:[RX-150,RY-150,1050], camV:[RX-110,RY-190,640], a:{cam:[RX-170,RY-130,1000], camV:[RX-110,RY-170,620], ms:1400, curva:'linear'},
@@ -70,7 +70,8 @@ const AP_2G_M02 = (()=>{
       6:{luz:'tarde', clima:{rayos:0}, cam:[YX+60,YY-70,760], camV:[YX+56,YY-70,360],   /* vuelta 2: parado, sólo Yvytu (antes asomaba media cabeza de Kapi en la esquina de abajo) */
          act:con({kapi:{pose:'kapi.mira', x:KX, y:KY}, yvytu:{pose:'yvytu.rama', x:YX, y:YY}})},
       /* 7 · detalle del higo de energía, que brilla; el plano se abre y queda listo para el tablero */
-      7:{luz:'tarde', clima:{rayos:0, higo:1}, cam:[HX-40,HY+10,560], camV:[HX-60,HY-10,440], a:{cam:JUEGO, camV:JUEGOV, ms:3600, curva:'cubic-bezier(.5,0,.3,1)'},
+      7:{luz:'tarde', clima:{rayos:0, higo:1}, cam:[HX-50,HY-52,690],   /* vuelta 4: un poco más abierto y más alto, para que la cabeza de Yvytu no quede cortada por la barra de arriba */
+         camV:[HX-60,HY-10,440], a:{cam:JUEGO, camV:JUEGOV, ms:3600, curva:'cubic-bezier(.5,0,.3,1)'},
          act:con({kapi:{pose:'kapi.mira', x:KX, y:KY}, yvytu:{pose:'yvytu.rama', x:YX, y:YY}})}
     },
     css:`
@@ -120,7 +121,8 @@ const AP_2G_M02 = (()=>{
 @keyframes ap-trota{to{transform:translateY(-9px) rotate(2deg)}}
 .ap[data-ap="2g-m02"] .ap-a.atenta>.ap-gira>.ap-fig{animation:ap-atenta 1.1s ease-in-out infinite alternate}
 @keyframes ap-atenta{to{transform:translateY(-4px) rotate(-3deg)}}
-.ap[data-ap="2g-m02"] .ap-a.salta{transition:left var(--ms) cubic-bezier(.3,0,.5,1),top var(--ms) cubic-bezier(.36,-.5,.75,.85)}
+/* vuelta 4: baja al ritmo de la cámara (con un saltito al arrancar); antes se quedaba arriba y salía del cuadro */
+.ap[data-ap="2g-m02"] .ap-a.salta{transition:left var(--ms) cubic-bezier(.3,0,.5,1),top var(--ms) cubic-bezier(.45,-.22,.42,1)}
 /* sentada en la rama no lleva sombra de suelo */
 .ap[data-ap="2g-m02"] .ap-a[data-id="papel"]>.ap-sombra,.ap[data-ap="2g-m02"] .ap-a[data-id="higo"]>.ap-sombra{display:none}
 `

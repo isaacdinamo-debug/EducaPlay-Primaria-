@@ -137,6 +137,11 @@ function altaEstilo(){ if(document.getElementById('estiloAlta')) return; const e
 html.alta #stage.cielo-alto{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='300' viewBox='0 0 1280 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff0b2'/%3E%3Cstop offset='.55' stop-color='%23ffbe71'/%3E%3Cstop offset='1' stop-color='%23ec8470'/%3E%3C/linearGradient%3E%3Cpath id='n' d='M-102 -12Q-76 -28 -54 -19Q-27 -62 14 -32Q49 -65 84 -37Q104 -21 126 -17Q40 -21 -15 -8Z' fill='url%28%23g%29' opacity='.8'/%3E%3C/defs%3E%3Cuse href='%23n' transform='translate%28170 210%29 scale%281.15%29'/%3E%3Cuse href='%23n' transform='translate%28520 120%29 scale%280.8%29'/%3E%3Cuse href='%23n' transform='translate%28930 230%29 scale%281.3%29'/%3E%3Cuse href='%23n' transform='translate%281160 90%29 scale%280.7%29'/%3E%3Cuse href='%23n' transform='translate%28760 40%29 scale%280.6%29'/%3E%3C/svg%3E") 50% calc(var(--extra) - 330px)/1280px 300px no-repeat,linear-gradient(color-mix(in srgb,var(--cielo-alto,#a178ae) 62%,#3d3370),var(--cielo-alto,#a178ae) var(--extra),var(--papel,#F5EEDC) var(--extra))}
 html.alta #stage>#escena{top:var(--extra)!important}
 html.alta #stage.cielo-alto>#escena::before{content:"";position:absolute;left:0;right:0;top:0;height:110px;z-index:1;pointer-events:none;background:linear-gradient(var(--cielo-alto,#a178ae),color-mix(in srgb,var(--cielo-alto,#a178ae) 60%,transparent) 35%,transparent)}
+/* vuelta 2 (común, V4-2G01-04): la escena arranca en una fracción de píxel (85,19 a 1366 × 768) y el borde de su recorte y el lienzo
+   caían en filas distintas: quedaba una línea oscura de 1 px contra la franja. El recorte de arriba y el degradé suben 1 px, sobre
+   la franja del mismo color (los costados y abajo se siguen recortando igual). Durante la apertura manda js/apertura.js. */
+html.alta:not([data-apertura]) #stage.cielo-alto>#escena{overflow:visible;clip-path:inset(-1px 0 0 0)}
+html.alta:not([data-apertura]) #stage.cielo-alto>#escena::before{top:-1px;height:111px}
 html.alta #stage>#controles{top:0!important;height:calc(560px + var(--extra))!important}
 html.alta #stage>footer{top:calc(560px + var(--extra))!important}
 html.alta #stage .b .etq{font-size:max(16px,calc(16.5px / var(--s,1)))}
@@ -165,13 +170,23 @@ function marcoPintar(st, es, cv){
       return `linear-gradient(${out.join(',')}${rp ? ','+papel+' '+corte+','+papel+' 100%' : ''})`; };
     const izq=lado(0), der=lado(cv.width-b);
     if(!izq || !der){ D.classList.remove('marco-paisaje'); return; }
+    /* vuelta 2 (común): sobre ese degradé, el borde del lienzo en espejo, así el paisaje sigue a los lados (palmeras, agua y
+       suelo) en vez de franjas borrosas. Si el lienzo no se puede copiar (doble clic), queda el degradé solo. */
+    let ei='', ed='';
+    try{ const W=innerWidth, bi=rc.left, bd=W-rc.right, sx=cv.width/rc.width, hh=Math.round(abajo-rc.top);
+      const espejo=(x0, w)=>{ const c=document.createElement('canvas'); c.width=w; c.height=alto; const g=c.getContext('2d');
+        g.translate(w,0); g.scale(-1,1); g.drawImage(cv, x0, 0, w, alto, 0, 0, w, alto); return c.toDataURL('image/jpeg', .82); };
+      if(bi>1 && bd>1 && hh>0){ const wi=Math.min(cv.width, Math.ceil(bi*sx)+1), wd=Math.min(cv.width, Math.ceil(bd*sx)+1);
+        ei=`url(${espejo(0, wi)}) 0 ${rc.top.toFixed(1)}px/${bi.toFixed(1)}px ${hh}px no-repeat,`;
+        ed=`url(${espejo(cv.width-wd, wd)}) 100% ${rc.top.toFixed(1)}px/${bd.toFixed(1)}px ${hh}px no-repeat,`; } }catch(e){ ei=ed=''; }
+    D.style.setProperty('--marco-ei', ei||' '); D.style.setProperty('--marco-ed', ed||' ');
     D.style.setProperty('--marco-izq', izq); D.style.setProperty('--marco-der', der); D.classList.add('marco-paisaje');
   }catch(e){ D.classList.remove('marco-paisaje'); }
 }
 function marcoPaisaje(st, es){
   const D=document.documentElement, r=st.getBoundingClientRect();
   if(D.classList.contains('retrato') || D.classList.contains('vertical') || r.left<10){ marcoQuitar(); return; }
-  if(!document.getElementById('estiloMarco')) document.head.insertAdjacentHTML('beforeend', '<style id="estiloMarco">html.marco-paisaje body{background:var(--marco-izq) 0 0/50.5% 100% no-repeat,var(--marco-der) 100% 0/50.5% 100% no-repeat!important}</style>');
+  if(!document.getElementById('estiloMarco')) document.head.insertAdjacentHTML('beforeend', '<style id="estiloMarco">html.marco-paisaje body{background:var(--marco-ei) var(--marco-ed) var(--marco-izq) 0 0/50.5% 100% no-repeat,var(--marco-der) 100% 0/50.5% 100% no-repeat!important}</style>');
   const tope=es.getBoundingClientRect().top, cv=[...es.querySelectorAll('canvas')].find(c=>c.width>=600 && Math.abs(c.getBoundingClientRect().top-tope)<6);
   const clave=(es.dataset.pantalla||'')+'|'+innerWidth+'x'+innerHeight+'|'+(cv ? cv.width+'x'+cv.height : '');
   if(clave===Marco.clave && cv===Marco.cv) return;

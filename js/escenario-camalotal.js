@@ -46,13 +46,13 @@ function pintarCamalotal(marco, vertical, orilla, direccion, costa, ajustes) {
  const solX=W*(V?.76:color(.707,.63,.724))
  const solY=horizonte-(V?color(65,45,32):color(115,63,40))
  const cielo=neutro?['#93ddee','#d8f7f8','#fff8db']:color(['#3baede','#8edff1','#fffbce'],['#26989f','#7edcc8','#ffefac'],['#a178ae','#fc8d70','#ffcf68'])
- function nube(x,y,s){
+ function nube(x,y,s,sy=s){
    local(x,y,s,()=>{
     const p='M-154 0 Q-150 -8 -121 -10 Q-111 -36 -78 -28 C-70 -59 -50 -66 -28 -59 C-7 -134 85 -114 87 -52 Q124 -55 132 -24 Q150 -31 161 -13 Q194 -10 198 -4 Q181 2 111 1 Q45 10 -24 5Z'
     forma(p,grad(-108,7,color('#fffef3','#fff9de','#fff0b2'),color('#fffcef','#fff6c6','#ffbe71'),color('#c2eef0','#a0e5d7','#ec8470')))
     forma('M-102 -12Q-76 -28 -54 -19Q-27 -62 14 -32Q49 -65 84 -37Q104 -21 126 -17Q40 -21 -15 -8Z',color('#d6f3ef','#c6f0d4','#ffda8990'))
     linea(-139,10,-77,10,'#fff8d99c',4);linea(100,10,146,10,'#fff8d9bb',3)
-   })
+   },0,sy)
  }
  function cieloAbierto(){
    caja(0,0,W,H,'#fffbef');caja(0,0,W,horizonte+5,grad(0,horizonte,...cielo))
@@ -68,6 +68,9 @@ function pintarCamalotal(marco, vertical, orilla, direccion, costa, ajustes) {
     let s=(V?.49:1)*r(.56,1.00),x=W*([.12,.875,.36,.63][i]),y=horizonte*(i<2?.79:.48)
     if(C)y-=40
     if(i===2)capa('nube',x-168*s,y-118*s,380*s,141*s,()=>alfa(.77,()=>nube(x,y,s)),39,-12)
+    /* vuelta 2 (común, V4-C1): con el celular parado la nube baja de la izquierda quedaba chica y redonda detrás de la palmera y
+       se leía como un segundo sol; ahí va más larga y chata */
+    else if(V&&i===0) alfa(B?.5:.88,()=>nube(x,y,s*1.15,s*.5))
     else alfa(B?.5:.88,()=>nube(x,y,s))
    }
    {

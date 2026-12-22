@@ -7,11 +7,18 @@
 const AP_2G_M03 = (()=>{
   const R='recursos-2g-m03/img/', K='../arte/kit/personajes/', EK=100/456, EY=.6*(100/456)*450/392;
   const mata=(f,x,y,w,esp,clase)=>({src:R+f, x, y, w, clase:'ap-mece '+(clase||''), css:esp?'scale:-1 1':''});
+  /* Loop de diseño, vuelta 3: el pie de cada lado del telón. Las matas terminaban en un corte recto sobre el pasto y sobre
+     el charco; ahora apoyan en una sombra de suelo húmedo y un borde de pasto les tapa la base. */
+  const mechon=(x,y,e,esp)=>`<path transform="translate(${x} ${y}) scale(${esp?-e:e} ${e})" d="M-16 0Q-20 -20 -30 -34Q-14 -24 -8 -8Q-8 -30 -2 -46Q4 -28 2 -6Q10 -26 24 -36Q14 -20 12 0Z"/>`;
+  const pie=`<svg class="ap-pie-t" viewBox="-380 -60 560 90" style="left:-380px;top:-60px;width:560px;height:90px" aria-hidden="true">
+    <ellipse cx="-110" cy="16" rx="270" ry="20" fill="url(#ap-pie-g)"/>
+    <defs><radialGradient id="ap-pie-g"><stop offset="0" stop-color="#2f4515" stop-opacity=".5"/><stop offset=".6" stop-color="#2f4515" stop-opacity=".28"/><stop offset="1" stop-color="#2f4515" stop-opacity="0"/></radialGradient></defs>
+    <g fill="#9cb755" stroke="#607f33" stroke-width="2.6" stroke-linejoin="round">${[[-346,18,.5],[-300,22,.62,1],[-262,16,.42],[-214,24,.58],[-160,18,.46,1],[-118,23,.66],[-64,17,.44,1],[-20,22,.56],[34,19,.48,1],[76,24,.62],[122,18,.44,1]].map(([x,y,e,esp])=>mechon(x,y,e,esp)).join('')}</g></svg>`;
   /* un lado del telón: tres matas altas, con la base sobre el sendero */
   const lado=(d)=>`<div class="ap-fig ap-telon" style="scale:${d} 1">
     <img class="ap-mece m2" src="${R}ap-paja-1.webp" alt="" style="left:-330px;top:-470px;width:300px">
     <img class="ap-mece" src="${R}ap-paja-1.webp" alt="" style="left:-205px;top:-520px;width:330px;scale:-1 1">
-    <img class="ap-mece m3" src="${R}ap-paja-2.webp" alt="" style="left:-120px;top:-300px;width:200px"></div>`;
+    <img class="ap-mece m3" src="${R}ap-paja-2.webp" alt="" style="left:-120px;top:-300px;width:200px">${pie}</div>`;
   const semillas=Array.from({length:14},(_,i)=>`<i style="left:${(i*137)%1000}px;top:${(i*71)%330}px;animation-delay:${-(i*.9)}s;animation-duration:${7+i%5}s"></i>`).join('');
   /* de espaldas por el sendero: cuanto más lejos, más arriba y más chicos */
   const KX=845, YX=958, KXV=900, YXV=1010;
@@ -89,7 +96,8 @@ html.vertical #stage #escena>.ap.ap{zoom:1;margin:0;inset:auto;left:50%;translat
 @keyframes ap-rafaga-t{from{rotate:-1deg}to{rotate:4.5deg}}
 @keyframes ap-sacude-t{from{rotate:-3.5deg}to{rotate:3.5deg}}
 .ap[data-ap="2g-m03"] .ap-mece.osc{filter:brightness(.72) saturate(.9)}
-.ap-telon{left:0;top:0;width:0;height:0}.ap-telon img{position:absolute;max-width:none}
+.ap-telon{left:0;top:0;width:0;height:0}.ap-telon img{position:absolute;max-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),#0000);mask-image:linear-gradient(#000 calc(100% - 22px),#0000)}
+.ap-telon .ap-pie-t{position:absolute;overflow:visible}
 /* semillas en el aire */
 .ap-semillas{left:500px;top:360px;width:1000px;height:340px;opacity:0;transition:opacity 1.2s}
 .ap[data-semillas="1"] .ap-semillas{opacity:1}

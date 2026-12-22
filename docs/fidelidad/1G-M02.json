@@ -1056,6 +1056,62 @@
    "regrabar_voces": false,
    "verificado": "jugando",
    "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a21",
+   "pantalla": "P1-03, P2-02, P2-03, P4-02, P5-02, P5-03 y P5-04",
+   "categoria": "a",
+   "titulo": "Pulido de la vuelta 2 del loop de diseño",
+   "docente": "Ubicación del panel de ELEGIR, de CONTINUAR, de las tarjetas, de las fichas y de los personajes, las flechas de los caminos y el palmar como estaban al 21/12/2026, antes de la vuelta 2.",
+   "nuestro": "Pulido de la vuelta 2 del loop de diseño, sin tocar textos, voces, mecánica ni orden: con el celular parado, el panel de ELEGIR / REPETIR / VER OTRO de P1-03 va debajo de la botonera y CONTINUAR no gira con el mapa (queda abajo a la derecha); el texto de las tarjetas de la memoria (P2-02) entra en la tarjeta, a 16,5 px reales con el celular acostado; ELEGIR de P4-02 y de P5-02 va en un lugar libre fijo y en P5-02 las fichas no tapan las cabezas; las copas del palmar de P5-02 y P5-04 llegan hasta el borde; en P5-03 la consigna se va cuando Yvytu llega arriba y las flechas de los caminos son botones redondos del kit; en P2-02 y P2-03, cuando aparece CONTINUAR, Tatarendy levanta vuelo y planea a la derecha, sobre el botón (con el celular parado sigue posado, porque ahí el botón no lo tapa).",
+   "donde": "main local (loop de diseño, vuelta 2, 21/12/2026)",
+   "motivo": "Hallazgos de estética V2-01 a V2-09 de la vuelta 2 del loop de diseño (loop-diseno-2026-12-20/vuelta-2/1g-m02/hallazgos.json). Es estética (tipo a).",
+   "como_volver": "Revertir en modulos/1G-M02-una-pista-una-aventura.html los cambios marcados «loop de diseño, vuelta 2» (commits 67c5efc y 8d34ba0): el bloque de estilos de la vuelta 2, el lugar de CONTINUAR en P1-03, tataSobreContinuar() y la regla «html.acostado .memo .desc». No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a22",
+   "pantalla": "portada, P1-03, P1-04, P2-01 a P2-04, P3-01, P3-02, P4-01 a P4-04, P5-02, P5-04 y fin",
+   "categoria": "a",
+   "titulo": "Pulido de la vuelta 3 del loop de diseño",
+   "docente": "Las matas, el vuelo de Tatarendy en P2-04, el lugar donde se posa en P3-01, las tarjetas de P2-03 y lo que se pide antes de COMENZAR como estaban al 21/12/2026, antes de la vuelta 3.",
+   "nuestro": "Pulido de la vuelta 3 del loop de diseño, sin tocar textos, voces, mecánica ni orden: las matas del kit van sin la elipse color arena, con una sombra suave de contacto (copia propia del juego; la de 1.º M1 no cambia); con el celular parado, en P2-04 Tatarendy vuela por encima de Kapi; en P3-01 se posa sin encimarse con Kapi; con el celular acostado, las tarjetas de P2-03 no tocan la franja (el dibujo es más bajo), y en la portada las tiras de vuelo y de hablar de Tatarendy, que ahí no se ven, se piden después: hasta COMENZAR, 244 KB (antes 282).",
+   "donde": "main local (loop de diseño, vuelta 3, 21/12/2026)",
+   "motivo": "Hallazgos V3-M02-H1 a H5 de la vuelta 3 del loop de diseño (loop-diseno-2026-12-20/vuelta-3/1g-m02/hallazgos.json). Es estética (tipo a).",
+   "como_volver": "Revertir en modulos/1G-M02-una-pista-una-aventura.html los cambios marcados «vuelta 3» (commit 5b3dbc6) y volver a la mata de recursos-1g-m01 en IMG_M01. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a23",
+   "pantalla": "P1-01, P1-03 y P5-03",
+   "categoria": "a",
+   "titulo": "Pulido de la vuelta 4 del loop de diseño",
+   "docente": "El plano desde el aire de la apertura, el lugar de Kapi al encontrar el morral, el agua que tapa el tronco y los cruces de la subida como estaban al 21/12/2026, antes de la vuelta 4.",
+   "nuestro": "Pulido de la vuelta 4 del loop de diseño, sin tocar textos, voces, mecánica ni orden: en el plano desde el aire de la apertura Tatarendy vuela más abajo (con el celular acostado se le cortaban las alas contra el borde de arriba); con el celular parado, al acertar en P1-03 Kapi aparece en el pasto junto al morral; el agua que tapa el tronco de P1-03 lleva matas de camalote con flores lilas, como las del suelo pintado (antes, una fila de discos lisos que se leía como irupé), y en P5-03 lo de los cruces que vienen no asoma recortado debajo de la consigna ni de la botonera.",
+   "donde": "main local (loop de diseño, vuelta 4, 21/12/2026)",
+   "motivo": "Hallazgos V4-M02-H1 a H4 de la vuelta 4 del loop de diseño (loop-diseno-2026-12-20/vuelta-4/1g-m02/hallazgos.json). Es estética (tipo a).",
+   "como_volver": "Revertir los cambios marcados «vuelta 4» en modulos/1G-M02-una-pista-una-aventura.html y en js/apertura-1g-m02.js. No hay textos ni voces que cambiar.",
+   "regrabar_voces": false,
+   "verificado": "jugando",
+   "estado": "aceptada"
+  },
+  {
+   "id": "1G-M02-a24",
+   "pantalla": "todo el HTML del juego (comentarios)",
+   "categoria": "a",
+   "titulo": "Comentarios reducidos a sus marcas (cierre del loop de diseño)",
+   "docente": "No corresponde: es el código, no se ve en el juego. El código propio pasaba el presupuesto (0,49 MB contra 0,44).",
+   "nuestro": "Los comentarios del HTML quedan reducidos a sus marcas (vuelta N, Hnnn, item, fecha), como en 2G-M03: las marcas que citan los «cómo volver» de este registro siguen ahí y el texto completo está en git (commit bb090ca). El código propio baja a 0,46 MB. No cambian textos, voces, dibujos, mecánica ni orden.",
+   "donde": "main local (cierre del loop de diseño, 22/12/2026)",
+   "motivo": "Presupuesto de peso del código propio (item 261).",
+   "como_volver": "No hace falta volver: no cambia lo que los docentes diseñaron. Los comentarios completos están en bb090ca.",
+   "regrabar_voces": false,
+   "verificado": "los tokens y el árbol del JS iguales antes y después (acorn); estilos y HTML iguales sin contar comentarios",
+   "estado": "aceptada"
   }
  ],
  "vueltos_a_docentes": [

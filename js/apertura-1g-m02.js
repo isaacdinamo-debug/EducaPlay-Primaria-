@@ -87,9 +87,9 @@ const AP_1G_M02 = (()=>{
          luego:[[900, ap=>ap.poner('tata',{pose:'tata.alas'})], [2200, ap=>ap.poner('tata',{pose:'tata.posada'})]]},
       16:{luz:'clara', clima:{viento:'0'}, cam:[985,660,1000], camV:[985,640,640], a:{cam:[985,300,1100], camV:[985,260,660], ms:2700, curva:'ease-in-out'},
          act:{kapi:{pose:'kapi.sin', x:KX3, y:KY, esp:true}, tata:{pose:'tata.vuelo', x:TX, y:KY-90, esp:true, a:{x:TX+110, y:60, ms:2600, curva:'ease-in'}}}},
-      /* desde el aire */
+      /* desde el aire (loop de diseño, vuelta 4: Tatarendy vuela a y 425, antes 330; con el celular acostado quedaba pegada al borde de arriba, junto a la barra de avance, con las alas cortadas) */
       17:{luz:'clara', clima:{viento:'0', aire:'1'}, cam:[1000,560,1900], camV:[1010,481,660], a:{cam:[1010,585,1700], camV:[1020,481,640], ms:9000, curva:'linear'},
-         act:{tataA:{pose:'tata.vuelo', x:1180, y:330, esc:1.25, clase:'planea', v:{x:1060, y:250, esc:.8}}, kapiA:{pose:'kapi.sin', x:760, y:905, esc:.3, v:{x:960, y:900, esc:.24}}}}
+         act:{tataA:{pose:'tata.vuelo', x:1180, y:425, esc:1.25, clase:'planea', v:{x:1060, y:250, esc:.8}}, kapiA:{pose:'kapi.sin', x:760, y:905, esc:.3, v:{x:960, y:900, esc:.24}}}}
     },
     css:`
 .ap[data-ap="1g-m02"]{--h:440px}

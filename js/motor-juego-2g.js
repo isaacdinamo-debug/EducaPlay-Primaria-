@@ -484,6 +484,9 @@ function pausar(){
   if('speechSynthesis' in window && Voz.hablando) speechSynthesis.pause();
   if(Voz.audio) Voz.audio.pause();
   clearTimeout(Voz.guardia); Inact.t.forEach(clearTimeout);
+  /* vuelta 2 (común, como 2.º M2 en la vuelta 3): con el celular, los rótulos de la hoja de PAUSA («Empezar de nuevo», «Música»,
+     «Ir a la portada») van en un renglón y con aire, sin encimarse; vale para los tres juegos de 2.º */
+  if(!document.getElementById('estiloPausaCel')) document.head.insertAdjacentHTML('beforeend', '<style id="estiloPausaCel">html.retrato #stage #menuPausa .fila{column-gap:150px}html.retrato #stage #menuPausa .hojaP{padding-inline:124px}html.acostado #stage #menuPausa .hojaP{padding-inline:118px}html.acostado #stage #menuPausa .fila{gap:150px}html.acostado #stage #menuPausa .fila .b .etq{white-space:nowrap;max-width:none}</style>');
   const m=document.createElement('div'); m.className='velo-pausa'; m.id='menuPausa';
   m.innerHTML=`<div class="hojaP" role="dialog" aria-label="Juego en pausa"><div class="fila"></div></div>`;
   const hoja=m.querySelector('.hojaP'), fila=m.querySelector('.fila');

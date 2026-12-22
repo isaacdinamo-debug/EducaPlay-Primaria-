@@ -54,6 +54,17 @@ const Apertura = (()=>{
 .ap.ap-corte .ap-capa,.ap.ap-corte .ap-a,.ap.ap-corte .ap-gira,.ap.ap-corte .ap-capa *{transition:none!important}
 .ap-velo{position:absolute;inset:-200%;pointer-events:none;opacity:0;transition:opacity var(--ap-luz,1.6s) ease}
 #stage.pausado .ap *, .ap.ap-pausa *{animation-play-state:paused!important}
+/* Loop de diseño, vuelta 2 (común): en computadora y tablet acostada el escenario deja arriba una franja (--extra) que sigue
+   el cielo del tablero. Mientras dura la apertura, esa franja muestra el mismo plano de la apertura (el mundo sigue hacia
+   arriba), sin el corte recto contra el violeta del tablero. Por abajo y a los lados la escena se sigue cortando igual. */
+html.alta[data-apertura] #stage>#escena{overflow:visible;clip-path:inset(calc(var(--extra,0px) * -1) 0 0 0)}
+html.alta[data-apertura] #stage.cielo-alto>#escena::before{content:none}
+/* 2.º M1: el fondo de la casa de Yrupe es el lienzo del juego (.ap-lienzo), que termina en el borde de arriba de la escena.
+   En la franja, su cielo sigue hacia arriba con el color de la primera fila del lienzo (--ap-tope, medido abajo) y se
+   oscurece de a poco como el cielo del tablero: sin franja crema ni corte recto cuando la cámara se acerca. */
+.ap-lienzo::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:2400px;pointer-events:none;
+  background:linear-gradient(to top,var(--ap-tope,#a178ae),color-mix(in srgb,var(--ap-tope,#a178ae) 62%,#3d3370) 1400px)}
+html:not(.alta) .ap-lienzo::before{content:none}
 @media (prefers-reduced-motion:reduce){
   .ap-capa,.ap-a,.ap-gira,.ap-velo{transition:none!important}
   .ap *,.ap *::before,.ap *::after{animation:none!important}
@@ -188,8 +199,12 @@ const Apertura = (()=>{
         a._habla=le; if(le) a.dataset.habla=quien; else delete a.dataset.habla;
         if(a._pose) figura(a, a._pose); }
     }
+    /* el color de arriba de cada lienzo del juego (ver .ap-lienzo::before); se vuelve a medir porque se pinta al cargar */
+    function tope(){ if(!vivoAp) return; for(const l of raiz.querySelectorAll('.ap-lienzo')){ const cv=l.querySelector('canvas'); if(!cv || !cv.width) continue;
+      try{ const d=cv.getContext('2d').getImageData(cv.width>>1,0,1,1).data; if(d[3]>200) l.style.setProperty('--ap-tope', `rgb(${d[0]},${d[1]},${d[2]})`); }catch(e){} } }
+    [60, 500, 1800].forEach(ms=>setTimeout(tope, ms));
     let eraV=null;
-    const alGirar=()=>{ if(!vivoAp || nPlano==null) return; const v=vertical();
+    const alGirar=()=>{ if(!vivoAp || nPlano==null) return; const v=vertical(); setTimeout(tope, 450);
       if(eraV!==null && v!==eraV){ eraV=v; const p=def.planos[nPlano]; raiz.classList.add('ap-corte'); estado(Object.assign({}, p, {act:Object.fromEntries(Object.entries(p.act||{}).map(([k,q])=>{ q=deVista(q); return [k, q.a ? Object.assign({}, q, q.a) : q]; }))}), {}); encuadrar(vista(p, true), 0); void raiz.offsetWidth; raiz.classList.remove('ap-corte'); return; }
       eraV=v; raiz.classList.add('ap-corte'); encuadrar(cam, 0); void raiz.offsetWidth; raiz.classList.remove('ap-corte'); };
     let ro=null; try{ ro=new ResizeObserver(alGirar); ro.observe(raiz); }catch(e){ addEventListener('resize', alGirar); }

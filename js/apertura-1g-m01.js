@@ -9,7 +9,7 @@ const AP_1G_M01 = (()=>{
   const orilla=(x,esp)=>({src:R+'ap-orilla.webp', x, y:496, w:2000, css:esp?'transform:scaleX(-1)':''});
   const nube=(x,y,w,o=1)=>`<div class="ap-nube" style="left:${x}px;top:${y}px;width:${w}px;height:${w*.3}px;opacity:${o}"></div>`;
   /* siete pichones en dos filas, como en el juego: los de atrás, más arriba */
-  const CRIAS=[[-96,-58],[-32,-62],[32,-62],[96,-58],[-66,-6],[0,-2],[66,-6]];
+  const CRIAS=[[-96,-42],[-32,-46],[32,-46],[96,-42],[-68,42],[0,46],[68,42]];   /* loop de diseño, vuelta 3: la fila de adelante está adentro del nido, como en el juego (antes estaban las siete paradas en el borde de atrás, con el nido vacío) */
   const act={ kapi:{quien:'kapi'}, kapiF:{quien:'kapi', capa:'frente'}, tata:{quien:'tata'},
     tronco:{html:`<img class="ap-fig" src="../arte/kit/apoyos/tronco.webp" alt="" style="left:-170px;top:-166px;width:340px">`},
     ceibo:{capa:'arbol', html:`<img class="ap-fig" src="${R}ap-ceibo.webp" alt="" style="left:-200px;top:-880px;width:1170px">`},
@@ -54,19 +54,19 @@ const AP_1G_M01 = (()=>{
          act:{tronco:{x:TRX,y:TRY}}},
       2:{luz:'alba', clima:{bruma:'3'}, cam:[1010,735,960], camV:[990,650,470], a:{cam:[1000,738,900], camV:[985,655,440], ms:2600, curva:'ease-out'},
          act:{tronco:{x:TRX,y:TRY}, kapi:{pose:'kapi.mira', x:KX, y:KY}}},
-      3:{luz:'alba', clima:{bruma:'3'}, cam:[KX+10,722,470], camV:[KX,700,330],
+      3:{luz:'alba', clima:{bruma:'3'}, cam:[KX+10,733,680], camV:[KX,700,330],
          act:{tronco:{x:TRX,y:TRY}, kapi:{pose:'kapi.uy', x:KX, y:KY}},
          luego:[[1250, ap=>ap.poner('kapi',{pose:'kapi.habla', esp:false})], [2300, ap=>ap.poner('kapi',{esp:true})], [3200, ap=>ap.poner('kapi',{esp:false})]]},
       4:{luz:'alba', clima:{bruma:'3'}, cam:[1000,370,1350], camV:[980,400,560],
          act:{kapiF:{pose:'kapi.espaldas', x:620, y:790, esc:1.9, v:{x:900, y:985, esc:1.45}},
-              tata:{pose:'tata.vuelo', x:1760, y:90, esc:.22, v:{x:1230, y:40, esc:.22, a:{x:1060, y:230, esc:.6, ms:2500, curva:'ease-out'}}, a:{x:1220, y:215, esc:.62, ms:2500, curva:'ease-out'}}}},
+              tata:{pose:'tata.vuelo', x:1350, y:170, esc:.24, v:{x:1230, y:40, esc:.22, a:{x:1060, y:230, esc:.6, ms:2500, curva:'ease-out'}}, a:{x:1220, y:215, esc:.62, ms:2500, curva:'ease-out'}}}},
       5:{luz:'alba', clima:{bruma:'3'}, cam:[1140,715,1040], camV:[1150,660,640],
          act:{tronco:{x:TRX,y:TRY}, kapi:{pose:'kapi.mira', x:KX, y:KY, esp:true}, tata:{pose:'tata.alas', x:TTX, y:TTY-26, a:{y:TTY, ms:420, curva:'ease-in'}}},
          luego:[[650, ap=>ap.poner('tata',{pose:'tata.posada'})]]},
       6:{luz:'alba', clima:{bruma:'2'}, cam:[1290,700,640], camV:[1310,690,360], a:{cam:[1300,694,560], camV:[1318,686,330], ms:5600, curva:'linear'},
-         act:{tronco:{x:TRX,y:TRY}, tata:{pose:'tata.saluda', x:TTX, y:TTY}, kapiF:{pose:'kapi.espaldas', x:1070, y:935, esc:1.55, v:{x:1200, y:985, esc:1.25}}},
+         act:{tronco:{x:TRX,y:TRY}, tata:{pose:'tata.saluda', x:TTX, y:TTY}, kapiF:{pose:'kapi.espaldas', x:1075, y:950, esc:1.15, v:{x:1200, y:985, esc:1.25}}},
          luego:[[900, ap=>ap.poner('tata',{pose:'tata.posada'})]]},
-      7:{luz:'tibia', clima:{bruma:'1'}, cam:[KX+40,722,470], camV:[KX+10,700,330],
+      7:{luz:'tibia', clima:{bruma:'1'}, cam:[KX+40,733,680], camV:[KX+10,700,330],
          act:{tronco:{x:TRX,y:TRY}, kapi:{pose:'kapi.habla', x:KX, y:KY, esp:true}}},
       8:{luz:'sol', clima:{bruma:'1'}, cam:[1230,600,1650], camV:[1250,600,640], a:{cam:[1330,600,1650], camV:[1420,600,640], ms:3600, curva:'ease-in-out'},
          act:{tronco:{x:TRX,y:TRY}, kapi:{pose:'kapi.corre', x:KX, y:KY, clase:'trote', a:{x:2420, ms:2500, curva:'ease-in'}},
@@ -77,23 +77,29 @@ const AP_1G_M01 = (()=>{
            kapi:{pose:'kapi.corre', x:-160, y:870, clase:'trote', a:{x:640, ms:2200, curva:'ease-out'}, v:{x:380, a:{x:700, ms:2200, curva:'ease-out'}}},
            tata:{pose:'tata.vuelo', x:1900, y:120, a:{x:1150, y:RAMA-70, ms:2100, curva:'ease-out'}}, mata1:{x:1120,y:905}, mata2:{x:1420,y:880}, mata3:{x:840,y:930}}),
          luego:[[2150, ap=>ap.poner('tata',{pose:'tata.alas', x:1150, y:RAMA}, 200)], [2200, ap=>ap.poner('kapi',{pose:'kapi.mira', clase:''})], [2600, ap=>ap.poner('tata',{pose:'tata.posada'})]]},
-      10:{luz:'manana', clima:{bruma:'0', acto:'2'}, cam:[980,330,860], camV:[1010,340,560], a:{cam:[990,335,800], camV:[1015,342,530], ms:4200, curva:'linear'},
+      10:{luz:'manana', clima:{bruma:'0', acto:'2'}, cam:[980,330,860], camV:[1000,340,600], a:{cam:[990,335,800], camV:[1004,342,580], ms:4200, curva:'linear'},
          act:Object.assign(arbol(), {tata:{pose:'tata.posada', x:1150, y:RAMA}})},
-      11:{luz:'manana', clima:{bruma:'0', acto:'2'}, cam:[760,800,740], camV:[720,760,420],
-         act:Object.assign(arbol(), {kapi:{pose:'kapi.habla', x:640, y:870, esp:true, v:{x:700}}, mata1:{x:1120,y:905}, mata2:{x:1420,y:880}, mata3:{x:840,y:930}})}
+      /* vuelta 2: con el celular parado el encuadre baja, así el nido y la rama no quedan a medias detrás de VOZ y AYUDA */
+      11:{luz:'manana', clima:{bruma:'0', acto:'2'}, cam:[760,792,860], camV:[668,832,350],
+         act:Object.assign(arbol(), {kapi:{pose:'kapi.habla', x:640, y:870, esp:true, v:{x:700, y:960}}, mata1:{x:1120,y:905}, mata2:{x:1420,y:880}, mata3:{x:840,y:930}})}
     },
     css:`
 .ap[data-ap="1g-m01"]{--h:440px}
-.ap-cielo-m,.ap-cielo-a{left:-6000px;top:-6000px;width:14000px;height:6460px}
-.ap-cielo-m{background:linear-gradient(180deg,#8fd0ee 0,#8fd0ee calc(100% - 900px),#bfe6f4 calc(100% - 420px),#fff6dc calc(100% - 40px))}
-.ap-cielo-a{background:linear-gradient(180deg,#b5dcef 0,#b5dcef calc(100% - 1000px),#d3e6ee calc(100% - 560px),#f6cfc0 calc(100% - 250px),#fbe0b4 calc(100% - 40px));transition:opacity 2.4s ease}
+/* loop de diseño, vuelta 2: el cielo baja 160 más (mismo degradado, corrido), así con la cámara alta (planos 4 y 10) no asoma el fondo del juego bajo la otra orilla */
+.ap-cielo-m,.ap-cielo-a{left:-6000px;top:-6000px;width:14000px;height:6620px}
+.ap-cielo-m{background:linear-gradient(180deg,#8fd0ee 0,#8fd0ee calc(100% - 1060px),#bfe6f4 calc(100% - 580px),#fff6dc calc(100% - 200px))}
+.ap-cielo-a{background:linear-gradient(180deg,#b5dcef 0,#b5dcef calc(100% - 1160px),#d3e6ee calc(100% - 720px),#f6cfc0 calc(100% - 410px),#fbe0b4 calc(100% - 200px));transition:opacity 2.4s ease}
 .ap-sol{left:1090px;top:340px;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,#fff6d2 0 62%,#fff3c455 64%,#fff3c400);transition:transform 4s ease,filter 3s ease}
 .ap-nube{border-radius:999px;background:radial-gradient(60% 120% at 30% 100%,#fff 0 60%,#fff0 62%),radial-gradient(50% 150% at 62% 100%,#fff 0 60%,#fff0 62%),radial-gradient(40% 90% at 85% 100%,#fff 0 60%,#fff0 62%);animation:ap-deriva 90s linear infinite alternate}
 @keyframes ap-deriva{to{translate:120px 0}}
-.ap-agua{left:-6000px;top:452px;width:14000px;height:6000px;background:linear-gradient(180deg,#8fd3ea 0,#5fc0e6 180px,#44b3e2 420px);transition:filter 2.4s ease}
+/* vuelta 2: el agua empieza donde termina el pasto de la otra orilla (antes quedaba una franja crema que se leía como playa de arena) */
+.ap-agua{left:-6000px;top:424px;width:14000px;height:6000px;background:linear-gradient(180deg,#8fd3ea 0,#5fc0e6 180px,#44b3e2 420px);transition:filter 2.4s ease}
 .ap-reflejo{left:-400px;top:470px;width:2800px;height:330px;background:repeating-linear-gradient(180deg,#fff0 0 34px,#ffffff3d 34px 37px,#fff0 37px 78px);-webkit-mask:radial-gradient(60% 100% at 55% 0,#000 20%,#0000 75%);mask:radial-gradient(60% 100% at 55% 0,#000 20%,#0000 75%);animation:ap-riza 7s ease-in-out infinite alternate}
 @keyframes ap-riza{to{translate:26px 3px}}
 .ap-suelo{left:-6000px;top:990px;width:14000px;height:5000px;background:#b8ce6d}
+/* vuelta 4: con el celular parado, la orilla pintada se funde de a poco con el suelo liso (el manchón de barro terminaba en un corte recto) */
+html.retrato .ap-suelo{top:850px}
+html.retrato .ap-capa[data-c="orilla"]>img{-webkit-mask:linear-gradient(#000 74%,#0000 97%);mask:linear-gradient(#000 74%,#0000 97%)}
 .ap-flota{animation:ap-flota 5.5s ease-in-out infinite alternate}.ap-flota.f2{animation-duration:6.7s;animation-delay:-2s}.ap-flota.f3{animation-duration:4.8s;animation-delay:-1s}
 @keyframes ap-flota{to{translate:6px 4px}}
 /* bruma: capas aparte, se corren despacio y se levantan con la luz */
