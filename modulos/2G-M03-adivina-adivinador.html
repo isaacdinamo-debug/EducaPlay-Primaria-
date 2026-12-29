@@ -2200,6 +2200,13 @@ html #escena .idea.decide3::before{left:30%;right:30%;height:130px}
 html #escena .idea.decide3::after{content:"";position:absolute;left:calc(30% - 7px);right:calc(30% - 7px);top:8px;height:14px;background:radial-gradient(circle at 9px 7px,#153f40 5px,transparent 6px),radial-gradient(circle at calc(100% - 9px) 7px,#153f40 5px,transparent 6px);pointer-events:none}
 html #escena .idea.decide3+.idea.decide3{rotate:1.6deg}
 html #escena .idea.decide3{rotate:-1.4deg}
+/* 28/12: sin pisarse */
+html.vertical #escena .idea.decide3{width:394px;left:30.5%!important}
+html.vertical #escena .idea.decide3+.idea.decide3{left:70.5%!important}
+html:not(.vertical) .idea.decide3{width:292px;translate:-22px}
+html:not(.vertical) .idea.decide3+.idea.decide3{translate:10px}
+html.acostado .idea.decide3{width:308px;translate:-30px}
+html.acostado .idea.decide3+.idea.decide3{translate:14px}
 html #escena .bandeja3{background:none;border:0;box-shadow:none;border-radius:0}
 html #escena .bandeja3::before{left:9%;right:9%;top:-74px;bottom:6px;height:auto;border:solid #8a6a3c;border-width:0 5px;border-radius:0 0 4px 4px;filter:drop-shadow(1px 0 0 #3b2a1c)}
 html #escena .bandeja3::after{content:"";position:absolute;left:calc(9% - 16px);right:calc(9% - 16px);bottom:-22px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 1C24 6 27 18 16 29C6 22 4 9 15 1Z' fill='%2358a548' stroke='%23173d2c' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M15 3Q16 15 16 27' stroke='%23173d2c' stroke-width='1.5' fill='none'/%3E%3Cpath d='M11 8Q9 14 11 20' stroke='%23a6dc6e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 3px 0/30px 30px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 1C24 6 27 18 16 29C6 22 4 9 15 1Z' fill='%2358a548' stroke='%23173d2c' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M15 3Q16 15 16 27' stroke='%23173d2c' stroke-width='1.5' fill='none'/%3E%3Cpath d='M11 8Q9 14 11 20' stroke='%23a6dc6e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") calc(100% - 3px) 0/30px 30px no-repeat;pointer-events:none;z-index:-1}
@@ -2252,8 +2259,7 @@ html.vertical #escena:is([data-pantalla=P5-03],[data-pantalla=P5-04]) .pj[data-t
 html.vertical #stage #escena .frutaMini.decide3{top:110px!important;width:1090px;max-width:1090px;font-size:50px;line-height:1.25;padding:24px 150px 24px 96px!important}
 html.vertical #stage #escena .frutaMini.decide3 .numV{width:56px;height:56px;font-size:30px;left:20px}
 html.vertical #stage #escena .frutaMini.decide3 .oirV{right:22px;bottom:auto;top:50%;translate:0 -50%;width:104px;height:104px}
-html.vertical #escena .idea.decide3{zoom:1.22;top:400px!important;left:31%!important}
-html.vertical #escena .idea.decide3+.idea.decide3{left:70%!important}
+html.vertical #escena .idea.decide3{zoom:1.22;top:400px!important}
 @media(max-aspect-ratio:2/3) and (min-aspect-ratio:13/25){
  html.vertical #stage #escena>.portada-t{bottom:auto!important;top:calc(-1*var(--arriba) + 388px)!important}
 }

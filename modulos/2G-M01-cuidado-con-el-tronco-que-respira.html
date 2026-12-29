@@ -395,7 +395,7 @@ svg.fondo.tormenta{filter:grayscale(.55) brightness(.7) contrast(1.05) saturate(
 <script src="../js/escenario-camalotal.js?v=79ed2867"></script>
 <!-- item 256: las aperturas como cortometraje. (peso): van en un <template>, que no las pide; el juego las carga
      cuando la portada ya está en pantalla (aperturaLista) -->
-<template id="guiones-apertura"><script src="../js/apertura.js?v=75b27a82"></script><script src="../js/apertura-2g-m01.js?v=170b3d43"></script></template>
+<template id="guiones-apertura"><script src="../js/apertura.js?v=75b27a82"></script><script src="../js/apertura-2g-m01.js?v=a2f596ae"></script></template>
 <script>
 const IDS_VOZ = {};
 // Rutas literales para que generar_precarga incluya todas las poses sin conexión.
@@ -580,6 +580,7 @@ let FONDO_CIELO='#B59BC4', FONDO_CIELO_ALTO='#A08AC0', FONDO_SUELO='#6B5238';
    cielo para la consigna y lo que se toca. Cada pieza que la pantalla ubica con left/top (en el diseño apaisado)
    guarda ese lugar (_lx, _ly) y se dibuja donde dice mapV: la regla general, o S.vert(x, y, el) de la pantalla
    (devuelve [x, y] en el diseño parado, o nada para usar la regla general). Al girar, todo salta a su lugar. */
+const petiso = () => VISTA.ret && VISTA.W<=720 && VISTA.EH>1e3 && VISTA.EH<1150;   // 29/12: celular bajo (320×568, 360×640, 375×667)
 const chico = () => VISTA.ret && VISTA.s<.47;   // item 275: el celular de 320 de ancho
 const RET_UI = '.carta,.casillero,.tarjeton,.opcion,.vineta';
 /** regla general del parado: suelo abajo (todo el ancho a escala KB); lo que se toca, arriba */
@@ -1118,7 +1119,7 @@ function casaDeYrupe(){
   S.sinCamara=true;
   escena().innerHTML = escenaYrupe();
   const e=escena(), alto=900*(e.clientHeight||560)/(e.clientWidth||1280);
-  const def=AP_2G_M01.casa(Math.round(560-alto/2+.855*alto), alto, ACOSTADO());   // con el celular parado, la línea de pies sale del alto real de la escena
+  const def=AP_2G_M01.casa(Math.round(560-alto/2+(petiso() && !chico()?.82:.855)*alto), alto, ACOSTADO());   // con el celular parado, la línea de pies sale del alto real de la escena (29/12: en el celular bajo, un poco más arriba, para que ESCUCHAR DE NUEVO no pise los pies de Kapi)
   def.actores.pegado.html=`<div class="ap-fig ap-pegado">${papelSVG(64,true,true)}</div>`;   /* H066: el papelito de la espalda, sin letras de 5 px */
   const ap=Apertura.montar(def), lienzo=ap.capas.fondo.querySelector('.ap-lienzo'), marco=e.querySelector(':scope>.estero');
   const cuadro=()=>{ const r=ap.vertical() ? def.ref.v : def.ref.h, h=r[2]*(ap.raiz.clientHeight||560)/(ap.raiz.clientWidth||1280);
@@ -1202,7 +1203,7 @@ PANTALLAS['P1-02'] = async (turno, o={})=>{
   // 14) Hito 3: el pozo de barro. Kapi llega, resbala y cae sentado
   ap.plano(14); await esperar(900); if(!vivo(turno)) return;
   await senal('pozo', A1.p3, 0, -6); if(!vivo(turno)) return;
-  ap.poner('kapi', {pose:'kapi.corre', x:L.PX-(V()?520:900), y:L.PY+24, esp:true, clase:'trota', z:900}); SFX.chaf();
+  ap.poner('kapi', {pose:'kapi.corre', x:L.PX-(V()?520:900), y:L.PY+24, esp:false, clase:'trota', z:900}); SFX.chaf();
   requestAnimationFrame(()=>requestAnimationFrame(()=>ap.poner('kapi', {x:L.PX-150}, 1100/VEL)));
   await esperar(1150); if(!vivo(turno)) return;
   ap.poner('kapi', {pose:'kapi.sentado', x:L.PX, y:L.PY+40, esp:false, clase:'barro'}, 220/VEL);
@@ -1235,7 +1236,7 @@ const Y3B='Mirá tu espalda... ¡hay un papel pegado!';
 PANTALLAS['P1-03'] = async (turno)=>{
   S.sinCamara=true; escena().innerHTML = escenaYrupe(); await aperturaLista(); if(!vivo(turno)) return;
   const ap=casaDeYrupe(); ap.plano(17);
-  S.vert=(x,y,el)=>{ if(el.classList.contains('fragmento')) return [Math.round(VISTA.W/2+(x-640)*.5), Math.round(TOPV()+96+(y-190)*.9)]; if(el.dataset.boton==='ESCUCHAR DE NUEVO') return chico()?[90, VISTA.EH-VISTA.bot-6]:[VISTA.W/2-150, VISTA.EH-VISTA.bot-16]; };   /* vuelta 4: su rótulo ya no roza el de CONTINUAR */
+  S.vert=(x,y,el)=>{ if(el.classList.contains('fragmento')) return [Math.round(VISTA.W/2+(x-640)*.5), Math.round(TOPV()+(VISTA.W*VISTA.s>600?-78:96)+(y-190)*.9)];   /* 28/12: en la tableta parada el papel sube y se achica un poco (.fragmento), para no tapar a Kapi ni a Yrupe */ if(el.dataset.boton==='ESCUCHAR DE NUEVO') return chico()?[90, VISTA.EH-VISTA.bot-6]:[VISTA.W/2-150, VISTA.EH-VISTA.bot-16]; };   /* vuelta 4: su rótulo ya no roza el de CONTINUAR */
   S.ayudaTxt='Escuchá a Yrupe y a Kapi. Después, tocá CONTINUAR.';
   S.repetir=()=>dialogo(turno,[['yrupe',A1.y3],['kapi',A1.k3],['yrupe',A1.y4],['kapi',A1.k4]]);
   let frag;
@@ -1304,7 +1305,7 @@ PANTALLAS['P2-02'] = async (turno, o={})=>{
   S.costa=()=>VISTA.ret ? L2().rielY+410*L2().f : 272;
   brisa('soga');
   /* parado: el riel en 3 × 3 y la bandeja de 4 en fondo, todo a escala f para que entre; las ventanitas a los costados del riel */
-  const L2=()=>{ const V=VISTA; if(chico() && V.EH>1e3) return {f:.776, c:6, rielY:322, bandY:639};   // item 275: a 320, cada tarjeta se toca en 46 px; la bandeja, en 6 + 5
+  const L2=()=>{ const V=VISTA; if(petiso() || chico() && V.EH>1e3) return {f:.776, c:6, rielY:322, bandY:639};   // a 320, cada tarjeta se toca en 46 px; la bandeja, en 6 + 5
     const top=V.bot+195, alto=V.BASE+V.PIE-190-top, f=Math.min(1, alto/(3*134+40+3*118)); return {f, c:4, rielY:top+20*f, bandY:top+(3*134+40)*f}; };
   S.vert=(x,y,el)=>{ const V=VISTA, l=L2(), f=l.f; escena().style.setProperty('--fv', f.toFixed(3));
     if(el.classList.contains('casillero')){ const i=+el.textContent-1; return [Math.round(V.W/2+((i%3)-1)*150*f), Math.round(l.rielY+(67+Math.floor(i/3)*134)*f)]; }
@@ -1487,11 +1488,13 @@ const DEF_PARTE = ['Empieza la historia: pasa algo.','Se complica: aparece un pr
 /* (H061): en P4-02 (A4_BAJA) los carteles son más bajos y la bandeja va en 3 × 3 con tarjetas grandes (ft las achica si el teléfono es corto);
    en P4-01 siguen altos, para el dibujo y la explicación de cada parte. */
 let A4_BAJA=false;
+/* 28/12: en P4-01, mientras está el título (dos renglones en el celular, uno en la tableta), los carteles arrancan debajo (--bt, en el estilo) y terminan donde siempre */
+const bajoTitulo=()=>Math.round(VISTA.bot+86+(VISTA.W*VISTA.s>600?1:2)*26.4/VISTA.s+34);
 const L4=()=>{ const V=VISTA, colW=Math.floor((V.W-24)/3), top=V.bot+(chico()?84:64), colV=k=>Math.round(V.W/2+(k-1)*colW);
   if(A4_BAJA){ const util=V.BASE+V.PIE-175-top, colH=Math.max(chico()?310:330, Math.min(450, Math.round(util*.45))), ft=Math.max(.6, Math.min(1, (util-colH-56)/414)); return {colW, top, colH, ft, colV, bandY:Math.round(top+colH+50+65*ft)}; }
   const colH=Math.min(560, Math.round((V.BASE+V.PIE-top)*.5));   /* pulido 2: más altas (antes, hasta 400 y .42), para la letra de 16 px */ return {colW, top, colH, ft:1, colV, bandY:top+colH+70}; };
 function vertA4(x, y, el, enColV){ const V=VISTA, l=L4();
-  if(el.classList.contains('columna')){ el.style.width=(l.colW-8)+'px'; el.style.height=l.colH+'px'; return [l.colV(+el.dataset.k)-(l.colW-8)/2, l.top, true]; }
+  if(el.classList.contains('columna')){ el.style.width=(l.colW-8)+'px'; el.style.height=l.colH+'px'; el.style.setProperty('--bt',(bajoTitulo()-l.top)+'px'); el.style.setProperty('--ch',l.colH+'px'); return [l.colV(+el.dataset.k)-(l.colW-8)/2, l.top, true]; }
   if(el.classList.contains('ventana')) return [Math.round(V.W/2+(x<640||el.dataset.lado==='izq'?-146:-18)), V.EH-66];   // al pie, entre AYUDA y LISTO: apoyadas, no en medio del agua
   if(el.classList.contains('carta') && enColV) return enColV(l);
 }
@@ -2430,6 +2433,14 @@ html.acostado #escena .carta.chica{width:114px;height:99px}
 html.acostado #escena .carta.chica:not(.colgada,.clavada,.elegida){rotate:calc(var(--g,0deg)*.4)}
 html.acostado #escena .carta .oreja{width:34px;height:34px;right:-8px;top:-8px}
 html.acostado #escena .carta .oreja svg{width:22px;height:22px}
+/* 28/12: los títulos de las actividades 2 (celular acostado) y 4 (parado) no pisan la botonera ni los carteles; en la actividad 1, el papel no pisa a Kapi ni a Yrupe (tableta parada) */
+html:not(.retrato) #escena[data-pantalla="P2-01"] .titulo-act{padding-inline:22px}
+html.acostado #escena[data-pantalla="P2-01"] .titulo-act{width:max-content;max-width:620px;white-space:normal;text-wrap:balance}
+@media(min-width:600px){html.retrato #escena[data-pantalla="P1-03"] .fragmento.grande{transform:translate(-50%,-50%) scale(.85)}}
+html.retrato #escena[data-pantalla="P4-01"] .titulo-act{width:max-content;text-wrap:balance}
+html.retrato #escena[data-pantalla="P4-01"] .columna{transition:margin-top .35s ease-out,height .35s ease-out}
+html.retrato #escena[data-pantalla="P4-01"]:has(.titulo-act) .columna{margin-top:var(--bt);height:calc(var(--ch) - var(--bt))!important;transition:none}
+@media (prefers-reduced-motion:reduce){html.retrato #escena[data-pantalla="P4-01"] .columna{transition:none}}
 /* H061 · celular parado, P4-02: bandeja de 3 × 3 con tarjetas grandes (--ft lo pone la pantalla) y el parlantito a la vista */
 html.retrato #escena[data-pantalla="P4-02"] .carta:not(.clavada){width:calc(150px*var(--ft,1));height:calc(130px*var(--ft,1))}
 html.retrato #escena[data-pantalla="P4-02"] .carta:not(.clavada) .oreja{width:40px;height:40px;right:-8px;top:-8px}
@@ -2491,7 +2502,7 @@ html.retrato #escena [data-boton="PROBAR OTRA"]{--boton:104px}
 html.retrato #escena[data-pantalla="P5-03"]>.pj{margin-top:24px}
 html.retrato #escena[data-pantalla="P4-03"] .cinta{white-space:normal;width:310px;padding:6px 0 2px;text-align:center;line-height:1.1}
 }
-@media(max-width:340px),(min-width:600px){html.retrato #escena[data-pantalla="P4-02"] .ventana{scale:1.25}}   /* las tarjetas ya no tapan las caras */
+@media(max-width:340px),(min-width:600px),(max-height:695px){html.retrato #escena[data-pantalla="P4-02"] .ventana{scale:1.25}}   /* las tarjetas ya no tapan las caras */
 </style>
 </body>
 </html>

@@ -12,7 +12,7 @@
    fuentes (sin tope). «extra»: lo demás (otras imágenes y voces), con tope de 40 entradas: al pasarse se borra
    la más vieja. Los videos (webm/mp4) que no están en la precarga no se guardan. Un pedido por partes (Range)
    de algo guardado se responde 206 con ese pedazo. */
-const VERSION = 'educaplay-pub-82801372f3a5';
+const VERSION = 'educaplay-pub-ac7163dd196b';
 const NUCLEO = VERSION + '-nucleo', EXTRA = VERSION + '-extra', TOPE_EXTRA = 40;
 const LISTO = '/__educaplay/precarga-modulo-lista';
 const LISTA = 'modulos/recursos-1g-m01/precarga.json';
@@ -24,37 +24,50 @@ const base = () => new URL('./', self.registration.scope);
 const MOTOR = ['js/voz-comun.js', 'js/motor-juego.js', 'js/motor-juego-vertical.js', 'js/motor-juego-2g.js'];
 self.addEventListener('install', e => { self.skipWaiting();
   e.waitUntil(caches.open(NUCLEO).then(c => Promise.all(MOTOR.map(m => fetch(new URL(m, base()), { cache: 'no-store' }).then(r => r.ok ? c.put(new URL(m, base()).href, r) : null).catch(() => null))))
-    .then(conservar).catch(() => {})); });
+    .catch(() => {}).then(conservar)); });
 
 /* 14/12/2026 (peso): cada publicación cambia VERSION y al activarse se borran las cachés viejas. Antes de eso, lo que ya
-   estaba guardado para un módulo y no cambió (misma firma en su precarga.json vieja y en la nueva) pasa a la caché nueva:
-   así un chico no vuelve a bajar el módulo entero (≈ 5 MB; hasta 50 MB por grado) en cada actualización del sitio. Lo que
-   cambió, o lo que no tiene firma (listas viejas, version 1), se baja otra vez como siempre. Si algo falla, no se conserva nada. */
+   estaba guardado para un módulo y no cambió pasa a la caché nueva: así un chico no vuelve a bajar el módulo entero (≈ 5 MB).
+   29/12/2026: dos arreglos.
+   - Si cambió o no se mira en el archivo guardado (su sha256 contra la firma de la lista nueva), no en la lista vieja: las
+     listas publicadas hasta el 21/12 no llevaban firmas y se perdía todo.
+   - Un módulo que estaba completo («Listo: … se pueden usar sin internet») queda completo: lo que cambió se baja acá, antes
+     de activarse. Si se corta la red en el medio, la instalación falla a propósito: sigue la versión anterior con todo lo suyo
+     y el navegador vuelve a probar en la próxima visita (lo ya bajado no se baja otra vez). */
+const firma = async res => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await res.arrayBuffer()))].slice(0, 4).map(b => b.toString(16).padStart(2, '0')).join('');
 async function conservar() {
-  const viejas = (await caches.keys()).filter(n => n.endsWith('-nucleo') && n !== NUCLEO);
-  if (!viejas.length) return;
-  const nueva = await caches.open(NUCLEO);
+  const viejas = (await caches.keys()).filter(n => n.endsWith('-nucleo') && n !== NUCLEO), guardadas = [], completos = new Set();
+  // qué módulos había y cuáles estaban completos: su lista tiene la marca LISTO. Si quedó una marca sin lista (la lista se
+  // volvió a pedir a mitad de una actualización), no se sabe de cuál era: se completan todos los que se habían guardado.
   for (const nombre of viejas) {
-    const vieja = await caches.open(nombre);
-    for (const l of LISTAS) {
-      const href = new URL(l, base()).href;
-      const antes = await vieja.match(href, { ignoreSearch: true });
-      if (!antes) continue;   // ese módulo no se había guardado
-      let firmasViejas, r, nuevaLista;
-      try { firmasViejas = (await antes.json()).firmas; } catch (e) { continue; }
-      if (!firmasViejas) continue;
-      try { r = await fetch(new URL(l, base()), { cache: 'no-store' }); if (!r.ok) continue; nuevaLista = await r.clone().json(); } catch (e) { continue; }
-      if (!nuevaLista.firmas) continue;
-      await nueva.put(href, r);
-      for (const x of nuevaLista.rutas) {
-        if (!nuevaLista.firmas[x] || nuevaLista.firmas[x] !== firmasViejas[x]) continue;
+    const c = await caches.open(nombre), marcas = new Set((await c.keys()).map(q => new URL(q.url).pathname).filter(p => p.startsWith(LISTO + '-'))), suyas = [];
+    for (const l of LISTAS) { const r = await c.match(new URL(l, base()).href, { ignoreSearch: true }); if (!r) continue;
+      suyas.push(l); if (marcas.delete(LISTO + '-' + (await r.json().catch(() => ({}))).huella)) completos.add(l); }
+    if (marcas.size) suyas.forEach(l => completos.add(l));
+    guardadas.push([c, suyas]);
+  }
+  try {
+    const nueva = await caches.open(NUCLEO);
+    for (const [vieja, suyas] of guardadas) for (const l of suyas) {
+      const r = await fetch(new URL(l, base()), { cache: 'no-store' });
+      if (r.status >= 500) throw new Error('el servidor no contesta');
+      const { rutas, firmas } = r.ok ? await r.json().catch(() => ({})) : {};
+      if (!rutas || !firmas) { completos.delete(l); continue; }   // el módulo ya no está
+      for (const x of rutas) {
         const u = new URL(x, base()).href;
         if (await nueva.match(u)) continue;
         const guardado = await vieja.match(u);
-        if (guardado) await nueva.put(u, guardado);
+        if (guardado && await firma(guardado.clone()) === firmas[x]) await nueva.put(u, guardado);
       }
     }
-  }
+    for (const l of completos) if (!await precargar(l, true)) throw new Error('se cortó la red');
+    // lo de «extra» (los dibujos de las guías y de las pantallas ya vistas) pasa como está: igual que siempre, se muestra lo
+    // guardado y se pone al día desde la red por detrás
+    const extra = await caches.open(EXTRA);
+    for (const n of (await caches.keys()).filter(n => n.endsWith('-extra') && n !== EXTRA)) { const c = await caches.open(n);
+      for (const q of await c.keys()) if (!await nueva.match(q) && !await extra.match(q)) await extra.put(q, await c.match(q)); }
+    await recortarExtra(extra);
+  } catch (e) { if (completos.size) throw e; }   // sin nada completo que cuidar, la versión nueva se instala igual
 }
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(k => Promise.all(k.filter(n => n !== NUCLEO && n !== EXTRA).map(n => caches.delete(n)))).then(() => self.clients.claim())
@@ -137,21 +150,23 @@ self.addEventListener('fetch', e => {
    14/12/2026: lo que falta se pide revalidando (cache: 'no-cache', 304 si no cambió), así nunca se guarda una copia vieja
    que el navegador tenía en su caché HTTP (Pages manda max-age=600).
    R-03: avisa el avance a las pantallas abiertas ({educaplay:'precarga', hechos, total}) y al final {lista}. */
-async function precargar(lista) {
+// callado: al instalarse una versión nueva, sin avisos en pantalla. Devuelve false si algo no bajó por la red (un 404 no cuenta)
+async function precargar(lista, callado) {
   const c = await caches.open(NUCLEO);
   const res = await fetch(new URL(lista, base()), { cache: 'no-store' }); const { rutas, huella } = await res.clone().json();
   await c.put(new URL(lista, base()).href, res);
   const marca = LISTO + '-' + huella;   // si cambian los archivos del módulo, cambia la huella y se vuelve a precargar
-  const avisar = async m => (await self.clients.matchAll({ includeUncontrolled: true })).forEach(cl => cl.postMessage(Object.assign({ educaplay: 'precarga' }, m)));
-  if (await c.match(marca)) { await avisar({ hechos: rutas.length, total: rutas.length, lista: true }); return; }
-  const cola = rutas.map(r => new URL(r, base()).href); let hechos = 0, ultimo = 0;
+  const avisar = async m => callado || (await self.clients.matchAll({ includeUncontrolled: true })).forEach(cl => cl.postMessage(Object.assign({ educaplay: 'precarga' }, m)));
+  if (await c.match(marca)) { await avisar({ hechos: rutas.length, total: rutas.length, lista: true }); return true; }
+  const cola = rutas.map(r => new URL(r, base()).href); let hechos = 0, ultimo = 0, cortes = 0;
   const uno = async () => { while (cola.length) { const u = cola.shift();
-    try { if (!(await c.match(u))) { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok && r.status === 200) await c.put(u, r); } } catch (e) { /* sin red: queda para la próxima */ }
+    try { if (!(await c.match(u))) { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok && r.status === 200) await c.put(u, r); else if (r.status >= 500) cortes++; } } catch (e) { cortes++; /* sin red: queda para la próxima */ }
     hechos++; if (Date.now() - ultimo > 250) { ultimo = Date.now(); avisar({ hechos, total: rutas.length }); } } };
   await Promise.all([uno(), uno(), uno()]);
   const todos = await Promise.all(rutas.map(r => c.match(new URL(r, base()).href)));
   if (todos.every(Boolean)) await c.put(marca, new Response(String(Date.now())));
   await avisar({ hechos: todos.filter(Boolean).length, total: rutas.length, lista: todos.every(Boolean) });
+  return !cortes;
 }
 const pedidos = new Map(); let cola = Promise.resolve();
 self.addEventListener('message', e => {

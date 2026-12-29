@@ -77,9 +77,12 @@ for nombre, carpeta in MODULOS:
         # sólo en WebP, que es lo que pide el juego (antes se guardaban también en AVIF: dos copias de cada dibujo)
         for f in (REC / 'img').glob('esc-*.webp'):
             rutas.add('modulos/recursos-1g-m01/img/' + f.name)
-        # Loop de diseño, vuelta 1 (peso): la caminata de Kapi no se guarda dos veces. Sin red el juego usa la tira
-        # (kapi-camina.webp, los mismos 12 cuadros que el video) y con red sigue pidiendo el video donde se puede ver.
-        rutas.discard('modulos/recursos-1g-m01/img/kapi-camina.webm')
+        # 29/12: la caminata de Kapi va en video (kapi-camina.webm, 44 KB) y en tira (kapi-camina.webp, para Safari). El video
+        # se había sacado de la lista por peso, pero el juego lo pide igual sin red y ese pedido fallaba.
+    if carpeta == 'recursos-1g-m02':
+        # 29/12: las piezas del lugar y la isla de P3-02 se arman por nombre (`${R_A3}pieza-${n}.webp`): sin red faltaban
+        for f in [*(REC / 'img').glob('pieza-*.webp'), REC / 'img/isla-pindo.webp']:
+            rutas.add('modulos/recursos-1g-m02/img/' + f.name)
     # las voces del módulo (índice único, C-08; en los juegos nuevos, voces-extra.js; en 2.º M1 y M2, audios.js:
     # item 242, sin él 63 y 19 frases de esos juegos no sonaban sin internet)
     for man in [REC / 'voces' / 'voces.js', REC / 'voces' / 'voces-extra.js', REC / 'voces' / 'audios.js']:
@@ -87,6 +90,11 @@ for nombre, carpeta in MODULOS:
             for m in re.finditer(r'recursos-\dg-m\d\d/voces(?:-niveladas|-24k)?/[\w.-]+\.mp3', man.read_text(encoding='utf-8')):
                 rutas.add('modulos/' + m.group(0))
             rutas.add('modulos/' + carpeta + '/voces/' + man.name)
+
+    # 29/12: «Listo: el juego y la guía ya se pueden usar sin internet»: la guía pide su ficha (tal como la nombra js/app.js).
+    # Antes quedaba sólo por haberla abierto, y se perdía al actualizarse el sitio.
+    ficha = re.search(rf"'(js/mddi-fichas/{carpeta[-6:-3]}{carpeta[-2:]}\.js\?v=\w+)'", (RAIZ / 'js/app.js').read_text(encoding='utf-8'))
+    if ficha: rutas.add(ficha.group(1))
 
     faltan = [r for r in rutas | sitio if not (RAIZ / r.split('?')[0]).exists()]
     lista = sorted(r for r in rutas | sitio if r not in faltan)

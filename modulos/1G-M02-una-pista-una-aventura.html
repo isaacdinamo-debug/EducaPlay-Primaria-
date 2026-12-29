@@ -477,7 +477,7 @@ html[data-escena=portada] .tsp:is(.tvuelo,.thabla){background-image:none}
 <link rel="stylesheet" href="../modulos/caminata.css?v=6af6191c">
 <script src="../js/motor-juego-caminata.js?v=af2d645e"></script>
 <script type="tarde" src="../js/apertura.js?v=75b27a82"></script>   <!-- item 256: las aperturas como cortometraje -->
-<script type="tarde" src="../js/apertura-1g-m02.js?v=1dde79d0"></script>
+<script type="tarde" src="../js/apertura-1g-m02.js?v=0b0ccc96"></script>
 <script src="../js/tarde.js?v=97a7d380"></script>   <!-- vuelta 2 (común): la apertura se pide después de la portada -->
 <script src="../js/motor-juego.js?v=438701a4"></script>
 <script src="../js/motor-juego-vertical.js?v=89420137"></script>   <!-- C-02: motor común (herramientas/peso-y-motor-12-09/armar_motor.js) -->
@@ -2307,9 +2307,10 @@ PANTALLAS['P5-03'] = async (turno)=>{
   const yy = enMundo(personaje('yvyty',540,HW-90,{w:96,img:'yvyty_a5',alt:'Yvytu'}));
   const PISO=()=>HW-(VISTA.ret?153:90); yy.style.top=PISO()+'px';
   function ubicarAmigos(){
+    const cel=VISTA.ret && innerWidth<430;   /* 29/12: en celular Kapi queda entre AYUDA y la flecha sin que lo tapen */
     [kapi,tata,yr].forEach((p,i)=>{
-      p.style.left=(VISTA.ret?[448,850,946]:[260,403,955])[i]+'px';
-      p.style.top=(HW-(VISTA.ret?153:90))+'px';
+      p.style.left=(VISTA.ret?[cel?408:448,850,946]:[260,403,955])[i]+'px';
+      p.style.top=(HW-(VISTA.ret?153:90)-(cel&&!i?40:0))+'px';
     });
   }
   ubicarAmigos();
@@ -2836,6 +2837,8 @@ html.retrato .cand5 p{margin:2px 0 0}
 /* H039 */
 html.retrato[data-escena="P5-02"] #escena>.pj,html.retrato[data-escena="P5-04"] #escena>.pj{scale:1}
 html.retrato[data-escena="P5-03"] .mundo5 .pj:is([data-tipo=kapi],[data-tipo=tata],[data-tipo=yrupe]){scale:.9}
+/* 29/12: celulares de 320 px: REINICIAR no tapa la C de CONTINUAR y la barra de avance no pisa PARA CASA */
+@media(max-width:340px){html.retrato #huellas{scale:1.36}html.retrato .accion.b.grande.izq{margin-left:16px}html.retrato .accion.b.grande.izq .etq{right:100%;padding-inline:4px}html.retrato #controles #btnReiniciar{margin-left:-6px}}
 /* H041 */
 .silPal .hueco[data-b]{display:none}
 .silPal.arma .huecos{opacity:.78}

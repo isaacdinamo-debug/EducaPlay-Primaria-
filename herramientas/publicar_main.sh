@@ -49,6 +49,9 @@ for f in $(git ls-tree --name-only "$ARBOL" | grep -E '\.(md|docx)$' || true); d
 done
 git ls-tree -r --name-only "$ARBOL" | grep -q '^recomendaciones' && falla "quedó «recomendaciones se susan /»"
 git ls-tree -r --name-only "$ARBOL" -- herramientas | grep -qE '\.(html|md)$' && falla "quedaron informes (.html/.md) en herramientas/"
+# Ningún excluido puede quedar en el árbol (los que origin/main todavía tenga salen como borrados: eso no frena).
+VACIO="$(git hash-object -t tree /dev/null)"
+for x in "${EXCLUIR[@]}"; do [[ -z "$(git diff-tree -r --name-only "$VACIO" "$ARBOL" -- "$x")" ]] || falla "quedó $x en el árbol"; done
 for x in "${EXCLUIR_HERR[@]}"; do [[ -z "$(git ls-tree --name-only "$ARBOL" -- "$x")" ]] || falla "quedó $x"; done
 GRANDES="$(git ls-tree -r -l "$ARBOL" | awk -v L=$LIMITE '$4>L {print $5}')"
 [[ -z "$GRANDES" ]] || falla "archivos de más de 100 MB: $GRANDES"
@@ -63,7 +66,7 @@ fi
 COMMIT="$(printf '%s\n' "$MENSAJE" | git commit-tree "$ARBOL" -p "$BASE")"
 # La historia nueva es un solo commit; igual se revisa que no traiga ningún excluido.
 for x in "${EXCLUIR[@]}"; do   # los de herramientas/ se revisan en el árbol: en la historia figuran como borrados
-  [[ -z "$(git log --format=%h "$BASE..$COMMIT" -- "$x")" ]] || falla "$x aparece en la historia nueva"
+  [[ -z "$(git log --no-renames --diff-filter=d --name-only --format= "$BASE..$COMMIT" -- "$x")" ]] || falla "$x aparece agregado o cambiado en la historia nueva"
 done
 git update-ref refs/heads/publicado "$COMMIT"
 echo "Commit armado: $COMMIT (padre $(git rev-parse --short "$BASE"), rama local «publicado»)"

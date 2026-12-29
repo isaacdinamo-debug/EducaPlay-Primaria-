@@ -130,8 +130,10 @@ for ruta in sorted(r for r in hay if re.fullmatch(r'modulos/recursos-[\w-]+/prec
         if base not in hay:
             continue
         rutas.append(base + '?v=' + digest(base) if '?v=' in r else r)
-    huella = hashlib.sha256(''.join(f'{r}:{hashlib.sha256(git("cat-file", "-p", ":" + r.split("?")[0])).hexdigest()}' for r in rutas).encode()).hexdigest()[:12]
-    escribir(ruta, json.dumps({'version': d.get('version', 1), 'huella': huella, 'rutas': rutas}, ensure_ascii=False, indent=0))
+    sumas = {r: hashlib.sha256(git('cat-file', '-p', ':' + r.split('?')[0])).hexdigest() for r in rutas}
+    huella = hashlib.sha256(''.join(f'{r}:{sumas[r]}' for r in rutas).encode()).hexdigest()[:12]
+    # 29/12: las firmas también van en lo publicado; sin ellas el service worker no puede saber qué conservar al actualizarse
+    escribir(ruta, json.dumps({'version': d.get('version', 1), 'huella': huella, 'rutas': rutas, 'firmas': {r: sumas[r][:8] for r in rutas}}, ensure_ascii=False, indent=0))
 
 # 5) sw.js: sólo las precargas que existen y una versión propia de lo publicado
 if 'sw.js' in hay:

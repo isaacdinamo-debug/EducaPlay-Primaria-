@@ -44,6 +44,8 @@ COTEJO_DESCUBRIR_MDDI.md
 MDDI_AUDITORIA_ACTIVIDADES.md
 PLAN_DESARROLLO_JUEGOS_MDDI.md
 :(glob)REVISION_CONTENIDO_MDDI_*.md
+# 29/12/2026: el registro de fidelidad queda completo sólo en la copia local (main).
+:(glob)docs/fidelidad/**
 
 [repo-herramientas]
 py

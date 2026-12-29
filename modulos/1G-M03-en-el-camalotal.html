@@ -121,6 +121,10 @@ html:not(.vertical),html:not(.vertical) body{background:linear-gradient(#a679ae,
 #tata{position:absolute;left:560px;top:150px;width:190px;pointer-events:none;transform:translate(-50%,-50%);z-index:22;transition:left 1.2s ease-in-out,top 1.2s ease-in-out}
 /* 19/12 · item 243 */
 .alasTata{width:124%;margin-left:-12%;aspect-ratio:558/487;background-size:600% 100%;background-repeat:no-repeat;animation:aleteo .42s steps(3,jump-none) infinite}
+/* 28/12 · el dibujo mira a la izquierda: en el viaje se espeja para mirar hacia donde van; data-mira lo pone orientarTata() */
+#tata .alasTata{transform:scaleX(-1);transition:transform .26s ease-in-out}
+#tata[data-mira=izq] .alasTata{transform:none}
+@media(prefers-reduced-motion:reduce){#tata .alasTata{transition:none}}
 @keyframes aleteo{from{background-position:0 0}to{background-position:40% 0}}
 @keyframes aleteoHabla{0%{background-position:0 0}16.6%{background-position:80% 0}33.3%{background-position:40% 0}50%{background-position:60% 0}66.6%{background-position:20% 0}83.3%{background-position:100% 0}}
 :is(#tata,.vuelaO)[data-habla] .alasTata{animation:aleteoHabla .84s step-end infinite}
@@ -618,7 +622,6 @@ html.acostado #stage #escena:has(.tallos)>.accion.b{top:246px!important}
 #stage .signos .sg{border-color:#184c49;box-shadow:0 6px #155553}
 /* H051 */
 html:not(.vertical) #stage #escena:has(.cuadro) #tata{visibility:visible;left:150px!important;top:520px!important;z-index:43}
-#stage #escena:has(.cuadro) #tata .alasTata{transform:scaleX(-1)}
 @media(max-aspect-ratio:2/3){
  .vertical #stage #escena:has(.cuadro) #tata{visibility:visible;left:190px!important;top:calc(370px - var(--arriba) + 654px*var(--kc,2) + 190px)!important;z-index:43}
 }
@@ -1254,6 +1257,17 @@ let cam=0, vel=0, objetivo=null, alLlegar=null, ultimoT=performance.now(), FIN_V
 const ita=el(`<div class="cuerpo"><svg id="estela" viewBox="0 0 320 40"><path d="M310 20 Q240 36 170 22 T20 24" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="22 18" stroke-linecap="round" opacity=".9"/><path d="M300 30 Q220 44 140 32" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 14" stroke-linecap="round" opacity=".7"/></svg>${boca('monta_der','der','Itá nada con Kapi en el lomo')}${boca('monta_izq','izq')}</div>`,'','','',esc); ita.id='ita';
 const vueloTata=`<div class="alasTata" role="img" aria-label="Tatarendy, la guacamaya roja" style="background-image:url(${TIRA.tata_vuelo[0]})"></div>`;   /* item 243: el vuelo del kit */
 const tata=el(vueloTata,'','','',esc); tata.id='tata';
+/* 28/12 · hacia dónde mira Tatarendy: si vuela a otro lugar, hacia ese lugar; quieta, hacia adelante en el viaje, y hacia el panel
+   en las pantallas en que no se viaja (portada, sumas y final). */
+function orientarTata(){
+  const a=tata.getAnimations().find(a=>a.transitionProperty==='left' && a.playState!=='finished');
+  let izq;
+  if(a){ const k=a.effect.getKeyframes(), dx=parseFloat(k[k.length-1].left)-parseFloat(k[0].left); if(Math.abs(dx)>=(ita.classList.contains('nada')?120:24)) izq=dx<0; }   /* un corrimiento corto mientras Itá nada no la hace girar */
+  if(izq===undefined) izq=!!esc.querySelector('.titulo,.velito,.cartelFin') && tata.offsetLeft>esc.offsetWidth/2;
+  tata.dataset.mira=izq?'izq':'der';
+}
+['transitionrun','transitionend','transitioncancel'].forEach(n=>tata.addEventListener(n, e=>{ if(e.target===tata && e.propertyName==='left') orientarTata(); }));
+new MutationObserver(orientarTata).observe(esc,{childList:true});
 function deco(){ // camalotes y embalsados sueltos por la laguna (cada vez más adelante)
   /* vuelta 3 (peso): se arman recién cuando Itá nada (antes se armaban ocultos en la portada y bajaban 25 KB antes de JUGAR; sólo se ven con #ita.nada) */
   if(!ita.classList.contains('nada')) return;
@@ -1265,7 +1279,7 @@ function deco(){ // camalotes y embalsados sueltos por la laguna (cada vez más 
 }
 function frente(){ const f=$('#frente'); if(f.dataset.ok) return; f.dataset.ok=1;
   for(let i=0;i<6;i++){ const j=el(im('juncos'),'w',i*480+120,628,f); j.style.width='110px'; j.dataset.x=i*480+120; } }
-const tataY=()=>document.documentElement.classList.contains('vertical')?198:226;   /* V4-04 */
+const TATA_X=140, tataY=()=>document.documentElement.classList.contains('vertical')?170:226;   /* V4-04 · 28/12: mirando a la derecha, un poco más a la izquierda para que el pico no quede detrás de la oreja de Kapi */
 const reducir=matchMedia('(prefers-reduced-motion:reduce)');
 function tick(ahora){
   const dt=Math.min(.05,(ahora-ultimoT)/1000); ultimoT=ahora;
@@ -1278,7 +1292,7 @@ function tick(ahora){
   deco();
   requestAnimationFrame(tick);
 }
-function nadarHasta(x, v=220){ ita.classList.toggle('atras', x<cam-1); return new Promise(r=>{ objetivo=x; vel=v; alLlegar=()=>{ ita.classList.remove('atras'); r(); }; ita.classList.add('nada'); }); }
+function nadarHasta(x, v=220){ ita.classList.toggle('atras', x<cam-1); return new Promise(r=>{ objetivo=x; vel=v; alLlegar=()=>{ ita.classList.remove('atras'); r(); }; ita.classList.add('nada'); orientarTata(); }); }
 // minimapa
 const HITOS=[['pez_izq',.12],['rana_sentada',.3],['pato_izq',.48],['libreta',.6],['mari',.74],['camalote',.88],['botella',1]];
 /* loop de diseño, vuelta 1 (peso): cada hito de la barra es una miniatura propia (112 px, unos 3 KB) y no el dibujo entero de la actividad
@@ -1518,7 +1532,7 @@ async function orilla(t){
   return vivo(t);
 }
 PANT.viaje=async t=>{ precargarModulo();
-  cam=0; decoHasta=0; ita.style.top='520px'; mover(tata,192,tataY());   /* vuelta 2 (V2-10): 16 px más abajo, el ala ya no pasa por detrás de SONIDO */
+  cam=0; decoHasta=0; ita.style.top='520px'; mover(tata,TATA_X,tataY());   /* vuelta 2 (V2-10): 16 px más abajo, el ala ya no pasa por detrás de SONIDO */
   if(E.etapa===0){ if(!await orilla(t)) return; }
   else await decir('kapi','¡Seguimos viaje!');
   // se va retomando por etapas
@@ -1729,7 +1743,7 @@ async function escribirSuma(t, D){
   const txt=val.join(' ');
   E.escritas=E.escritas||[]; if(!E.escritas.includes(txt)) E.escritas.push(txt); guardar();
   await decir('tata','¡Lo escribiste! '+leerSuma(txt)); if(!vivo(t)) return null;
-  await esperar(400); mover(tata,192,tataY()); tata.style.zIndex=''; veloS.remove();
+  await esperar(400); mover(tata,TATA_X,tataY()); tata.style.zIndex=''; veloS.remove();
   window.__panelSuma=panel; if(!t.__mantener) setTimeout(()=>{ if(panel.isConnected && !panel.dataset.queda) panel.remove(); }, 200);
   return txt;
 }
@@ -1742,7 +1756,7 @@ async function cambiarOrden(t, v, q, linea){
   await esperar(500);
   cs[0].classList.add('cambia'); cs[2].classList.add('cambia'); await esperar(450); cs[0].textContent=b; cs[2].textContent=a; SFX.junta(3);
   await decir(q, linea); const otra=`${b} + ${a} = ${c}`; if(!E.cuentas.includes(otra)) E.cuentas.push(otra); guardar();
-  await esperar(300); panel.remove(); mover(tata,192,tataY()); tata.style.zIndex=''; veloS.remove(); return vivo(t);
+  await esperar(300); panel.remove(); mover(tata,TATA_X,tataY()); tata.style.zIndex=''; veloS.remove(); return vivo(t);
 }
 
 /* =====================================================================

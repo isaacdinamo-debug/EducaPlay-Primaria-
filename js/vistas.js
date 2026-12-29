@@ -349,7 +349,7 @@ function vGuias(q){
   if(f.a) trail.push([mddiAreaNombre(f.a),null]);
   const titulo = [f.g?ordinal(f.g)+' grado':'', f.a?mddiAreaNombre(f.a):''].filter(Boolean).join(' · ');
   return `${topnav('proyectar','',filtrosGuia(q))}<main class="pmain" id="main" tabindex="-1">${crumbs(trail)}<h1 class="ph1 con-dib">${seccion('guias')}${f.g||(f.lista.length&&f.lista.every(m=>m.grade===f.lista[0].grade))?'Contenidos y módulos de '+ordinal(f.g||f.lista[0].grade)+' grado':'Guías docentes'}</h1>
-    <p class="bajada">Los módulos diseñados por los equipos docentes, con sus orientaciones didácticas y sus cinco actividades. Cada docente elige libremente la que le sirva para su clase.</p>${guiasNav('guias',q)}
+    <p class="bajada">Los módulos diseñados por los equipos docentes, con sus orientaciones didácticas y sus cinco actividades. Elegí libremente la que te resulte útil para tu grupo.</p>${guiasNav('guias',q)}
     <div class="pgrid"><aside class="filters" aria-label="Filtros"><p class="ayuda">Elegí grado y área, o escribí un concepto en el buscador de la barra superior.</p>${f.html}</aside>
     <section aria-live="polite"><h2 class="h2">${titulo?`Módulos de ${titulo}`:'Todos los módulos'}</h2><p class="rescount">${f.lista.length} ${f.lista.length===1?'módulo':'módulos'}</p>
     <div class="mcards">${f.lista.length?f.lista.map(m=>mddiCard(m,q)).join(''):''}${avisoEnProceso('Los demás módulos y sus guías')}</div></section></div></main>${pie()}`;

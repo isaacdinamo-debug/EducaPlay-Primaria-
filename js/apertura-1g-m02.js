@@ -170,6 +170,9 @@ const AP_1G_M02 = (()=>{
 .ap-aire{opacity:0;visibility:hidden}.ap[data-aire="1"] .ap-aire{opacity:1;visibility:visible}
 .ap-aire-f{left:-6000px;top:-6000px;width:14000px;height:14000px;background:linear-gradient(180deg,#cfeaf5 0 42%,#a9c766 42% 100%)}
 .ap[data-aire="1"] :is([data-c="hojas"],[data-c="act"]){visibility:hidden}
+/* 29/12: en los celulares más chicos, el Kapi que se ve desde el aire quedaba detrás de REINICIAR: se para un poco más arriba en el pasto */
+@media (orientation:portrait) and (max-height:700px){.ap-a[data-id="kapiA"]{translate:0 -124px}}
+@media (orientation:portrait) and (max-height:700px){.ap-a[data-id="tataA"]{margin-top:66px}}   /* y Tatarendy vuela un poco más abajo: el ala no queda detrás de PARA CASA */
 html[data-apertura="1g-m02"] :is(#stage,#escena){overflow:visible}
 /* item 274: con el celular acostado, la escena sigue a los costados pero termina donde empieza la franja, que así llega a los bordes (como en P1-03) */
 html[data-apertura="1g-m02"]:not(.retrato):not(.alta) #escena{clip-path:inset(-3000px -3000px 0 -3000px)}

@@ -51,7 +51,8 @@
 }
 .amigo-guacamayo .bienvenida-figura::after{left:22%;right:30%;bottom:1%;height:6%}
 .amigo-guacamayo figcaption{margin-top:.5em}
-.bienvenida-amigo:is(:hover,:focus-within,.habla) figcaption{background:var(--lapacho);box-shadow:0 0 0 2px var(--tinta)}
+.bienvenida-amigo:is(:focus-within,.habla) figcaption{background:var(--lapacho);box-shadow:0 0 0 2px var(--tinta)}
+@media(hover:hover){.bienvenida-amigo:hover figcaption{background:var(--lapacho);box-shadow:0 0 0 2px var(--tinta)}}
 
 @media(prefers-reduced-motion:no-preference){
  .bienvenida-figura img{animation:saludar .62s ease-out}

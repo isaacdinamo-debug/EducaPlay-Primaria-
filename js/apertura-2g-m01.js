@@ -62,7 +62,7 @@ const AP_2G_M01 = (()=>{
         1:{luz:'ocaso', cam:[1000,560,2000], camV:[1000,560,900], a:{cam:[1010,566,1920], camV:[1000,565,880], ms:9000, curva:'linear'}, act:{yrupe:y('yrupe.quieta')}},
         /* 2 · el mismo plano: Kapi entra corriendo, embarrado; frena y mira a Yrupe, que da un respingo */
         2:{luz:'ocaso', cam:[1010,566,1920], camV:[1000,565,880],
-           act:{yrupe:y('yrupe.quieta'), kapi:k('kapi.corre', {x:-200, esp:true, clase:'barro trota', a:{x:KX, ms:2100, curva:'ease-out'}}, {x:420, a:{x:KXV, ms:2100, curva:'ease-out'}})},
+           act:{yrupe:y('yrupe.quieta'), kapi:k('kapi.corre', {x:-200, clase:'barro trota', a:{x:KX, ms:2100, curva:'ease-out'}}, {x:420, a:{x:KXV, ms:2100, curva:'ease-out'}})},
            luego:[[2150, ap=>{ ap.poner('kapi',{pose:'kapi.mira', clase:'barro'}); ap.poner('yrupe',{clase:'respingo'}); }]]},
         /* 3 y 5 · plano medio de Yrupe, con Kapi de escorzo */
         3:{luz:'ocaso', cam:MY, camV:MYV, act:{yrupe:y('yrupe.quieta'), kapi:k('kapi.mira')}},
@@ -126,7 +126,7 @@ const AP_2G_M01 = (()=>{
   const lej=(x,esp)=>({src:R+'ap-lejos.webp', x, y:176, w:1400, css:esp?'transform:scaleX(-1)':''});
   const bajas=(x0,n,y)=>Array.from({length:n},(_,i)=>({src:R+(i%3===1?'ap-junco.webp':'ap-paja.webp'), x:x0+i*330+(i%2)*60, y:y+(i%3)*46, w:230+(i%2)*40, css:i%2?'scale:-1 1':''}));   // quietas: son muchas
   const Y1=962, Y2=800, PX=Z3+960, PY=905, MX=Z4+1050, MY2=770;       // líneas de pies, el pozo y el matorral
-  const kp=(pose,x,y,o={})=>Object.assign({pose, x, y, esp:pose==='kapi.corre' || o.der}, o);
+  const kp=(pose,x,y,o={})=>Object.assign({pose, x, y, esp:o.der}, o);   /* 28/12: kapi-corre ya mira a la derecha, hacia donde va; no se espeja */
   const gotas=Array.from({length:10},(_,i)=>`<i style="left:${(i*97)%1000}px;animation-delay:${-(i*.37)}s"></i>`).join('');
   const recuerdo={
     id:'2g-m01r', vestido:BARRO, u:2.3, mundo:{w:2000,h:1000}, ref:{h:[1000,560,2000], v:[1000,560,900]},

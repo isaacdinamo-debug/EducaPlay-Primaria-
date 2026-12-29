@@ -87,7 +87,7 @@ const AP_2G_M02 = (()=>{
     planos:{
       /* 1 · plano general con la cámara baja: Kapi llega siguiendo el rastro y frena al pie del árbol */
       1:{luz:'tarde', clima:{rayos:0}, cam:[640,690,1500], get camV(){ return F([465,545,800],[470,560,1000]); }, a:{cam:[650,680,1420], get camV(){ return F([420,576,700],[470,550,960]); }, ms:2600, curva:'ease-out'},
-         act:con({kapi:{pose:'kapi.corre', x:KX-330, y:KY, esp:true, clase:'trota', a:{x:KX, ms:1900, curva:'ease-out'}}}),
+         act:con({kapi:{pose:'kapi.corre', x:KX-330, y:KY, clase:'trota', a:{x:KX, ms:1900, curva:'ease-out'}}}),
          luego:[[1950, ap=>ap.poner('kapi',{pose:'kapi.mira', clase:''})]]},
       /* 2 · contrapicado: la mirada sube de la raíz a la copa, donde flamea el papel a contraluz (vuelta 3: la cámara termina un poco más arriba y el papel queda en el cielo libre, no pegado a los botones de arriba) */
       2:{luz:'tarde', clima:{rayos:1}, cam:[1000,560,1300], camV:[1000,400,950], a:{cam:[1010,-850,1250], camV:[1010,-640,1100], ms:2300, curva:'cubic-bezier(.45,0,.25,1)'},
